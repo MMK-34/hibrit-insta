@@ -64,11 +64,11 @@ const capKey = (s = "") => String(s).replace(/\s+/g, " ").trim().slice(0, 80);
 // Graph zaman damgası "2026-11-08T10:00:00+0000" biçiminde
 const igTime = (t = "") => Date.parse(String(t).replace(/([+-]\d{2})(\d{2})$/, "$1:$2"));
 
-/** Son 15 dakikada aynı caption başlangıcıyla yayımlanmış medya (yanıtı kaybolan media_publish için). */
-export async function findRecentDuplicate(me, caption) {
-  const j = await call("GET", `${me}/media`, { fields: "id,caption,timestamp,permalink", limit: "3" });
+/** Son windowMin dakikada aynı caption başlangıcıyla yayımlanmış medya (yanıtı kaybolan media_publish için; G18). */
+export async function findRecentDuplicate(me, caption, windowMin = 15) {
+  const j = await call("GET", `${me}/media`, { fields: "id,caption,timestamp,permalink", limit: "5" });
   const key = capKey(caption);
-  return (j.data ?? []).find((m) => capKey(m.caption) === key && Date.now() - igTime(m.timestamp) < 15 * 60e3) ?? null;
+  return (j.data ?? []).find((m) => capKey(m.caption) === key && Date.now() - igTime(m.timestamp) < windowMin * 60e3) ?? null;
 }
 
 /** imageUrls: 1 => tekli, 2-10 => karosel. Yayınlanan medya id ve permalink döner. */
@@ -146,9 +146,20 @@ export async function publishReel(videoUrl, caption, coverUrl = "") {
     if (i === 59) throw new Error(`IG reels ${c.id}: zaman aşımı`);
     await sleep(10000);
   }
-  const pub = await call("POST", `${me}/media_publish`, { creation_id: c.id }); // yeniden deneme yok: çift paylaşım riski
-  const info = await call("GET", pub.id, { fields: "permalink" }).catch(() => ({}));
-  return { id: pub.id, permalink: info.permalink };
+  // media_publish hata/zaman aşımında yanıt kaybolmuş ama Reels yayına girmiş olabilir: son 30 dk kontrolü (G18)
+  let pub, permalink = "";
+  try {
+    pub = await call("POST", `${me}/media_publish`, { creation_id: c.id }); // yeniden deneme yok: çift paylaşım riski
+  } catch (e) {
+    await sleep(5000);
+    const dup = await findRecentDuplicate(me, caption, 30).catch(() => null);
+    if (!dup) throw e;
+    console.warn(`Reels media_publish hata verdi ama medya yayında bulundu (${dup.id}); başarılı sayıldı.`);
+    pub = { id: dup.id };
+    permalink = dup.permalink ?? "";
+  }
+  if (!permalink) permalink = (await call("GET", pub.id, { fields: "permalink" }).catch(() => ({}))).permalink ?? "";
+  return { id: pub.id, permalink };
 }
 
 /** Ücretli çağrılardan önce token + hesap kontrolü. Başarısızsa hata fırlatır. */

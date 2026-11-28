@@ -231,8 +231,14 @@ async function newsPages(eventName) {
 
 export async function eventPhotos({ pages = [], instagram = "", topic = "", n = 2, usedIds = new Set(), eventName = "", images = [] }) {
   const cands = [];
-  // Resmî kayıttan gelen doğrudan görseller (ör. circle21 kapağı) önce denenir
-  for (const url of images) if (/^https:\/\//.test(url ?? "")) cands.push({ url, from: "circle21 resmi kayıt" });
+  // Doğrudan gelen görseller (circle21 kapağı, IG gönderisi) önce denenir; kredi nesnedeki from'dan gelir, düz URL yalnız circle21 ise o etiketi alır (G18)
+  for (const item of images) {
+    const url = typeof item === "string" ? item : item?.url;
+    if (!/^https:\/\//.test(url ?? "")) continue;
+    const from = (typeof item === "object" && item?.from ? String(item.from).trim() : "")
+      || (/circle21/i.test(url) ? "circle21 resmi kayıt" : (() => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return ""; } })());
+    cands.push({ url, from });
+  }
   // Kaynak sayfalarına ek olarak etkinlik adıyla çıkan diğer haberler (daha çok fotoğraf adayı)
   pages = [...pages, ...await newsPages(eventName)];
   const seenPage = new Set();

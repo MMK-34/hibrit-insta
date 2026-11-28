@@ -383,6 +383,40 @@ try {
     const errs = cases.filter(([a, b, want]) => f.shortRaceSame(a, b) !== want).map(([a, b, want]) => `${a} ~ ${b} != ${want}`);
     if (errs.length) throw new Error(errs.join(" | "));
   });
+
+  // 13) guard.mjs: 'giriş seviyesi' ve boş country ile yurt dışı ATHX reddi (G18)
+  await check("guard.mjs G18 (giriş seviyesi + boş country yurt dışı ATHX)", async () => {
+    const g = mods.get("guard.mjs");
+    if (!g?.guardPost) throw new Error("guardPost yüklenemedi");
+    const base = {
+      slides: [{ type: "cover", title: "HYROX İstanbul yarış takvimi açıklandı" }],
+      caption: "HYROX İstanbul yarışı için kayıtlar açıldı.",
+      hashtags: ["#hyrox"],
+      country: "Türkiye",
+    };
+    const rCat = g.guardPost({ ...base, caption: "Yarışta giriş seviyesi sporcular için parkur hazırlandı." }, { sourceName: "HYROX resmi sitesi" });
+    if (rCat.ok || !String(rCat.reason ?? "").includes("kategori/seviye")) {
+      throw new Error(`'giriş seviyesi' reddedilmedi: ${JSON.stringify(rCat)}`);
+    }
+    const rAthxForeign = g.guardPost({
+      slides: [{ type: "cover", title: "ATHX Londra yarış takvimi açıklandı" }],
+      caption: "ATHX Londra hibrit fitness yarışı duyuruldu.",
+      hashtags: ["#athx"],
+      country: "",
+    }, { sourceName: "ATHX resmi sitesi" });
+    if (rAthxForeign.ok || !String(rAthxForeign.reason ?? "").includes("yurt dışı ATHX")) {
+      throw new Error(`boş country yurt dışı ATHX reddedilmedi: ${JSON.stringify(rAthxForeign)}`);
+    }
+    const rAthxTr = g.guardPost({
+      slides: [{ type: "cover", title: "ATHX İstanbul yarış takvimi açıklandı" }],
+      caption: "ATHX İstanbul hibrit fitness yarışı duyuruldu.",
+      hashtags: ["#athx"],
+      country: "",
+    }, { sourceName: "ATHX resmi sitesi" });
+    if (!rAthxTr.ok) {
+      throw new Error(`boş country Türkiye ATHX geçmeliydi: ${JSON.stringify(rAthxTr)}`);
+    }
+  });
 } finally {
   if (safeNetMod && origDispatch) safeNetMod.SAFE_AGENT.dispatch = origDispatch;
   globalThis.fetch = origFetch;

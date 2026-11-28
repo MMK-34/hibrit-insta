@@ -201,12 +201,22 @@ async function publishManualQueue() {
   return true;
 }
 
+// Anma günü sabah engeli: özel post paylaşılana kadar öğlene dek başka post/hazır post atılmaz (G18)
+function isMorningBlocked() {
+  const sp = upcomingSpecial(now);
+  return Boolean(sp && sp.daysLeft === 0 && sp.spec.blockMorning && hour < 12 && !state.posts.some((p) => p.media && (p.ids ?? []).includes(`ozel:${sp.key}`)));
+}
+
 async function main() {
   let published = false, processed = 0, publishedCount = 0;
   // Elle hazırlanmış (Claude Code oturumunda yazılıp doğrulanmış) postlar: vakti gelince API kredisi olmadan paylaşılır
   // Kullanıcı kararı (2026-11-14): haber hızlı yayınlanır; zamanı gelmiş hazır postların hepsi (çalışma başına en çok 3) hemen paylaşılır
-  if (!DRY) for (let k = 0; k < 3; k++) {
-    try { if (!(await publishManualQueue())) break; } catch (e) { log("Hazır post sırası hatası:", String(e?.message ?? e).slice(0, 200)); break; }
+  // Anma günü sabah engeli hazır sıradan ÖNCE kontrol edilir; özel post onay kuyruğundan çıkabilsin diye akış burada kesilmez (G18)
+  if (!DRY) {
+    if (isMorningBlocked()) log("Anma günü: özel post paylaşılmadan öğlene kadar hazır postlar beklemede.");
+    else for (let k = 0; k < 3; k++) {
+      try { if (!(await publishManualQueue())) break; } catch (e) { log("Hazır post sırası hatası:", String(e?.message ?? e).slice(0, 200)); break; }
+    }
   }
   // Kredi bittiyse: ücretli işlem yok. Yalnızca 1 token'lık yoklama; kredi gelmişse kendiliğinden devam.
   if (state.paused?.reason === "kredi" && !DRY) {
@@ -282,11 +292,7 @@ async function main() {
   try { await publishCountdowns(); } catch (e) { log("Geri sayım hatası:", String(e.message).slice(0, 200)); }
   try { await processApprovals(); } catch (e) { if (isCreditError(e)) throw e; log("Onay kontrolü hatası:", String(e.message).slice(0, 200)); }
   try { await draftSpecialDay(); } catch (e) { log("Özel gün taslağı hatası:", String(e.message).slice(0, 200)); }
-  {
-    const sp = upcomingSpecial(now);
-    if (sp && sp.daysLeft === 0 && sp.spec.blockMorning && hour < 12 && !state.posts.some((p) => p.media && (p.ids ?? []).includes(`ozel:${sp.key}`)))
-      return log("Anma günü: özel post paylaşılmadan öğlene kadar başka post atılmaz.");
-  }
+  if (isMorningBlocked()) return log("Anma günü: özel post paylaşılmadan öğlene kadar başka post atılmaz.");
   try { if (await publishDmTip()) { published = true; publishedCount++; } } catch (e) { if (isCreditError(e)) throw e; log("DM ihbarı hatası:", String(e.message).slice(0, 200)); }
   // Gemini modunda web araması yok: istatistik taslağı, web serisi ve takip postu kaynak bulamayıp taslak yakıyordu (G11)
   if (!usingGemini()) try { await draftStatForApproval(); } catch (e) { if (isCreditError(e)) throw e; log("İstatistik taslağı hatası:", String(e.message).slice(0, 200)); }
@@ -600,7 +606,14 @@ async function prepareVerified(pick, srcItems, sourceName) {
       if (!g.post.officialInstagram && igSrc?.curated && igSrc.handle) g.post.officialInstagram = igSrc.handle;
       // Organizatör hesabı yalnızca kaydın yapılandırılmış instagram alanından (doğrulanmış kullanıcı adı)
       if (!g.post.officialInstagram && ownC21?.handle) g.post.officialInstagram = ownC21.handle;
-      const photos = await pickPhotos({ post: g.post, pages: [g.post.officialSite, ...srcItems.map((x) => x.url), ...(draft.evidence ?? []).map((x) => x.url)], topic, want: Math.min(g.post.slides.length, 7), category: pick.category, kind: pick.kind, images: srcItems.filter(usable).flatMap((s) => s.images ?? []) });
+      // Doğrudan gelen görsellerde kaynak etiketi taşınır: IG gönderisine @handle, yalnızca circle21 kaydına "circle21 resmi kayıt" (G18)
+      const directImages = srcItems.filter(usable).flatMap((s) => {
+        const from = s.id?.startsWith("ig:") && s.handle ? `@${String(s.handle).replace(/^@/, "")}`
+          : s.id?.startsWith("c21") ? "circle21 resmi kayıt"
+          : (() => { try { return new URL(s.url ?? "").hostname.replace(/^www\./, ""); } catch { return ""; } })();
+        return (s.images ?? []).map((img) => (typeof img === "string" ? { url: img, from } : { url: img?.url, from: img?.from ?? from }));
+      });
+      const photos = await pickPhotos({ post: g.post, pages: [g.post.officialSite, ...srcItems.map((x) => x.url), ...(draft.evidence ?? []).map((x) => x.url)], topic, want: Math.min(g.post.slides.length, 7), category: pick.category, kind: pick.kind, images: directImages });
       if (!photos.length) { log(`Foto bulunamadı (kategori ${pick.category}, sorgular: ${(g.post.imageQueries ?? []).join(" | ")}).`); lastFails = [{ model: "foto", item: "gorsel", note: "foto yok" }]; break; }
       await push(`İki doğrulayıcı da onayladı, görseller hazırlanıyor: ${String(g.post.slides[0]?.title ?? "").slice(0, 120)}`, { title: "Doğrulandı" });
       bump("approved");
@@ -937,7 +950,7 @@ async function auditRecentPosts() {
 // Sabah 09:00 sonrası ilk çalışmada; günde en çok 3 hikâye; her eşik (30/14/7/3/1 gün) bir kez.
 async function publishCountdowns() {
   if (DRY || hour < 9) return;
-  { const sp = upcomingSpecial(now); if (sp && sp.daysLeft === 0 && sp.spec.blockMorning && hour < 12 && !state.posts.some((p) => p.media && (p.ids ?? []).includes(`ozel:${sp.key}`))) return; }
+  if (isMorningBlocked()) return; // ortak anma günü engeli (G18)
   state.countdowns ??= {};
   // Geri sayım hikâyesi günde en çok 1 (kullanıcı kuralı 2026-11-22: her şey hikâye olmasın)
   if (countdownToday() || !storySlotLeft()) return;
@@ -984,17 +997,25 @@ async function processApprovals() {
   try {
     const qf = "state/reel-queue.json";
     const q = fs.existsSync(qf) ? JSON.parse(fs.readFileSync(qf, "utf8")) : [];
+    // Kuyruğu körlemesine [] ile ezme; yalnızca işlenen/alınan code'ları çıkar (G18)
+    const handled = new Set();
     let moved = 0;
     for (const it of q) {
       if (!/^r[0-9a-f]{8}$/.test(it.code ?? "") || !String(it.video ?? "").startsWith(`https://raw.githubusercontent.com/${process.env.GH_REPO}/media/`)) continue;
-      if (pend[it.code] || (state.reelsDone ?? []).includes(it.code)) continue;
+      if (pend[it.code] || (state.reelsDone ?? []).includes(it.code)) { handled.add(it.code); continue; }
       const media = `https://raw.githubusercontent.com/${process.env.GH_REPO}/media/`;
       // Zamanlı Reels (anlatım videoları: Salı/Cuma 10:00 TR): onay erken verilse de publishAt'ten önce paylaşılmaz
       const pa = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(it.publishAt ?? "") ? it.publishAt : undefined;
       pend[it.code] = { video: it.video, ...(String(it.cover ?? "").startsWith(media) && /\.jpe?g$/i.test(it.cover) ? { cover: it.cover } : {}), caption: String(it.caption ?? "").slice(0, 2100), kind: "reel", title: it.title ?? "Haftalık bülten", ids: [`reel:${it.code}`], photos: [], urls: [it.video], srcUrls: [], at: it.at ?? new Date().toISOString(), label: "REELS", ...(pa ? { publishAt: pa } : {}) };
+      handled.add(it.code);
       moved++;
     }
-    if (moved) { fs.writeFileSync(qf, "[]\n"); saveState(); log("Reels onay kuyruğuna alındı:", moved); }
+    if (handled.size && !DRY) {
+      const cur = fs.existsSync(qf) ? JSON.parse(fs.readFileSync(qf, "utf8")) : [];
+      const rest = (Array.isArray(cur) ? cur : []).filter((x) => !handled.has(x?.code));
+      fs.writeFileSync(qf, JSON.stringify(rest, null, 2) + "\n");
+      if (moved) { saveState(); log("Reels onay kuyruğuna alındı:", moved); }
+    }
   } catch (e) { log("Reels kuyruğu okunamadı:", String(e.message).slice(0, 160)); }
   const codes = Object.keys(pend);
   if (!codes.length || DRY) return;

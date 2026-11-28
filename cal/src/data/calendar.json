@@ -1,15 +1,15 @@
 {
-  "updated": "2026-11-28T12:42:52.137Z",
+  "updated": "2026-11-28T13:26:38.538Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 99,
-      "fetchedAt": "2026-11-28T12:40:58.000Z"
+      "count": 100,
+      "fetchedAt": "2026-11-28T13:24:55.289Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-11-28T12:42:52.126Z"
+      "fetchedAt": "2026-11-28T13:26:38.530Z"
     }
   },
   "items": [
@@ -2145,6 +2145,23 @@
       },
       "instagram": "https://instagram.com/heartnheavyclassics",
       "website": "www.heartnheavy-crossfit.de"
+    },
+    {
+      "id": "circle21-8151d5a2-587b-40c1-a4e1-b2d1327539bb",
+      "name": "101 games",
+      "eventSlug": null,
+      "type": "crossfit",
+      "city": "Pontefract",
+      "country": "Birleşik Krallık",
+      "startDate": "2027-02-06",
+      "endDate": "2027-02-06",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=8151d5a2-587b-40c1-a4e1-b2d1327539bb",
+      "source": "circle21",
+      "registration": {
+        "to": "2027-02-01",
+        "fee": "0.00 EUR"
+      }
     },
     {
       "id": "circle21-b3f5c60f-f227-45c9-a6c7-986c2be17c42",

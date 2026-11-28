@@ -3078,5 +3078,31 @@
         "note": "foto yok"
       }
     ]
+  },
+  {
+    "at": "2026-11-28T16:48:07.125Z",
+    "title": "Kazdağları'nda 10. Kar Spor İda Ultra patika koşusu başladı",
+    "url": "https://www.yorumla.net/spor/haber/kazdaglari-nda-10-kar-spor-ida-ultra-patika-kosusu-basladi/136723",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "tekrar",
+        "item": "tekrar",
+        "note": "aynı etkinlik: Kar Spor İda Ultra Maraton"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-28T16:48:10.315Z",
+    "title": "HYROX race day: Expert strategy and pacing tips you can’t miss",
+    "url": "https://www.redbull.com/tw-zh/hyrox-expert-coach-tips-advice",
+    "kind": "bilgi",
+    "fails": [
+      {
+        "model": "kaynak",
+        "item": "kaynak",
+        "note": "bilgi/araştırma postu resmî ya da bilimsel kaynağa dayanmıyor"
+      }
+    ]
   }
 ]

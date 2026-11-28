@@ -5211,6 +5211,77 @@
         "country": "Türkiye",
         "place": "Rize/Çamlıhemşin"
       }
+    },
+    {
+      "day": "2026-11-28",
+      "ids": [
+        "dm:aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEyODIxMzE0MTY4MDYxNDE4NDM1MzUxODkxNzI1NTE2OAZDZD",
+        "dm-ig:DgSsGzII-1A"
+      ],
+      "kind": "haber",
+      "photos": [
+        "event:829073d5ab2123a2",
+        "event:4cf221791ce59fe4",
+        "event:879f72e353042f5e"
+      ],
+      "media": "18017507567971349",
+      "permalink": "https://www.instagram.com/p/DgSt_68IOeh/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-11-28/mx0n5dng/01.jpg",
+      "title": "Varna Throwdown kayıt tarihi açıklandı",
+      "headline": "Varna Throwdown kayıt tarihi açıklandı",
+      "eventName": "Varna Throwdown",
+      "at": "2026-11-28T16:47:45.108Z",
+      "ig": "varnathrowdown",
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "VARNA THROWDOWN 2027",
+            "title": "Varna Throwdown kayıt tarihi açıklandı",
+            "subtitle": "Kayıtlar 1 Aralık 2026 tarihinde açılıyor."
+          },
+          {
+            "type": "stat",
+            "label": "Kayıt Açılışı",
+            "value": "1 Aralık"
+          },
+          {
+            "type": "text",
+            "title": "Yarış Detayları",
+            "bullets": [
+              "Varna Throwdown 2027 için geri sayım başladı.",
+              "Kayıtlar 1 Aralık 2026 tarihinde başlıyor.",
+              "Etkinlik Bulgaristan'ın Varna şehrinde düzenleniyor."
+            ]
+          },
+          {
+            "type": "end",
+            "title": "Varna Throwdown 2027",
+            "body": "Bulgaristan'daki bu yarışa katılmayı düşünüyor musunuz?"
+          }
+        ],
+        "caption": "Varna Throwdown kayıtları 1 Aralık 2026 tarihinde açılıyor.\n\nBulgaristan'ın Varna şehrinde gerçekleştirilecek organizasyon için hazırlıklar başladı. Kayıt tarihini kaçırmamak için hatırlatıcıları kurabilirsiniz.\n\nSiz de Varna Throwdown'a katılacak mısınız?\n\nReklam / Tanıtım\n\nKaynak: Varna Throwdown Instagram\nGörsel: Instagram, @varnathrowdown\n\n#crossfit #fonksiyonelantrenman #hyroxturkiye #hibritportal",
+        "srcUrls": [
+          "https://www.instagram.com/p/DgSsGzII-1A/"
+        ],
+        "eventName": "Varna Throwdown",
+        "country": "Bulgaristan",
+        "place": "Varna"
+      }
+    },
+    {
+      "day": "2026-11-28",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMiogFBVV95cUxOYU1UWTg2U05NSkRDc0pyemdfeEZiZV9jYUd0UXJtcVhxT0J1SlYzSDdPamNHemFuaV90eG5xTmk2TVBzMThxZmxSOWttUHNWbFd0ZEl1Q1BTS2JGQ2NWOUtlc3pIaHcyWXBYY1FicWI3aVc4U2FEa2c1LXJ2SjVaZ25GUWlKbTFod3QtWnljMHJkU2FIUVlUSmxwVWxPN01GYnc"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-11-28",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMibEFVX3lxTE9mUmhJTjRSTkk1dTAxaThGaEJZbkk4N3VDN1JKREtmbG5tcTliUDgzNXJMSG9HWlhaZDd5LUtGYWJwUF9xOV95endPaW1vU25mYl9SYlNUbngzYmd5bEVBVl9Ib3RyYXotS3d0Mg"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -5339,10 +5410,10 @@
       "summarySent": true
     },
     "2026-11-28": {
-      "drafts": 17,
-      "approved": 4,
-      "rejected": 13,
-      "aiCalls": 48
+      "drafts": 20,
+      "approved": 5,
+      "rejected": 15,
+      "aiCalls": 55
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -5374,7 +5445,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-11-28T15:42:25.446Z",
+  "lastRunAt": "2026-11-28T16:42:48.472Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {
@@ -5402,7 +5473,9 @@
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEyMTkzNzU3NDYzMDA4NzAyMDg5MTAwMzc0NTczMDU2MAZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEyMTk2MDU2MDg1NTcxMjE0MzU4NzcxMjI5NTc2Mzk2OAZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEyMzQwODMzNDk4ODg1MzMzNzE0NjMyMzQ3OTAzNTkwNAZDZD",
-    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEyODEzMDA4MTM2NTY2MDYwNTg5MDQ3OTI5MzIwMjQzMgZDZD"
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEyODEzMDA4MTM2NTY2MDYwNTg5MDQ3OTI5MzIwMjQzMgZDZD",
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEyODIxMzEzMTQ1MTM1OTYzOTkwMzQzNDk2OTE4NjMwNAZDZD",
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEyODIxMzE0MTY4MDYxNDE4NDM1MzUxODkxNzI1NTE2OAZDZD"
   ],
   "dmPins": {
     "1mehmetkuyucu": "1647030993575389"

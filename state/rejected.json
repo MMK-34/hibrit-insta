@@ -3065,5 +3065,18 @@
         "note": "factsOk=false"
       }
     ]
+  },
+  {
+    "at": "2026-11-28T15:49:36.695Z",
+    "title": "@tiranathrowdown Instagram paylaşımı: 🦅 Forget the Early Bird. In Albania, we do Early Eagles.",
+    "url": "https://www.instagram.com/p/DgRw66_Mq_o/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "foto",
+        "item": "gorsel",
+        "note": "foto yok"
+      }
+    ]
   }
 ]

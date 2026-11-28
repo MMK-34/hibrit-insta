@@ -2795,7 +2795,7 @@
         "place": "Phu Quoc"
       },
       "ins": {
-        "at": "2026-11-27T18:42:47.319Z",
+        "at": "2026-11-28T18:43:46.265Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -2821,7 +2821,7 @@
       "at": "2026-11-21T05:27:50.476Z",
       "manual": true,
       "ins": {
-        "at": "2026-11-27T18:42:48.212Z",
+        "at": "2026-11-28T18:43:47.990Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -2870,7 +2870,7 @@
       },
       "story": "18095374019369463",
       "ins": {
-        "at": "2026-11-27T18:42:49.502Z",
+        "at": "2026-11-28T18:43:48.799Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -2914,7 +2914,7 @@
       },
       "story": "18119813126329841",
       "ins": {
-        "at": "2026-11-27T18:42:50.362Z",
+        "at": "2026-11-28T18:43:49.987Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -2965,7 +2965,7 @@
       },
       "story": "18007585058796603",
       "ins": {
-        "at": "2026-11-27T18:42:51.059Z",
+        "at": "2026-11-28T18:43:51.249Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -3017,7 +3017,7 @@
       },
       "story": "18094080821242524",
       "ins": {
-        "at": "2026-11-27T18:42:52.122Z",
+        "at": "2026-11-28T18:43:52.055Z",
         "likes": 1,
         "comments": 0,
         "basic": true,
@@ -3079,7 +3079,7 @@
       },
       "story": "18112475909369000",
       "ins": {
-        "at": "2026-11-27T18:42:53.012Z",
+        "at": "2026-11-28T18:43:53.498Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -3135,7 +3135,7 @@
       },
       "story": "17961357618267468",
       "ins": {
-        "at": "2026-11-27T18:42:53.782Z",
+        "at": "2026-11-28T18:43:54.513Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -3304,7 +3304,8 @@
         "country": "Türkiye",
         "place": "Gaziantep"
       },
-      "story": "17961614697016767"
+      "story": "17961614697016767",
+      "insMissing": "2026-11-28T18:43:08.133Z"
     },
     {
       "day": "2026-11-22",
@@ -3338,6 +3339,13 @@
         "eventName": "Kar Spor İda Ultra Maraton",
         "country": "Türkiye",
         "place": "Balıkesir/Edremit"
+      },
+      "ins": {
+        "at": "2026-11-28T18:43:08.133Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18355821295283055/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
       }
     },
     {
@@ -3392,6 +3400,13 @@
         "eventName": "",
         "country": "",
         "place": ""
+      },
+      "ins": {
+        "at": "2026-11-28T18:43:09.707Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18024790892952195/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
       }
     },
     {
@@ -3446,6 +3461,13 @@
         "eventName": "Kar Spor İda Ultra Maraton",
         "country": "Türkiye",
         "place": "Balıkesir/Edremit"
+      },
+      "ins": {
+        "at": "2026-11-28T18:43:10.559Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18393626458224323/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
       }
     },
     {
@@ -3460,7 +3482,14 @@
       "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/2026-11-22-kapak/kapak.jpg",
       "title": "Haftalık bülten 2026-11-22",
       "approved": "r2f20b103",
-      "at": "2026-11-22T11:36:11.263Z"
+      "at": "2026-11-22T11:36:11.263Z",
+      "ins": {
+        "at": "2026-11-28T18:43:12.130Z",
+        "likes": 2,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18080628689429154/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
+      }
     },
     {
       "day": "2026-11-22",
@@ -3570,7 +3599,14 @@
       "headline": "HYROX Poznań'da erkeklerde birincilik 2 saniye farkla geldi",
       "eventName": "HYROX Poznań",
       "at": "2026-11-22T13:34:20.835Z",
-      "manual": true
+      "manual": true,
+      "ins": {
+        "at": "2026-11-28T18:43:14.148Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 17996370339119675/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
+      }
     },
     {
       "day": "2026-11-22",
@@ -3588,7 +3624,14 @@
       "headline": "Fonksiyonel fitness dünya şampiyonası 3 hafta sonra İskoçya'da",
       "eventName": "iF3 World Championships 2026",
       "at": "2026-11-22T14:45:11.865Z",
-      "manual": true
+      "manual": true,
+      "ins": {
+        "at": "2026-11-28T18:43:15.712Z",
+        "likes": 1,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18118915340518849/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
+      }
     },
     {
       "day": "2026-11-23",
@@ -3606,7 +3649,14 @@
       "headline": "Damperi 10'a çevirmek seni hızlandırmaz",
       "eventName": "",
       "at": "2026-11-23T04:43:33.247Z",
-      "manual": true
+      "manual": true,
+      "ins": {
+        "at": "2026-11-28T18:43:17.050Z",
+        "likes": 1,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18231759679330439/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
+      }
     },
     {
       "day": "2026-11-23",
@@ -3678,7 +3728,14 @@
       "headline": "HYROX Guangzhou'da erkeklerde birincilik 3 dakika farkla geldi",
       "eventName": "HYROX Guangzhou",
       "at": "2026-11-23T05:43:20.966Z",
-      "manual": true
+      "manual": true,
+      "ins": {
+        "at": "2026-11-28T18:43:18.857Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18027293396931575/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
+      }
     },
     {
       "day": "2026-11-23",
@@ -3715,6 +3772,13 @@
         "eventName": "HYROX Guangzhou",
         "country": "Çin",
         "place": "Guangzhou"
+      },
+      "ins": {
+        "at": "2026-11-28T18:43:19.680Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18175026850421956/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
       }
     },
     {
@@ -3817,7 +3881,14 @@
       "headline": "Alanya Ultra Trail 2027 kayıtları açıldı",
       "eventName": "Alanya Ultra Trail 2027",
       "at": "2026-11-23T11:30:31.096Z",
-      "manual": true
+      "manual": true,
+      "ins": {
+        "at": "2026-11-28T18:43:21.170Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18100856123442623/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
+      }
     },
     {
       "day": "2026-11-24",
@@ -3882,6 +3953,13 @@
         "eventName": "Wodapalooza Mexico",
         "country": "Meksika",
         "place": "Mexico City"
+      },
+      "ins": {
+        "at": "2026-11-28T18:43:22.460Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 17982238022922979/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
       }
     },
     {
@@ -3900,7 +3978,14 @@
       "headline": "Tahtadaki kısaltmalar ne demek?",
       "eventName": "",
       "at": "2026-11-24T05:26:38.854Z",
-      "manual": true
+      "manual": true,
+      "ins": {
+        "at": "2026-11-28T18:43:23.200Z",
+        "likes": 1,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18108172742362912/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
+      }
     },
     {
       "day": "2026-11-24",
@@ -3919,7 +4004,14 @@
       "headline": "HYROX Rio'da kazananlar belli oldu",
       "eventName": "HYROX Rio de Janeiro",
       "at": "2026-11-24T05:27:10.977Z",
-      "manual": true
+      "manual": true,
+      "ins": {
+        "at": "2026-11-28T18:43:24.392Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 17983525347130363/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
+      }
     },
     {
       "day": "2026-11-24",
@@ -3973,6 +4065,13 @@
         "eventName": "",
         "country": "",
         "place": ""
+      },
+      "ins": {
+        "at": "2026-11-28T18:43:25.424Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 17913693357568408/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
       }
     },
     {
@@ -4001,7 +4100,14 @@
       "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/anlatim/hyrox-pekin-anlatim-kapak.jpg",
       "title": "Anlatım: HYROX Pekin olayı",
       "approved": "rb4c0e99c",
-      "at": "2026-11-24T07:44:07.998Z"
+      "at": "2026-11-24T07:44:07.998Z",
+      "ins": {
+        "at": "2026-11-28T18:43:26.251Z",
+        "likes": 3,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 17899349406414749/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
+      }
     },
     {
       "day": "2026-11-24",
@@ -4021,7 +4127,14 @@
       "headline": "Kayıtlar bu gece açılıyor",
       "eventName": "Wonder Woman's Cup 2027",
       "at": "2026-11-24T10:43:31.202Z",
-      "manual": true
+      "manual": true,
+      "ins": {
+        "at": "2026-11-28T18:43:27.561Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18127485322931972/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
+      }
     },
     {
       "day": "2026-11-24",
@@ -4084,7 +4197,14 @@
       "headline": "Varna Throwdown 2027 kayıtları 1 Aralık'ta açılıyor",
       "eventName": "Varna Throwdown 2027",
       "at": "2026-11-24T16:27:04.763Z",
-      "manual": true
+      "manual": true,
+      "ins": {
+        "at": "2026-11-28T18:43:28.185Z",
+        "likes": 2,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18059339486805325/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
+      }
     },
     {
       "day": "2026-11-25",
@@ -4102,7 +4222,14 @@
       "headline": "İlk yarışından önce bu listeye bak",
       "eventName": "",
       "at": "2026-11-25T04:43:23.411Z",
-      "manual": true
+      "manual": true,
+      "ins": {
+        "at": "2026-11-28T18:43:29.023Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18144810781626522/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
+      }
     },
     {
       "day": "2026-11-25",
@@ -4120,7 +4247,14 @@
       "headline": "Echo Bike ilk kez online yarı finalde",
       "eventName": "2027 CrossFit Games online yarı finalleri",
       "at": "2026-11-25T04:43:47.035Z",
-      "manual": true
+      "manual": true,
+      "ins": {
+        "at": "2026-11-28T18:43:30.365Z",
+        "likes": 2,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18109884383359147/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
+      }
     },
     {
       "day": "2026-11-25",
@@ -4179,6 +4313,13 @@
         "eventName": "Down Under Championship",
         "country": "Avustralya",
         "place": "Wollongong"
+      },
+      "ins": {
+        "at": "2026-11-28T18:43:32.209Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18290102455293498/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
       }
     },
     {
@@ -4277,7 +4418,14 @@
         "country": "Türkiye",
         "place": "Bursa"
       },
-      "story": "18117031604133632"
+      "story": "18117031604133632",
+      "ins": {
+        "at": "2026-11-28T18:43:33.509Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18120484853135477/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
+      }
     },
     {
       "day": "2026-11-25",
@@ -4308,6 +4456,13 @@
         "eventName": "",
         "country": "",
         "place": ""
+      },
+      "ins": {
+        "at": "2026-11-28T18:43:34.840Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18058419152589976/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
       }
     },
     {
@@ -4326,7 +4481,14 @@
       "headline": "RAX7 Throwdown 20 Aralık'ta İzmit'te",
       "eventName": "RAX7 Throwdown 2026",
       "at": "2026-11-25T17:43:23.822Z",
-      "manual": true
+      "manual": true,
+      "ins": {
+        "at": "2026-11-28T18:43:35.600Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18134572540839164/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
+      }
     },
     {
       "day": "2026-11-26",
@@ -4361,7 +4523,14 @@
         "country": "Türkiye",
         "place": "Uşak/Ulubey"
       },
-      "story": "17982641127151404"
+      "story": "17982641127151404",
+      "ins": {
+        "at": "2026-11-28T18:43:37.037Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 17900824149682608/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
+      }
     },
     {
       "day": "2026-11-26",
@@ -4403,6 +4572,13 @@
         "eventName": "CrossFit Athlete Council",
         "country": "",
         "place": ""
+      },
+      "ins": {
+        "at": "2026-11-28T18:43:38.525Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 17920159491521216/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
       }
     },
     {
@@ -4453,6 +4629,13 @@
         "eventName": "Wodapalooza",
         "country": "ABD",
         "place": "Miami"
+      },
+      "ins": {
+        "at": "2026-11-28T18:43:39.311Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 17940398934406868/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
       }
     },
     {
@@ -4489,6 +4672,13 @@
         "eventName": "CrossFit Games",
         "country": "",
         "place": ""
+      },
+      "ins": {
+        "at": "2026-11-28T18:43:40.568Z",
+        "likes": 1,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18129938869908306/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
       }
     },
     {
@@ -4525,6 +4715,13 @@
         "eventName": "HYROX Dallas",
         "country": "ABD",
         "place": "Dallas"
+      },
+      "ins": {
+        "at": "2026-11-28T18:43:41.324Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 17957712321303231/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
       }
     },
     {
@@ -4580,7 +4777,14 @@
         "country": "Türkiye",
         "place": "İstanbul"
       },
-      "story": "18134084986842276"
+      "story": "18134084986842276",
+      "ins": {
+        "at": "2026-11-28T18:43:42.145Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18024298817729912/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
+      }
     },
     {
       "day": "2026-11-26",
@@ -4644,6 +4848,13 @@
         "eventName": "Athens Throwdown 2027",
         "country": "Yunanistan",
         "place": "Atina"
+      },
+      "ins": {
+        "at": "2026-11-28T18:43:42.789Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18651993283030573/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
       }
     },
     {
@@ -4664,7 +4875,14 @@
       "headline": "Geçen yıl elemelerde bu antrenmanlar vardı",
       "eventName": "Tirana Throwdown 2027",
       "at": "2026-11-26T16:43:34.007Z",
-      "manual": true
+      "manual": true,
+      "ins": {
+        "at": "2026-11-28T18:43:43.525Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18234131371336190/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
+      }
     },
     {
       "day": "2026-11-26",
@@ -4843,7 +5061,14 @@
         "country": "Amerika Birleşik Devletleri",
         "place": ""
       },
-      "story": "18148007068606141"
+      "story": "18148007068606141",
+      "ins": {
+        "at": "2026-11-28T18:43:45.013Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18169718356441584/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
+      }
     },
     {
       "day": "2026-11-27",
@@ -5431,7 +5656,8 @@
       "drafts": 20,
       "approved": 5,
       "rejected": 15,
-      "aiCalls": 55
+      "aiCalls": 55,
+      "summarySent": true
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -5463,7 +5689,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-11-28T17:43:31.767Z",
+  "lastRunAt": "2026-11-28T18:43:06.719Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {
@@ -5512,7 +5738,7 @@
     "rb4c0e99c",
     "rdd751651"
   ],
-  "insDay": "2026-11-27",
+  "insDay": "2026-11-28",
   "shortReels": [
     {
       "ev": "wolfhaven2event",

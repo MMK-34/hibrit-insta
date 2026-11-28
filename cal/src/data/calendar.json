@@ -1,15 +1,15 @@
 {
-  "updated": "2026-11-28T17:42:57.087Z",
+  "updated": "2026-11-28T18:43:05.943Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 100,
-      "fetchedAt": "2026-11-28T17:40:57.663Z"
+      "fetchedAt": "2026-11-28T18:41:03.611Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-11-28T17:42:57.076Z"
+      "fetchedAt": "2026-11-28T18:43:05.932Z"
     }
   },
   "items": [
@@ -685,20 +685,6 @@
       "sourceUrl": "https://www.hyresult.com/event/s9-2026-singapore"
     },
     {
-      "id": "hyrox-2026-gujarat",
-      "name": "HYROX Gujarat 2026",
-      "eventSlug": null,
-      "type": "hyrox",
-      "city": "Gujarat",
-      "country": "India",
-      "startDate": "2026-11-25",
-      "endDate": "2026-11-28",
-      "status": "confirmed",
-      "url": "https://hyrox.com/find-my-race/",
-      "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-gujarat"
-    },
-    {
       "id": "hyrox-2026-johannesburg",
       "name": "HYROX Johannesburg 2026",
       "eventSlug": null,
@@ -725,6 +711,20 @@
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
       "sourceUrl": "https://www.hyresult.com/event/s9-2026-utrecht"
+    },
+    {
+      "id": "hyrox-2026-gujarat",
+      "name": "HYROX Gujarat 2026",
+      "eventSlug": null,
+      "type": "hyrox",
+      "city": "Gujarat",
+      "country": "India",
+      "startDate": "2026-11-25",
+      "endDate": "2026-11-28",
+      "status": "confirmed",
+      "url": "https://hyrox.com/find-my-race/",
+      "source": "hyrox",
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-gujarat"
     },
     {
       "id": "hyrox-2026-dubai",

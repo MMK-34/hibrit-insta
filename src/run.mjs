@@ -166,7 +166,8 @@ async function publishManualQueue() {
   fs.writeFileSync(qf, JSON.stringify(q.filter((x) => x !== item), null, 2) + "\n");
   if (state.posts.some((p) => (p.ids ?? []).includes(`manual:${item.id}`))) return true; // zaten yayında: sıradan düştü, sıradakine geç
   // Hazır post da tekrar kontrolünden geçer (2026-11-28: X Challenge önce DM'den botla, 2 saat sonra hazır sıradan ikinci kez çıktı)
-  const dupM = recentSameEvent({ eventName: item.eventName ?? "", category: item.category ?? "" }) ?? recentSameStory(item.title, item.eventName ?? "", item.athlete ?? "");
+  // allowRepeat: bilerek hazırlanan ikinci post (ör. aynı gün sonuç postu) posts.json'da işaretlenir (Antigravity incelemesi)
+  const dupM = item.allowRepeat ? null : recentSameEvent({ eventName: item.eventName ?? "", text: item.title ?? "", category: item.category ?? "" }) ?? recentSameStory(item.title, item.eventName ?? "", item.athlete ?? "");
   if (dupM) {
     log(`Hazır post atlandı, aynı haber/etkinlik yakın zamanda paylaşıldı (${dupM.headline ?? dupM.title}):`, item.id);
     await push(`Hazır post paylaşılmadı, aynı haber yakın zamanda çıktı: ${String(item.title ?? "").slice(0, 90)} (önceki: ${String(dupM.headline ?? dupM.title ?? "").slice(0, 70)})`, { title: "Tekrar önlendi", level: "warn", click: dupM.permalink ?? "" }).catch(() => {});
@@ -449,8 +450,10 @@ const dropCategories = (txt) => String(txt ?? "").split(/(?<=[.!?])\s+/).filter(
 
 // Koşu, trail/ultra, su ve bisiklet yarışları: yarış başına tek post (İda Ultra "doga" kategorisinde iki kez çıktı, 2026-11-22)
 const ONE_POST_CATS = new Set(["kosu", "doga", "su", "bisiklet"]);
-// dm=true: DM ihbarı ve hazır sıra. Aynı etkinliğin 14 gün içindeki tek postu bile tekrar sayılır
-// (2026-11-28: Varna kayıt tarihi 24 Kas'ta çıkmıştı, DM'den 28 Kas'ta yeniden yayınlandı; X Challenge DM + hazır sıra çift çıktı).
+// dm=true: DM ihbarı (sonuç/kazanan başlıkları hariç). Aynı etkinliğin 14 gün içindeki tek postu bile tekrar sayılır
+// (2026-11-28: Varna kayıt tarihi 24 Kas'ta çıkmıştı, DM'den 28 Kas'ta yeniden yayınlandı).
+const RESULT_RE = /sonuç|kazan|birinci|kürsü|şampiyon|derece|rekor|podyum/i;
+let lastDup = null; // prepareVerified'ın son tekrar atlaması (DM bildirimini "doğrulanamadı"dan ayırmak için)
 function recentSameEvent({ eventName = "", text = "", category = "", followup = false, dm = false }) {
   const one = ONE_POST_CATS.has(category) || dm;
   const days = ONE_POST_CATS.has(category) ? 30 : dm ? 14 : followup ? 0 : 2;
@@ -549,10 +552,12 @@ async function prepareVerified(pick, srcItems, sourceName) {
       const end = g.post.slides.find((s, i) => i > 0 && s.type === "end");
       g.post.slides = [g.post.slides[0], ...g.post.slides.slice(1).filter((s) => s !== end).slice(0, end ? 1 : 2), ...(end ? [end] : [])];
     }
-    const dupEv = recentSameEvent({ eventName: g.post.eventName, category: pick.category, followup: /^fu:/.test(srcItems[0].id), dm: /^dm/.test(srcItems[0].id) });
-    if (dupEv) { log(`Aynı etkinlik yakın zamanda paylaşıldı (${dupEv.eventName}), atlandı.`); lastFails = [{ model: "tekrar", item: "tekrar", note: `aynı etkinlik: ${dupEv.eventName}` }]; break; }
+    // DM ihbarında aynı etkinliğe 14 gün pencere; sonuç/kazanan gibi yeni gelişme başlıkları bu sıkı pencereden muaf (Antigravity incelemesi)
+    const dmStrict = /^dm/.test(srcItems[0].id) && !RESULT_RE.test(String(g.post.slides[0]?.title ?? ""));
+    const dupEv = recentSameEvent({ eventName: g.post.eventName, category: pick.category, followup: /^fu:/.test(srcItems[0].id), dm: dmStrict });
+    if (dupEv) { log(`Aynı etkinlik yakın zamanda paylaşıldı (${dupEv.eventName}), atlandı.`); lastDup = dupEv; lastFails = [{ model: "tekrar", item: "tekrar", note: `aynı etkinlik: ${dupEv.eventName}` }]; break; }
     const dupSt = /^fu:/.test(srcItems[0].id) ? null : recentSameStory(g.post.slides[0]?.title, g.post.eventName, g.post.athleteName);
-    if (dupSt) { log(`Aynı haber yakın zamanda paylaşıldı (${dupSt.headline ?? dupSt.title}), atlandı.`); lastFails = [{ model: "tekrar", item: "tekrar", note: `aynı haber: ${dupSt.headline ?? dupSt.title}` }]; break; }
+    if (dupSt) { log(`Aynı haber yakın zamanda paylaşıldı (${dupSt.headline ?? dupSt.title}), atlandı.`); lastDup = dupSt; lastFails = [{ model: "tekrar", item: "tekrar", note: `aynı haber: ${dupSt.headline ?? dupSt.title}` }]; break; }
     if (["bilgi", "arastirma"].includes(pick.kind) && !/^(fu|stat|dm):/.test(srcItems[0].id) && !infoSourceOk([...srcItems.map((x) => x.url), ...(draft.evidence ?? []).map((x) => x.url)])) {
       log("Bilgi/araştırma postu için resmî ya da bilimsel kaynak yok, atlandı:", String(srcItems[0].url ?? "").slice(0, 100));
       lastFails = [{ model: "kaynak", item: "kaynak", note: "bilgi/araştırma postu resmî ya da bilimsel kaynağa dayanmıyor" }]; break;
@@ -1108,7 +1113,9 @@ async function publishDmTip() {
   const category = dmCategory(tip.text);
   const kind = /yarış|yaris|kayıt|kayit|throwdown|maraton|marathon|hyrox|series|games|koşu|kosu|trail|ultra|turnuva|şampiyona/i.test(tip.text) && !/birinci|kazandı|rekor|sonuç|derece|araştırma|çalışma/i.test(tip.text) ? "duyuru" : "haber";
   const pick = { ids: items.map((i) => i.id), score: 10, category, kind, format: "carousel", why: "DM konu önerisi" };
+  lastDup = null;
   const ready = await prepareVerified(pick, items, items[1]?.source ?? "Organizatörün resmî sitesi");
+  if (!ready && lastDup) { await push(`DM'deki konu yakın zamanda zaten paylaşıldı, tekrar yapılmadı: ${String(lastDup.headline ?? lastDup.title ?? "").slice(0, 120)}`, { title: "DM ihbarı", level: "ok", click: lastDup.permalink ?? "" }); return false; }
   if (!ready) { await push(`DM'deki konu doğrulanamadı, paylaşılmadı: ${tip.text.slice(0, 140)}`, { title: "DM ihbarı", level: "warn" }); return false; }
   const res = await renderAndPublish(ready, { category, sourceName: ready.sourceName, ids: pick.ids, kind, title: ready.post.slides[0]?.title, srcUrls: items.map((i) => i.url).filter(Boolean) });
   return !!res;

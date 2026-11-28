@@ -51,6 +51,12 @@ const BUDGET_MS = 30 * 60e3; // bu süreden sonra yeni haber/takip/stok işi ba�
 const STOCK_MAX_ATTEMPTS = 2;
 
 const trNow = () => new Date(new Date().toLocaleString("en-US", { timeZone: POSTING.timezone }));
+// Yayın penceresi kontrolü her seferinde taze TR saatiyle yapılır: uzun süren iş 22:30 TR'yi aşmasın (G18)
+function inPublishWindow() {
+  const d = trNow();
+  const m = d.getHours() * 60 + d.getMinutes();
+  return m >= 7 * 60 && m <= 22 * 60 + 30;
+}
 const now = trNow();
 const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 const hour = now.getHours();
@@ -81,8 +87,8 @@ const recentPhotos = new Set(state.posts.filter((p) => p.media || p.deleted).sli
 const usedPhotos = new Set([...state.posts.flatMap((p) => p.photos ?? []).filter((id) => !id.startsWith("local:") && !id.startsWith("event:")), ...recentPhotos]);
 const todayPosts = state.posts.filter((p) => p.day === today && p.media);
 let todayCount = todayPosts.length; // hazır sıradan yayınlananlar da eklenir
-// Bilgi + araştırma postları günde en fazla 2 (haberlerin arasına serpiştirilir); çalışma içinde paylaşıldıkça artar
-let infoToday = todayPosts.filter((p) => ["bilgi", "arastirma", "stok"].includes(p.kind)).length; // stok da bilgi postudur (denetim G1)
+// Bilgi + araştırma + stok + takip postları günlük bilgi kotasına sayılır (G18)
+let infoToday = todayPosts.filter((p) => ["bilgi", "arastirma", "stok", "takip"].includes(p.kind)).length;
 
 // Günlük özet sayaçları: taslak / onay / red
 state.daily ??= {};
@@ -102,6 +108,14 @@ const isTransientAi = (e) => e instanceof BudgetError || /Gemini yanıt vermedi|
 const budgetLeft = () => Date.now() - START < BUDGET_MS;
 // Taslak hakkı güne yayılır (G11: 20 hak öğlen bitiyor, akşam haberleri kaçıyordu): 13:00'e kadar %40, 18:00'e kadar %70, sonra tamamı
 const draftCapReached = () => (state.daily[today]?.drafts ?? 0) >= Math.ceil(MAX_DRAFTS_PER_DAY * (hour < 13 ? 0.4 : hour < 18 ? 0.7 : 1));
+
+/** JSON kuyruk dosyalarını kesinti/SIGTERM bozulmasına karşı atomik (.tmp + rename) yazar (G18). */
+function writeJsonAtomic(filePath, data) {
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  const tmp = `${filePath}.tmp`;
+  fs.writeFileSync(tmp, JSON.stringify(data, null, 2) + "\n");
+  fs.renameSync(tmp, filePath);
+}
 
 /** Durumu hemen diske yazar (dry'da asla). 60 günden eski kayıtlar budanır. Atomik: önce .tmp, sonra rename. */
 function saveState() {
@@ -156,14 +170,13 @@ async function publishManualQueue() {
   if (!fs.existsSync(qf)) return;
   const q = JSON.parse(fs.readFileSync(qf, "utf8"));
   const nowS = nowLocal();
-  // Hazır sıra da aynı kurallardan geçer (denetim 2026-11-22): yayın penceresi, günlük sınır, günde 1 bilgi postu
-  const m = now.getHours() * 60 + now.getMinutes();
-  if (!FORCE && (m < 7 * 60 || m > 22 * 60 + 30)) { log("Hazır sıra: yayın penceresi dışında (07:00-22:30 TR), beklemede."); return false; }
+  // Hazır sıra da aynı kurallardan geçer (denetim 2026-11-22): taze yayın penceresi, günlük sınır, günde 1 bilgi postu (G18)
+  if (!FORCE && !inPublishWindow()) { log("Hazır sıra: yayın penceresi dışında (07:00-22:30 TR), beklemede."); return false; }
   if (todayCount >= MAX_PER_DAY) { log(`Hazır sıra: günlük sınır dolu (${todayCount}).`); return false; }
   const infoFull = infoToday >= (POSTING.maxInfoPerDay ?? 1);
   const item = q.find((x) => x.publishAt && x.publishAt <= nowS && !(infoFull && ["bilgi", "arastirma"].includes(x.kind)) && Array.isArray(x.urls) && x.urls.length && x.urls.every((u) => String(u).startsWith(`https://raw.githubusercontent.com/${process.env.GH_REPO}/media/`)));
   if (!item) { if (infoFull && q.some((x) => x.publishAt <= nowS && ["bilgi", "arastirma"].includes(x.kind))) log("Hazır sıra: bugünkü bilgi postu kotası dolu, bilgi postu yarına kaldı."); return false; }
-  fs.writeFileSync(qf, JSON.stringify(q.filter((x) => x !== item), null, 2) + "\n");
+  writeJsonAtomic(qf, q.filter((x) => x !== item)); // atomik kuyruk yazımı (G18)
   if (state.posts.some((p) => (p.ids ?? []).includes(`manual:${item.id}`))) return true; // zaten yayında: sıradan düştü, sıradakine geç
   // Hazır post da tekrar kontrolünden geçer (2026-11-28: X Challenge önce DM'den botla, 2 saat sonra hazır sıradan ikinci kez çıktı)
   // allowRepeat: bilerek hazırlanan ikinci post (ör. aynı gün sonuç postu) posts.json'da işaretlenir (Antigravity incelemesi)
@@ -187,7 +200,7 @@ async function publishManualQueue() {
     // sonraki çalışmalarda en çok 5 kez yeniden denenir; sonra bildirim gider.
     item.tries = (item.tries ?? 0) + 1;
     const cur = fs.existsSync(qf) ? JSON.parse(fs.readFileSync(qf, "utf8")) : [];
-    if (item.tries <= 5) { cur.unshift(item); fs.writeFileSync(qf, JSON.stringify(cur, null, 2) + "\n"); log(`Hazır post sıraya geri kondu (${item.tries}/5):`, item.id); }
+    if (item.tries <= 5) { cur.unshift(item); writeJsonAtomic(qf, cur); log(`Hazır post sıraya geri kondu (${item.tries}/5):`, item.id); } // atomik kuyruk yazımı (G18)
     else await push(`Hazır post 5 denemede yayınlanamadı: ${String(item.title ?? "").slice(0, 100)}`, { title: "Paylaşım hatası", level: "warn" }).catch(() => {});
     throw e;
   }
@@ -222,11 +235,16 @@ async function main() {
   if (state.paused?.reason === "kredi" && !DRY) {
     let credit = true;
     try { await creditProbe(); } catch (e) {
-      if (!isCreditError(e)) throw e;
       credit = false;
-      // Kullanıcı kararı (2026-11-17): kredi yokken ücretsiz Gemini API ile devam (ödeme yapılmaz)
-      if (!useGemini("Anthropic kredisi yok")) { log("Anthropic kredisi yok; bot duraklatıldı (ödeme yapılmaz)."); return SKIPPED; }
-      log("Anthropic kredisi yok; bot Gemini (ücretsiz) ile devam ediyor.");
+      const isCred = isCreditError(e);
+      const reason = isCred ? "Anthropic kredisi yok" : `Anthropic erişilemiyor (${String(e?.message ?? e).slice(0, 120)})`;
+      // Kredi hatasında da 5xx/ağ kesintisinde de çalışmayı düşürmeden Gemini yedeğiyle devam et (G18)
+      if (!useGemini(reason)) {
+        if (!isCred) throw e;
+        log("Anthropic kredisi yok; bot duraklatıldı (ödeme yapılmaz).");
+        return SKIPPED;
+      }
+      log(`${reason}; bot Gemini (ücretsiz) ile devam ediyor.`);
       MAX_DRAFTS_PER_DAY = POSTING.maxDraftsPerDayGemini ?? 20;
     }
     if (credit) {
@@ -247,10 +265,9 @@ async function main() {
       return SKIPPED;
     }
   }
-  // Yayın penceresi (kullanıcı kuralı: 07:00-22:30 TR). GitHub zamanlayıcısı saatlerce gecikebiliyor (2026-11-17: 19:50 UTC slotu
-  // 22:31 UTC'de çalıştı, 01:39 TR'de post çıktı): pencere dışındaki zamanlanmış çalışma hiçbir şey yapmaz.
-  const mins = now.getHours() * 60 + now.getMinutes();
-  if (!DRY && !FORCE && (mins < 7 * 60 || mins > 22 * 60 + 30)) { // elle tetiklenen çalışma da pencereye uyar (denetim 2026-11-22)
+  // Yayın penceresi (kullanıcı kuralı: 07:00-22:30 TR, taze saatle kontrol — G18). GitHub zamanlayıcısı saatlerce gecikebiliyor:
+  // pencere dışındaki zamanlanmış çalışma hiçbir şey yapmaz.
+  if (!DRY && !FORCE && !inPublishWindow()) { // elle tetiklenen çalışma da pencereye uyar (denetim 2026-11-22)
     log("Yayın penceresi dışında (07:00-22:30 TR); atlandı");
     try { if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, "skipped=true\n"); } catch {}
     return SKIPPED;
@@ -371,6 +388,10 @@ async function main() {
   }
 
   for (const pick of picks) {
+    // DM veya seri postu çalışma kotasını doldurduysa yeni haber işleme (G18)
+    if (!DRY && (publishedCount >= PER_RUN || todayCount >= MAX_PER_DAY)) { log(`Yayın kotası dolu (çalışma ${publishedCount}/${PER_RUN}, gün ${todayCount}/${MAX_PER_DAY}).`); break; }
+    // Uzun süren çalışmada 22:30 TR penceresi kapandıysa yeni haber işleme (G18)
+    if (!DRY && !FORCE && !inPublishWindow()) { log("Yayın penceresi kapandı (07:00-22:30 TR), yeni haber işlenmiyor."); break; }
     if (!budgetLeft()) { log("Zaman bütçesi doldu, yeni haber işlenmiyor."); break; }
     if (draftCapReached()) { log(`Günlük taslak tavanı dolu (${MAX_DRAFTS_PER_DAY}).`); break; }
     // Bir haber en az ~5 çağrı ister (yazım, 2 doğrulama, foto, tasarım); yetmiyorsa yarım iş yapma
@@ -838,8 +859,8 @@ async function renderAndPublish({ post, photos }, { category, sourceName, ids, k
   const evSrc = [...new Set(photos.filter((p) => String(p.id).startsWith("event:")).map((p) => credit(p.source)).filter(Boolean))];
   let caption = evSrc.length && /Kaynak:[^\n]*/.test(post.caption) ? post.caption.replace(/(Kaynak:[^\n]*)/, `$1\nGörsel: ${evSrc.join(", ")}`) : post.caption;
   // Kullanıcı kuralı (2026-11-10): görselde ticari marka belirgin görünüyorsa açıklamaya "Reklam / Tanıtım" yazılır
-  // Ürün/marka haberi de (2026-11-24: PUMA HYROX ayakkabısı postu) metinde marka adı geçince aynı nota tabi
-  if (brandInText(post)) brandSeen = true;
+  // Ürün/marka haberi ve Görsel: kredi satırı da marka taramasına girer (G18: Görsel: Redbull)
+  if (brandInText({ ...post, caption })) brandSeen = true;
   if (brandSeen && !/Reklam \/ Tanıtım/.test(caption)) caption = /\nKaynak:/.test(caption) ? caption.replace(/\nKaynak:/, "\nReklam / Tanıtım\n\nKaynak:") : `${caption}\n\nReklam / Tanıtım`;
   // Etkinliğin Instagram hesabı tıklanabilir @etiket olarak (yalnızca doğrulanmış hesap): okur yarışın sayfasına girebilsin
   const evHandle = post.officialInstagram ? await verifiedEventHandle(post.officialInstagram, post.eventName).catch(() => "") : "";
@@ -856,6 +877,8 @@ async function renderAndPublish({ post, photos }, { category, sourceName, ids, k
   // Kullanıcı kararı (2026-11-08): Collab davetleri hesap biraz tanınana kadar KAPALI. Açmak için COLLAB_ON = true.
   const COLLAB_ON = false;
   const collaborators = COLLAB_ON && evHandle && IG_WATCH_TR.includes(evHandle) && Date.now() - lastInvite > 30 * 864e5 ? [evHandle] : [];
+  // Uzun süren yazım/doğrulama sonrası yayın penceresi kapandıysa 22:30 TR dışında paylaşma (G18)
+  if (!FORCE && !inPublishWindow()) { log("Yayın penceresi kapandı (07:00-22:30 TR), post yayınlanmadı."); return null; }
   const res = await publish(urls, caption, { collaborators });
   if (collaborators.length) { state.collabInvites[evHandle] = new Date().toISOString(); log("Collab daveti gönderildi:", `@${evHandle}`); }
   todayCount++; // günlük sınır aynı çalışmadaki yayınları da saysın (denetim G1: DM/seri/ana döngü birlikte 10u aşabiliyordu)
@@ -889,7 +912,7 @@ async function renderAndPublish({ post, photos }, { category, sourceName, ids, k
       if (!recent && !q.some(sameRace)) {
         q.push({ media: res.id, ev, at: new Date().toISOString() });
         state.shortReels = [...state.shortReels, { ev, at: new Date().toISOString() }].slice(-100);
-        fs.writeFileSync(qf, JSON.stringify(q, null, 2) + "\n");
+        writeJsonAtomic(qf, q); // atomik kuyruk yazımı (G18)
         log("Kısa Reels sırasına eklendi:", post.eventName || post.slides[0]?.title);
       }
     }
@@ -954,7 +977,7 @@ async function publishCountdowns() {
   state.countdowns ??= {};
   // Geri sayım hikâyesi günde en çok 1 (kullanıcı kuralı 2026-11-22: her şey hikâye olmasın)
   if (countdownToday() || !storySlotLeft()) return;
-  const due = (await countdownsDue()).filter((c) => !state.countdowns[c.key]).slice(0, 1);
+  const due = (await countdownsDue()).filter((c) => !state.countdowns[c.key] && !(c.oldKey && state.countdowns[c.oldKey])).slice(0, 1);
   for (const c of due) {
     const eventLogo = c.logoUrl ? await logoFromUrl(c.logoUrl).catch(() => null) : null;
     const dir = path.join("out", today, "countdown");
@@ -1013,7 +1036,7 @@ async function processApprovals() {
     if (handled.size && !DRY) {
       const cur = fs.existsSync(qf) ? JSON.parse(fs.readFileSync(qf, "utf8")) : [];
       const rest = (Array.isArray(cur) ? cur : []).filter((x) => !handled.has(x?.code));
-      fs.writeFileSync(qf, JSON.stringify(rest, null, 2) + "\n");
+      writeJsonAtomic(qf, rest); // atomik kuyruk yazımı (G18)
       if (moved) { saveState(); log("Reels onay kuyruğuna alındı:", moved); }
     }
   } catch (e) { log("Reels kuyruğu okunamadı:", String(e.message).slice(0, 160)); }
@@ -1046,6 +1069,12 @@ async function processApprovals() {
         await push(`Onayın alındı: ${String(item.title ?? "").slice(0, 80)}. ${item.publishAt.replace("T", " ")} sonrası paylaşılacak.`, { title: "Onay alındı", level: "ok" });
         continue;
       }
+      // Günlük sınır doluysa ya da yayın penceresi kapandıysa onayı sakla, sonraki uygun günde/saatte paylaş (G18)
+      if (todayCount >= MAX_PER_DAY || (!FORCE && !inPublishWindow())) {
+        item.approved = code; saveState();
+        log(`Günlük sınır/pencere nedeniyle onaylı post bekletiliyor (${todayCount}/${MAX_PER_DAY}):`, code);
+        continue;
+      }
       delete pend[code]; saveState();
       try {
         const res = item.video ? await publishReel(item.video, item.caption, item.cover ?? "") : await publish(item.urls, item.caption);
@@ -1066,6 +1095,8 @@ async function processApprovals() {
   for (const code of Object.keys(pend)) {
     const item = pend[code];
     if (!item.approved || nowLocal() < (item.publishAt ?? "")) continue;
+    // Günlük sınır doluysa ya da yayın penceresi kapandıysa onaylı postu ertele (G18)
+    if (todayCount >= MAX_PER_DAY || (!FORCE && !inPublishWindow())) { log(`Günlük sınır/pencere dolu (${todayCount}/${MAX_PER_DAY}), onaylı zamanlı post ertelendi:`, code); break; }
     delete pend[code]; saveState();
     try {
       const res = item.video ? await publishReel(item.video, item.caption, item.cover ?? "") : await publish(item.urls, item.caption);
@@ -1094,6 +1125,8 @@ async function processApprovals() {
  */
 async function publishDmTip() {
   if (DRY || todayCount >= MAX_PER_DAY) return false;
+  // Taslak tavanı doluysa DM'yi tüketmeden sonraki çalışmaya bırak (G18)
+  if (draftCapReached()) { log(`Günlük taslak tavanı dolu (${MAX_DRAFTS_PER_DAY}), DM ihbarı beklemede.`); return false; }
   state.dmSeen ??= [];
   state.dmPins ??= {};
   const { tips, error } = await dmTips(new Set(state.dmSeen), state.dmPins);
@@ -1107,6 +1140,10 @@ async function publishDmTip() {
   }
   const tip = tips.find((t) => !t.unsupported);
   if (!tip) return false;
+  const category = dmCategory(tip.text);
+  const kind = /yarış|yaris|kayıt|kayit|throwdown|maraton|marathon|hyrox|series|games|koşu|kosu|trail|ultra|turnuva|şampiyona/i.test(tip.text) && !/birinci|kazandı|rekor|sonuç|derece|araştırma|çalışma/i.test(tip.text) ? "duyuru" : "haber";
+  // Bilgi/araştırma türündeyse günlük bilgi postu kotası doluyken DM'yi tüketmeden beklet (G18)
+  if (["bilgi", "arastirma"].includes(kind) && infoToday >= (POSTING.maxInfoPerDay ?? 1)) { log(`DM ihbarı: bugünkü bilgi postu kotası dolu (${infoToday}), beklemede.`); return false; }
   state.dmSeen = [...state.dmSeen, tip.id].slice(-300);
   saveState();
   log("DM ihbarı:", tip.text.slice(0, 120));
@@ -1131,14 +1168,13 @@ async function publishDmTip() {
       if (text) items.push({ id: `dm-link:${url}`, url, title: text.slice(0, 120), source: new URL(url).hostname.replace(/^www\./, ""), text });
     } catch {}
   }
-  const category = dmCategory(tip.text);
-  const kind = /yarış|yaris|kayıt|kayit|throwdown|maraton|marathon|hyrox|series|games|koşu|kosu|trail|ultra|turnuva|şampiyona/i.test(tip.text) && !/birinci|kazandı|rekor|sonuç|derece|araştırma|çalışma/i.test(tip.text) ? "duyuru" : "haber";
   const pick = { ids: items.map((i) => i.id), score: 10, category, kind, format: "carousel", why: "DM konu önerisi" };
   lastDup = null;
   const ready = await prepareVerified(pick, items, items[1]?.source ?? "Organizatörün resmî sitesi");
   if (!ready && lastDup) { await push(`DM'deki konu yakın zamanda zaten paylaşıldı, tekrar yapılmadı: ${String(lastDup.headline ?? lastDup.title ?? "").slice(0, 120)}`, { title: "DM ihbarı", level: "ok", click: lastDup.permalink ?? "" }); return false; }
   if (!ready) { await push(`DM'deki konu doğrulanamadı, paylaşılmadı: ${tip.text.slice(0, 140)}`, { title: "DM ihbarı", level: "warn" }); return false; }
   const res = await renderAndPublish(ready, { category, sourceName: ready.sourceName, ids: pick.ids, kind, title: ready.post.slides[0]?.title, srcUrls: items.map((i) => i.url).filter(Boolean) });
+  if (res && ["bilgi", "arastirma"].includes(kind)) infoToday++; // bilgi kotası güncellenir (G18)
   return !!res;
 }
 
@@ -1195,17 +1231,39 @@ async function draftStatForApproval() {
 /** Vadesi gelmiş takip postunu (geçmiş edisyonlar / geçmiş antrenmanlar) hazırlar ve paylaşır. */
 async function publishFollowup() {
   if (!budgetLeft()) { log("Zaman bütçesi doldu, takip postu denenmiyor."); return false; }
+  if (!DRY && !FORCE && !inPublishWindow()) { log("Yayın penceresi kapandı (07:00-22:30 TR), takip postu denenmiyor."); return false; } // taze saat (G18)
   if (draftCapReached()) { log(`Günlük taslak tavanı dolu (${MAX_DRAFTS_PER_DAY}), takip postu yok.`); return false; }
+  // Takip postu bilgi içeriğidir: günlük bilgi postu kotası doluysa paylaşma (G18)
+  if (infoToday >= (POSTING.maxInfoPerDay ?? 1)) { log(`Bugünkü bilgi postu kotası dolu (${infoToday}), takip postu yarına kaldı.`); return false; }
   let fu = null;
   try {
-    fu = dueFollowup(today);
+    // Koşu veya resmî sitesi boş eski takip kayıtları taslak yakmadan iptal edilir (G18)
+    for (let k = 0; k < 20; k++) {
+      fu = dueFollowup(today);
+      if (!fu) return false;
+      if (ONE_POST_CATS.has(fu.category)) {
+        log(`Koşu takip postu yapılmaz (kullanıcı kuralı): ${fu.eventName}`);
+        if (DRY) return false;
+        markFollowup(fu, "iptal");
+        fu = null;
+        continue;
+      }
+      if (!String(fu.officialSite ?? "").trim()) {
+        log(`Resmî sitesi boş eski takip kaydı iptal edildi: ${fu.eventName}`);
+        if (DRY) return false;
+        markFollowup(fu, "iptal");
+        fu = null;
+        continue;
+      }
+      break;
+    }
     if (!fu) return false;
-    if (ONE_POST_CATS.has(fu.category)) { log(`Koşu takip postu yapılmaz (kullanıcı kuralı): ${fu.eventName}`); if (!DRY) markFollowup(fu, "iptal"); return false; }
     log(`Takip postu: ${fu.eventName} / ${fu.type}`);
     const { pick, sources } = followupInput(fu);
     const ready = await prepareVerified(pick, sources, "Hibrit Portal arşivi");
     if (!ready) { if (!DRY) markFollowup(fu, "reddedildi"); return false; }
     const res = await renderAndPublish(ready, { category: pick.category, sourceName: ready.sourceName, ids: [sources[0].id], kind: "takip", title: sources[0].title, srcUrls: [sources[0].url], onPublished: () => markFollowup(fu, "paylaşıldı") });
+    if (res) infoToday++; // bilgi kotası güncellenir (G18)
     if (!DRY) markFollowup(fu, res ? "paylaşıldı" : "hata");
     return Boolean(res) || DRY;
   } catch (e) {
@@ -1234,6 +1292,7 @@ ${res.permalink}`);
 /** Stok kuyruğundaki ilk postu görselleriyle üretir ve paylaşır. 2 başarısız denemeden sonra öğe kuyruktan çıkarılır. */
 async function publishStock() {
   if (!budgetLeft()) { log("Zaman bütçesi doldu, stok denenmiyor."); return; }
+  if (!DRY && !FORCE && !STOCK && !inPublishWindow()) { log("Yayın penceresi kapandı (07:00-22:30 TR), stok denenmiyor."); return; } // taze saat (G18)
   let st;
   try { st = loadStock(); } catch (e) {
     log("Stok okunamadı:", e.message);
@@ -1242,15 +1301,28 @@ async function publishStock() {
   }
   // Stok kuyruğundaki ilk sağlam öğe için bilgi postu kotası önce kontrol edilir (kota doluyken kuyruk boşa değiştirilmez)
   if (!STOCK && infoToday >= (POSTING.maxInfoPerDay ?? 1)) { log("Stok: bugünkü bilgi postu kotası dolu, atlandı."); return; }
-  // Süzgeçten geçmeyen baştaki eski öğeler düşürülür, sıradaki sağlam öğeye geçilir (G11: boş gün yedeği sessizce başarısız oluyordu)
-  for (let k = 0; k < 5 && st.queue[0] && !guardPost(st.queue[0].post ?? {}, { sourceName: st.queue[0].sourceName }).ok; k++) {
-    const bad = st.queue[0];
-    log(`Stok öğesi süzgeçten geçmedi, kuyruktan çıkarıldı (${bad.topic}): ${guardPost(bad.post ?? {}, { sourceName: bad.sourceName }).reason}`);
-    if (DRY) break;
-    st.queue.shift(); st.dropped = [...(st.dropped ?? []), { ...bad, post: undefined, droppedAt: new Date().toISOString(), lastError: "süzgeç" }].slice(-20); saveStock(st);
+  // Süzgeçten geçmeyen eski öğeler düşürülür; yakın zamanda benzeri paylaşılmış (recentSameStory) öğe sona alınır (G18)
+  let item = null;
+  for (let k = 0; k < 5 && st.queue[0]; k++) {
+    const cand = st.queue[0];
+    const gCand = guardPost(cand.post ?? {}, { sourceName: cand.sourceName });
+    if (!gCand.ok) {
+      log(`Stok öğesi süzgeçten geçmedi, kuyruktan çıkarıldı (${cand.topic}): ${gCand.reason}`);
+      if (DRY) break;
+      st.queue.shift(); st.dropped = [...(st.dropped ?? []), { ...cand, post: undefined, droppedAt: new Date().toISOString(), lastError: `süzgeç: ${gCand.reason}` }].slice(-20); saveStock(st);
+      continue;
+    }
+    const dupSt = recentSameStory(gCand.post.slides?.[0]?.title, gCand.post.eventName ?? "", gCand.post.athleteName ?? "");
+    if (dupSt) {
+      log(`Stok öğesi yakın zamanda benzeri paylaşıldığı için atlandı (${cand.topic}; önceki: ${dupSt.headline ?? dupSt.title})`);
+      if (DRY || st.queue.length <= 1) { item = null; break; }
+      st.queue.push(st.queue.shift()); saveStock(st);
+      continue;
+    }
+    item = cand;
+    break;
   }
-  const item = st.queue[0];
-  if (!item) { log("Stok boş, bugün paylaşım yok."); return; }
+  if (!item) { log("Stok boş veya uygun öğe yok, bugün paylaşım yok."); return; }
   const failAttempt = async (why) => {
     log(`Stok paylaşılamadı (${item.topic}): ${why}`);
     if (DRY) return;
@@ -1274,7 +1346,11 @@ async function publishStock() {
     const post = gs.post;
     const slug = `${today}/stok-${Date.now().toString(36)}`;
     const outDir = path.join("out", slug);
-    const photos = await findImages(post.imageQueries ?? [], Math.min(post.slides.length, 4), item.category, usedPhotos, post.slides?.[0]?.title ?? item.topic);
+    const want = Math.min(post.slides.length, 4);
+    const topic = post.slides?.[0]?.title ?? item.topic;
+    const cands = await findImages(post.imageQueries ?? [], want + 2, item.category, usedPhotos, topic);
+    // Stok fotoğrafları da konuyla ilgililik görsel denetiminden (screenPhotos) geçer (G18)
+    const photos = DRY ? cands.slice(0, want) : (await screenPhotos(cands, topic, "stock")).slice(0, want);
     if (!photos.length) return await failAttempt("foto bulunamadı");
     const files = await renderPost({ ...post, photos, category: item.category, source: item.sourceName, dateLabel }, outDir);
     // Stok postu da yayından önce tasarım denetiminden geçer (denetim G4: protein yazısına magnezyum tozu fotoğrafı düştü)

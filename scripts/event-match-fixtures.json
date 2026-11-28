@@ -220,6 +220,46 @@
         "text": "İstanbul Maratonu maraton ve yarı maraton parkurlarıyla koşulacak"
       },
       "expectMatch": true
+    },
+    {
+      "id": "pos-uludag-premium-mid-adjective",
+      "description": "G18: Ortadaki 'Premium' sıfatı temizlenmeli (Uludağ Premium Ultra Trail ↔ Uludağ Ultra Trail)",
+      "postedEventName": "Uludağ Premium Ultra Trail",
+      "candidate": {
+        "eventName": "",
+        "text": "Uludağ Ultra Trail 2026 kayıtları açıldı"
+      },
+      "expectMatch": true
+    },
+    {
+      "id": "pos-uludag-plain-vs-premium-mid",
+      "description": "G18: Ters yön — düz kayıt ile ortada 'Premium' sıfatlı aday eşleşmeli",
+      "postedEventName": "Uludağ Ultra Trail",
+      "candidate": {
+        "eventName": "Uludağ Premium Ultra Trail",
+        "text": "Uludağ Premium Ultra Trail 2026"
+      },
+      "expectMatch": true
+    },
+    {
+      "id": "pos-gaziantep-uluslararasi-mid",
+      "description": "G18: Ortadaki 'Uluslararası' sıfatı temizlenmeli",
+      "postedEventName": "Gaziantep Uluslararası Yarı Maratonu",
+      "candidate": {
+        "eventName": "",
+        "text": "Gaziantep Yarı Maratonu tarihleri açıklandı"
+      },
+      "expectMatch": true
+    },
+    {
+      "id": "neg-uludag-premium-vs-alanya",
+      "description": "NEGATİF (G18): Sıfat temizlenince Uludağ Ultra Trail başka yarışla (Alanya) eşleşmemeli",
+      "postedEventName": "Uludağ Premium Ultra Trail",
+      "candidate": {
+        "eventName": "Alanya Ultra Trail",
+        "text": "Alanya Ultra Trail 2026 kayıtları"
+      },
+      "expectMatch": false
     }
   ]
 }

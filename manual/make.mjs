@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
 import { guardPost } from "../src/guard.mjs";
+import { brandInText } from "../src/brand.mjs"; // hazır postlarda da marka tespiti (G18)
 import { renderPost, renderStory } from "../src/render.mjs";
 import { uploadFiles } from "../src/upload-github.mjs";
 const UP = process.argv.includes("--publish");
@@ -49,7 +50,8 @@ for (const s of specs) {
   const storyFile = path.join(outDir, "story.jpg");
   await renderStory(files[0], storyFile);
   let caption = post.caption.replace(/(Kaynak:[^\n]*)/, `$1\nGörsel: ${[...new Set(s.photos.map((p) => String(p.credit ?? "").replace(/[âÂîÎûÛ]/g, (c) => ({ â: "a", Â: "A", î: "i", Î: "İ", û: "u", Û: "U" })[c])))].join(", ")}`);
-  if (s.brand === true && !/Reklam \/ Tanıtım/.test(caption)) caption = /\nKaynak:/.test(caption) ? caption.replace(/\nKaynak:/, "\nReklam / Tanıtım\n\nKaynak:") : `${caption}\n\nReklam / Tanıtım`;
+  // Metinde, slaytlarda veya görsel kredisinde ticari marka geçiyorsa Reklam / Tanıtım eklenir (G18)
+  if ((s.brand === true || brandInText({ ...post, caption })) && !/Reklam \/ Tanıtım/.test(caption)) caption = /\nKaynak:/.test(caption) ? caption.replace(/\nKaynak:/, "\nReklam / Tanıtım\n\nKaynak:") : `${caption}\n\nReklam / Tanıtım`;
   fs.writeFileSync(path.join(outDir, "caption.txt"), caption);
   console.log("çizildi:", s.id, files.length, "slayt");
   if (!UP) continue;
@@ -62,7 +64,10 @@ for (const s of specs) {
 // Yazmadan hemen önce sıra yeniden okunur ve yalnızca bu çalışmada eklenenler eklenir: aynı anda çalışan başka bir
 // elle post işleminin (ör. zamanlanmış görev) eklediği postlar silinmez
 if (UP) {
-  const cur = JSON.parse(fs.readFileSync("state/manual-queue.json", "utf8"));
+  const qf = "state/manual-queue.json";
+  const cur = JSON.parse(fs.readFileSync(qf, "utf8"));
   for (const x of q) if (!q0.has(x.id) && !cur.some((y) => y.id === x.id)) cur.push(x);
-  fs.writeFileSync("state/manual-queue.json", JSON.stringify(cur, null, 2) + "\n");
+  // Kuyruk yazımı atomik (.tmp + rename): kesintide JSON bozulmasın (G18)
+  fs.writeFileSync(`${qf}.tmp`, JSON.stringify(cur, null, 2) + "\n");
+  fs.renameSync(`${qf}.tmp`, qf);
 }

@@ -44,7 +44,16 @@ function daysUntil(iso) {
   const d = new Date(`${String(iso).slice(0, 10)}T00:00:00Z`).getTime();
   return Math.round((d - t0) / 864e5);
 }
-const norm = (s) => String(s ?? "").toLocaleLowerCase("tr").replace(/[^a-z0-9ğüşöçı]+/g, " ").trim();
+// seen anahtarında yıl ve Türkçe/ASCII farkı soyulur: "HYROX Istanbul" ve "HYROX İstanbul 2027" aynı yarış sayılır (G18)
+export const countdownRaceKey = (name, start) => {
+  const base = String(name ?? "")
+    .toLocaleLowerCase("tr")
+    .replace(/ç/g, "c").replace(/ğ/g, "g").replace(/ı/g, "i").replace(/ö/g, "o").replace(/ş/g, "s").replace(/ü/g, "u")
+    .replace(/\b(19|20)\d\d\b/g, " ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+  return `${base}|${String(start ?? "").slice(0, 10)}`;
+};
 
 /** Bugün eşiğe denk gelen geri sayımlar. Döner: [{ key, kicker, number, title, date, place, logoUrl }] */
 export async function countdownsDue() {
@@ -61,10 +70,12 @@ export async function countdownsDue() {
     const city = (e.address.match(/\d{5}\s+([^/,]+)\//) ?? [])[1]?.trim() ?? "";
     races.push({ name: e.name, start: e.start.slice(0, 10), regTo: (e.regTo ?? "").slice(0, 10), place: city, logoUrl: e.logo || "" });
   }
-  // Aynı yarış iki kaynakta: ad + başlangıç tarihine göre tekilleştir
+  // Aynı yarış iki kaynakta: yılsız ad + başlangıç tarihine göre tekilleştir (G18)
   const seen = new Set(), out = [];
   for (const r of races) {
-    const id = `${norm(r.name)}|${r.start}`;
+    const id = countdownRaceKey(r.name, r.start);
+    // Eski biçim anahtar (G18 öncesi): state.countdowns içindeki eski kayıtlar da sayılsın, aynı gün eşik tekrar atılmasın
+    const oldId = `${String(r.name ?? "").toLocaleLowerCase("tr").replace(/[^a-z0-9ğüşöçı]+/g, " ").trim()}|${r.start}`;
     if (seen.has(id)) continue;
     seen.add(id);
     const ds = daysUntil(r.start);
@@ -75,10 +86,10 @@ export async function countdownsDue() {
       : /qualifier|eleme/i.test(stage) ? "Online elemeye"
       : /CrossFit Open/i.test(title) ? "Open'ın başlamasına"
       : "Yarışa";
-    if (START_DAYS.includes(ds)) out.push({ key: `cd:${id}:start:${ds}`, kicker, number: ds, title, date: trDate(r.start), place: r.place, logoUrl: r.logoUrl });
+    if (START_DAYS.includes(ds)) out.push({ key: `cd:${id}:start:${ds}`, oldKey: `cd:${oldId}:start:${ds}`, kicker, number: ds, title, date: trDate(r.start), place: r.place, logoUrl: r.logoUrl });
     if (r.regTo) {
       const dr = daysUntil(r.regTo);
-      if (REG_DAYS.includes(dr)) out.push({ key: `cd:${id}:reg:${dr}`, kicker: "Kayıtların kapanmasına", number: dr, title, date: `Son kayıt: ${trDate(r.regTo)}`, place: r.place, logoUrl: r.logoUrl });
+      if (REG_DAYS.includes(dr)) out.push({ key: `cd:${id}:reg:${dr}`, oldKey: `cd:${oldId}:reg:${dr}`, kicker: "Kayıtların kapanmasına", number: dr, title, date: `Son kayıt: ${trDate(r.regTo)}`, place: r.place, logoUrl: r.logoUrl });
     }
   }
   return out;

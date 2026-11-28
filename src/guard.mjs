@@ -56,6 +56,10 @@ export const stripCta = (t = "") => {
 // ATHX'in genel formatını anlatan bilgi postu (belirli bir ülke yok) serbest.
 export const TR_PLACE = /(t[üu]rkiye|turkey|t[üu]rk\b|turkish|[İi]stanbul|[İi]zmir|antalya|ankara|bursa|ku[şs]adas[ıi]|bodrum|mersin|adana|eski[şs]ehir|kocaeli|konya|kayseri|gaziantep|samsun|trabzon|mu[ğg]la|denizli|ayd[ıi]n|kapadokya|cappadocia)/i;
 export const isForeignAthx = (text = "", country = "") => /\bATHX\b/i.test(String(text)) && (String(country).trim() ? !/^t[üu]rkiye$/i.test(String(country).trim()) : !TR_PLACE.test(String(text)));
+// Türkçe kategori/seviye ("giriş seviyesi" dahil) ve yazıyla sayı (2+) desenleri; reels/weekly.mjs ile ortak (G18)
+export const TR_CAT_RE = /(?<!\p{L})(gençler|ustalar|veteranlar|elit(?:\s+\p{L}+)?\s+kategori\p{L}*|çocuk\s+kategori\p{L}*|(kolay|orta|[iİ]ler[iİ]|zor|başlangıç|g[iİ]r[iİ]ş) sev[iİ]ye\p{L}*|(iki|üç|dört) sev[iİ]ye\p{L}*|yaş grub\p{L}*|yaş grupla\p{L}*)(?!\p{L})/iu;
+export const NUM_WORD_RE = /(?<!\p{L})(iki|İki|üç|dört|beş|altı(?! suyu)|yedi|sekiz|dokuz|yirmi|otuz|kırk|elli|altmış|yetmiş|seksen|doksan)(?!\p{L})/iu;
+export const NUM_WORD2_RE = /(?<!\p{L})(on bir|on (sporcu|koşucu|kişi|takım|ülke|gün|hafta|ay|yıl|saat|dakika|saniye|kilometre|metre|tekrar|kez|kilo|istasyon|antrenman|yarış|madalya)|(yüz|bin) (sporcu|koşucu|kişi|takım|ülke|gün|kilometre|metre|tekrar|kez|kilo|katılımcı))(?!\p{L})/iu;
 
 /** Post'u temizler ve doğrular. { ok, reason, post } döner. */
 export function guardPost(post, { sourceName }) {
@@ -99,13 +103,13 @@ export function guardPost(post, { sourceName }) {
   const allText = JSON.stringify(slides) + " " + String(post.caption ?? "");
   if ((/kategori|divizyon|division/i.test(allText) && /\b(Beginner|Scaled|Intermediate|Advanced|Elite|Elit|RX'?|Masters?|Teens?|Hybrid|Pro|Open)\b/.test(allText)) || /\b(Beginner|Scaled|Intermediate|Advanced|RX|Masters|Teens|Elite 15|Pro Doubles|Pro Division|Doubles (Women|Men|Mixed)|Relay|(Open|Pro) (Women|Men|Doubles|Division)|Age Groups?)\b/.test(allText))
     return { ok: false, reason: "yarış kategorisi adları yazılmış (Beginner, Scaled, Advanced vb.): kategori adlarını tamamen çıkar" };
-  // Türkçe kategori/seviye adları da yasak (denetim 2026-11-22: "Gençler", "Kolay seviyede", "üç seviyede kategoriler" geçti; G17: "elit takım kategorisi", "çocuk kategorisi")
-  const trCat = allText.match(/(?<!\p{L})(gençler|ustalar|veteranlar|elit(?:\s+\p{L}+)?\s+kategori\p{L}*|çocuk\s+kategori\p{L}*|(kolay|orta|ileri|zor|başlangıç) seviye\p{L}*|(iki|üç|dört) seviye\p{L}*|yaş grub\p{L}*|yaş grupla\p{L}*)(?!\p{L})/iu);
+  // Türkçe kategori/seviye adları da yasak (denetim 2026-11-22; G17: "elit takım kategorisi", "çocuk kategorisi"; G18: "giriş seviyesi")
+  const trCat = allText.match(TR_CAT_RE);
   if (trCat) return { ok: false, reason: `kategori/seviye adı yazılmış ("${trCat[0]}"): kategori ve seviye adlarını tamamen çıkar` };
   // Sayılar rakamla (kullanıcı kuralı): "iki antrenman" değil "2 antrenman"; "bir" ve üleştirme (ikişer) serbest
-  const numWord = allText.match(/(?<!\p{L})(iki|İki|üç|dört|beş|altı(?! suyu)|yedi|sekiz|dokuz|yirmi|otuz|kırk|elli|altmış|yetmiş|seksen|doksan)(?!\p{L})/iu);
+  const numWord = allText.match(NUM_WORD_RE);
   // "on/yüz/bin" eşsesli: yalnızca sayı bağlamında yakalanır (denetim G1)
-  const numWord2 = numWord ? null : allText.match(/(?<!\p{L})(on bir|on (sporcu|koşucu|kişi|takım|ülke|gün|hafta|ay|yıl|saat|dakika|saniye|kilometre|metre|tekrar|kez|kilo|istasyon|antrenman|yarış|madalya)|(yüz|bin) (sporcu|koşucu|kişi|takım|ülke|gün|kilometre|metre|tekrar|kez|kilo|katılımcı))(?!\p{L})/iu);
+  const numWord2 = numWord ? null : allText.match(NUM_WORD2_RE);
   if (numWord2) return { ok: false, reason: `sayı yazıyla yazılmış ("${numWord2[0]}"): tüm sayıları rakamla yaz (10, 100, 1000)` };
   if (numWord) return { ok: false, reason: `sayı yazıyla yazılmış ("${numWord[0]}"): tüm sayıları rakamla yaz (2, 3, 10)` };
   // Kesin kural (kullanıcı): ücret/fiyat yazılmaz; isteyen resmî sayfadan bakar
@@ -145,7 +149,8 @@ export function guardPost(post, { sourceName }) {
   // Tablo sütun/satır/notları da denetlenir (seri satırları web sayfalarından türeyen model çıktısıdır)
   const all = [caption, ...slides.flatMap((s) => [...FIELDS.map((k) => s[k]), ...(s.bullets ?? []), ...(s.columns ?? []), ...(s.rows ?? []).flat(), s.note])].filter(Boolean).join(" ");
   if (BAD.test(all)) return { ok: false, reason: "yasaklı ifade (spam/reklam şüphesi)" };
-  if (post.country && isForeignAthx(all, post.country)) return { ok: false, reason: "yurt dışı ATHX yarışı (kullanıcı kuralı: ATHX yalnızca Türkiye'de olursa paylaşılır)" };
+  // country boşsa da metinden karar verilir; yurt dışı ATHX kaçmaz (G18)
+  if (isForeignAthx(all, post.country)) return { ok: false, reason: "yurt dışı ATHX yarışı (kullanıcı kuralı: ATHX yalnızca Türkiye'de olursa paylaşılır)" };
   if (!TOPIC.test(all)) return { ok: false, reason: "konu dışı görünüyor" };
   const judge = all.match(/(skandal|şok|olay yarattı|tepki çekti|rezalet|utanç|hezimet|fiyasko|tartışma yarattı|(?<![a-zçğıöşü])rezil|facia|felaket|yerden yere|destan yazdı|damga vurdu|ezip geçti|silip süpürdü|ders verdi|yerle bir|efsanevi|muhteşem|inanılmaz|mükemmel|çılgın|harika)/i);
   if (judge) return { ok: false, reason: `tarafsızlık: yargılayıcı ifade ("${judge[0]}")` };

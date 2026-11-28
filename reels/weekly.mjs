@@ -20,6 +20,8 @@ import { notify, push } from "../src/notify.mjs";
 import { IG_WATCH } from "../src/ig-watch.mjs";
 import { designCheck } from "../src/design-check.mjs";
 import { claude } from "../src/plan.mjs"; // Anthropic; kredi yoksa Gemini (ödeme yok)
+import { TR_CAT_RE, NUM_WORD_RE, NUM_WORD2_RE, stripCta } from "../src/guard.mjs"; // ortak kategori/sayı/CTA kuralları (G18)
+import { brandInText } from "../src/brand.mjs"; // metinde marka tespiti (G18)
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 process.chdir(ROOT);
@@ -54,15 +56,39 @@ const DIR = path.join("reels", `${SHORT ? "kisa" : "bulten"}-${today}`);
 const A = path.join(DIR, "assets"), AL = path.join(DIR, "align"), W = path.join(DIR, "work");
 for (const d of [A, AL, W, path.join(A, "fonts")]) fs.mkdirSync(d, { recursive: true });
 
+/** GitHub kuyruk dosyasına PUT; 409/422 sha çakışmasında yeniden okuyup en çok 3 kez dener (G18). */
+async function putGhQueue(file, message, update, { requireExisting = false } = {}) {
+  const gh = { authorization: `Bearer ${process.env.GH_TOKEN}`, accept: "application/vnd.github+json", "user-agent": "hibrit-insta" };
+  const u = `https://api.github.com/repos/${process.env.GH_REPO}/contents/${file}`;
+  let lastStatus = 0;
+  for (let attempt = 0; attempt <= 3; attempt++) {
+    if (attempt) await new Promise((r) => setTimeout(r, 1500 * attempt));
+    const r = await fetch(`${u}?ref=main`, { headers: gh, signal: AbortSignal.timeout(15000) });
+    if (r.status === 404 && requireExisting) return { ok: true, status: 404 };
+    if (!r.ok && r.status !== 404) { lastStatus = r.status; continue; }
+    const cur = r.ok ? await r.json() : null;
+    const q = cur ? JSON.parse(Buffer.from(cur.content, "base64").toString("utf8") || "[]") : [];
+    const next = update(Array.isArray(q) ? q : []);
+    const put = await fetch(u, {
+      method: "PUT", headers: gh, signal: AbortSignal.timeout(20000),
+      body: JSON.stringify({ message, branch: "main", content: Buffer.from(JSON.stringify(next, null, 2) + "\n").toString("base64"), ...(cur ? { sha: cur.sha } : {}) }),
+    });
+    if (put.ok) return { ok: true, status: put.status };
+    lastStatus = put.status;
+    if ((put.status === 409 || put.status === 422) && attempt < 3) {
+      log(`kuyruk sha çakışması (${file}, HTTP ${put.status}), yeniden deneniyor (${attempt + 1}/3)`);
+      continue;
+    }
+    return { ok: false, status: put.status };
+  }
+  return { ok: false, status: lastStatus };
+}
+
 /** Kısa Reels sırasından ilk öğeyi çıkarır (GitHub üzerinden; işlenen ya da işlenemeyen öğe tekrar denenmez). */
 async function dropShort() {
   if (DRY || !process.env.GH_TOKEN) return;
-  const gh = { authorization: `Bearer ${process.env.GH_TOKEN}`, accept: "application/vnd.github+json", "user-agent": "hibrit-insta" };
-  const u = `https://api.github.com/repos/${process.env.GH_REPO}/contents/state/short-queue.json`;
-  const cur = await fetch(`${u}?ref=main`, { headers: gh }).then((r) => (r.ok ? r.json() : null));
-  if (!cur) return;
-  const q = JSON.parse(Buffer.from(cur.content, "base64").toString("utf8") || "[]").filter((x) => x.media !== shortQ[0]?.media);
-  await fetch(u, { method: "PUT", headers: gh, body: JSON.stringify({ message: "reels: kısa duyuru sırası güncellendi", branch: "main", sha: cur.sha, content: Buffer.from(JSON.stringify(q, null, 2) + "\n").toString("base64") }) });
+  const res = await putGhQueue("state/short-queue.json", "reels: kısa duyuru sırası güncellendi", (q) => q.filter((x) => x.media !== shortQ[0]?.media), { requireExisting: true });
+  if (!res.ok) log(`kısa duyuru sırası güncellenemedi: HTTP ${res.status}`);
 }
 
 // ---------- 1) adaylar ----------
@@ -128,8 +154,8 @@ plan = Array.isArray(planOut?.items) ? planOut.items : [];
 log(`plan: ${plan.length} öğe`);
 plan = plan.filter((it) => pool[it.n]).slice(0, 6);
 
-// bağımsız denetim: her öğe yalnızca kendi açıklamasındaki bilgiyi mi söylüyor?
-const chk = await claude({ system: "", tool: CHECK_TOOL, maxTokens: 4000, model: CHECK_MODEL, user: `Aşağıdaki her öğeyi kendi kaynak açıklamasıyla karşılaştır. Öğedeki (headline, stat, statLabel, line) her bilgi ve sayı açıklamada açıkça geçiyorsa ok=true; açıklamada olmayan bir bilgi, yanlış sayı, kategori adı ya da yorum varsa ok=false. Sayıların yazıyla yazılması sorun değildir.
+// bağımsız denetim: her öğe yalnızca kendi açıklamasındaki bilgiyi mi söylüyor? (G18: yazıyla sayı serbest notu kaldırıldı)
+const chk = await claude({ system: "", tool: CHECK_TOOL, maxTokens: 4000, model: CHECK_MODEL, user: `Aşağıdaki her öğeyi kendi kaynak açıklamasıyla karşılaştır. Öğedeki (headline, stat, statLabel, line) her bilgi ve sayı açıklamada açıkça geçiyorsa ok=true; açıklamada olmayan bir bilgi, yanlış sayı, kategori adı ya da yorum varsa ok=false.
 ${plan.map((it, k) => `<oge k="${k}">\n${JSON.stringify({ headline: it.headline, stat: it.stat, statLabel: it.statLabel, line: it.line })}\n<kaynak>\n${pool[it.n].caption}\n</kaynak>\n</oge>`).join("\n")}
 Yalnızca JSON: {"items":[{"k":0,"ok":true,"neden":""}]}` });
 verdict = Array.isArray(chk?.items) ? chk.items : [];
@@ -139,12 +165,16 @@ plan = plan.filter((it, k) => {
   const v = verdict.find((x) => x.k === k);
   // Türkçe karakter şartı: 8+ kelimelik Türkçe metinde hiç ç/ğ/ı/ö/ş/ü/İ olmaması model çıktısının ASCII'ye bozulduğunu gösterir (2026-11-22, Gemini)
   const tr = (t) => String(t ?? "").split(/\s+/).length < 8 || /[çğıöşüÇĞİÖŞÜ]/.test(String(t ?? ""));
-  const bad = !v?.ok || CAT.test(`${it.headline} ${it.statLabel} ${it.line}`) || !tr(it.line) || !tr(`${it.headline} ${it.line}`);
-  if (bad) log("denetimden geçmedi, çıkarıldı:", it.headline, v?.neden ?? "kural");
+  // Yazıyla sayı (2+) ve Türkçe kategori/seviye denetimi guard.mjs desenleriyle uygulanır (G18)
+  const txt = `${it.kicker ?? ""} ${it.headline ?? ""} ${it.stat ?? ""} ${it.statLabel ?? ""} ${it.line ?? ""}`;
+  const trCatHit = txt.match(TR_CAT_RE);
+  const numHit = txt.match(NUM_WORD_RE) ?? txt.match(NUM_WORD2_RE);
+  const bad = !v?.ok || CAT.test(txt) || Boolean(trCatHit) || Boolean(numHit) || !tr(it.line) || !tr(`${it.headline} ${it.line}`);
+  if (bad) log("denetimden geçmedi, çıkarıldı:", it.headline, v?.neden || (trCatHit ? `kategori/seviye: ${trCatHit[0]}` : numHit ? `yazıyla sayı: ${numHit[0]}` : "kural"));
   // Sayı kutusunda tarih yok (kural): tarih aralığı ya da ay adı geçen sayı boşaltılır
   if (!bad && (/^\d{1,2}\s*[-–]\s*\d{1,2}$/.test(String(it.stat ?? "").trim()) || /(ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık|kasim|subat|agustos|eylul|aralik)/i.test(String(it.statLabel ?? "")))) { it.stat = ""; it.statLabel = ""; }
   return !bad;
-}).map((it) => ({ ...it, line: String(it.line ?? "").split(/(?<=[.!?])\s+/).filter((x) => !/(gönder|kaydet|takip et|paylaş)\.?$/i.test(x.trim())).join(" ") })).map((it) => ({ ...it, kicker: hats(it.kicker).slice(0, 30), headline: hats(it.headline).slice(0, 34), stat: hats(it.stat).slice(0, 8), statLabel: hats(it.statLabel).slice(0, 28), line: hats(it.line) }));
+}).map((it) => ({ ...it, line: stripCta(it.line) })).map((it) => ({ ...it, kicker: hats(it.kicker).slice(0, 30), headline: hats(it.headline).slice(0, 34), stat: hats(it.stat).slice(0, 8), statLabel: hats(it.statLabel).slice(0, 28), line: hats(it.line) }));
 if (plan.length < MIN) { if (SHORT) await dropShort(); log(`denetimden geçen haber ${MIN}'den az:`, plan.length); await push(`${LABEL} hazırlanmadı: denetimden geçen haber ${MIN}'den az.`, { title: LABEL, level: "warn" }); process.exit(0); }
 log("seçilen:", plan.map((p) => p.headline).join(" | "));
 
@@ -332,9 +362,10 @@ const out = path.join(DIR, `${SHORT ? "kisa" : "bulten"}-${today}.mp4`);
 // ---------- 5) ses + çizim (+ son kalite kontrolü, gerekirse bir kez yeniden) ----------
 async function produce(list) {
   const n = list.length;
+  // "Takipte kal." CTA kapanışı kaldırıldı (G18)
   const lines = SHORT
-    ? ["Hibrit Portal'dan önemli duyuru.", ...list.map((i) => i.line), "Ayrıntılar profilde. Takipte kal."]
-    : [`Hibrit Portal'da haftanın özeti. ${n} haberde geçen hafta.`, ...list.map((i) => i.line), "Haberlerin ayrıntısı profilde. Takipte kal."];
+    ? ["Hibrit Portal'dan önemli duyuru.", ...list.map((i) => i.line), "Ayrıntılar profilde."]
+    : [`Hibrit Portal'da haftanın özeti. ${n} haberde geçen hafta.`, ...list.map((i) => i.line), "Haberlerin ayrıntısı profilde."];
   for (const [i, text] of lines.entries()) {
     // Ses: ElevenLabs yoğunluk (429/5xx) ya da ağ hatası verirse 4 kez artan beklemeyle yeniden denenir
     let j = {};
@@ -410,17 +441,16 @@ const TAGS = [[/crossfit/i, " #crossfit"], [/hyrox/i, " #hyrox"], [/athx/i, " #a
 let caption = SHORT
   ? hats(`${final[0].headline}\n\nAyrıntılar profilde.\n\nGörüntüler: ${[...new Set(final.map((i) => i.credit).filter(Boolean))].join(", ")}\n\n#hibritportal${TAGS}`)
   : hats(`Haftanın özeti: ${N} haber\n\n${final.map((i) => `• ${i.headline}`).join("\n")}\n\nHaberlerin ayrıntısı profilde.\n\nGörüntüler: ${[...new Set(final.map((i) => i.credit).filter(Boolean))].join(", ")}\n\n#hibritportal #haftanınözeti${TAGS}`);
-if (brandSeen) caption = caption.replace(/\n\n#hibritportal/, "\n\nReklam / Tanıtım\n\n#hibritportal");
+// Metinde marka adı geçiyorsa da "Reklam / Tanıtım" eklenir (G18)
+if (brandInText({ caption, slides: final.map((i) => ({ kicker: i.kicker, headline: i.headline, statLabel: i.statLabel, line: i.line })) })) brandSeen = true;
+if (brandSeen && !/Reklam \/ Tanıtım/.test(caption)) caption = caption.replace(/\n\n#hibritportal/, "\n\nReklam / Tanıtım\n\n#hibritportal");
 if (DRY) { log("DRY: yükleme ve onay yok.\n" + caption); process.exit(0); }
 // Kod yüklemeden önce üretilir: aynı gün iki kısa Reels (12:00 ve 20:00) üretilirse ikincisi birincisinin MP4 dosyasını ezmez (G17)
 const code = `r${crypto.randomBytes(4).toString("hex")}`;
 const [url] = await uploadFiles([out], `reels/${today}${SHORT ? "-kisa" : ""}/${code}`);
-const repo = process.env.GH_REPO, gh = { authorization: `Bearer ${process.env.GH_TOKEN}`, accept: "application/vnd.github+json", "user-agent": "hibrit-insta" };
-const qp = `https://api.github.com/repos/${repo}/contents/state/reel-queue.json`;
-const cur = await fetch(`${qp}?ref=main`, { headers: gh, signal: AbortSignal.timeout(15000) }).then((r) => (r.ok ? r.json() : null));
-const q = cur ? JSON.parse(Buffer.from(cur.content, "base64").toString("utf8") || "[]") : [];
-q.push({ code, video: url, caption, title: SHORT ? `Kısa duyuru: ${final[0].headline}` : `Haftalık bülten ${today}`, at: new Date().toISOString() });
-const put = await fetch(qp, { method: "PUT", headers: gh, signal: AbortSignal.timeout(20000), body: JSON.stringify({ message: `reels: ${SHORT ? "kısa duyuru" : "haftalık bülten"} ${today} onaya gönderildi`, branch: "main", content: Buffer.from(JSON.stringify(q, null, 2) + "\n").toString("base64"), ...(cur ? { sha: cur.sha } : {}) }) });
+// 409/422 sha çakışmasında yeniden okuyup en çok 3 kez dener (G18)
+const entry = { code, video: url, caption, title: SHORT ? `Kısa duyuru: ${final[0].headline}` : `Haftalık bülten ${today}`, at: new Date().toISOString() };
+const put = await putGhQueue("state/reel-queue.json", `reels: ${SHORT ? "kısa duyuru" : "haftalık bülten"} ${today} onaya gönderildi`, (q) => (q.some((x) => x.code === code) ? q : [...q, entry]));
 if (!put.ok) throw new Error(`kuyruk yazılamadı: ${put.status}`);
 await notify(`🎬 ONAY BEKLEYEN ${KIND} (kod: ${code})\n\nVideo: ${url}\n\n${qaWarn ? `⚠️ Otomatik görsel kontrol notu (izlerken bak): ${qaWarn}\n\n` : ""}Onaylamak için bu issue'ya ilk satırı "ONAY ${code}" olan bir yorum yaz; istemiyorsan "RET ${code}".\n\n--- Açıklama ---\n${caption}`);
 if (SHORT) await dropShort();

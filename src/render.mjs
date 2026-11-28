@@ -92,8 +92,9 @@ function photoLayer(photo, mode) {
     return `<img src="${photo.bandUri ?? photo.uri}" style="position:absolute;left:0;top:0;width:${W}px;height:${bandH}px;object-fit:cover" />
       <div style="position:absolute;left:0;top:0;width:${W}px;height:${bandH}px;background-image:linear-gradient(180deg, rgba(14,15,18,0.6) 0%, rgba(14,15,18,0.12) 22%, rgba(14,15,18,0.15) 40%, rgba(14,15,18,0.35) 55%, rgba(14,15,18,0.6) 68%, rgba(14,15,18,0.8) 79%, rgba(14,15,18,0.93) 89%, ${C.ink} 100%)"></div>`;
   }
+  // Kapak: başlık bölgesi (~%50-80) koyu olmalı; hareketli fotoğrafta başlık okunmuyordu (kullanıcı 2026-11-28), koyulaşma yukarı alındı
   if (mode === "full2") return `<img src="${photo.uri}" style="position:absolute;left:0;top:0;width:${W}px;height:${H}px;object-fit:cover" />
-    <div style="position:absolute;left:0;top:0;width:${W}px;height:${H}px;background-image:linear-gradient(180deg, rgba(14,15,18,0.55) 0%, rgba(14,15,18,0.05) 16%, rgba(14,15,18,0) 40%, rgba(14,15,18,0.35) 56%, rgba(14,15,18,0.82) 72%, rgba(14,15,18,0.96) 86%, ${C.ink} 100%)"></div>`;
+    <div style="position:absolute;left:0;top:0;width:${W}px;height:${H}px;background-image:linear-gradient(180deg, rgba(14,15,18,0.55) 0%, rgba(14,15,18,0.05) 14%, rgba(14,15,18,0) 26%, rgba(14,15,18,0.3) 36%, rgba(14,15,18,0.62) 44%, rgba(14,15,18,0.84) 52%, rgba(14,15,18,0.93) 62%, rgba(14,15,18,0.97) 76%, ${C.ink} 100%)"></div>`;
   const grad = mode === "dim"
     ? "linear-gradient(180deg, rgba(14,15,18,0.86) 0%, rgba(14,15,18,0.8) 50%, rgba(14,15,18,0.95) 100%)"
     // Fotoğraftan zemine uzun ve kademeli geçiş (sert çizgi olmasın); başlık bölgesi (alt ~%30) yine tam koyu

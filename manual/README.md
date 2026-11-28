@@ -23,6 +23,8 @@ Bulut bot (post.yml, saatte bir) sırası gelen postu Claude API çağırmadan p
 - Kişi adı: yalnızca haberin kendisi olan sporcu(lar) ve sonuç sıralaması.
 - BAŞLIK (kullanıcı kuralı 2026-11-11): Kapak başlığında ve caption'ın ilk satırında yabancı sporcu adı YAZILMAZ; branş ve olay yazılır ("Yarı maratonda yeni dünya rekoru onaylandı", "HYROX Birmingham'da kadınlarda kazanan belli oldu"). Ad ayrıntı slaytında ve caption gövdesinde geçer. İstisna: Türk sporcular.
 - Fotoğraf: etkinlik haberinde o etkinliğin kendi fotoğrafı; sporcu haberinde o sporcunun fotoğrafı; ilgisiz fotoğraf yok. Son 10 postta kullanılan fotoğraf tekrar yok. Marka belirgin görünüyorsa caption'a "Reklam / Tanıtım" satırı.
+- Fotoğraf seçimi (kullanıcı kuralı 2026-11-28): yüz bulanıklaştırma/sansür YOK. Temiz yarış karesi seç; üzerine basılmış tasarım yazısı (slogan, başlık, tarih) olan görsel kullanma. Fotoğraf zayıfsa başlık okunur kalsın diye çizimi kontrol et.
+- Tekrar kontrolü: post hazırlamadan önce `state/posted.json` içinde aynı etkinliği ara (bot DM ihbarlarını kendisi işler; 2026-11-28 X Challenge iki kez çıktı). Ararken düz alt dize kullan, `?` gibi kalıp karakterleri değil.
 - Günde en çok 10 post (bot + elle toplam); bunların en çok 1'i bilgi postu (kalıcı konu, resmî kaynaktan). Bilgi postunda konuya uygun stok fotoğraf kullanılabilir (`node manual/stock.mjs`); haberde kullanılmaz. Aynı haberi tekrar etme (son 40 başlığa bak).
 - Caption: 1. satır haberin kendisi (≤70 karakter); 2. satır bağlam; 2-4 kısa paragraf; habere özgü tek soru; caption soruyla biter.
   Çağrı cümlesi YOK (kullanıcı kuralı 2026-11-25): "arkadaşına gönder", "ona gönder", "kaydet", "etiketle", "takip et", "paylaş" yazılmaz.

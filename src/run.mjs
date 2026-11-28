@@ -165,6 +165,13 @@ async function publishManualQueue() {
   if (!item) { if (infoFull && q.some((x) => x.publishAt <= nowS && ["bilgi", "arastirma"].includes(x.kind))) log("Hazır sıra: bugünkü bilgi postu kotası dolu, bilgi postu yarına kaldı."); return false; }
   fs.writeFileSync(qf, JSON.stringify(q.filter((x) => x !== item), null, 2) + "\n");
   if (state.posts.some((p) => (p.ids ?? []).includes(`manual:${item.id}`))) return true; // zaten yayında: sıradan düştü, sıradakine geç
+  // Hazır post da tekrar kontrolünden geçer (2026-11-28: X Challenge önce DM'den botla, 2 saat sonra hazır sıradan ikinci kez çıktı)
+  const dupM = recentSameEvent({ eventName: item.eventName ?? "", category: item.category ?? "" }) ?? recentSameStory(item.title, item.eventName ?? "", item.athlete ?? "");
+  if (dupM) {
+    log(`Hazır post atlandı, aynı haber/etkinlik yakın zamanda paylaşıldı (${dupM.headline ?? dupM.title}):`, item.id);
+    await push(`Hazır post paylaşılmadı, aynı haber yakın zamanda çıktı: ${String(item.title ?? "").slice(0, 90)} (önceki: ${String(dupM.headline ?? dupM.title ?? "").slice(0, 70)})`, { title: "Tekrar önlendi", level: "warn", click: dupM.permalink ?? "" }).catch(() => {});
+    return true;
+  }
   // Karoselde video varsa ve yayın hata verirse post kaybolmasın: video çıkarılıp yalnızca görsellerle bir kez daha denenir
   const imgs = item.urls.filter((u) => !/\.mp4($|\?)/i.test(u));
   let res;
@@ -442,9 +449,11 @@ const dropCategories = (txt) => String(txt ?? "").split(/(?<=[.!?])\s+/).filter(
 
 // Koşu, trail/ultra, su ve bisiklet yarışları: yarış başına tek post (İda Ultra "doga" kategorisinde iki kez çıktı, 2026-11-22)
 const ONE_POST_CATS = new Set(["kosu", "doga", "su", "bisiklet"]);
-function recentSameEvent({ eventName = "", text = "", category = "", followup = false }) {
-  const one = ONE_POST_CATS.has(category);
-  const days = one ? 30 : followup ? 0 : 2;
+// dm=true: DM ihbarı ve hazır sıra. Aynı etkinliğin 14 gün içindeki tek postu bile tekrar sayılır
+// (2026-11-28: Varna kayıt tarihi 24 Kas'ta çıkmıştı, DM'den 28 Kas'ta yeniden yayınlandı; X Challenge DM + hazır sıra çift çıktı).
+function recentSameEvent({ eventName = "", text = "", category = "", followup = false, dm = false }) {
+  const one = ONE_POST_CATS.has(category) || dm;
+  const days = ONE_POST_CATS.has(category) ? 30 : dm ? 14 : followup ? 0 : 2;
   if (!days) return null;
   const hits = state.posts.filter((p) => {
     if (!p.media || !p.eventName || Date.now() - Date.parse(p.at ?? 0) > days * 864e5) return false;
@@ -540,7 +549,7 @@ async function prepareVerified(pick, srcItems, sourceName) {
       const end = g.post.slides.find((s, i) => i > 0 && s.type === "end");
       g.post.slides = [g.post.slides[0], ...g.post.slides.slice(1).filter((s) => s !== end).slice(0, end ? 1 : 2), ...(end ? [end] : [])];
     }
-    const dupEv = recentSameEvent({ eventName: g.post.eventName, category: pick.category, followup: /^fu:/.test(srcItems[0].id) });
+    const dupEv = recentSameEvent({ eventName: g.post.eventName, category: pick.category, followup: /^fu:/.test(srcItems[0].id), dm: /^dm/.test(srcItems[0].id) });
     if (dupEv) { log(`Aynı etkinlik yakın zamanda paylaşıldı (${dupEv.eventName}), atlandı.`); lastFails = [{ model: "tekrar", item: "tekrar", note: `aynı etkinlik: ${dupEv.eventName}` }]; break; }
     const dupSt = /^fu:/.test(srcItems[0].id) ? null : recentSameStory(g.post.slides[0]?.title, g.post.eventName, g.post.athleteName);
     if (dupSt) { log(`Aynı haber yakın zamanda paylaşıldı (${dupSt.headline ?? dupSt.title}), atlandı.`); lastFails = [{ model: "tekrar", item: "tekrar", note: `aynı haber: ${dupSt.headline ?? dupSt.title}` }]; break; }

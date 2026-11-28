@@ -189,14 +189,21 @@ try {
     }
   });
 
-  // 4) countdown.mjs: Türkçe büyük harf eşleşmesi (İSTANBUL YARI MARATONU, BODRUM YARI MARATONU, HYROX İZMİR)
-  await check("countdown.mjs isBigRace (Türkçe büyük harf)", async () => {
+  // 4) countdown.mjs: Türkçe büyük harf eşleşmesi + seen anahtarında yıl/aksan soyma (G18)
+  await check("countdown.mjs isBigRace + countdownRaceKey (G18)", async () => {
     const cdMod = mods.get("countdown.mjs");
     if (!cdMod?.isBigRace) throw new Error("isBigRace dışa aktarılmamış");
+    if (!cdMod?.countdownRaceKey) throw new Error("countdownRaceKey dışa aktarılmamış");
     for (const nm of ["İSTANBUL YARI MARATONU", "BODRUM YARI MARATONU", "HYROX İZMİR", "Runtalya 2027"]) {
       if (!cdMod.isBigRace(nm)) throw new Error(`büyük yarış eşleşmedi: ${nm}`);
     }
     if (cdMod.isBigRace("Küçük İlçe Halk Koşusu")) throw new Error("küçük koşu büyük yarış sayıldı");
+    if (cdMod.countdownRaceKey("HYROX Istanbul", "2027-02-13") !== cdMod.countdownRaceKey("HYROX İstanbul 2027", "2027-02-13")) {
+      throw new Error("yıl/aksan farklı aynı yarış farklı seen anahtarı üretti");
+    }
+    if (cdMod.countdownRaceKey("HYROX Istanbul 2027", "2027-02-13") === cdMod.countdownRaceKey("HYROX Istanbul 2028", "2028-02-12")) {
+      throw new Error("farklı tarihli yarışlar aynı seen anahtarı üretti");
+    }
   });
 
   // 5) collect.mjs: upcomingEvents salon içi (box/50%/simülasyon) kayıtlarını aday yapmaz
@@ -291,6 +298,8 @@ try {
       ["Rogue Echo Bike", { caption: "2027 yarı finallerinde Rogue Echo Bike zorunlu", slides: [] }, true],
       ["Echo Bike", { slides: [{ type: "cover", title: "Echo Bike ilk kez yarı finalde" }] }, true],
       ["SkiErg", { caption: "HYROX istasyonunda SkiErg rekoru", slides: [] }, true],
+      ["Red Bull", { caption: "Red Bull sporcuları parkurda", slides: [] }, true],
+      ["Görsel Redbull", { caption: "Kaynak: x\nGörsel: Redbull", slides: [] }, true],
       ["Haley Brooks", { caption: "Haley Brooks kazandı", slides: [{ title: "Haley Brooks kazandı" }] }, false],
       ["Rogue Invitational", { caption: "Rogue Invitational", slides: [{ title: "Rogue Invitational" }] }, false],
       ["Decathlon rekoru", { caption: "Decathlon rekoru", slides: [{ title: "Decathlon rekoru" }] }, false],

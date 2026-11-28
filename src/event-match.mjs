@@ -4,7 +4,11 @@
 // "Antalya Ultra" ↔ "Alanya Ultra Trail" gibi farklı yarışları yanlış eşleştirmemek (G14).
 import { norm } from "./followups.mjs";
 
-export const evKey = (s) => norm(String(s ?? "").replace(/\b(19|20)\d\d\b/g, "").replace(/^\s*\d+\s*\.?\s*/, ""));
+// Ortadaki/baştaki pazarlama ve nitelik sıfatları ("Uludağ Premium Ultra Trail" ↔ "Uludağ Ultra Trail", G18)
+const FILLER_WORDS = new Set(["premium", "uluslararasi", "international", "geleneksel", "official", "resmi"]);
+const FILLER_RE = /(^|[^\p{L}\p{N}])(premium|uluslararas[ıi]|international|geleneksel|official|resm[iî])(?=$|[^\p{L}\p{N}])/giu;
+
+export const evKey = (s) => norm(String(s ?? "").replace(/\b(19|20)\d\d\b/g, "").replace(/^\s*\d+\s*\.?\s*/, "").replace(FILLER_RE, "$1"));
 
 // Etkinlik adlarında sponsor ön eki/ek farkı ("Kar Spor İda Ultra Maraton" / "10. İda Ultra Maratonu", G10):
 // en uzun ortak parça kısa adın %80'i ve en az 8 harfse aynı etkinlik sayılır
@@ -36,7 +40,7 @@ const tokens = (s = "") => asciiTr(s)
   .replace(/['’][a-z]+/g, "") // kesme işaretli Türkçe çekim eki ("Maraton'da" → "maraton")
   .replace(/\b(19|20)\d\d\b/g, " ")
   .split(/[^a-z0-9]+/)
-  .filter((w) => w && !/^\d+$/.test(w))
+  .filter((w) => w && !/^\d+$/.test(w) && !FILLER_WORDS.has(w)) // ortadaki sıfatlar elenir (G18)
   .map(stemType);
 
 const TYPE_WORDS = new Set(["maraton", "ultra", "trail", "yari", "half", "kosu", "throwdown", "granfondo", "triatlon", "duatlon", "ironman"]);

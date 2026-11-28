@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "id": "x-challenge-2027-tarih",
+    "publishAt": "2026-11-28T20:30",
+    "urls": [
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/x-challenge-2027-tarih/01.jpg",
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/x-challenge-2027-tarih/02.jpg",
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/x-challenge-2027-tarih/03.jpg"
+    ],
+    "story": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/x-challenge-2027-tarih-story/story.jpg",
+    "caption": "X Challenge 2027'nin tarihi belli oldu\nResmi hesap ve organizatörün duyurusuna göre X Challenge 2-4 Nisan 2027'de yapılacak. Organizatörün paylaşımlarında yarışın yeri Antalya olarak geçiyor.\n\nTesis ve kayıt bilgisi henüz açıklanmadı. 2026'daki yarış 10-12 Nisan'da Antalya'daki Lykia World'de yapılmıştı.\n\nNisan'da Antalya'da olacak mısın?\n\nKaynak: X Challenge\nGörsel: X Challenge\n\n#crossfit #xchallenge #antalya #fonksiyonelfitness #hibritportal",
+    "photos": [
+      "event:x-challenge-2027-tarih"
+    ],
+    "title": "X Challenge 2027'nin tarihi belli oldu",
+    "kind": "haber",
+    "category": "crossfit",
+    "eventName": "X Challenge 2027",
+    "srcUrl": "https://www.instagram.com/reel/DgSe0ftMGBB/",
+    "storyOk": false
+  }
+]

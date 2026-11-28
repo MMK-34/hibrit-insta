@@ -5282,6 +5282,24 @@
         "https://news.google.com/rss/articles/CBMibEFVX3lxTE9mUmhJTjRSTkk1dTAxaThGaEJZbkk4N3VDN1JKREtmbG5tcTliUDgzNXJMSG9HWlhaZDd5LUtGYWJwUF9xOV95endPaW1vU25mYl9SYlNUbngzYmd5bEVBVl9Ib3RyYXotS3d0Mg"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-11-28",
+      "ids": [
+        "manual:x-challenge-2027-tarih"
+      ],
+      "kind": "haber",
+      "photos": [
+        "event:x-challenge-2027-tarih"
+      ],
+      "media": "18056044262810728",
+      "permalink": "https://www.instagram.com/p/DgS0Xc7joJO/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/x-challenge-2027-tarih/01.jpg",
+      "title": "X Challenge 2027'nin tarihi belli oldu",
+      "headline": "X Challenge 2027'nin tarihi belli oldu",
+      "eventName": "X Challenge 2027",
+      "at": "2026-11-28T17:43:31.415Z",
+      "manual": true
     }
   ],
   "daily": {
@@ -5445,7 +5463,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-11-28T16:42:48.472Z",
+  "lastRunAt": "2026-11-28T17:43:31.767Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

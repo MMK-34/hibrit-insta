@@ -1,15 +1,15 @@
 {
-  "updated": "2026-11-29T17:42:58.837Z",
+  "updated": "2026-11-29T18:42:45.697Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 100,
-      "fetchedAt": "2026-11-29T17:40:57.382Z"
+      "fetchedAt": "2026-11-29T18:40:54.184Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-11-29T17:42:58.826Z"
+      "fetchedAt": "2026-11-29T18:42:45.686Z"
     }
   },
   "items": [
@@ -4086,10 +4086,15 @@
       "status": "confirmed",
       "url": "https://circle21.events/event?competitionId=5fe83a6b-445c-46d6-87c3-a0799cf30355",
       "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/488148/conversions/The-Team-Clash-2027-_-Insta-Profilbild-1080-s_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/488148/conversions/The-Team-Clash-2027-_-Insta-Profilbild-1080-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
       "registration": {
         "to": "2027-06-06",
         "fee": "0.00 EUR"
-      }
+      },
+      "instagram": "https://instagram.com/theteamclash",
+      "website": "theteamclash.at"
     },
     {
       "id": "crossfit-games-2027-07",

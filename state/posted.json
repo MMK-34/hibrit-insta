@@ -5646,6 +5646,20 @@
         "country": "ABD",
         "place": "Dallas"
       }
+    },
+    {
+      "day": "2026-11-29",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMixgFBVV95cUxPUS02NjBnWU81dmczbTg5QVBrZFVYN0FsSElZTVlsajFURjZJOGo0R1VMSnhTLVRsb25wSElkYjkzVGs4dnRkSEhpeTlzWV9raG9ldjRYTzZCQjdXSE9WZ25UQ1VJVW9NUUdVLWZTVnpQcEM0VTBxOG9sM1dCNk5jU2l3SHF1Mzk2aFlOX2x3QXlQQXgzQ0NKdFhkenI1RTEtQkRublhoVlBVRnlQOTRNY200R1VoTjlUUUEwbXRIQWpfckVZUVHSAcsBQVVfeXFMT2hsa2dOOFpWS05vQlg3ckVQWm0yam9JQ09Xb0xrczBrSFRLVEN5M0ctdFlaaG91eTZMZG5Vcl9Pb1g0bVlaWGVraWF6enVCY1FmUzlSVEN5ODRrNGt1YjNzc2ZNWmlGa29reUh1M1BwMXNGLWFod2l0M0lFZWdXQUI0bko3UUhaTDVOLU9acktJU0FmcDBXWHY1b1NQSFlqRi1rb2xYSGtwX2syUXJRS2otSjd2eXMyVVdtNW83bnY5b0Z3X0ZRTVZnek0"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-11-29",
+      "ids": [
+        "cal:hyrox-2026-stockholm"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -5781,10 +5795,10 @@
       "summarySent": true
     },
     "2026-11-29": {
-      "drafts": 11,
+      "drafts": 14,
       "approved": 1,
-      "rejected": 10,
-      "aiCalls": 22
+      "rejected": 13,
+      "aiCalls": 29
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -5816,7 +5830,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-11-29T10:42:41.783Z",
+  "lastRunAt": "2026-11-29T11:42:35.644Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {
@@ -5846,7 +5860,9 @@
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEyMzQwODMzNDk4ODg1MzMzNzE0NjMyMzQ3OTAzNTkwNAZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEyODEzMDA4MTM2NTY2MDYwNTg5MDQ3OTI5MzIwMjQzMgZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEyODIxMzEzMTQ1MTM1OTYzOTkwMzQzNDk2OTE4NjMwNAZDZD",
-    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEyODIxMzE0MTY4MDYxNDE4NDM1MzUxODkxNzI1NTE2OAZDZD"
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEyODIxMzE0MTY4MDYxNDE4NDM1MzUxODkxNzI1NTE2OAZDZD",
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEyOTQ2OTM2MzIxMTc2Nzk2ODkwNDgwOTQxNzgwMTcyOAZDZD",
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEyOTQ2OTM3NjI3NzAyNDk0NzI0Njk5OTgzMTMxNDQzMgZDZD"
   ],
   "dmPins": {
     "1mehmetkuyucu": "1647030993575389"

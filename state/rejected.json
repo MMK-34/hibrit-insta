@@ -3234,5 +3234,44 @@
         "note": "alıntı/kişi sözü var (\"ifade etti\"); yalnızca olanı aktar"
       }
     ]
+  },
+  {
+    "at": "2026-11-29T11:44:40.195Z",
+    "title": "https://www.instagram.com/p/DgUrzZjiK1g/?img_index=2&lqvp=MWR5aThvaTA3MmFsZA==",
+    "url": "",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "kategori",
+        "note": "YASAK KONTROLÜ İHLALİ: Postun 3. slide ve caption kısmında 'PRO ve OPEN' şeklinde yarışma kategorisi/divizyonu adları açıkça geçmektedir. Kural gereği kategori adlarının postta hiç geçmemesi gerekmektedir."
+      }
+    ]
+  },
+  {
+    "at": "2026-11-29T11:46:27.538Z",
+    "title": "Ahmedabad to host Ironman 70.3 triathlon on Feb 14",
+    "url": "https://timesofindia.indiatimes.com/city/ahmedabad/ahmedabad-to-host-ironman-70-3-triathlon-on-feb-14/articleshow/136232180.cms",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "kitle",
+        "item": "kitle",
+        "note": "yurt dışı koşu/dayanıklılık haberi, Türk sporcu yok"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-29T11:49:53.071Z",
+    "title": "Yaklaşan yarış: HYROX Stockholm 2026 (Stockholm, Sweden) 2026-12-09 – 2026-12-13",
+    "url": "https://hyrox.com/find-my-race/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "tarih",
+        "note": "Postta 9-13 Aralık denmiş, ancak kaynakta yarışın 10-13 Aralık 2026 tarihlerinde gerçekleşeceği belirtilmiştir."
+      }
+    ]
   }
 ]

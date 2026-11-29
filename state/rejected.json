@@ -3208,5 +3208,31 @@
         "note": "bilgi/araştırma postu resmî ya da bilimsel kaynağa dayanmıyor"
       }
     ]
+  },
+  {
+    "at": "2026-11-29T10:45:00.644Z",
+    "title": "Kazdağları'nda 10. İda Ultra Patika Koşusu Başladı",
+    "url": "https://dosyahaber.com/post/kazdaglari-nda-10-ida-ultra-patika-kosusu-basladi-1795870509",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "tekrar",
+        "item": "tekrar",
+        "note": "aynı etkinlik: Kar Spor İda Ultra Maraton"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-29T10:45:21.364Z",
+    "title": "İzmir'in dağlarında 8 saatlik mücadele! Gökhan Yalçın fırtınası!",
+    "url": "https://www.sonmuhur.com/izmirin-daglarinda-8-saatlik-mucadele-gokhan-yalcin-firtinasi",
+    "kind": "hikaye",
+    "fails": [
+      {
+        "model": "süzgeç",
+        "item": "süzgeç",
+        "note": "alıntı/kişi sözü var (\"ifade etti\"); yalnızca olanı aktar"
+      }
+    ]
   }
 ]

@@ -5595,6 +5595,57 @@
         "https://www.sciencedaily.com/releases/2026/11/261128005831.htm"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-11-29",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMikgFBVV95cUxQejZvZjRBTWVQWUtvQnB6VXNmSUl4QmFvaVVOM0ZUTFE3d2RoNk5HYkZpbTI2MjQ4RkVpR0J4S093NUN6V2t3NW9NSEYtNXJtQVk0enlhTEt0R1BIYk5kaHhxN1Axc19NdkU2a2FSNkNZZUJJNGVYTWJCdmxlWGkybWM3UlV1aGFONlNfV01La3BZUQ"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-11-29",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMijwFBVV95cUxPSXVHQTdtRzRMb25uTlJkSWViZ1F0VzhkUmh5VWdRS3ZORnlvQUp5VXdQSldjeGh5ak1rZTRYS1RDcXZucFNGQ2dqQ09JckJWU0c4VWNOZ0dYYk5fVHlKODFrVlpkVnhJdGZ6WXBzM2szWlRrTDdCV2FZdkFOMnJZNldCZm9IbmdyWm9yYnhKbw"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-11-29",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMiywFBVV95cUxQWkwyeUtMZEltSGNaMkgwUkJfVG5JLXpVdDZHd1Z1X1FxeVFBVkZBSjlfRUZLMl9PWDRoSnV6QjFxaHFQUGhRc1U4TE80QkN1Y1gyZ0tNNzZMR3BCMjJHOW45eEU1a1pPWHkxazgxMGtXTlNpT2FPV1lmLTN5bUpnLVRnNUZnQ2szYndjbVpSRDZ2TTkyVVk1VmNfaF92dzR3TWczV042Ny04X1B5bFRmRG4zOXB4OC1kNldrR3FnRTF6RUd2d1pack9oY9IB0wFBVV95cUxPWWVaZ01VdlNNWG4yNC02bzdabXZyU0dzTVlKV2F6dUFhRjUxUGVjLXNaQ2dOSHBrWXRRSE9IbnJGdFhFQ3JTQThxd1NjQVBKSVdfOVFscUIxa0lEclVSVUxic1NOWURyMXd5dVJMUXBfMkUxVDRCYXhtdmpHLW9sTldXSlBpMVBfd1pfLU9IcEJlVU1fYzJFS2FtVEhoeUY2SFZQVE82b0FFWng4cEhmNEN2a09RUjZ0QTRQRVJYZmtqY3g3bk42bTVpY21Xc0FEX2Q4"
+      ],
+      "kind": "hikaye",
+      "photos": [
+        "event:61e9b90096b817ac"
+      ],
+      "media": "18122707189961114",
+      "permalink": "https://www.instagram.com/p/DgUpwClkXLO/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-11-29/mx1puqcb/01.jpg",
+      "title": "Viral video helps Dallas woman find man who motivated her to finish HYROX - NBC 5 Dallas-Fort Worth",
+      "headline": "Kai Michelle'in HYROX Dallas'taki bitişine Jesse Flynn destek oldu",
+      "eventName": "HYROX Dallas",
+      "at": "2026-11-29T10:49:05.501Z",
+      "ig": "hyroxworld",
+      "athlete": "Kai Michelle",
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "HİKAYE",
+            "title": "Kai Michelle'in HYROX Dallas'taki bitişine Jesse Flynn destek oldu",
+            "subtitle": "Yarışın son istasyonlarında zorlanan sporcu, bir hakemin motivasyonuyla yarışı tamamladı.",
+            "hl": "JESSE FLYNN"
+          }
+        ],
+        "caption": "Kai Michelle, Kasım ayında katıldığı HYROX Dallas yarışında bitiş çizgisine ulaşmakta zorlanırken, hakem Jesse Flynn ona eşlik ederek yarışı tamamlamasını sağladı. Michelle, yarışın son istasyonlarında yaşadığı fiziksel zorluk anlarını sosyal medyada paylaşarak kendisine destek olan kişiye ulaşmak istedi. İnternet üzerinden 27 dakikada kimliği tespit edilen Flynn, sporcunun yanından ayrılmayarak bitişe kadar ona motivasyon verdi. Siz yarışlarda zorlandığınız anlarda motivasyonu nasıl sağlıyorsunuz?\n\nReklam / Tanıtım\n\nYarışın Instagram hesabı: @hyroxworld\n\nKaynak: NBC 5 Dallas-Fort Worth\nGörsel: Nbcdfw\n\n#hyrox #hyroxturkiye #fonksiyonelantrenman #amatörspor #hibritportal",
+        "srcUrls": [
+          "https://www.nbcdfw.com/news/local/something-good/viral-video-helps-dallas-woman-find-man-who-motivated-her-to-finish-hyrox/4111243/"
+        ],
+        "eventName": "HYROX Dallas",
+        "country": "ABD",
+        "place": "Dallas"
+      }
     }
   ],
   "daily": {
@@ -5730,10 +5781,10 @@
       "summarySent": true
     },
     "2026-11-29": {
-      "drafts": 8,
-      "approved": 0,
-      "rejected": 8,
-      "aiCalls": 13
+      "drafts": 11,
+      "approved": 1,
+      "rejected": 10,
+      "aiCalls": 22
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -5765,7 +5816,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-11-29T09:42:31.238Z",
+  "lastRunAt": "2026-11-29T10:42:41.783Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

@@ -5678,6 +5678,20 @@
       "eventName": "Olympos Games",
       "at": "2026-11-29T13:42:04.358Z",
       "manual": true
+    },
+    {
+      "day": "2026-11-29",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMidkFVX3lxTFBoRjQxQlcwa29vcGJxeThQYzNZcDZsa3o1TXhNcm9BTUhiRGZ2bzRtdGwyTGEycm5hbDRnVElydmF1RmUtSWVrOHprQnVLSDFoM2k0OHNFLTg2c3NNZ2hwbWpHNjhodFV3TlNpMTU2VDgwOXZDMkE"
+      ],
+      "skipped": "tekrar"
+    },
+    {
+      "day": "2026-11-29",
+      "ids": [
+        "ig:17920224810496338"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -5813,10 +5827,10 @@
       "summarySent": true
     },
     "2026-11-29": {
-      "drafts": 14,
+      "drafts": 15,
       "approved": 1,
-      "rejected": 13,
-      "aiCalls": 29
+      "rejected": 14,
+      "aiCalls": 31
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -5848,7 +5862,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-11-29T14:42:19.675Z",
+  "lastRunAt": "2026-11-29T15:42:28.656Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

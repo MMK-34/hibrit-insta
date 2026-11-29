@@ -3273,5 +3273,18 @@
         "note": "Postta 9-13 Aralık denmiş, ancak kaynakta yarışın 10-13 Aralık 2026 tarihlerinde gerçekleşeceği belirtilmiştir."
       }
     ]
+  },
+  {
+    "at": "2026-11-29T15:44:19.552Z",
+    "title": "@varnathrowdown Instagram paylaşımı: Only 3 days left until registration opens🫵🏻",
+    "url": "https://www.instagram.com/p/DgSsGzII-1A/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "tekrar",
+        "item": "tekrar",
+        "note": "aynı haber: Varna Throwdown 2027 kayıtları 1 Aralık'ta açılıyor"
+      }
+    ]
   }
 ]

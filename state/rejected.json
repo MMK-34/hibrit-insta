@@ -3325,5 +3325,31 @@
         "note": "foto yok"
       }
     ]
+  },
+  {
+    "at": "2026-11-29T17:46:00.965Z",
+    "title": "İstanbul 2027 Avrupa Oyunları’na 200 gün kala Galata Kulesi’nde ışık gösterisi yapıldı",
+    "url": "https://www.posta.com.tr/spor/istanbul-2027-avrupa-oyunlarina-200-gun-kala-galata-kulesinde-isik-gosterisi-yapildi-3069726",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-29T17:47:05.959Z",
+    "title": "7 Years After a Heart Transplant, Mike Conquers HYROX!",
+    "url": "https://www.goodthingsguy.com/from-heart-transplant-to-hyrox-mike-cohen-celebrates-his-second-chance-at-life/",
+    "kind": "hikaye",
+    "fails": [
+      {
+        "model": "kitle",
+        "item": "kitle",
+        "note": "yurt dışı hikâye, Türk sporcu yok"
+      }
+    ]
   }
 ]

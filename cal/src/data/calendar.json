@@ -1,15 +1,15 @@
 {
-  "updated": "2026-11-29T16:42:52.013Z",
+  "updated": "2026-11-29T17:42:58.837Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 99,
-      "fetchedAt": "2026-11-29T16:40:55.769Z"
+      "count": 100,
+      "fetchedAt": "2026-11-29T17:40:57.382Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-11-29T16:42:52.002Z"
+      "fetchedAt": "2026-11-29T17:42:58.826Z"
     }
   },
   "items": [
@@ -4073,6 +4073,23 @@
       },
       "instagram": "https://instagram.com/norderneythrowdown",
       "website": "https://norderneythrowdown.de"
+    },
+    {
+      "id": "circle21-5fe83a6b-445c-46d6-87c3-a0799cf30355",
+      "name": "The Team Clash 2027",
+      "eventSlug": null,
+      "type": "crossfit",
+      "city": "Wien",
+      "country": "Avusturya",
+      "startDate": "2027-06-19",
+      "endDate": "2027-06-20",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=5fe83a6b-445c-46d6-87c3-a0799cf30355",
+      "source": "circle21",
+      "registration": {
+        "to": "2027-06-06",
+        "fee": "0.00 EUR"
+      }
     },
     {
       "id": "crossfit-games-2027-07",

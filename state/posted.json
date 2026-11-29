@@ -5713,6 +5713,20 @@
         "cal:hyrox-2026-kuala-lumpur"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-11-29",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMivwFBVV95cUxNOEExN29FN2F2MGNlWUZjUjlsV2tVNFAxemZVbUNka2wyc3BMSnNYZFljXzF5MHFQMm9fcVNacjJZMTJJS0xPc1hQTWhENHNCWUpYTXJTaFFBLV9nLS1ReFdOQWhmcmRCZHJRd1hTcDEzdmpFaUhLdlJfemJUOFBBWl96RkdYOGpKR2VfVDFZQ3l3WnlJS1NOemtIc1pPUUdmTFNwaEpRMkxOY242aGpWalM1WVRfMkFVVm5LUThFbw"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-11-29",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMirgFBVV95cUxPRWx1Z2l6WjZXTWJva3JNX3FVdjM0ckYtYU5ocGJqUGdsRkVvZWdjM3NzcmI3V1VJY0VsbC1uelVFRnBtRUdsR2ZxN0NkSFNnMHhQYWFMWTFWb0xzVEtnRVJRVV8zRXNsSVFaR1BZc1FkSnhXTzR4emMwSWliQ0Vpd2dmMGpLNXhxU2x6emVDNnZxZGRRRzFwckhUdGZrNFFzZzVtWlNzM3BSWVVOTFE"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -5848,10 +5862,10 @@
       "summarySent": true
     },
     "2026-11-29": {
-      "drafts": 18,
+      "drafts": 20,
       "approved": 1,
-      "rejected": 17,
-      "aiCalls": 39
+      "rejected": 19,
+      "aiCalls": 43
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -5883,7 +5897,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-11-29T16:42:52.836Z",
+  "lastRunAt": "2026-11-29T17:42:59.632Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

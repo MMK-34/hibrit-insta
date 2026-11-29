@@ -528,14 +528,16 @@ function infoSourceOk(urls) {
 }
 
 function offAudience(post, pick) {
-  if (!["haber", "hikaye", "duyuru"].includes(pick.kind) || pick.score >= 9) return "";
+  if (!["haber", "hikaye", "duyuru"].includes(pick.kind) || (pick.score >= 9 && pick.kind !== "hikaye")) return ""; // hikâyede yüksek puan muafiyeti yok
   // toLocaleLowerCase("tr"): JS /i bayrağı "İ" ile "i"yi eşleştirmez (İspanya, İtalya eleniyordu)
   const country = String(post.country ?? "").trim().toLocaleLowerCase("tr"), turk = /(^|[^\p{L}])(Türk(?!iye)|Türkiye'(den|yi|li)|[Mm]illi (sporcu|takım|atlet))/u.test(`${post.caption ?? ""} ${post.slides?.[0]?.title ?? ""}`);
   if (turk || /^(türkiye|kktc|kıbrıs)$/.test(country)) return "";
   // Kullanıcı kuralı (2026-11-22, ikinci açıklama): CrossFit/HYROX/ATHX/hibrit fitness haberleri dünyanın her yerinden kapsamda
   // (ABD'deki CrossFit gündemi, Avrupa ve Balkan yarışları, kamuya mal olmuş ünlü sporcular). Uzak ülke süzgeci yalnızca diğer branşlara uygulanır.
-  if (["crossfit", "hyrox", "fonksiyonel"].includes(pick.category)) return "";
+  // Hikâye (duygusal/başarı) postu yalnızca Türk sporcu ya da Türkiye bağı varsa; CrossFit/HYROX istisnası buna uygulanmaz
+  // (kullanıcı 2026-11-29: "Kai Michelle HYROX Dallas" hikâyesini sildi, "Türklere uygun değil")
   if (pick.kind === "hikaye") return "yurt dışı hikâye, Türk sporcu yok";
+  if (["crossfit", "hyrox", "fonksiyonel"].includes(pick.category)) return "";
   // Dünya maraton majorları (kullanıcı kuralı: büyük ve popüler koşular kapsamda) istisna
   const major = /(berlin|londra|london|boston|chicago|new york|tokyo|sidney|sydney) (maratonu|marathon)/i.test(`${post.eventName ?? ""} ${post.slides?.[0]?.title ?? ""}`);
   if (["kosu", "doga", "su", "bisiklet"].includes(pick.category) && !major) return "yurt dışı koşu/dayanıklılık haberi, Türk sporcu yok";

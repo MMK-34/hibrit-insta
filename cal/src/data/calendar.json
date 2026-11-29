@@ -1,15 +1,15 @@
 {
-  "updated": "2026-11-29T15:42:27.889Z",
+  "updated": "2026-11-29T16:42:52.013Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 99,
-      "fetchedAt": "2026-11-29T15:40:54.627Z"
+      "fetchedAt": "2026-11-29T16:40:55.769Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-11-29T15:42:27.879Z"
+      "fetchedAt": "2026-11-29T16:42:52.002Z"
     }
   },
   "items": [
@@ -671,20 +671,6 @@
       "sourceUrl": "https://www.hyresult.com/event/s9-2026-rio-de-janeiro"
     },
     {
-      "id": "hyrox-2026-singapore",
-      "name": "HYROX Singapore 2026",
-      "eventSlug": null,
-      "type": "hyrox",
-      "city": "Singapore",
-      "country": "Singapore",
-      "startDate": "2026-11-25",
-      "endDate": "2026-11-29",
-      "status": "confirmed",
-      "url": "https://hyrox.com/find-my-race/",
-      "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-singapore"
-    },
-    {
       "id": "hyrox-2026-johannesburg",
       "name": "HYROX Johannesburg 2026",
       "eventSlug": null,
@@ -711,6 +697,20 @@
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
       "sourceUrl": "https://www.hyresult.com/event/s9-2026-utrecht"
+    },
+    {
+      "id": "hyrox-2026-singapore",
+      "name": "HYROX Singapore 2026",
+      "eventSlug": null,
+      "type": "hyrox",
+      "city": "Singapore",
+      "country": "Singapore",
+      "startDate": "2026-11-25",
+      "endDate": "2026-11-29",
+      "status": "confirmed",
+      "url": "https://hyrox.com/find-my-race/",
+      "source": "hyrox",
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-singapore"
     },
     {
       "id": "hyrox-2026-gujarat",

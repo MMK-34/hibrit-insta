@@ -3286,5 +3286,44 @@
         "note": "aynı haber: Varna Throwdown 2027 kayıtları 1 Aralık'ta açılıyor"
       }
     ]
+  },
+  {
+    "at": "2026-11-29T16:43:45.487Z",
+    "title": "Bodrumlu Aral Bekir Sarı Türkiye Şampiyonu Oldu",
+    "url": "https://www.bodrumgundem.com/2026/11/29/bodrumlu-aral-bekir-sari-turkiye-sampiyonu-oldu/",
+    "kind": "hikaye",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-29T16:45:31.402Z",
+    "title": "Yaklaşan yarış: HYROX Nashville 2026 (Nashville, USA) 2026-12-09 – 2026-12-14",
+    "url": "https://hyrox.com/find-my-race/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "foto",
+        "item": "gorsel",
+        "note": "foto yok"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-29T16:50:15.780Z",
+    "title": "Yaklaşan yarış: HYROX Kuala Lumpur 2026 (Kuala Lumpur, Malaysia) 2026-12-09 – 2026-12-13",
+    "url": "https://hyrox.com/find-my-race/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "foto",
+        "item": "gorsel",
+        "note": "foto yok"
+      }
+    ]
   }
 ]

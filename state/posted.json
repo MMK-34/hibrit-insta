@@ -5692,6 +5692,27 @@
         "ig:17920224810496338"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-11-29",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMikgFBVV95cUxPSGEtdXZwdDZsZUJjdl9XaUNIX2lZREpRVmFnendoYXE0S2FaRmNJdTlFdUl6cUwtU0hWNHl2M2szeUx4MllVRW9SOXFkbVlJbFJ5RExsa0xlNERUSF9OTUJBb1FPX2htVm1xZnkzbWFkVGk0TERpZUtGZzlTSGZLRXMwV0lvN0o5VVl5MlprLV9XUQ"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-11-29",
+      "ids": [
+        "cal:hyrox-2026-nashville"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-11-29",
+      "ids": [
+        "cal:hyrox-2026-kuala-lumpur"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -5827,10 +5848,10 @@
       "summarySent": true
     },
     "2026-11-29": {
-      "drafts": 15,
+      "drafts": 18,
       "approved": 1,
-      "rejected": 14,
-      "aiCalls": 31
+      "rejected": 17,
+      "aiCalls": 39
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -5862,7 +5883,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-11-29T15:42:28.656Z",
+  "lastRunAt": "2026-11-29T16:42:52.836Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

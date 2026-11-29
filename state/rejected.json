@@ -3143,5 +3143,70 @@
         "note": "factsOk=false"
       }
     ]
+  },
+  {
+    "at": "2026-11-29T05:43:44.820Z",
+    "title": "İstanbul 2027 Avrupa oyunları için gönüllü başvuruları başladı",
+    "url": "https://www.cnnturk.com/spor/istanbul-2027-avrupa-oyunlari-icin-gonullu-basvurulari-basladi-3498972",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-29T05:44:31.746Z",
+    "title": "Yaklaşan yarış: HYROX Frankfurt 2026 (Frankfurt, Germany) 2026-12-09 – 2026-12-13",
+    "url": "https://hyrox.com/find-my-race/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "tarih",
+        "note": "Postta 9-13 Aralık denmiş, ancak kaynakta 10-13 Aralık olarak belirtilmiştir."
+      }
+    ]
+  },
+  {
+    "at": "2026-11-29T05:44:36.128Z",
+    "title": "İstanbul Karması, UEFA Regions Cup’u ikinci sırada tamamladı",
+    "url": "https://www.haber1.com/spor/istanbul-karmasi-uefa-regions-cupu-ikinci-sirada-tamamladi/",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-29T05:44:40.388Z",
+    "title": "Seated vs Lying Leg Curls: Which Builds Bigger and Stronger Hamstrings?",
+    "url": "https://www.boxrox.com/seated-vs-lying-leg-curls-which-builds-bigger-and-stronger-hamstrings/",
+    "kind": "bilgi",
+    "fails": [
+      {
+        "model": "süzgeç",
+        "item": "süzgeç",
+        "note": "sayı yazıyla yazılmış (\"iki\"): tüm sayıları rakamla yaz (2, 3, 10)"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-29T05:44:43.888Z",
+    "title": "Why damaged nerves struggle to heal may come down to a single protein",
+    "url": "https://www.sciencedaily.com/releases/2026/11/261128005831.htm",
+    "kind": "arastirma",
+    "fails": [
+      {
+        "model": "kaynak",
+        "item": "kaynak",
+        "note": "bilgi/araştırma postu resmî ya da bilimsel kaynağa dayanmıyor"
+      }
+    ]
   }
 ]

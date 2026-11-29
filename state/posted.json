@@ -5560,6 +5560,41 @@
         "https://news.google.com/rss/articles/CBMikAFBVV95cUxOUkNWVVpCdUhKdkdTd3BtTmp5MV9vbkVIRFpSTXFzR19SbGlURzNZQlRVZmFMLWxiLVozU0doLUpKcWczOVBwWHZFYVJpWXhwLUoyWUhCVEw2SU1aMEhZdjg4NkN2UmlSSENsTlY5aW9mczl4WGJmRmxRVDlic290dzllZWtFVW9pcERFUElaZk8"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-11-29",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMioAFBVV95cUxQdjI5QlBpRG5UQzBYWTJPYkFvcll2STJvSU8tRDZmNWNYZDlDX2JJMERyd1BHOTBoY3ZaOUVVYy1zRTN6V2t6UVZCREtDcE8tUlNPbG9sN0hjd2NaSVd1QXV3U2w1ZEQ4RkdDQUpoRnBFblRZcVUta1ExSk5tNkU3RDlTeTVlS0hlci1hU1d1SkJjYTVZN1RUXzlsN1J0bWlX"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-11-29",
+      "ids": [
+        "cal:hyrox-2026-frankfurt"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-11-29",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMikAFBVV95cUxNYXZXOW44S0NTVU1jXzdqWS1ab1RsUE5SRFRJMHJpNTNYTXkyeXlYdnNHbXVxLUswaXpUSXpqdXY5a1p6M3RoQXVmRzQ3dWJGWW5BZG4tQ3FIRnlQS1VUeEdKRzZHaEI1bzYzLUFDdlB4VGFycTg3a0FWWTRscGE0dDhDcXNxWV9TeERQWEJZblg"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-11-29",
+      "ids": [
+        "https://www.boxrox.com/seated-vs-lying-leg-curls-which-builds-bigger-and-stronger-hamstrings/"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-11-29",
+      "ids": [
+        "https://www.sciencedaily.com/releases/2026/11/261128005831.htm"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -5695,10 +5730,10 @@
       "summarySent": true
     },
     "2026-11-29": {
-      "drafts": 3,
+      "drafts": 8,
       "approved": 0,
-      "rejected": 3,
-      "aiCalls": 5
+      "rejected": 8,
+      "aiCalls": 13
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -5730,7 +5765,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-11-29T04:43:16.865Z",
+  "lastRunAt": "2026-11-29T05:42:55.472Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

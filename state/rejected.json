@@ -3104,5 +3104,44 @@
         "note": "bilgi/araştırma postu resmî ya da bilimsel kaynağa dayanmıyor"
       }
     ]
+  },
+  {
+    "at": "2026-11-29T04:43:55.147Z",
+    "title": "Can You Build Muscle Without Moving A Single Weight? The Science Behind Isometric Training",
+    "url": "https://www.boxrox.com/can-you-build-muscle-without-moving-a-single-weight-the-science-behind-isometric-training/",
+    "kind": "arastirma",
+    "fails": [
+      {
+        "model": "tekrar",
+        "item": "tekrar",
+        "note": "aynı haber: 15 Dakikalık Kettlebell Antrenmanları Kas Gelişimi İçin Yeterli mi?"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-29T04:44:10.477Z",
+    "title": "Motor Control Exercise Benefits for Low Back Pain Lack Robust Evidence",
+    "url": "https://bioengineer.org/motor-control-exercise-benefits-for-low-back-pain-lack-robust-evidence/",
+    "kind": "arastirma",
+    "fails": [
+      {
+        "model": "süzgeç",
+        "item": "süzgeç",
+        "note": "sayı yazıyla yazılmış (\"iki\"): tüm sayıları rakamla yaz (2, 3, 10)"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-29T04:44:16.356Z",
+    "title": "I took two watches through a Spartan 10K, and now I understand the appeal of an ultralight smartwatch",
+    "url": "https://9to5google.com/2026/11/28/coros-pace-4-vs-amazfit-cheetah-2-ultra-spartan-race/",
+    "kind": "hikaye",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
   }
 ]

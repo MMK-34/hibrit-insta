@@ -1,15 +1,15 @@
 {
-  "updated": "2026-11-28T21:29:22.408Z",
+  "updated": "2026-11-29T04:43:16.258Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 100,
-      "fetchedAt": "2026-11-28T21:27:18.561Z"
+      "count": 98,
+      "fetchedAt": "2026-11-29T04:41:05.565Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-11-28T21:29:22.399Z"
+      "fetchedAt": "2026-11-29T04:43:16.250Z"
     }
   },
   "items": [
@@ -1043,28 +1043,6 @@
       "instagram": "https://instagram.com/fitboxhorwich"
     },
     {
-      "id": "circle21-93cd0544-0d69-406d-b82c-a99dddfd6938",
-      "name": "The Edinburgh Throwdown",
-      "eventSlug": null,
-      "type": "crossfit",
-      "city": "Edinburgh EH7 4JG",
-      "country": "Birleşik Krallık",
-      "startDate": "2026-12-05",
-      "endDate": "2026-12-05",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=93cd0544-0d69-406d-b82c-a99dddfd6938",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/448100/conversions/FINAL-·-Roller-banner-850-×-2000-mm@1x-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/448088/conversions/1-·-Cover@1x-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2026-11-29",
-        "fee": "60.00 GBP"
-      },
-      "instagram": "https://instagram.com/crossfitmts",
-      "website": "www.crossfitmts.co.uk"
-    },
-    {
       "id": "circle21-7ddeaae7-afa1-4185-8bc6-307b7792bb8d",
       "name": "Foundry Winter Throwdown",
       "eventSlug": null,
@@ -1085,28 +1063,6 @@
       },
       "instagram": "https://instagram.com/Foundry.x",
       "website": "www.foundrybedford.fit"
-    },
-    {
-      "id": "circle21-ad4bdde5-b14a-4fbc-9c52-c0fc76e0923b",
-      "name": "TIG on Tour - Stop 4 - CROSSFIT EPSOM, SURREY",
-      "eventSlug": null,
-      "type": "crossfit",
-      "city": "Epsom KT19 8JD",
-      "country": "Birleşik Krallık",
-      "startDate": "2026-12-05",
-      "endDate": "2026-12-05",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=ad4bdde5-b14a-4fbc-9c52-c0fc76e0923b",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/332211/conversions/Screenshot-2026-07-28-at-19.17.04-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/332210/conversions/PHOTO-2026-06-24-17-25-56-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2026-11-29",
-        "fee": "89.99 GBP"
-      },
-      "instagram": "https://www.instagram.com/tig_ontour/",
-      "website": "https://www.theislandgames.co.uk/tig-on-tour"
     },
     {
       "id": "circle21-51705e04-2a55-44fd-865f-ba2d58cac793",

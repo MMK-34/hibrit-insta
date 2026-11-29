@@ -5525,6 +5525,41 @@
       "eventName": "X Challenge 2027",
       "at": "2026-11-28T17:43:31.415Z",
       "manual": true
+    },
+    {
+      "day": "2026-11-29",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMipAFBVV95cUxOUjJvU2ZsQzdTQVhlVnliblB5dUtyUkM2bXVKaFNackNTdmIzMHZpTjBxMFFsUUlnMGIzRkdKaW9LVzRCdTBDUzhfQmJkQUhUZWNjWmZNMVBxNUloRVJPYjVaSXdYdGs2UFpQNUtmbmhaYzAyUFp0cC1fcEtXbE9WTGdIXzYyS05HYXE0UTBBWnNmS1Nteno1cXYtdzlsc0Nzc280eA"
+      ],
+      "skipped": "tekrar"
+    },
+    {
+      "day": "2026-11-29",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMidEFVX3lxTE9pM2ZPUnR2QUR0eW93VzAwQkhwaHhEWkljZjN6RnJVaGZqQnNIZWVRMXdVakw3Nno3eExNaDdYaGVTdVpDaHdMLTdvdlpJVFROdndNQ0ktdXhBRVV0YzFPZ0ticmlBaW1Xdno3Ty1MbVV2S0FS"
+      ],
+      "skipped": "tekrar"
+    },
+    {
+      "day": "2026-11-29",
+      "ids": [
+        "https://www.boxrox.com/can-you-build-muscle-without-moving-a-single-weight-the-science-behind-isometric-training/"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-11-29",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMimwFBVV95cUxNVmthMU5CYU9xN0pLanJHem1jOEhmdWRmcWtqY2QtckNOLWR5NXAwWjJWY0cwRTN1WU04ay1BWDZfMVRXTG43R3JnNWR1LTFNT0JpRmVqRXhzOTBndXYtenNiQWxISnBnOEZuWDQ3aE1TVEtNUzBjRkhsZHZzdHE3aU0tTjRjdmxqR2xCTC0xclpzZXVWRUtvU05wTQ"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-11-29",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMikAFBVV95cUxOUkNWVVpCdUhKdkdTd3BtTmp5MV9vbkVIRFpSTXFzR19SbGlURzNZQlRVZmFMLWxiLVozU0doLUpKcWczOVBwWHZFYVJpWXhwLUoyWUhCVEw2SU1aMEhZdjg4NkN2UmlSSENsTlY5aW9mczl4WGJmRmxRVDlic290dzllZWtFVW9pcERFUElaZk8"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -5660,9 +5695,10 @@
       "summarySent": true
     },
     "2026-11-29": {
-      "drafts": 0,
+      "drafts": 3,
       "approved": 0,
-      "rejected": 0
+      "rejected": 3,
+      "aiCalls": 5
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -5694,7 +5730,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-11-28T18:43:06.719Z",
+  "lastRunAt": "2026-11-29T04:43:16.865Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

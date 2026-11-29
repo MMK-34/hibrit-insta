@@ -1,15 +1,15 @@
 {
-  "updated": "2026-11-29T19:42:55.589Z",
+  "updated": "2026-11-29T21:55:16.226Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 100,
-      "fetchedAt": "2026-11-29T19:41:00.254Z"
+      "fetchedAt": "2026-11-29T21:53:07.544Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-11-29T19:42:55.580Z"
+      "fetchedAt": "2026-11-29T21:55:16.219Z"
     }
   },
   "items": [
@@ -4086,7 +4086,7 @@
       "status": "confirmed",
       "url": "https://circle21.events/event?competitionId=5fe83a6b-445c-46d6-87c3-a0799cf30355",
       "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/488148/conversions/The-Team-Clash-2027-_-Insta-Profilbild-1080-s_thumb.jpg",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/488269/conversions/TTC27-Hero-Banner---TTC-2027-HERO-BANNER-1440-l_thumb.jpg",
       "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/488148/conversions/The-Team-Clash-2027-_-Insta-Profilbild-1080-s_thumb.jpg",
       "imageCredit": "circle21 / organizatör",
       "registration": {

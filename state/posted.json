@@ -5660,6 +5660,24 @@
         "cal:hyrox-2026-stockholm"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-11-29",
+      "ids": [
+        "manual:olympos-games-kayit-6-aralik"
+      ],
+      "kind": "duyuru",
+      "photos": [
+        "event:olympos-games-kayit-6-aralik"
+      ],
+      "media": "18109398371323351",
+      "permalink": "https://www.instagram.com/p/DgU9ijFjTRr/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/olympos-games-kayit-6-aralik/01.jpg",
+      "title": "Olympos Games'te kayıtlar 6 Aralık'a uzatıldı",
+      "headline": "Olympos Games'te kayıtlar 6 Aralık'a uzatıldı",
+      "eventName": "Olympos Games",
+      "at": "2026-11-29T13:42:04.358Z",
+      "manual": true
     }
   ],
   "daily": {
@@ -5830,7 +5848,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-11-29T12:42:43.648Z",
+  "lastRunAt": "2026-11-29T13:42:04.858Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

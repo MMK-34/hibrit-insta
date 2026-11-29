@@ -1,15 +1,15 @@
 {
-  "updated": "2026-11-29T12:42:42.968Z",
+  "updated": "2026-11-29T13:41:36.653Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 98,
-      "fetchedAt": "2026-11-29T12:40:58.013Z"
+      "count": 99,
+      "fetchedAt": "2026-11-29T13:39:42.668Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-11-29T12:42:42.959Z"
+      "fetchedAt": "2026-11-29T13:41:36.641Z"
     }
   },
   "items": [
@@ -2947,6 +2947,23 @@
       "status": "announced",
       "url": "https://hyrox.com/find-your-race/",
       "source": "https://endurance.biz/2026/industry-news/targeting-2-million-athletes-hyrox-expands-global-calendar-for-2026-27-season/"
+    },
+    {
+      "id": "circle21-f7c37748-bfec-4ab9-a7b9-f2d9a93c359e",
+      "name": "X CHALLENGE 2027",
+      "eventSlug": null,
+      "type": "crossfit",
+      "city": "Antalya",
+      "country": "Türkiye",
+      "startDate": "2027-04-02",
+      "endDate": "2027-04-04",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=f7c37748-bfec-4ab9-a7b9-f2d9a93c359e",
+      "source": "circle21",
+      "registration": {
+        "to": "2027-03-07",
+        "fee": "0.00 EUR"
+      }
     },
     {
       "id": "circle21-60b0942a-2abb-475c-bd21-7d043e1885f6",

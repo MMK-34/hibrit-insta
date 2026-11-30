@@ -14,7 +14,7 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import Anthropic from "@anthropic-ai/sdk";
 import sharp from "sharp";
-import { screenPhotos, personPhotos, eventPhotos, MULTI_EVENT_ACCOUNTS } from "../src/event-photos.mjs";
+import { screenPhotos, personPhotos, eventPhotos, MULTI_EVENT_ACCOUNTS, matchEvent } from "../src/event-photos.mjs";
 import { POSTING } from "../src/config.mjs";
 import { uploadFiles } from "../src/upload-github.mjs";
 import { notify, push } from "../src/notify.mjs";
@@ -211,7 +211,7 @@ async function igVideos(handle, eventName, own = false) {
   const ws = distinct(eventName);
   const maxAge = (SHORT ? 730 : 12) * 864e5;
   return (j.business_discovery?.media?.data ?? []).filter((m) => m.media_type === "VIDEO" && m.media_url && Date.parse(m.timestamp) > Date.now() - maxAge)
-    .filter((m) => own || ws.some((w) => words(m.caption).includes(w)));
+    .filter((m) => own || ws.some((w) => words(m.caption).includes(w)) || matchEvent(eventName, m.caption)); // şehirli seri yarışları (HYROX İstanbul) da eşleşir (NOSTOK)
 }
 
 /**
@@ -285,7 +285,7 @@ async function getMedia(it, k, skip = new Set()) {
     if (got) break;
     // Genel marka hesapları (hyroxworld, crossfitgames...) yarışın kendi hesabı DEĞİL: videonun açıklamasında yarışın adı geçmeli
     // (2026-11-22: hyroxworld'den başka bir sporcunun videosu Kahire'deki Türk sporcular haberine girdi)
-    const own = !SERIES_ACCOUNTS.has(h) && (h === p.ig || h === p.athleteIg || watched.includes(h));
+    const own = !SERIES_ACCOUNTS.has(String(h).toLowerCase()) && !/^hyrox/i.test(h) && (h === p.ig || h === p.athleteIg || watched.includes(h));
     // Sahne süresi tek videodan dolmazsa aynı hesabın başka videolarından (geçmiş edisyonlar dahil) farklı parçalar eklenir; döngü yok
     const segs = []; let total = 0, vi = 0;
     for (const m of (await igVideos(h, p.eventName, own)).slice(0, SHORT ? 8 : 4)) {

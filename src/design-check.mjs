@@ -43,7 +43,7 @@ Yalnızca şu biçimde JSON döndür, başka metin yazma: {"issues":[{"slide":1,
       .filter((x) => {
         const isBrand = /marka|sponsor|forma|giysi|kıyafet|tişört|üzerindeki|reklam/i.test(x.problem) && !/bozuk|bulanık|okunmuyor|taşıyor|kesil/i.test(x.problem)
           // başka yarış/etkinlik adı, alakasız ya da ürün/reklam görseli gerçek sorundur: yutulmaz (NOSTOK incelemesi 2026-11-30)
-          && x.fix !== "foto_degistir" && !/başka|farklı|yanlış|alakasız|ilgisiz|ürün|maraton|yarış(ın)? adı|etkinli/i.test(x.problem);
+          && x.fix !== "foto_degistir" && !/başka|farklı|yanlış|alakasız|ilgisiz|ürün|maraton|yarış(ın)? adı|etkinli|bahis|kumar|casino|\bbet/i.test(x.problem);
         if (isBrand) brand = true;
         return !isBrand;
       })

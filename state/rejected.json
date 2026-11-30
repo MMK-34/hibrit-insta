@@ -3538,5 +3538,44 @@
         "note": "aynı haber: Varna Throwdown 2027 kayıtları 1 Aralık'ta açılıyor"
       }
     ]
+  },
+  {
+    "at": "2026-11-30T16:43:32.621Z",
+    "title": "5.KADEME UYGULAMA EĞİTİMİ KURS SONUÇLARI AÇIKLANDI",
+    "url": "https://taf.org.tr/5-kademe-uygulama-egitimi-kurs-sonuclari-aciklandi-2/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-30T16:44:13.420Z",
+    "title": "2026 Down Under Championship Results",
+    "url": "https://thebarbellspin.com/competition/2026-down-under-championship-results/",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "kategori",
+        "note": "Postun alt metninde 'kadınlarda ve erkeklerde' ifadesi geçse de kural gereği kategorisiz bırakılması gerekirken başlıkta elite division vurgusu eksik ya da genel bırakılmış; ancak asıl yasak kontrolü postta divizyon adının geçip geçmemesi ile ilgilidir. Post metninde 'Elite' kelimesi geçmiyor, bu kurala uygundur."
+      }
+    ]
+  },
+  {
+    "at": "2026-11-30T16:44:36.086Z",
+    "title": "Enthoven and Dahmen Lead Home-Soil Pro Victories at HYROX Utrecht",
+    "url": "https://roxlyfe.com/hyrox-utrecht-november-2026/",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "kategori",
+        "note": "Postta 'Pro' kategorisi geçmektedir, kural gereği yasaktır."
+      }
+    ]
   }
 ]

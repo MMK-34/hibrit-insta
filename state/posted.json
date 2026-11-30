@@ -6023,6 +6023,42 @@
         "ig:17945524602397586"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-11-30",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMingFBVV95cUxPYUhQT1hPS0ZiWHd2NDlCaDVSZlh4M0xwR21mdmRsT2RWM3B3ZmduR3dWSEZvU2dYbEFRTjNqRlJHSzJqTXZzU0FPcTBDTUR5dDBTRTUxdmxyQ1p4TVNKNmYxWXZtVjNEZkp6ZlFpNTh6Q1Y2MEZSSTJnZGRCcnZJNGxvMExHRWxUVDBTdTFSdmU1ZVl5cVBUckhiVHJidw",
+        "https://news.google.com/rss/articles/CBMitgFBVV95cUxOM0o0WllRenpKcXZEVTJfdkNsY0ltRzA2d0t2YXZ3eVNFTWF3R3FXaG5xT3Q4aHZLSThLTkUyeGFadnJuU0xNaFZLdnVYSWV6bkwwcWNVTVZVdWswTHNKc2FvSUdHQTQ4SndPamQ0emdFY2s2SUp2STVPLWN2ckVYOFdEM0ZfdWlTeG1HbDQyMDZld21VLTg5V2xQQ3pJSm9qUzhlcWtxZDYxZE9mMWZGTWc1YTBEUQ",
+        "https://news.google.com/rss/articles/CBMihgFBVV95cUxNT3lFSElLNC0yVDA2WGtHZ3pwZHVUYnZhdndBUHA3dUNsd1FBZjg2VXdvcnVGcGN3UFU3WTI4VDI2Y3lnQmhKZVpQSXVvQmZxcjBDdjBoVGh6QzJYSmUxaGJWbzl2MW1mZTVHenpmX2s0UTMzTFl2d3JmTGJsYW9odVprYi1pUQ",
+        "https://news.google.com/rss/articles/CBMitwFBVV95cUxOYk1DZVZDYk5TV0wwWVVxcmlhWFYwYVZnZVBzTjhxLUdyd01UcFh4b0g1Y1cwSE5jd0diaGNMc1lGcEt0cU1VT2xqRGxQVHo4MURkb211YzVhRmtDc3F1ZkRtV0VxRzZPNVJualUwV0VadTR3enVQamFyOVlWMEo3YnZMVWtTaWwwdWw0OGhja19fNzFxQjVlV3ZFcy15Rl80WEJBY2NpVlZHMS1iSEIwRGpVT3dZbE0",
+        "https://news.google.com/rss/articles/CBMinwFBVV95cUxNeXI5U1pyaFlLREJfQjBVa2NXZHNZeGJRYXVmZDlPVjBwaWNlU0o5bjFLSTJ4Y2J6dnZtRHB4Z2dzbFlwYS0wbGg3eW5peldza3dUMXNTeFd1MHF1U1JpdE5DYzVONkhfcG00NVR5SzFydE9udnJmYkkwMF91ckJoMHJQaWFSckxBcTh0OW5VU0VXcGtGNDFHa2F2U1Z6dU3SAZ8BQVVfeXFMTXlyOVNacmhZS0RCX0IwVWtjV2RzWXhiUWF1ZmQ5T1YwcGljZVNKOW4xS0kyeGNienZ2bURweGdnc2xZcGEtMGxoN3luaXpXc2t3VDFzU3hXdTBxdVNSaXROQ2M1TjZIX3BtNDVUeUsxcnRPbnZyZmJJMDBfdXJCaDByUGlhUnJMQXE4dDluVVNFV3BrRjQxR2thdlNWenVN"
+      ],
+      "skipped": "tekrar"
+    },
+    {
+      "day": "2026-11-30",
+      "ids": [
+        "https://taf.org.tr/5-kademe-uygulama-egitimi-kurs-sonuclari-aciklandi-2/"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-11-30",
+      "ids": [
+        "https://thebarbellspin.com/competition/2026-down-under-championship-results/"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-11-30",
+      "ids": [
+        "https://roxlyfe.com/hyrox-utrecht-november-2026/",
+        "https://roxlyfe.com/hyrox-johannesburg-november-2026/",
+        "https://roxlyfe.com/hyrox-singapore-november-2026/",
+        "https://roxlyfe.com/hyrox-gujarat-november-2026/",
+        "https://roxlyfe.com/hyrox-dubai-november-2026/"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -6165,10 +6201,10 @@
       "summarySent": true
     },
     "2026-11-30": {
-      "drafts": 16,
+      "drafts": 19,
       "approved": 2,
-      "rejected": 14,
-      "aiCalls": 34
+      "rejected": 17,
+      "aiCalls": 41
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -6200,7 +6236,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-11-30T15:43:52.785Z",
+  "lastRunAt": "2026-11-30T16:42:52.341Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

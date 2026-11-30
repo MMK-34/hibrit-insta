@@ -25,7 +25,7 @@ const GENERIC_WORDS = new Set(["hyrox", "crossfit", "open", "games", "game", "ra
   "sampiyonasi", "sampiyona", "series", "seri", "cup", "kupa", "fitness", "throwdown", "festival", "run", "kosu", "kosusu", "ultra", "trail", "half", "yari", "elite", "pro", "season", "sezon",
   "semifinal", "semifinals", "final", "finals", "qualifier", "eleme", "online", "the", "and", "international", "uluslararasi", "turkiye", "turkey", "edition", "event", "etkinlik",
   // çok etkinlikli seri markaları da ayırt edici değildir (NOSTOK tur 3)
-  "athx", "spartan", "ironman", "project", "major", "majors", "doubles", "relay", "dunya", "oyunlari", "wodapalooza", "salomon", "corendon", "puma", "adidas", "nike", "garmin"]);
+  "athx", "spartan", "ironman", "project", "major", "majors", "doubles", "relay", "dunya", "oyunlari", "wodapalooza", "salomon", "corendon", "puma", "adidas", "nike", "garmin", "city", "utmb", "by", "of", "avrupa", "european", "europe"]);
 const normTxt = (v) => String(v ?? "").toLocaleLowerCase("tr").normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/ı/g, "i")
   .replace(/&(#\d+|#x[0-9a-f]+|[a-z]+);/gi, " ");
 export function eventTokens(eventName) {

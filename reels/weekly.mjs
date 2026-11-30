@@ -208,7 +208,6 @@ async function igVideos(handle, eventName, own = false) {
   if (!handle || !t) return [];
   const f = `business_discovery.username(${handle}){media.limit(${SHORT ? 100 : 40}){media_type,timestamp,caption,media_url}}`;
   const j = await fetch(`https://graph.facebook.com/v23.0/${id}?fields=${encodeURIComponent(f)}&access_token=${t}`, { signal: AbortSignal.timeout(15000) }).then((r) => r.json()).catch(() => ({}));
-  const ws = distinct(eventName);
   const maxAge = (SHORT ? 730 : 12) * 864e5;
   return (j.business_discovery?.media?.data ?? []).filter((m) => m.media_type === "VIDEO" && m.media_url && Date.parse(m.timestamp) > Date.now() - maxAge)
     .filter((m) => own || matchEvent(eventName, m.caption)); // seri markası tek başına yetmez, şehirli seri yarışları (HYROX İstanbul) eşleşir (NOSTOK)

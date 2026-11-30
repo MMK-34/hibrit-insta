@@ -1,15 +1,15 @@
 {
-  "updated": "2026-11-30T10:42:34.523Z",
+  "updated": "2026-11-30T11:42:45.994Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 98,
-      "fetchedAt": "2026-11-30T10:40:55.678Z"
+      "count": 99,
+      "fetchedAt": "2026-11-30T11:40:57.661Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-11-30T10:42:34.513Z"
+      "fetchedAt": "2026-11-30T11:42:45.987Z"
     }
   },
   "items": [
@@ -3041,6 +3041,27 @@
         "fee": "180.00 GBP"
       },
       "instagram": "https://instagram.com/woodland_hybrid"
+    },
+    {
+      "id": "circle21-1360e31e-d7b4-4556-9926-826de0bc5bd3",
+      "name": "Master Blaster - Clash of the Titans",
+      "eventSlug": null,
+      "type": "crossfit",
+      "city": "ELY CB7 5BA",
+      "country": "Birleşik Krallık",
+      "startDate": "2027-04-10",
+      "endDate": "2027-04-10",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=1360e31e-d7b4-4556-9926-826de0bc5bd3",
+      "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/476462/conversions/APG-FITNESS-_-soham-(2)-l_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/474657/conversions/Untitled-Design-(1)-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
+      "registration": {
+        "to": "2027-04-10",
+        "fee": "70.00 GBP"
+      },
+      "website": "www.175fitness.co.uk"
     },
     {
       "id": "hyrox-2027-malaga",

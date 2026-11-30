@@ -3460,5 +3460,31 @@
         "note": "bilgi/araştırma postu resmî ya da bilimsel kaynağa dayanmıyor"
       }
     ]
+  },
+  {
+    "at": "2026-11-30T11:45:02.722Z",
+    "title": "Eskişehir Yarı Maratonu 2027 Başvuruları Başladı",
+    "url": "https://www.haber26.com.tr/spor/eskisehir-yari-maratonu-2027-basvurulari-basladi",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-30T11:45:14.862Z",
+    "title": "İstanbul 2027 Avrupa Oyunları Gönüllülük Başvuruları Başladı",
+    "url": "https://taf.org.tr/istanbul-2027-avrupa-oyunlari-gonulluluk-basvurulari-basladi/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
   }
 ]

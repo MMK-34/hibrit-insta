@@ -211,7 +211,7 @@ async function igVideos(handle, eventName, own = false) {
   const ws = distinct(eventName);
   const maxAge = (SHORT ? 730 : 12) * 864e5;
   return (j.business_discovery?.media?.data ?? []).filter((m) => m.media_type === "VIDEO" && m.media_url && Date.parse(m.timestamp) > Date.now() - maxAge)
-    .filter((m) => own || ws.some((w) => words(m.caption).includes(w)) || matchEvent(eventName, m.caption)); // şehirli seri yarışları (HYROX İstanbul) da eşleşir (NOSTOK)
+    .filter((m) => own || matchEvent(eventName, m.caption)); // seri markası tek başına yetmez, şehirli seri yarışları (HYROX İstanbul) eşleşir (NOSTOK)
 }
 
 /**

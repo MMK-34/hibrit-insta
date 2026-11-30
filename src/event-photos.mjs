@@ -25,7 +25,7 @@ const GENERIC_WORDS = new Set(["hyrox", "crossfit", "open", "games", "game", "ra
   "sampiyonasi", "sampiyona", "series", "seri", "cup", "kupa", "fitness", "throwdown", "festival", "run", "kosu", "kosusu", "ultra", "trail", "half", "yari", "elite", "pro", "season", "sezon",
   "semifinal", "semifinals", "final", "finals", "qualifier", "eleme", "online", "the", "and", "international", "uluslararasi", "turkiye", "turkey", "edition", "event", "etkinlik",
   // çok etkinlikli seri markaları da ayırt edici değildir (NOSTOK tur 3)
-  "athx", "spartan", "ironman", "project", "major", "majors", "doubles", "relay", "dunya", "oyunlari", "wodapalooza"]);
+  "athx", "spartan", "ironman", "project", "major", "majors", "doubles", "relay", "dunya", "oyunlari", "wodapalooza", "salomon", "corendon", "puma", "adidas", "nike", "garmin"]);
 const normTxt = (v) => String(v ?? "").toLocaleLowerCase("tr").normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/ı/g, "i")
   .replace(/&(#\d+|#x[0-9a-f]+|[a-z]+);/gi, " ");
 export function eventTokens(eventName) {
@@ -43,7 +43,7 @@ const compact = (v) => normTxt(v).replace(/[^a-z0-9]/g, "");
  * TR/EN şehir adı dahil: "#HYROXISTANBUL", "Athens"); yoksa (CrossFit Games, HYROX World Championship) etkinliğin tam adı bitişik biçimde geçmeli.
  */
 // Türkçe seri sözcüklerinin İngilizce karşılıkları (yalnızca ayırt edici sözcüğü olmayan adlarda: "HYROX Dünya Şampiyonası")
-const WORD_ALIASES = { dunya: ["world"], sampiyonasi: ["championship"], sampiyona: ["championship"], turkiye: ["turkiye", "turkey", "turkish"], oyunlari: ["games"] };
+const WORD_ALIASES = { dunya: ["dunya", "world"], sampiyonasi: ["sampiyona", "championship"], sampiyona: ["sampiyona", "championship"], turkiye: ["turkiye", "turkey"], oyunlari: ["oyunlari", "games"] };
 export function matchEvent(eventName, text) {
   const words = normTxt(text).split(/[^a-z0-9]+/).filter(Boolean);
   if (!words.length) return false;
@@ -51,11 +51,16 @@ export function matchEvent(eventName, text) {
   const ev = normTxt(String(eventName ?? "").replace(/\b(19|20)\d\d\b/g, "")).split(/[^a-z0-9]+/).filter(Boolean);
   const phrases = [];
   let cur = "";
-  for (const w of ev) { if (w.length >= 2 && !GENERIC_WORDS.has(w) && !/^\d+$/.test(w)) cur += w; else if (cur) { phrases.push(cur); cur = ""; } }
+  // Yalnızca 2-3 harfli sözcük komşusuna yapışır ("san diego", "new york", "rio de janeiro"); 4+ harfli sözcükler ayrı öbek ("salomon", "kapadokya")
+  for (const w of ev) {
+    if (w.length < 2 || GENERIC_WORDS.has(w) || /^\d+$/.test(w)) { if (cur) { phrases.push(cur); cur = ""; } continue; }
+    cur += w;
+    if (w.length >= 4) { phrases.push(cur); cur = ""; }
+  }
   if (cur) phrases.push(cur);
   const keep = phrases.filter((p) => p.length >= 3);
   // Metindeki tek sözcükler + ikili bitişik öbekler ("new york" -> "newyork")
-  const grams = new Set([...words, ...words.slice(1).map((w, i) => words[i] + w)]);
+  const grams = new Set([...words, ...words.slice(1).map((w, i) => words[i] + w), ...words.slice(2).map((w, i) => words[i] + words[i + 1] + w)]);
   // Tam sözcük eşleşmesi; 5+ harfli öbek hashtag içinde başta/sonda da sayılır (#HYROXISTANBUL)
   const hit = (p) => grams.has(p) || ["hyrox", "athx", "crossfit", "spartan", "ironman"].some((b) => grams.has(b + p))
     || (p.length >= 5 && [...grams].some((g) => g.length > p.length && g.length <= p.length + 10 && (g.startsWith(p) || g.endsWith(p))));

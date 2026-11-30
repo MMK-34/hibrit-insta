@@ -1,15 +1,15 @@
 {
-  "updated": "2026-11-29T21:59:11.189Z",
+  "updated": "2026-11-30T04:42:54.702Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 100,
-      "fetchedAt": "2026-11-29T21:57:13.860Z"
+      "count": 98,
+      "fetchedAt": "2026-11-30T04:40:54.723Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-11-29T21:59:11.178Z"
+      "fetchedAt": "2026-11-30T04:42:54.691Z"
     }
   },
   "items": [
@@ -671,20 +671,6 @@
       "sourceUrl": "https://www.hyresult.com/event/s9-2026-rio-de-janeiro"
     },
     {
-      "id": "hyrox-2026-johannesburg",
-      "name": "HYROX Johannesburg 2026",
-      "eventSlug": null,
-      "type": "hyrox",
-      "city": "Johannesburg",
-      "country": "South Africa",
-      "startDate": "2026-11-25",
-      "endDate": "2026-11-29",
-      "status": "confirmed",
-      "url": "https://hyrox.com/find-my-race/",
-      "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-johannesburg"
-    },
-    {
       "id": "hyrox-2026-utrecht",
       "name": "HYROX Utrecht 2026",
       "eventSlug": null,
@@ -697,6 +683,20 @@
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
       "sourceUrl": "https://www.hyresult.com/event/s9-2026-utrecht"
+    },
+    {
+      "id": "hyrox-2026-johannesburg",
+      "name": "HYROX Johannesburg 2026",
+      "eventSlug": null,
+      "type": "hyrox",
+      "city": "Johannesburg",
+      "country": "South Africa",
+      "startDate": "2026-11-25",
+      "endDate": "2026-11-29",
+      "status": "confirmed",
+      "url": "https://hyrox.com/find-my-race/",
+      "source": "hyrox",
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-johannesburg"
     },
     {
       "id": "hyrox-2026-singapore",
@@ -950,28 +950,6 @@
       "instagram": "https://instagram.com/blitzseries"
     },
     {
-      "id": "circle21-c1fba888-7a10-4d2d-a58b-b9e8af19dc2e",
-      "name": "IBERIAN THROWDOWN FINAL EVENT 2026",
-      "eventSlug": null,
-      "type": "crossfit",
-      "city": "Santa Cruz de Tenerife",
-      "country": "İspanya",
-      "startDate": "2026-12-04",
-      "endDate": "2026-12-06",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=c1fba888-7a10-4d2d-a58b-b9e8af19dc2e",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/295833/conversions/iberian-cover-final-c21.png-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/295832/conversions/iberian-logo-gold-2026-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2026-11-30",
-        "fee": "330.00 EUR"
-      },
-      "instagram": "https://instagram.com/iberianthrowdown",
-      "website": "https://www.iberianthrowdown.com"
-    },
-    {
       "id": "hyrox-2026-sanya",
       "name": "HYROX Sanya 2026",
       "eventSlug": null,
@@ -997,29 +975,6 @@
       "status": "confirmed",
       "url": "https://socal.wodapalooza.com/",
       "source": "https://socal.wodapalooza.com/"
-    },
-    {
-      "id": "circle21-2a4ac925-1bae-48d3-adcd-3d0350288149",
-      "name": "The Amsterdam Throwdown 2026 Finals",
-      "eventSlug": null,
-      "type": "crossfit",
-      "city": "KP Amsterdam",
-      "country": "Hollanda",
-      "startDate": "2026-12-05",
-      "endDate": "2026-12-06",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=2a4ac925-1bae-48d3-adcd-3d0350288149",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/216348/conversions/banner-circle-21-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/175427/conversions/Woordmerk-Logo-(zwarte-achtergrond)-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2026-11-30",
-        "fee": "150.00 EUR"
-      },
-      "instagram": "https://instagram.com/theamsterdamthrowdown",
-      "website": "www.theamsterdamthrowdown.com",
-      "maxParticipants": 195
     },
     {
       "id": "circle21-371f8139-51e8-4b9d-a69a-f277e1d504f9",
@@ -4091,7 +4046,7 @@
       "imageCredit": "circle21 / organizatör",
       "registration": {
         "to": "2027-06-06",
-        "fee": "0.00 EUR"
+        "fee": "180.00 EUR"
       },
       "instagram": "https://instagram.com/theteamclash",
       "website": "theteamclash.at"

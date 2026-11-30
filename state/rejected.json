@@ -3351,5 +3351,57 @@
         "note": "yurt dışı hikâye, Türk sporcu yok"
       }
     ]
+  },
+  {
+    "at": "2026-11-30T04:43:25.716Z",
+    "title": "Mesafe arttıkça fark azalıyor... Kadınlar ultra dayanıklılık yarışlarında erkeklerden daha mı başarılı?",
+    "url": "https://www.haberturk.com/yasam/mesafe-arttikca-fark-azaliyor-kadinlar-ultra-dayaniklilik-yarislarinda-erkeklerden-daha-mi-basarili-3922470",
+    "kind": "arastirma",
+    "fails": [
+      {
+        "model": "kaynak",
+        "item": "kaynak",
+        "note": "bilgi/araştırma postu resmî ya da bilimsel kaynağa dayanmıyor"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-30T04:43:28.337Z",
+    "title": "Tenerife Bluetrail by UTMB® 2027: Trail races across Tenerife",
+    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOZ0x3TGtoR1o4OUNmYTZkYTBtLUgzUUJ3V3ltamNNVGs2bGJ6bms1XzJud3RuYXV4MU1TUVNaTHVlRHBNZmEyVVdDMGNIV0g5djFzYUxHRXFjQV9DNXFEYUdja2ZUOWNZQkFObUdybW1vcW43UDRPQkFVRy1vYkg2ajExcFRyQkE1RmdsRTJyZGpHYTdoNnc?oc=5",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "kitle",
+        "item": "kitle",
+        "note": "yurt dışı koşu/dayanıklılık haberi, Türk sporcu yok"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-30T04:43:30.664Z",
+    "title": "Is The Poliquin Step-Up a Better Way to Train Your Quads and Single-Leg Control?",
+    "url": "https://www.boxrox.com/is-the-poliquin-step-up-a-better-way-to-train-your-quads-and-single-leg-control/",
+    "kind": "bilgi",
+    "fails": [
+      {
+        "model": "kaynak",
+        "item": "kaynak",
+        "note": "bilgi/araştırma postu resmî ya da bilimsel kaynağa dayanmıyor"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-30T04:43:33.415Z",
+    "title": "A single injection could lubricate joints and fight osteoarthritis for weeks",
+    "url": "https://www.sciencedaily.com/releases/2026/11/261128010154.htm",
+    "kind": "arastirma",
+    "fails": [
+      {
+        "model": "kaynak",
+        "item": "kaynak",
+        "note": "bilgi/araştırma postu resmî ya da bilimsel kaynağa dayanmıyor"
+      }
+    ]
   }
 ]

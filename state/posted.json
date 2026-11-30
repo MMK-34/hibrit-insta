@@ -5777,6 +5777,34 @@
         "https://news.google.com/rss/articles/CBMirgFBVV95cUxPRWx1Z2l6WjZXTWJva3JNX3FVdjM0ckYtYU5ocGJqUGdsRkVvZWdjM3NzcmI3V1VJY0VsbC1uelVFRnBtRUdsR2ZxN0NkSFNnMHhQYWFMWTFWb0xzVEtnRVJRVV8zRXNsSVFaR1BZc1FkSnhXTzR4emMwSWliQ0Vpd2dmMGpLNXhxU2x6emVDNnZxZGRRRzFwckhUdGZrNFFzZzVtWlNzM3BSWVVOTFE"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-11-30",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPeENIS2R0b2pIZjQtQVNNV3Voeng1N2F3UnhLeVZNT3l3UXBndTBUSXBSandyNlRmc2N1RThkdEdpcDQwMTE5bHI4UHp6ZEJjNjRTWFNRdjdSZHFTZEpwSnc4TFh6Y1JLVGFEQTVINE5qbWpmYlVKUzdxMGc3T2E2MHN4MlcyVUt3MnRab0FkTHBuUGRkVG96RUhkVGo5NDVFY0xSZFM4QVpBekpoZVJHWUJBNmNSLUVUX1FrcWYxYnBDRFlpbzl1UHdpX3hqQWVqS0hYZEJR"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-11-30",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMilgFBVV95cUxOZ0x3TGtoR1o4OUNmYTZkYTBtLUgzUUJ3V3ltamNNVGs2bGJ6bms1XzJud3RuYXV4MU1TUVNaTHVlRHBNZmEyVVdDMGNIV0g5djFzYUxHRXFjQV9DNXFEYUdja2ZUOWNZQkFObUdybW1vcW43UDRPQkFVRy1vYkg2ajExcFRyQkE1RmdsRTJyZGpHYTdoNnc"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-11-30",
+      "ids": [
+        "https://www.boxrox.com/is-the-poliquin-step-up-a-better-way-to-train-your-quads-and-single-leg-control/"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-11-30",
+      "ids": [
+        "https://www.sciencedaily.com/releases/2026/11/261128010154.htm"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -5919,9 +5947,10 @@
       "summarySent": true
     },
     "2026-11-30": {
-      "drafts": 0,
+      "drafts": 4,
       "approved": 0,
-      "rejected": 0
+      "rejected": 4,
+      "aiCalls": 5
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -5953,7 +5982,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-11-29T18:42:46.458Z",
+  "lastRunAt": "2026-11-30T04:42:55.498Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

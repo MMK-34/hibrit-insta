@@ -14,7 +14,8 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import Anthropic from "@anthropic-ai/sdk";
 import sharp from "sharp";
-import { screenPhotos, personPhotos, eventPhotos } from "../src/event-photos.mjs";
+import { screenPhotos, personPhotos, eventPhotos, MULTI_EVENT_ACCOUNTS, matchEvent } from "../src/event-photos.mjs";
+import { POSTING } from "../src/config.mjs";
 import { uploadFiles } from "../src/upload-github.mjs";
 import { notify, push } from "../src/notify.mjs";
 import { IG_WATCH } from "../src/ig-watch.mjs";
@@ -207,10 +208,9 @@ async function igVideos(handle, eventName, own = false) {
   if (!handle || !t) return [];
   const f = `business_discovery.username(${handle}){media.limit(${SHORT ? 100 : 40}){media_type,timestamp,caption,media_url}}`;
   const j = await fetch(`https://graph.facebook.com/v23.0/${id}?fields=${encodeURIComponent(f)}&access_token=${t}`, { signal: AbortSignal.timeout(15000) }).then((r) => r.json()).catch(() => ({}));
-  const ws = distinct(eventName);
   const maxAge = (SHORT ? 730 : 12) * 864e5;
   return (j.business_discovery?.media?.data ?? []).filter((m) => m.media_type === "VIDEO" && m.media_url && Date.parse(m.timestamp) > Date.now() - maxAge)
-    .filter((m) => own || ws.some((w) => words(m.caption).includes(w)));
+    .filter((m) => own || matchEvent(eventName, m.caption)); // seri markası tek başına yetmez, şehirli seri yarışları (HYROX İstanbul) eşleşir (NOSTOK)
 }
 
 /**
@@ -246,7 +246,7 @@ const toImg = (buf, img) => sharp(buf).rotate().resize(1200, 2120, { fit: "cover
 
 /** Bir haber için görüntü bulur. skip: atlanacak adımlar ("own" kendi IG videosu, "photo" fotoğraflar). Döner: bülten öğesi ya da null. */
 // Seri/marka hesapları tek bir yarışın hesabı değildir; videolarında yarışın adı açıklamada geçmelidir
-const SERIES_ACCOUNTS = new Set(["hyroxworld", "hyroxturk", "crossfitgames", "crossfit", "athx_games", "ironmantri", "wmmajors"]);
+const SERIES_ACCOUNTS = new Set(["hyroxworld", "hyroxturk", "crossfitgames", "crossfit", "athx_games", "ironmantri", "wmmajors", ...MULTI_EVENT_ACCOUNTS]); // çok etkinlikli hesaplar "kendi görüntüsü" sayılmaz (NOSTOK)
 async function getMedia(it, k, skip = new Set()) {
   const p = pool[it.n];
   const topic = `${p.eventName ?? ""} ${p.headline ?? ""}`.trim();
@@ -284,7 +284,7 @@ async function getMedia(it, k, skip = new Set()) {
     if (got) break;
     // Genel marka hesapları (hyroxworld, crossfitgames...) yarışın kendi hesabı DEĞİL: videonun açıklamasında yarışın adı geçmeli
     // (2026-11-22: hyroxworld'den başka bir sporcunun videosu Kahire'deki Türk sporcular haberine girdi)
-    const own = !SERIES_ACCOUNTS.has(h) && (h === p.ig || h === p.athleteIg || watched.includes(h));
+    const own = !SERIES_ACCOUNTS.has(String(h).toLowerCase()) && !/^hyrox/i.test(h) && (h === p.ig || h === p.athleteIg || watched.includes(h));
     // Sahne süresi tek videodan dolmazsa aynı hesabın başka videolarından (geçmiş edisyonlar dahil) farklı parçalar eklenir; döngü yok
     const segs = []; let total = 0, vi = 0;
     for (const m of (await igVideos(h, p.eventName, own)).slice(0, SHORT ? 8 : 4)) {
@@ -313,7 +313,7 @@ async function getMedia(it, k, skip = new Set()) {
   }
   // c) Stok video KAPALI (kullanıcı kuralı 2026-11-22, kesin): anlatılan olayın kendi görüntüsü yoksa haber çıkarılır.
   // Eski stok yolu yalnızca STOCK_OK=1 ile (elle deneme) açılır.
-  if (!got && !p.athlete && process.env.STOCK_OK === "1") {
+  if (!got && !p.athlete && process.env.STOCK_OK === "1" && POSTING.stockPhotos !== false) { // stok kapalıyken (2026-11-30) hiç açılmaz
     for (const q of it.stockQuery ?? []) {
       if (got) break;
       const r = await fetch(`https://pixabay.com/api/videos/?key=${process.env.PIXABAY_API_KEY}&q=${encodeURIComponent(q)}&per_page=6&safesearch=true&video_type=film`, { signal: AbortSignal.timeout(20000) }).then((x) => x.json()).catch(() => ({}));

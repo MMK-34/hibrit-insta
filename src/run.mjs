@@ -89,6 +89,8 @@ const todayPosts = state.posts.filter((p) => p.day === today && p.media);
 let todayCount = todayPosts.length; // hazır sıradan yayınlananlar da eklenir
 // Bilgi + araştırma + stok + takip postları günlük bilgi kotasına sayılır (G18)
 let infoToday = todayPosts.filter((p) => ["bilgi", "arastirma", "stok", "takip"].includes(p.kind)).length;
+// Takip (sonuç) postu ayrı sayılır: bilgi postları kapalıyken (2026-11-30) kendi kotası var (NOSTOK incelemesi)
+let takipToday = todayPosts.filter((p) => p.kind === "takip").length;
 
 // Günlük özet sayaçları: taslak / onay / red
 state.daily ??= {};
@@ -174,6 +176,14 @@ async function publishManualQueue() {
   if (!FORCE && !inPublishWindow()) { log("Hazır sıra: yayın penceresi dışında (07:00-22:30 TR), beklemede."); return false; }
   if (todayCount >= MAX_PER_DAY) { log(`Hazır sıra: günlük sınır dolu (${todayCount}).`); return false; }
   const infoFull = infoToday >= (POSTING.maxInfoPerDay ?? 1);
+  // Kullanıcı kuralı 2026-11-30: bilgi/stok postu ve stok fotoğraf yok. Böyle öğeler sırada bekletilmez, düşürülür.
+  const STOCK_ID = /^(pixabay|pexels|ov|openverse|local|unsplash):/i;
+  const banned = (x) => (!(POSTING.maxInfoPerDay > 0) && ["bilgi", "arastirma", "stok"].includes(x.kind)) || (POSTING.stockPhotos === false && (x.photos ?? []).some((id) => STOCK_ID.test(String(id))));
+  if (q.some(banned)) {
+    for (const x of q.filter(banned)) log(`Hazır sıra: ${x.id} düşürüldü (bilgi/stok postu ya da stok fotoğraf yasak, kullanıcı kuralı 2026-11-30).`);
+    const keep = q.filter((x) => !banned(x));
+    writeJsonAtomic(qf, keep); q.length = 0; q.push(...keep);
+  }
   const item = q.find((x) => x.publishAt && x.publishAt <= nowS && !(infoFull && ["bilgi", "arastirma"].includes(x.kind)) && Array.isArray(x.urls) && x.urls.length && x.urls.every((u) => String(u).startsWith(`https://raw.githubusercontent.com/${process.env.GH_REPO}/media/`)));
   if (!item) { if (infoFull && q.some((x) => x.publishAt <= nowS && ["bilgi", "arastirma"].includes(x.kind))) log("Hazır sıra: bugünkü bilgi postu kotası dolu, bilgi postu yarına kaldı."); return false; }
   writeJsonAtomic(qf, q.filter((x) => x !== item)); // atomik kuyruk yazımı (G18)
@@ -398,7 +408,7 @@ async function main() {
     if (callsLeft() < 5) { log(`Yapay zekâ çağrı tavanına yaklaşıldı (${calls.n}/${calls.limit}), kalan haberler sonraki çalışmaya.`); break; }
     try {
       const isInfo = pick.kind === "bilgi" || pick.kind === "arastirma";
-      if (isInfo && infoToday >= (POSTING.maxInfoPerDay ?? 4) && !FORCE) { log("Bugünkü bilgi/araştırma kotası dolu, atlandı."); continue; }
+      if (isInfo && (!(POSTING.maxInfoPerDay > 0) || (infoToday >= (POSTING.maxInfoPerDay ?? 4) && !FORCE))) { log("Bugünkü bilgi/araştırma kotası dolu, atlandı."); continue; }
       const need = isInfo && !FORCE ? Math.min(threshold, 5) : threshold;
       if (pick.score < need) { log(`Eşik altı (${pick.kind} ${pick.score} < ${need}), bekleniyor.`); continue; }
       const srcItems = (pick.ids ?? []).map((id) => items.find((i) => i.id === id)).filter(Boolean).slice(0, 3);
@@ -773,7 +783,7 @@ async function pickEventPhotos({ post, pages, topic, want, category, kind = "", 
     if (!own.length) log(`Etkinliğin kendi fotoğrafı bulunamadı (${post.eventName}); stok kullanılmaz, post yayınlanmaz.`);
     return own;
   }
-  if (noStock) return ev.filter((p) => p.specific);
+  if (noStock || POSTING.stockPhotos === false) return ev.filter((p) => p.specific);
   const need = want - ev.length;
   if (need <= 0) return ev;
   const cands = await findImages(post.imageQueries ?? [], need + 3, category, new Set([...usedPhotos, ...ev.map((p) => p.id)]), topic);
@@ -1246,7 +1256,7 @@ async function publishFollowup() {
   if (!DRY && !FORCE && !inPublishWindow()) { log("Yayın penceresi kapandı (07:00-22:30 TR), takip postu denenmiyor."); return false; } // taze saat (G18)
   if (draftCapReached()) { log(`Günlük taslak tavanı dolu (${MAX_DRAFTS_PER_DAY}), takip postu yok.`); return false; }
   // Takip postu bilgi içeriğidir: günlük bilgi postu kotası doluysa paylaşma (G18)
-  if (infoToday >= (POSTING.maxTakipPerDay ?? 1)) { log(`Bugünkü takip postu kotası dolu (${infoToday}), takip postu yarına kaldı.`); return false; }
+  if (takipToday >= (POSTING.maxTakipPerDay ?? 1)) { log(`Bugünkü takip postu kotası dolu (${takipToday}), takip postu yarına kaldı.`); return false; }
   let fu = null;
   try {
     // Koşu veya resmî sitesi boş eski takip kayıtları taslak yakmadan iptal edilir (G18)
@@ -1275,7 +1285,7 @@ async function publishFollowup() {
     const ready = await prepareVerified(pick, sources, "Hibrit Portal arşivi");
     if (!ready) { if (!DRY) markFollowup(fu, "reddedildi"); return false; }
     const res = await renderAndPublish(ready, { category: pick.category, sourceName: ready.sourceName, ids: [sources[0].id], kind: "takip", title: sources[0].title, srcUrls: [sources[0].url], onPublished: () => markFollowup(fu, "paylaşıldı") });
-    if (res) infoToday++; // bilgi kotası güncellenir (G18)
+    if (res) { infoToday++; takipToday++; } // kotalar güncellenir (G18)
     if (!DRY) markFollowup(fu, res ? "paylaşıldı" : "hata");
     return Boolean(res) || DRY;
   } catch (e) {

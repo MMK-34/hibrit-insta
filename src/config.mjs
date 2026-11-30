@@ -73,7 +73,7 @@ export const FEEDS = [
   { source: "iRunFar", url: "https://www.irunfar.com/feed", cat: "kosu" },
   { source: "Triathlete", url: "https://www.triathlete.com/feed/", cat: "kosu" },
   { source: "Trail Runner", url: "https://trailrunnermag.com/feed/", cat: "kosu" },
-  { source: "ScienceDaily", url: "https://www.sciencedaily.com/rss/health_medicine/fitness.xml", cat: "fonksiyonel" },
+  // { source: "ScienceDaily", url: "https://www.sciencedaily.com/rss/health_medicine/fitness.xml", cat: "fonksiyonel" }, // bilgi postu kapalı (kullanıcı kuralı 2026-11-30)
   // Dünya: HYROX, CrossFit, fonksiyonel yarışlar
   { source: "Google News", url: "https://news.google.com/rss/search?q=HYROX+when%3A7d&hl=en-US&gl=US&ceid=US:en", cat: "hyrox" },
   { source: "Google News", url: "https://news.google.com/rss/search?q=%22CrossFit+Games%22+OR+%22CrossFit+Open%22+OR+%22CrossFit+Semifinals%22+when%3A7d&hl=en-US&gl=US&ceid=US:en", cat: "crossfit" },
@@ -84,8 +84,8 @@ export const FEEDS = [
   { source: "Google News", url: "https://news.google.com/rss/search?q=UTMB+OR+%22ultra-trail%22+OR+ultramarathon+OR+%22Western+States+100%22+when%3A7d&hl=en-US&gl=US&ceid=US:en", cat: "kosu" },
   { source: "Google News", url: "https://news.google.com/rss/search?q=IRONMAN+triathlon+OR+%22IRONMAN+70.3%22+when%3A7d&hl=en-US&gl=US&ceid=US:en", cat: "kosu" },
   // Kürek, triatlon, spor bilimi (RSS olarak doğrulandı)
-  { source: "mysportscience", url: "https://www.mysportscience.com/blog-feed.xml", cat: "genel" },
-  { source: "ScienceDaily", url: "https://www.sciencedaily.com/rss/health_medicine/sports_medicine.xml", cat: "genel" },
+  // { source: "mysportscience", url: "https://www.mysportscience.com/blog-feed.xml", cat: "genel" }, // bilgi postu kapalı (kullanıcı kuralı 2026-11-30)
+  // { source: "ScienceDaily", url: "https://www.sciencedaily.com/rss/health_medicine/sports_medicine.xml", cat: "genel" }, // bilgi postu kapalı (kullanıcı kuralı 2026-11-30)
   // Türkiye: yerel ve amatör yarışlar
   { source: "Google News", url: "https://news.google.com/rss/search?q=%22ultra%20trail%22%20OR%20%22trail%20ko%C5%9Fusu%22%20OR%20%22do%C4%9Fa%20ko%C5%9Fusu%22%20when%3A14d&hl=tr&gl=TR&ceid=TR:tr", cat: "doga" },
   { source: "Google News", url: "https://news.google.com/rss/search?q=%22yar%C4%B1%20maratonu%22%20when%3A14d&hl=tr&gl=TR&ceid=TR:tr", cat: "kosu" },
@@ -101,7 +101,7 @@ export const FEEDS = [
   { source: "Google News", url: "https://news.google.com/rss/search?q=%22CrossFit%20Level%201%22%20OR%20%22CrossFit%20L1%22%20OR%20%22CrossFit%20Level%202%22%20OR%20%22HYROX%20Coach%22%20OR%20%22HYROX%20antren%C3%B6r%22%20OR%20%22antren%C3%B6rl%C3%BCk%20kursu%22%20CrossFit%20OR%20HYROX%20when%3A30d&hl=tr&gl=TR&ceid=TR:tr", cat: "crossfit" },
   { source: "Google News", url: "https://news.google.com/rss/search?q=%22CrossFit%20Level%201%20Certificate%20Course%22%20OR%20%22HYROX%20Master%20Trainer%22%20OR%20%22HYROX%20Coach%20Certification%22%20OR%20%22HYROX%20Academy%22%20when%3A30d&hl=en-US&gl=US&ceid=US:en", cat: "hyrox" },
   // Spor bilimi
-  { source: "Google News", url: "https://news.google.com/rss/search?q=exercise+study+endurance+OR+%22strength+training%22+study+when%3A7d&hl=en-US&gl=US&ceid=US:en", cat: "fonksiyonel" },
+  // { source: "Google News", url: "https://news.google.com/rss/search?q=exercise+study+endurance+OR+%22strength+training%22+study+when%3A7d&hl=en-US&gl=US&ceid=US:en", cat: "fonksiyonel" }, // bilgi postu kapalı (kullanıcı kuralı 2026-11-30)
 ];
 
 // Stok (kalıcı bilgi) post konuları: haber çıkmayan günlerde sırayla paylaşılır. Her biri kaynaklı yazılır.

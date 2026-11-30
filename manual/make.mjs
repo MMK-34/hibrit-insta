@@ -19,6 +19,9 @@ for (const s of specs) {
   if (!/^\d{2}:\d{2}$/.test(hm) || hm < "07:00" || hm > "22:30") { console.log("SAAT:", s.id, `publishAt ${hm || "yok"}: 07:00-22:30 arasında olmalı (bot 07:40-22:40 TR çalışır)`); continue; }
   const g = guardPost({ ...s.post, imageQueries: ["sport"] }, { sourceName: s.sourceName });
   if (!g.ok) { console.log("SÜZGEÇ:", s.id, g.reason); continue; }
+  // Kullanıcı kuralı (2026-11-30, kesin): bilgi/stok postu yok, stok fotoğraf yok (Pixabay/Pexels/Openverse/yerel kütüphane)
+  if (["bilgi", "arastirma", "stok"].includes(s.kind)) { console.log("YASAK:", s.id, `kind "${s.kind}": bilgi/stok postu paylaşılmaz (kullanıcı kuralı 2026-11-30)`); continue; }
+  if ((s.photos ?? []).some((p) => /^(pixabay|pexels|ov|openverse|local|unsplash):/i.test(String(p.id ?? "")) || /pixabay|pexels|unsplash|openverse/i.test(String(p.credit ?? "")))) { console.log("YASAK:", s.id, "stok fotoğraf kullanılamaz (kullanıcı kuralı 2026-11-30)"); continue; }
   // Kullanıcı kuralı (2026-11-11): karoselde her slaytın fotoğrafı farklı ve konuyla ilgili
   // Fotoğraf yetmezse kalan slaytlar fotoğrafsız (sade zemin) çizilir; ilgisiz fotoğraf ve tekrar yok
   if (!s.photos.length || new Set(s.photos.map((p) => p.file)).size !== s.photos.length) { console.log("FOTOĞRAF:", s.id, "en az 1 ve birbirinden farklı fotoğraf gerekli"); continue; }

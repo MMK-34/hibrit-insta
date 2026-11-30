@@ -14,4 +14,4 @@ console.log("\nBUGÜN PAYLAŞILAN:", st.posts.filter((p) => p.day === day && p.m
 console.log("SON 40 POST BAŞLIĞI:\n" + st.posts.filter((p) => p.media && !p.deleted).slice(-40).map((p) => `- ${p.headline ?? p.title}`).join("\n"));
 const q = JSON.parse(fs.readFileSync("state/manual-queue.json", "utf8"));
 console.log("HAZIR POST SIRASI:\n" + q.map((x) => `- ${x.publishAt} [${x.kind}] ${x.title}`).join("\n"));
-console.log("BUGÜN BİLGİ POSTU VAR MI:", st.posts.some((p) => p.day === day && p.kind === "bilgi" && p.media) || q.some((x) => x.kind === "bilgi" && String(x.publishAt).startsWith(day)));
+console.log("BİLGİ POSTU: KAPALI (kullanıcı kuralı 2026-11-30: bilgi postu ve stok fotoğraf yok, yalnızca haber)");

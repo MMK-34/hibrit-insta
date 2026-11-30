@@ -6,6 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { safeGet } from "./safe-net.mjs";
+import { POSTING } from "./config.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // Yerel yedek fotoğraflar repo içinde (Actions'ta yalnızca insta reposu klonlanır; ../public/img orada yok)
@@ -237,6 +238,8 @@ export async function download(url) {
  * Döner: [{ id, buf, credit }]
  */
 export async function findImages(queries, n, category, usedIds = new Set(), topic = "") {
+  // Kullanıcı kuralı (2026-11-30, kesin): stok fotoğraf hiçbir postta kullanılmaz; yalnızca olayın/sporcunun kendi fotoğrafı.
+  if (POSTING.stockPhotos === false) return [];
   const subjects = topicSubjects(`${topic} ${(queries ?? []).join(" ")}`);
   const searchQueries = [...new Set([...(queries ?? []), ...subjects.flatMap((s) => s.fallbackQueries ?? [])])];
   const out = [];

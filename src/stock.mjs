@@ -183,6 +183,7 @@ export async function fillStock({ min = 4, target = 6, maxNew = 1, force = 0 } =
 
 // Doğrudan çalıştırıldıysa
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  if (!(POSTING.maxInfoPerDay > 0)) { console.log("stok: bilgi postları kapalı (kullanıcı kuralı 2026-11-30), üretim atlandı"); process.exit(0); }
   const i = process.argv.indexOf("--add");
   const st = await fillStock(i > 0 ? { force: Number(process.argv[i + 1] || 1) } : {});
   console.log("kuyruk:", st.queue.map((q) => q.topic).join(", ") || "(boş)");

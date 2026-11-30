@@ -116,13 +116,19 @@ try {
     process.env.PEXELS_API_KEY = "";
     process.env.PIXABAY_API_KEY = "smoke-test-pixabay-key";
 
+    // Kullanıcı kuralı 2026-11-30: stok kapalıyken findImages hiç sonuç döndürmemeli; sonra boru hattı açık anahtarla sınanır
+    const { POSTING } = await import("../src/config.mjs");
+    if (POSTING.stockPhotos !== false) throw new Error("POSTING.stockPhotos false olmalı (stok fotoğraf yasağı)");
+    const off = await imagesMod.findImages(["protein smoothie"], 1, "bilim", new Set(), "Sporcularda protein ve beslenme");
+    if (off.length) throw new Error(`stok kapalıyken sonuç geldi: ${off.length}`);
+    POSTING.stockPhotos = true;
     const res = await imagesMod.findImages(
       ["protein smoothie"],
       1,
       "bilim",
       new Set(),
       "Sporcularda protein ve beslenme",
-    );
+    ).finally(() => { POSTING.stockPhotos = false; });
     if (!Array.isArray(res) || res.length < 1) {
       throw new Error(`en az 1 sonuç beklendi, gelen: ${res?.length ?? 0}`);
     }

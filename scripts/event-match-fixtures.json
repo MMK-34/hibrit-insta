@@ -280,6 +280,36 @@
         "text": "X Challenge tarihleri açıklandı"
       },
       "expectMatch": true
+    },
+    {
+      "id": "pos-ultratrail-bitisik",
+      "description": "FIX30: Ultra Trail ↔ Ultratrail bitişik yazım",
+      "postedEventName": "Kapadokya Ultra Trail",
+      "candidate": {
+        "eventName": "Kapadokya Ultratrail",
+        "text": ""
+      },
+      "expectMatch": true
+    },
+    {
+      "id": "pos-championships-cogul",
+      "description": "FIX30: çoğul eki farkı",
+      "postedEventName": "HYROX World Championship",
+      "candidate": {
+        "eventName": "HYROX World Championships",
+        "text": ""
+      },
+      "expectMatch": true
+    },
+    {
+      "id": "pos-efes-ultrasi",
+      "description": "FIX30: Türkçe iyelik eki",
+      "postedEventName": "Efes Ultra",
+      "candidate": {
+        "eventName": "",
+        "text": "Efes Ultrası bu hafta sonu koşuluyor"
+      },
+      "expectMatch": true
     }
   ]
 }

@@ -60,11 +60,27 @@ function hasContiguousSeq(hay, needle) {
 }
 
 // Kısa kelime listesinin ilk ve son kelimesi uzun listede tam kelime olarak var mı (alt-dize değil)
+// Kelime eşitliği; yalnızca çoğul/çekim eki farkına izin verir ("Championship" ↔ "Championships", "Ultra" ↔ "Ultrası"),
+// başka harf farkına izin vermez ("challenge" ≠ "challenger")
+// tokens() ASCII katlanmış kelime verir (ı→i, ü→u)
+const SUFFIX_RE = /^(s|es|i|u|si|su|ya|ye|da|de|ta|te|dan|den|nin|nun|lar|ler)$/;
+const wordEq = (a, b) => {
+  if (a === b) return true;
+  const [s, l] = a.length <= b.length ? [a, b] : [b, a];
+  return s.length >= 4 && l.startsWith(s) && SUFFIX_RE.test(l.slice(s.length));
+};
 function edgeWordsOk(a, b) {
   const [s, l] = a.length <= b.length ? [a, b] : [b, a];
   if (!s.length) return false;
-  const set = new Set(l);
-  return set.has(s[0]) && set.has(s[s.length - 1]);
+  return l.some((w) => wordEq(w, s[0])) && l.some((w) => wordEq(w, s[s.length - 1]));
+}
+function fuzzySeq(hay, needle) {
+  if (!needle.length || needle.length > hay.length) return false;
+  outer: for (let i = 0; i <= hay.length - needle.length; i++) {
+    for (let j = 0; j < needle.length; j++) if (!wordEq(hay[i + j], needle[j])) continue outer;
+    return true;
+  }
+  return false;
 }
 
 /**
@@ -104,8 +120,9 @@ export function sameEventMatch(postedEventName, { eventName = "", text = "" } = 
   if (k && !subTypesCompatible(pToks, tokens(eventName))) return false;
   // Harf dizisi eşleşmesi kelime sınırına da uymalı: "X Challenge" ↔ "HYROX Challenger 15" ("hyro[xchallenge]r") aynı etkinlik değil
   // (G16 30 Kas: Challenger 15 haberi 2 kez yanlış elendi). Kısa adın ilk ve son kelimesi uzun adda tam kelime olarak geçmeli.
+  if (k && k === pk) return true; // bitişik/ayrı yazım: "Ultra Trail" ↔ "Ultratrail" (FIX30 incelemesi)
   if (k.length >= 6 && (k.includes(pk) || pk.includes(k) || lcsOk(k, pk)) && edgeWordsOk(pToks, tokens(eventName))) return true;
-  if (t && t.includes(pk) && hasContiguousSeq(tokens(text), pToks)) return true;
+  if (t && t.includes(pk) && fuzzySeq(tokens(text), pToks)) return true;
   if (target && sponsorCoreMatches(postedEventName, target)) return true;
   return false;
 }

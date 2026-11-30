@@ -527,7 +527,7 @@ function infoSourceOk(urls) {
   return urls.some((u) => { try { return TRUSTED_INFO.test(new URL(u).hostname.replace(/^www\./, "")); } catch { return false; } });
 }
 
-const TR_HOMETOWN = /(^|[^\p{L}])(istanbul|izmir|antalya|ankara|bursa|bodrum|mersin|adana|eskişehir|kocaeli|konya|kayseri|gaziantep|samsun|trabzon|muğla|denizli|aydın|kuşadası|kapaklı|tekirdağ|edirne|çanakkale|sakarya|balıkesir|manisa|malatya|erzurum|diyarbakır|hatay|ordu|rize|sivas)l[ıiuü]/u;
+const TR_HOMETOWN = /(^|[^\p{L}])(istanbul|izmir|antalya|ankara|bursa|bodrum|mersin|adana|eskişehir|kocaeli|konya|kayseri|gaziantep|samsun|trabzon|muğla|denizli|aydın|kuşadası|kapaklı|tekirdağ|edirne|çanakkale|sakarya|balıkesir|manisa|malatya|erzurum|diyarbakır|hatay|ordu|rize|sivas)l[ıiuü](?=$|[^\p{L}]|lar|ler)/u;
 function offAudience(post, pick) {
   if (!["haber", "hikaye", "duyuru"].includes(pick.kind) || (pick.score >= 9 && pick.kind !== "hikaye")) return ""; // hikâyede yüksek puan muafiyeti yok
   // toLocaleLowerCase("tr"): JS /i bayrağı "İ" ile "i"yi eşleştirmez (İspanya, İtalya eleniyordu)
@@ -538,7 +538,7 @@ function offAudience(post, pick) {
     turk = /(^|[^\p{L}])(türk(?!iye)|türkiye'(den|yi|ye|nin|li)|türkiye (adına|şampiyon|rekor|temsil)|milli (sporcu|takım|atlet)|ay-?yıldızlı)/u.test(trText);
   if (turk || /^(türkiye|turkey|kktc|kıbrıs)$/.test(country)) return "";
   // Ülke boş ama yer Türkiye'de (ör. country "", place "İzmir") → Türkiye içi
-  if (!country && TR_PLACE.test(String(post.place ?? ""))) return "";
+  if (!country && TR_PLACE.test(String(post.place ?? "").toLocaleLowerCase("tr"))) return "";
   // Hemşehrilik: "Bodrumlu", "İzmirli sporcu" (Türk basını sporcusunu çoğu kez "Türk" demeden anlatır)
   if (TR_HOMETOWN.test(trText)) return "";
   // Kullanıcı kuralı (2026-11-22, ikinci açıklama): CrossFit/HYROX/ATHX/hibrit fitness haberleri dünyanın her yerinden kapsamda

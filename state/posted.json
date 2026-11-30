@@ -5974,6 +5974,34 @@
         "country": "",
         "place": ""
       }
+    },
+    {
+      "day": "2026-11-30",
+      "ids": [
+        "c21:f7c37748-bfec-4ab9-a7b9-f2d9a93c359e"
+      ],
+      "skipped": "tekrar"
+    },
+    {
+      "day": "2026-11-30",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQc1RjMDdqYmQ5N2VBejd6RlNtYjl4RnFnOHFEQXJadDlScVJnRjJ6SVo0aDA4TWd0QXIteEo3MVoxRXJFU3dKR2JTcGRxeHg4dm1PMFBneDRKR1dCdWY5U05ucGN2RVZrb2loZWJHbUh2eDBJMmtBMGY0LW9zbGhMZjFObEpzTS15dHFPWFlTcGhIZDNDZ1RkV3ZiWUpsSG5vLU9RSXdUWUN5aVFTUl9yc1FTVTFsb1E2RkVKRGg0cDJVV0lnRDdHam5QY050S3gtVVYwZmIwU3pUdUNuY2cyMTY2MWprZVBaQldoU1VkSER3THc"
+      ],
+      "skipped": "tekrar"
+    },
+    {
+      "day": "2026-11-30",
+      "ids": [
+        "ig:18000772686109110"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-11-30",
+      "ids": [
+        "ig:18355657240270127"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -6116,10 +6144,10 @@
       "summarySent": true
     },
     "2026-11-30": {
-      "drafts": 12,
+      "drafts": 14,
       "approved": 2,
-      "rejected": 10,
-      "aiCalls": 25
+      "rejected": 12,
+      "aiCalls": 30
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -6151,7 +6179,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-11-30T11:42:46.526Z",
+  "lastRunAt": "2026-11-30T12:42:57.958Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

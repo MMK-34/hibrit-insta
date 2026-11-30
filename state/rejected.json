@@ -3486,5 +3486,31 @@
         "note": "factsOk=false"
       }
     ]
+  },
+  {
+    "at": "2026-11-30T12:44:32.192Z",
+    "title": "@hyroxuk Instagram paylaşımı: THE ELITE 15. THE ROAD TO HONG KONG. THE PRESSURE IS ON. ⚡️",
+    "url": "https://www.instagram.com/reel/DgWw8ryMyjB/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "süzgeç",
+        "item": "süzgeç",
+        "note": "yarış kategorisi adları yazılmış (Beginner, Scaled, Advanced vb.): kategori adlarını tamamen çıkar"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-30T12:44:50.564Z",
+    "title": "@olympos.games Instagram paylaşımı: Son kayıt: 6 Aralık.",
+    "url": "https://www.instagram.com/p/DgUrzZjiK1g/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "kategori",
+        "note": "Postta 'PRO' ve 'OPEN' kategorileri geçmemesine rağmen, sistem verisi ve kaynak metinlerde bu kategorilerin varlığı belirtilmiştir. Ancak postta bu kategorilerin hiç geçmemesi kural gereği pass olması gerekirken, sistem verisi ile kategori bilgisi çelişmediği için kurala uygunluk kontrolü yapılmıştır."
+      }
+    ]
   }
 ]

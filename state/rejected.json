@@ -3512,5 +3512,31 @@
         "note": "Postta 'PRO' ve 'OPEN' kategorileri geçmemesine rağmen, sistem verisi ve kaynak metinlerde bu kategorilerin varlığı belirtilmiştir. Ancak postta bu kategorilerin hiç geçmemesi kural gereği pass olması gerekirken, sistem verisi ile kategori bilgisi çelişmediği için kurala uygunluk kontrolü yapılmıştır."
       }
     ]
+  },
+  {
+    "at": "2026-11-30T15:44:17.220Z",
+    "title": "https://www.instagram.com/p/DgXj1ZdCH5a/?dmpr=MTBidTl1aWE5ZjF2ag==",
+    "url": "",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "süzgeç",
+        "item": "süzgeç",
+        "note": "sayı yazıyla yazılmış (\"Üç\"): tüm sayıları rakamla yaz (2, 3, 10)"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-30T15:45:32.269Z",
+    "title": "@varnathrowdown Instagram paylaşımı: Got your teammate yet? ",
+    "url": "https://www.instagram.com/p/DgVN_zFIXgR/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "tekrar",
+        "item": "tekrar",
+        "note": "aynı haber: Varna Throwdown 2027 kayıtları 1 Aralık'ta açılıyor"
+      }
+    ]
   }
 ]

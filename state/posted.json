@@ -6002,6 +6002,27 @@
         "ig:18355657240270127"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-11-30",
+      "ids": [
+        "ig:18126289693937035"
+      ],
+      "skipped": "tekrar"
+    },
+    {
+      "day": "2026-11-30",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMiswFBVV95cUxQQzE2bXdVTmxRaGZvcHQ3bEdSUkVRd0ZadEZUU3hyWExCVFIxUnFBMUg4bkNvTFR1ZU5MdTItQTRxNjVxcEVqYURKSHF5QlNhYXhpZWROcXpwcS1mV1lscWYtNVVkVVVId2g1bU1WbkVEZkY5TkJyUUdjdk9yUkdvSzlFUVN3RE4zQkE2bnNrVngtQkZsUUNhSHp5QnBRNC0xYmxXeVM4bmx3dElzY2h0d2ZNdw"
+      ],
+      "skipped": "tekrar"
+    },
+    {
+      "day": "2026-11-30",
+      "ids": [
+        "ig:17945524602397586"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -6144,10 +6165,10 @@
       "summarySent": true
     },
     "2026-11-30": {
-      "drafts": 14,
+      "drafts": 16,
       "approved": 2,
-      "rejected": 12,
-      "aiCalls": 30
+      "rejected": 14,
+      "aiCalls": 34
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -6179,7 +6200,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-11-30T14:44:36.807Z",
+  "lastRunAt": "2026-11-30T15:43:52.785Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {
@@ -6211,7 +6232,9 @@
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEyODIxMzEzMTQ1MTM1OTYzOTkwMzQzNDk2OTE4NjMwNAZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEyODIxMzE0MTY4MDYxNDE4NDM1MzUxODkxNzI1NTE2OAZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEyOTQ2OTM2MzIxMTc2Nzk2ODkwNDgwOTQxNzgwMTcyOAZDZD",
-    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEyOTQ2OTM3NjI3NzAyNDk0NzI0Njk5OTgzMTMxNDQzMgZDZD"
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEyOTQ2OTM3NjI3NzAyNDk0NzI0Njk5OTgzMTMxNDQzMgZDZD",
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEzMTI2MTU0NTIyNTM3Mjk4MTAyMDQzMzg4NDExOTA0MAZDZD",
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEzMTI2MTU1NzQxMzEzNjc5MDUyMDMzNDYzNjgxMDI0MAZDZD"
   ],
   "dmPins": {
     "1mehmetkuyucu": "1647030993575389"

@@ -1,15 +1,15 @@
 {
-  "updated": "2026-11-30T17:43:01.091Z",
+  "updated": "2026-11-30T18:42:54.955Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 101,
-      "fetchedAt": "2026-11-30T17:40:58.713Z"
+      "count": 102,
+      "fetchedAt": "2026-11-30T18:40:54.990Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-11-30T17:43:01.080Z"
+      "fetchedAt": "2026-11-30T18:42:54.944Z"
     }
   },
   "items": [
@@ -2057,6 +2057,26 @@
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
       "sourceUrl": "https://www.hyresult.com/event/s9-2027-bilbao"
+    },
+    {
+      "id": "circle21-9c53d12f-af2f-46a6-83dd-3afaf9cdc7c0",
+      "name": "Varna Throwdown 2027 Qualifier",
+      "eventSlug": null,
+      "type": "crossfit",
+      "country": "Bulgaristan",
+      "startDate": "2027-02-05",
+      "endDate": "2027-02-21",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=9c53d12f-af2f-46a6-83dd-3afaf9cdc7c0",
+      "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/454726/conversions/circle21-qualifiers-l_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/485146/conversions/profile-emblem_1080x108-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
+      "registration": {
+        "to": "2027-02-05",
+        "fee": "45.00 EUR"
+      },
+      "instagram": "https://www.instagram.com/varnathrowdown/"
     },
     {
       "id": "circle21-693578ce-5a5a-43de-9235-57ea09468ee7",

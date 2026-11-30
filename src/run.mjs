@@ -666,6 +666,7 @@ async function prepareVerified(pick, srcItems, sourceName) {
 
 /** Tekrarlayan seri postu: web aramasıyla veri -> tablo slaytları -> süzgeç -> foto -> iki doğrulayıcı (bir kez yeniden deneme). */
 async function publishSeries({ s, key, ctx }) {
+  if (POSTING.stockPhotos === false) { log("Seri: stok fotoğraf kapalı (kullanıcı kuralı 2026-11-30), atlandı."); return false; }
   log(`Seri: ${s.id} (${key})`);
   state.series ??= {};
   const st = (state.series[key] ??= { tries: 0 });
@@ -1245,7 +1246,7 @@ async function publishFollowup() {
   if (!DRY && !FORCE && !inPublishWindow()) { log("Yayın penceresi kapandı (07:00-22:30 TR), takip postu denenmiyor."); return false; } // taze saat (G18)
   if (draftCapReached()) { log(`Günlük taslak tavanı dolu (${MAX_DRAFTS_PER_DAY}), takip postu yok.`); return false; }
   // Takip postu bilgi içeriğidir: günlük bilgi postu kotası doluysa paylaşma (G18)
-  if (infoToday >= (POSTING.maxInfoPerDay ?? 1)) { log(`Bugünkü bilgi postu kotası dolu (${infoToday}), takip postu yarına kaldı.`); return false; }
+  if (infoToday >= (POSTING.maxTakipPerDay ?? 1)) { log(`Bugünkü takip postu kotası dolu (${infoToday}), takip postu yarına kaldı.`); return false; }
   let fu = null;
   try {
     // Koşu veya resmî sitesi boş eski takip kayıtları taslak yakmadan iptal edilir (G18)
@@ -1302,6 +1303,7 @@ ${res.permalink}`);
 
 /** Stok kuyruğundaki ilk postu görselleriyle üretir ve paylaşır. 2 başarısız denemeden sonra öğe kuyruktan çıkarılır. */
 async function publishStock() {
+  if (!(POSTING.maxInfoPerDay > 0)) { log("Stok: bilgi postları kapalı (kullanıcı kuralı 2026-11-30), atlandı."); return; }
   if (!budgetLeft()) { log("Zaman bütçesi doldu, stok denenmiyor."); return; }
   if (!DRY && !FORCE && !STOCK && !inPublishWindow()) { log("Yayın penceresi kapandı (07:00-22:30 TR), stok denenmiyor."); return; } // taze saat (G18)
   let st;

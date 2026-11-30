@@ -20,7 +20,11 @@ export const POSTING = {
   aiCallsPerRun: 25,
   aiCallsPerDay: 120,
   // Bilgi + araştırma postları günde en fazla
-  maxInfoPerDay: 1,
+  // Kullanıcı kuralı (2026-11-30, kesin): genel bilgi/stok postu YOK, stok fotoğraf YOK ("işe yaramaz bilgiler ve saçma sapan fotoğraflar").
+  // 0 = bilgi/araştırma/stok postu hiç paylaşılmaz. stockPhotos false = Pexels/Pixabay/Openverse/yerel stok kütüphanesi hiç kullanılmaz.
+  maxInfoPerDay: 0,
+  stockPhotos: false,
+  maxTakipPerDay: 1,
   minPerDay: 1,
   // Haber yaşı sınırı (saat): bundan eski haber paylaşılmaz
   maxAgeHours: 48,

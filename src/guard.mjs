@@ -62,7 +62,7 @@ function catPair(slides = [], caption = "") {
   const strs = [String(caption ?? "")];
   for (const sl of slides) for (const v of Object.values(sl ?? {})) {
     if (typeof v === "string") strs.push(v);
-    else if (Array.isArray(v)) for (const x of v) if (typeof x === "string") strs.push(x);
+    else if (Array.isArray(v)) for (const x of v.flat(Infinity)) if (typeof x === "string") strs.push(x);
   }
   for (const s of strs) for (const m of s.matchAll(CAT_PAIR_RE)) if (m[1].toLowerCase() !== m[2].toLowerCase()) return true;
   return false;

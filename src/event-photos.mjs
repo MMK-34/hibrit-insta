@@ -23,7 +23,9 @@ export const MULTI_EVENT_ACCOUNTS = new Set(["hyroxworld", "hyroxuk", "hyroxgree
 // Etkinlik adındaki ayırt edici sözcükler (şehir, özel ad): genel seri/branş sözcükleri ve yıl sayılmaz
 const GENERIC_WORDS = new Set(["hyrox", "crossfit", "open", "games", "game", "race", "races", "racing", "marathon", "maraton", "maratonu", "challenge", "world", "championship", "championships",
   "sampiyonasi", "sampiyona", "series", "seri", "cup", "kupa", "fitness", "throwdown", "festival", "run", "kosu", "kosusu", "ultra", "trail", "half", "yari", "elite", "pro", "season", "sezon",
-  "semifinal", "semifinals", "final", "finals", "qualifier", "eleme", "online", "the", "and", "international", "uluslararasi", "turkiye", "turkey", "edition", "event", "etkinlik"]);
+  "semifinal", "semifinals", "final", "finals", "qualifier", "eleme", "online", "the", "and", "international", "uluslararasi", "turkiye", "turkey", "edition", "event", "etkinlik",
+  // çok etkinlikli seri markaları da ayırt edici değildir (NOSTOK tur 3)
+  "athx", "spartan", "ironman", "project", "major", "majors", "doubles", "relay", "dunya", "oyunlari", "wodapalooza"]);
 const normTxt = (v) => String(v ?? "").toLocaleLowerCase("tr").normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/ı/g, "i")
   .replace(/&(#\d+|#x[0-9a-f]+|[a-z]+);/gi, " ");
 export function eventTokens(eventName) {
@@ -40,14 +42,28 @@ const compact = (v) => normTxt(v).replace(/[^a-z0-9]/g, "");
  * Metin (IG açıklaması, sayfa başlığı) bu etkinliği anıyor mu? Ayırt edici sözcük (şehir, özel ad) varsa biri geçmeli (bitişik yazım ve
  * TR/EN şehir adı dahil: "#HYROXISTANBUL", "Athens"); yoksa (CrossFit Games, HYROX World Championship) etkinliğin tam adı bitişik biçimde geçmeli.
  */
+// Türkçe seri sözcüklerinin İngilizce karşılıkları (yalnızca ayırt edici sözcüğü olmayan adlarda: "HYROX Dünya Şampiyonası")
+const WORD_ALIASES = { dunya: ["world"], sampiyonasi: ["championship"], sampiyona: ["championship"], turkiye: ["turkiye", "turkey", "turkish"], oyunlari: ["games"] };
 export function matchEvent(eventName, text) {
-  const hay = compact(text);
-  if (!hay) return false;
-  const toks = eventTokens(eventName);
-  if (toks.length) return toks.some((t) => (ALIASES.find((g) => g.includes(t)) ?? [t]).some((a) => hay.includes(a)));
+  const words = normTxt(text).split(/[^a-z0-9]+/).filter(Boolean);
+  if (!words.length) return false;
+  // Ardışık ayırt edici sözcükler tek öbek: "San Diego" -> "sandiego", "New York" -> "newyork" (alt dize sızıntısı olmasın: "sandbag", "warrior")
+  const ev = normTxt(String(eventName ?? "").replace(/\b(19|20)\d\d\b/g, "")).split(/[^a-z0-9]+/).filter(Boolean);
+  const phrases = [];
+  let cur = "";
+  for (const w of ev) { if (w.length >= 2 && !GENERIC_WORDS.has(w) && !/^\d+$/.test(w)) cur += w; else if (cur) { phrases.push(cur); cur = ""; } }
+  if (cur) phrases.push(cur);
+  const keep = phrases.filter((p) => p.length >= 3);
+  // Metindeki tek sözcükler + ikili bitişik öbekler ("new york" -> "newyork")
+  const grams = new Set([...words, ...words.slice(1).map((w, i) => words[i] + w)]);
+  // Tam sözcük eşleşmesi; 5+ harfli öbek hashtag içinde başta/sonda da sayılır (#HYROXISTANBUL)
+  const hit = (p) => grams.has(p) || ["hyrox", "athx", "crossfit", "spartan", "ironman"].some((b) => grams.has(b + p))
+    || (p.length >= 5 && [...grams].some((g) => g.length > p.length && g.length <= p.length + 10 && (g.startsWith(p) || g.endsWith(p))));
+  if (keep.length) return keep.some((p) => (ALIASES.find((g) => g.includes(p)) ?? [p]).some(hit));
   // Ayırt edici sözcük yoksa adın tüm sözcükleri (en az 2) geçmeli: "CrossFit Games" ≠ "CrossFit Open"; "X Challenge" tek sözcük → eşleşmez
-  const ws = normTxt(String(eventName ?? "").replace(/\b(19|20)\d\d\b/g, "")).split(/[^a-z0-9]+/).filter((w) => w.length >= 3);
-  return ws.length >= 2 && ws.every((w) => hay.includes(w));
+  const hay = compact(text);
+  const ws = ev.filter((w) => w.length >= 3);
+  return ws.length >= 2 && ws.every((w) => (WORD_ALIASES[w] ?? [w]).some((a) => hay.includes(a)));
 }
 const SKIP_IMG = /logo|icon|favicon|avatar|sprite|placeholder|blank|spacer|pixel|badge|banner-ad|\/ads?\/|emoji|flag|\.svg(\?|$)|\.gif(\?|$)/i;
 
@@ -70,11 +86,15 @@ export function pageImages(html, base) {
   // Gövde görselleri yalnızca makale/ana içerik bölümünden alınır: yan sütun, "ilgili haber", reklam ve sponsor kutuları aday olmaz (NOSTOK incelemesi)
   // En uzun <article> (üstteki "son dakika" kartı değil, asıl makale), yoksa <main>, yoksa tüm sayfa (resmî yarış siteleri).
   // "İlgili haberler / önerilenler" bölümünden sonrası kesilir; yan sütun, menü ve alt bilgi atılır.
-  const arts = [...html.matchAll(/<article[\s\S]*?<\/article>/gi)].map((m) => m[0]).sort((a, b) => b.length - a.length);
-  let body = arts[0] ?? (html.match(/<main[\s\S]*?<\/main>/i) ?? [html])[0];
-  const cut = body.search(/<[^>]+(class|id)=["'][^"']*(related|recommend|you-may-like|more-stories|more-news|read-more|ilgili|benzer|diger-haber|trending|popular-posts)[^"']*["']/i);
-  if (cut > 0) body = body.slice(0, cut);
-  body = body.replace(/<(aside|nav|footer)\b[\s\S]*?<\/\1>/gi, " ");
+  // Asıl makale: başlığı (<h1>) ya da makale gövdesi işareti olan en uzun <article>; yoksa <main>; yoksa tüm sayfa (resmî yarış siteleri).
+  // Alttaki "son haberler / diğer yarışlar" kartları <article> olsa da asıl makale sayılmaz.
+  const arts = [...html.matchAll(/<article[\s\S]*?<\/article>/gi)].map((m) => m[0])
+    .filter((a) => /<h1[\s>]|articleBody|entry-content|post-content|article-body|news-detail/i.test(a)).sort((a, b) => b.length - a.length);
+  // Tüm sayfaya düşülürse alttaki haber/yarış kartları (<article>) çıkarılır
+  let body = (arts[0] ?? (html.match(/<main[\s\S]*?<\/main>/i) ?? [html.replace(/<article[\s\S]*?<\/article>/gi, " ")])[0]).replace(/<(aside|nav|footer)\b[\s\S]*?<\/\1>/gi, " ");
+  // "İlgili haberler / önerilenler" bloğundan sonrası kesilir; yalnızca blok kapsayıcı ve gövdenin ilk %30'undan sonra (satır içi kutu galeriyi silmesin)
+  const cut = body.search(/<(div|section|ul|aside)\b[^>]+(class|id)=["'][^"']*(related|recommend|you-may-like|more-stories|more-news|ilgili-haber|benzer-haber|diger-haber|other-news)[^"']*["']/i);
+  if (cut > body.length * 0.3) body = body.slice(0, cut);
   for (const m of body.matchAll(/<img[^>]+>/gi)) {
     const tag = m[0];
     const w = Number((tag.match(/\swidth=["']?(\d+)/i) ?? [])[1] ?? 0);
@@ -219,6 +239,9 @@ export async function personPhotos({ name = "", instagram = "", pages = [], topi
   const parts = trNorm(name).split(/[^a-z0-9]+/).filter((w) => w.length >= 3);
   if (parts.length < 2) return [];
   const first = parts[0], last = parts[parts.length - 1];
+  // Soyadı parçaları (tireli soyadı dahil: "Toomey-Orr" -> toomey, orr); kelime sınırıyla aranır ("Arı" ≠ "yarış")
+  const sur = trNorm(String(name).trim().split(/\s+/).pop()).split(/[^a-z0-9]+/).filter((w) => w.length >= 2);
+  const hasWord = (txt, w) => new RegExp(`(^|[^a-z0-9])${w}($|[^a-z0-9])`).test(txt);
   const cands = [...await athleteInstagram(instagram, name)];
   pages = [...pages, ...await newsPages(name)];
   const seenPage = new Set();
@@ -231,11 +254,11 @@ export async function personPhotos({ name = "", instagram = "", pages = [], topi
     const html = await getHtml(page);
     if (!html) continue;
     const text = trNorm(html.replace(/<[^>]+>/g, " "));
-    if (!(text.includes(first) && text.includes(last))) continue; // sayfa bu sporcu hakkında değil
+    if (!(hasWord(text, first) && sur.some((w) => hasWord(text, w)))) continue; // sayfa bu sporcu hakkında değil
     // Çok sporculu sonuç sayfasında öne çıkan görsel başka sporcuyu gösterebilir: ad-soyad yan yana geçmeli ve soyadı sayfa başlığında olmalı (NOSTOK)
-    const later = parts.slice(1).join("|");
-    if (!new RegExp(`(^|[^a-z0-9])${first}[^a-z0-9]+([a-z0-9]+[^a-z0-9]+){0,2}(${later})($|[^a-z0-9])`).test(text)) continue;
-    if (!parts.slice(1).some((w) => trNorm(pageTitle(html)).includes(w))) continue;
+    if (!new RegExp(`(^|[^a-z0-9])${first}[^a-z0-9]+([a-z0-9]+[^a-z0-9]+){0,2}(${sur.join("|")})($|[^a-z0-9])`).test(text)) continue;
+    const ttl = trNorm(pageTitle(html));
+    if (!sur.some((w) => hasWord(ttl, w))) continue;
     // Sayfanın öne çıkan görseli (og:image) haberin konusu olan sporcuyu gösterme olasılığı en yüksek olandır: ilk 2 görsel
     for (const url of pageImages(html, page).slice(0, 2)) cands.push({ url, from: host });
     if (seenPage.size >= 8) break;

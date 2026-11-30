@@ -3403,5 +3403,62 @@
         "note": "bilgi/araştırma postu resmî ya da bilimsel kaynağa dayanmıyor"
       }
     ]
+  },
+  {
+    "at": "2026-11-30T05:43:28.817Z",
+    "title": "Hyrox Singapore attracts record turnout, including highest number of over-55s",
+    "url": "https://www.straitstimes.com/sport/hyrox-singapore-attracts-record-turnout-number-of-over-55s",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "alinti_yok",
+        "note": "Postta John Chua'nın alıntıları (doğrudan konuşma) yer almaktadır."
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "kategori",
+        "note": "Postta 'karışık çiftler' (mixed doubles) ifadesi geçmektedir; kategori/divizyon adı yasak kuralı ihlal edilmiştir."
+      }
+    ]
+  },
+  {
+    "at": "2026-11-30T05:43:38.508Z",
+    "title": "Yale scientists may have found a shortcut to the anti-aging benefits of eating less",
+    "url": "https://www.sciencedaily.com/releases/2026/11/261128010416.htm",
+    "kind": "arastirma",
+    "fails": [
+      {
+        "model": "kaynak",
+        "item": "kaynak",
+        "note": "bilgi/araştırma postu resmî ya da bilimsel kaynağa dayanmıyor"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-30T05:43:47.628Z",
+    "title": "The 3 Types of Chest Exercises Every Beginner Should Understand",
+    "url": "https://www.boxrox.com/the-3-types-of-chest-exercises-every-beginner-should-understand/",
+    "kind": "bilgi",
+    "fails": [
+      {
+        "model": "kaynak",
+        "item": "kaynak",
+        "note": "bilgi/araştırma postu resmî ya da bilimsel kaynağa dayanmıyor"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-30T05:44:36.246Z",
+    "title": "Planks vs Hanging Leg Raises: Which Exercise Builds a Better 6 Pack?",
+    "url": "https://www.boxrox.com/planks-vs-hanging-leg-raises-which-exercise-builds-a-better-6-pack/",
+    "kind": "bilgi",
+    "fails": [
+      {
+        "model": "kaynak",
+        "item": "kaynak",
+        "note": "bilgi/araştırma postu resmî ya da bilimsel kaynağa dayanmıyor"
+      }
+    ]
   }
 ]

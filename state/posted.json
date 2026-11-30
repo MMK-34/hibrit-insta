@@ -5805,6 +5805,34 @@
         "https://www.sciencedaily.com/releases/2026/11/261128010154.htm"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-11-30",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMimAFBVV95cUxPWkJxaExWS1NLTHhia01pQ2ozdEJLSk0wR3pmUnM3TVpXYkJUWjg5eHUxT09nLXNscHNFU0xoVmRxM0JjSkRVZTRad0dYMkR6UTJhV2FoS2c2RF9oZkNHVUQ2TjcwT1RtMm9JUzJXTDFXN1JEM2dteV9OVi10Rkl3MGdueTZGYXRlTUgwdFMxZEMxY0hrSWhvVg"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-11-30",
+      "ids": [
+        "https://www.sciencedaily.com/releases/2026/11/261128010416.htm"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-11-30",
+      "ids": [
+        "https://www.boxrox.com/the-3-types-of-chest-exercises-every-beginner-should-understand/"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-11-30",
+      "ids": [
+        "https://www.boxrox.com/planks-vs-hanging-leg-raises-which-exercise-builds-a-better-6-pack/"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -5947,10 +5975,10 @@
       "summarySent": true
     },
     "2026-11-30": {
-      "drafts": 4,
+      "drafts": 8,
       "approved": 0,
-      "rejected": 4,
-      "aiCalls": 5
+      "rejected": 8,
+      "aiCalls": 13
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -5982,7 +6010,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-11-30T04:42:55.498Z",
+  "lastRunAt": "2026-11-30T05:42:48.235Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

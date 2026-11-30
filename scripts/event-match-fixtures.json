@@ -260,6 +260,56 @@
         "text": "Alanya Ultra Trail 2026 kayıtları"
       },
       "expectMatch": false
+    },
+    {
+      "id": "neg-xchallenge-vs-hyrox-challenger",
+      "description": "G16 30 Kas: X Challenge ≠ HYROX Challenger 15 (harf dizisi kelime sınırını aşıyor)",
+      "postedEventName": "X Challenge",
+      "candidate": {
+        "eventName": "HYROX Challenger 15",
+        "text": "HYROX Challenger 15 formatı açıklandı"
+      },
+      "expectMatch": false
+    },
+    {
+      "id": "pos-xchallenge-year",
+      "description": "Aynı etkinlik yıl farkıyla eşleşmeli",
+      "postedEventName": "X Challenge 2027",
+      "candidate": {
+        "eventName": "X Challenge",
+        "text": "X Challenge tarihleri açıklandı"
+      },
+      "expectMatch": true
+    },
+    {
+      "id": "pos-ultratrail-bitisik",
+      "description": "FIX30: Ultra Trail ↔ Ultratrail bitişik yazım",
+      "postedEventName": "Kapadokya Ultra Trail",
+      "candidate": {
+        "eventName": "Kapadokya Ultratrail",
+        "text": ""
+      },
+      "expectMatch": true
+    },
+    {
+      "id": "pos-championships-cogul",
+      "description": "FIX30: çoğul eki farkı",
+      "postedEventName": "HYROX World Championship",
+      "candidate": {
+        "eventName": "HYROX World Championships",
+        "text": ""
+      },
+      "expectMatch": true
+    },
+    {
+      "id": "pos-efes-ultrasi",
+      "description": "FIX30: Türkçe iyelik eki",
+      "postedEventName": "Efes Ultra",
+      "candidate": {
+        "eventName": "",
+        "text": "Efes Ultrası bu hafta sonu koşuluyor"
+      },
+      "expectMatch": true
     }
   ]
 }

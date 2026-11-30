@@ -54,6 +54,20 @@ export const stripCta = (t = "") => {
 
 // Kullanıcı kuralı (2026-11-10): ATHX yalnızca Türkiye'de olursa paylaşılır; yurt dışı ATHX yarışları (duyuru/sonuç) kapsam dışı.
 // ATHX'in genel formatını anlatan bilgi postu (belirli bir ülke yok) serbest.
+// G16 30 Kas: "PRO ve OPEN" gibi iki FARKLI kategori adı yan yana ("kategori" kelimesi olmadan) süzgeçten kaçıyordu.
+// Alan alan bakılır (JSON sınırı atlanmaz); aynı kelimenin tekrarı ("CROSSFIT OPEN ... OPEN 2027") sayılmaz (FIX30 incelemesi).
+const CAT_WORD = "(pro|open|elite|scaled|rx)";
+const CAT_PAIR_RE = new RegExp(`(?<![\\p{L}])${CAT_WORD}(?![\\p{L}])[^.\\n]{0,20}?(?<![\\p{L}])${CAT_WORD}(?![\\p{L}])`, "giu");
+function catPair(slides = [], caption = "") {
+  const strs = [String(caption ?? "")];
+  for (const sl of slides) for (const v of Object.values(sl ?? {})) {
+    if (typeof v === "string") strs.push(v);
+    else if (Array.isArray(v)) for (const x of v.flat(Infinity)) if (typeof x === "string") strs.push(x);
+  }
+  for (const s of strs) for (const m of s.matchAll(CAT_PAIR_RE)) if (m[1].toLowerCase() !== m[2].toLowerCase()) return true;
+  return false;
+}
+
 export const TR_PLACE = /(t[üu]rkiye|turkey|t[üu]rk\b|turkish|[İi]stanbul|[İi]zmir|antalya|ankara|bursa|ku[şs]adas[ıi]|bodrum|mersin|adana|eski[şs]ehir|kocaeli|konya|kayseri|gaziantep|samsun|trabzon|mu[ğg]la|denizli|ayd[ıi]n|kapadokya|cappadocia)/i;
 export const isForeignAthx = (text = "", country = "") => /\bATHX\b/i.test(String(text)) && (String(country).trim() ? !/^t[üu]rkiye$/i.test(String(country).trim()) : !TR_PLACE.test(String(text)));
 // Türkçe kategori/seviye ("giriş seviyesi" dahil) ve yazıyla sayı (2+) desenleri; reels/weekly.mjs ile ortak (G18)
@@ -101,7 +115,9 @@ export function guardPost(post, { sourceName }) {
   if (!slides.length) return { ok: false, reason: "slayt yok" };
   // Kesin kural: yarış kategorisi/divizyonu adı yazılmaz (eksik liste yanıltıcı olur). Model kurala uymazsa kod durdurur.
   const allText = JSON.stringify(slides) + " " + String(post.caption ?? "");
-  if ((/kategori|divizyon|division/i.test(allText) && /\b(Beginner|Scaled|Intermediate|Advanced|Elite|Elit|RX'?|Masters?|Teens?|Hybrid|Pro|Open)\b/.test(allText)) || /\b(Beginner|Scaled|Intermediate|Advanced|RX|Masters|Teens|Elite 15|Pro Doubles|Pro Division|Doubles (Women|Men|Mixed)|Relay|(Open|Pro) (Women|Men|Doubles|Division)|Age Groups?)\b/.test(allText))
+  if ((/kategori|divizyon|division/i.test(allText) && /\b(Beginner|Scaled|Intermediate|Advanced|Elite|Elit|RX'?|Masters?|Teens?|Hybrid|Pro|Open)\b/.test(allText)) || /\b(Beginner|Scaled|Intermediate|Advanced|RX|Masters|Teens|Elite 15|Pro Doubles|Pro Division|Doubles (Women|Men|Mixed)|Relay|(Open|Pro) (Women|Men|Doubles|Division)|Age Groups?)\b/.test(allText)
+    // G16 30 Kas: "PRO ve OPEN" büyük harfle ve "kategori" kelimesi olmadan süzgeçten kaçtı
+    || catPair(slides, post.caption))
     return { ok: false, reason: "yarış kategorisi adları yazılmış (Beginner, Scaled, Advanced vb.): kategori adlarını tamamen çıkar" };
   // Türkçe kategori/seviye adları da yasak (denetim 2026-11-22; G17: "elit takım kategorisi", "çocuk kategorisi"; G18: "giriş seviyesi")
   const trCat = allText.match(TR_CAT_RE);

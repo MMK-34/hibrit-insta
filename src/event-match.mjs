@@ -59,6 +59,14 @@ function hasContiguousSeq(hay, needle) {
   return false;
 }
 
+// Kısa kelime listesinin ilk ve son kelimesi uzun listede tam kelime olarak var mı (alt-dize değil)
+function edgeWordsOk(a, b) {
+  const [s, l] = a.length <= b.length ? [a, b] : [b, a];
+  if (!s.length) return false;
+  const set = new Set(l);
+  return set.has(s[0]) && set.has(s[s.length - 1]);
+}
+
 /**
  * Sponsor ön eki atılarak kalan çekirdek ile aday başlık/etkinlik eşleşmesi:
  * - İlk 0..3 sponsor kelimesi atılır (en az 2 kelime kalmalı)
@@ -94,8 +102,10 @@ export function sameEventMatch(postedEventName, { eventName = "", text = "" } = 
   // Alt tür yalnızca etkinlik ADLARI arasında karşılaştırılır: haber metninde "maraton ve yarı maraton parkurları" geçmesi
   // aynı yarışın tekrarını gizlememeli (Claude incelemesi; eski kod bu durumu yakalıyordu)
   if (k && !subTypesCompatible(pToks, tokens(eventName))) return false;
-  if (k.length >= 6 && (k.includes(pk) || pk.includes(k) || lcsOk(k, pk))) return true;
-  if (t && t.includes(pk)) return true;
+  // Harf dizisi eşleşmesi kelime sınırına da uymalı: "X Challenge" ↔ "HYROX Challenger 15" ("hyro[xchallenge]r") aynı etkinlik değil
+  // (G16 30 Kas: Challenger 15 haberi 2 kez yanlış elendi). Kısa adın ilk ve son kelimesi uzun adda tam kelime olarak geçmeli.
+  if (k.length >= 6 && (k.includes(pk) || pk.includes(k) || lcsOk(k, pk)) && edgeWordsOk(pToks, tokens(eventName))) return true;
+  if (t && t.includes(pk) && hasContiguousSeq(tokens(text), pToks)) return true;
   if (target && sponsorCoreMatches(postedEventName, target)) return true;
   return false;
 }

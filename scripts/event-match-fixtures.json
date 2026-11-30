@@ -260,6 +260,26 @@
         "text": "Alanya Ultra Trail 2026 kayıtları"
       },
       "expectMatch": false
+    },
+    {
+      "id": "neg-xchallenge-vs-hyrox-challenger",
+      "description": "G16 30 Kas: X Challenge ≠ HYROX Challenger 15 (harf dizisi kelime sınırını aşıyor)",
+      "postedEventName": "X Challenge",
+      "candidate": {
+        "eventName": "HYROX Challenger 15",
+        "text": "HYROX Challenger 15 formatı açıklandı"
+      },
+      "expectMatch": false
+    },
+    {
+      "id": "pos-xchallenge-year",
+      "description": "Aynı etkinlik yıl farkıyla eşleşmeli",
+      "postedEventName": "X Challenge 2027",
+      "candidate": {
+        "eventName": "X Challenge",
+        "text": "X Challenge tarihleri açıklandı"
+      },
+      "expectMatch": true
     }
   ]
 }

@@ -66,6 +66,10 @@ export function jsonLdFrom(html) {
 
 export function isoDate(v) {
   if (!v) return undefined;
+  // "2026-12-10T00:00:00+01:00" UTC'ye çevrilince 9 Aralık oluyordu (G16 30 Kas: HYROX tarihleri 1 gün erken).
+  // Kaynak yerel takvim tarihi yazıyorsa onu olduğu gibi al.
+  const m = /^(\d{4}-\d{2}-\d{2})/.exec(String(v).trim());
+  if (m) return m[1];
   const d = new Date(v);
   return isNaN(d.getTime()) ? undefined : d.toISOString().slice(0, 10);
 }

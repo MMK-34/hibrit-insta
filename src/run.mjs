@@ -23,7 +23,7 @@ import { auditPublished, MODEL as AUDIT_MODEL_2 } from "./audit.mjs";
 import { designCheck } from "./design-check.mjs";
 import { notify, push } from "./notify.mjs";
 import { collectInsights, weeklySummary } from "./insights.mjs";
-import { guardPost } from "./guard.mjs";
+import { guardPost, TR_PLACE } from "./guard.mjs";
 import { INTRO_IMAGES, INTRO_CAPTION } from "./intro.mjs";
 import { verifyGate, logRejected, failText } from "./verify.mjs";
 import { scheduleFollowups, dueFollowup, markFollowup, followupInput, loadFollowups, norm, shortRaceSame } from "./followups.mjs";
@@ -527,11 +527,20 @@ function infoSourceOk(urls) {
   return urls.some((u) => { try { return TRUSTED_INFO.test(new URL(u).hostname.replace(/^www\./, "")); } catch { return false; } });
 }
 
+const TR_HOMETOWN = /(^|[^\p{L}])(istanbul|izmir|antalya|ankara|bursa|bodrum|mersin|adana|eskişehir|kocaeli|konya|kayseri|gaziantep|samsun|trabzon|muğla|denizli|aydın|kuşadası|kapaklı|tekirdağ|edirne|çanakkale|sakarya|balıkesir|manisa|malatya|erzurum|diyarbakır|hatay|ordu|rize|sivas)l[ıiuü]/u;
 function offAudience(post, pick) {
   if (!["haber", "hikaye", "duyuru"].includes(pick.kind) || (pick.score >= 9 && pick.kind !== "hikaye")) return ""; // hikâyede yüksek puan muafiyeti yok
   // toLocaleLowerCase("tr"): JS /i bayrağı "İ" ile "i"yi eşleştirmez (İspanya, İtalya eleniyordu)
-  const country = String(post.country ?? "").trim().toLocaleLowerCase("tr"), turk = /(^|[^\p{L}])(Türk(?!iye)|Türkiye'(den|yi|li)|[Mm]illi (sporcu|takım|atlet))/u.test(`${post.caption ?? ""} ${post.slides?.[0]?.title ?? ""}`);
-  if (turk || /^(türkiye|kktc|kıbrıs)$/.test(country)) return "";
+  // HIKAYE incelemesi (Antigravity 30 Kas): harf duyarsız; "Türkiye'ye/nin", "Türkiye adına/şampiyonu/rekoru", "ay-yıldızlı" da Türk bağı.
+  // Yalın "Türkiye'de(ki)" sayılmaz (yabancı haberde "Türkiye'deki okurlar" cümlesi sızmasın).
+  const trText = `${post.caption ?? ""} ${post.slides?.[0]?.title ?? ""}`.toLocaleLowerCase("tr");
+  const country = String(post.country ?? "").trim().toLocaleLowerCase("tr"),
+    turk = /(^|[^\p{L}])(türk(?!iye)|türkiye'(den|yi|ye|nin|li)|türkiye (adına|şampiyon|rekor|temsil)|milli (sporcu|takım|atlet)|ay-?yıldızlı)/u.test(trText);
+  if (turk || /^(türkiye|turkey|kktc|kıbrıs)$/.test(country)) return "";
+  // Ülke boş ama yer Türkiye'de (ör. country "", place "İzmir") → Türkiye içi
+  if (!country && TR_PLACE.test(String(post.place ?? ""))) return "";
+  // Hemşehrilik: "Bodrumlu", "İzmirli sporcu" (Türk basını sporcusunu çoğu kez "Türk" demeden anlatır)
+  if (TR_HOMETOWN.test(trText)) return "";
   // Kullanıcı kuralı (2026-11-22, ikinci açıklama): CrossFit/HYROX/ATHX/hibrit fitness haberleri dünyanın her yerinden kapsamda
   // (ABD'deki CrossFit gündemi, Avrupa ve Balkan yarışları, kamuya mal olmuş ünlü sporcular). Uzak ülke süzgeci yalnızca diğer branşlara uygulanır.
   // Hikâye (duygusal/başarı) postu yalnızca Türk sporcu ya da Türkiye bağı varsa; CrossFit/HYROX istisnası buna uygulanmaz

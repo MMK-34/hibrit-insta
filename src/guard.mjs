@@ -101,7 +101,9 @@ export function guardPost(post, { sourceName }) {
   if (!slides.length) return { ok: false, reason: "slayt yok" };
   // Kesin kural: yarış kategorisi/divizyonu adı yazılmaz (eksik liste yanıltıcı olur). Model kurala uymazsa kod durdurur.
   const allText = JSON.stringify(slides) + " " + String(post.caption ?? "");
-  if ((/kategori|divizyon|division/i.test(allText) && /\b(Beginner|Scaled|Intermediate|Advanced|Elite|Elit|RX'?|Masters?|Teens?|Hybrid|Pro|Open)\b/.test(allText)) || /\b(Beginner|Scaled|Intermediate|Advanced|RX|Masters|Teens|Elite 15|Pro Doubles|Pro Division|Doubles (Women|Men|Mixed)|Relay|(Open|Pro) (Women|Men|Doubles|Division)|Age Groups?)\b/.test(allText))
+  if ((/kategori|divizyon|division/i.test(allText) && /\b(Beginner|Scaled|Intermediate|Advanced|Elite|Elit|RX'?|Masters?|Teens?|Hybrid|Pro|Open)\b/.test(allText)) || /\b(Beginner|Scaled|Intermediate|Advanced|RX|Masters|Teens|Elite 15|Pro Doubles|Pro Division|Doubles (Women|Men|Mixed)|Relay|(Open|Pro) (Women|Men|Doubles|Division)|Age Groups?)\b/.test(allText)
+    // G16 30 Kas: "PRO ve OPEN" büyük harfle ve "kategori" kelimesi olmadan süzgeçten kaçtı
+    || /\b(PRO|OPEN)\b[^.\n]{0,20}\b(PRO|OPEN|ELITE|SCALED|RX)\b/.test(allText))
     return { ok: false, reason: "yarış kategorisi adları yazılmış (Beginner, Scaled, Advanced vb.): kategori adlarını tamamen çıkar" };
   // Türkçe kategori/seviye adları da yasak (denetim 2026-11-22; G17: "elit takım kategorisi", "çocuk kategorisi"; G18: "giriş seviyesi")
   const trCat = allText.match(TR_CAT_RE);

@@ -41,13 +41,15 @@ Yalnızca şu biçimde JSON döndür, başka metin yazma: {"issues":[{"slide":1,
       .map((x) => ({ slide: x.slide, problem: String(x.problem ?? "").slice(0, 200), fix: ["foto_degistir", "logo_kaldir"].includes(x.fix) ? x.fix : "yok" }))
       // Fotoğraftaki marka (forma, sponsor, ekipman) tasarım hatası değildir: yalnızca "Reklam / Tanıtım" notu gerektirir
       .filter((x) => {
-        const isBrand = /marka|sponsor|forma|giysi|kıyafet|tişört|üzerindeki|reklam/i.test(x.problem) && !/bozuk|bulanık|okunmuyor|taşıyor|kesil/i.test(x.problem);
+        const isBrand = /marka|sponsor|forma|giysi|kıyafet|tişört|üzerindeki|reklam/i.test(x.problem) && !/bozuk|bulanık|okunmuyor|taşıyor|kesil/i.test(x.problem)
+          // başka yarış/etkinlik adı, alakasız ya da ürün/reklam görseli gerçek sorundur: yutulmaz (NOSTOK incelemesi 2026-11-30)
+          && x.fix !== "foto_degistir" && !/başka|farklı|yanlış|alakasız|ilgisiz|ürün|maraton|yarış(ın)? adı|etkinli/i.test(x.problem);
         if (isBrand) brand = true;
         return !isBrand;
       })
       // Gemini (kredi yokken yedek) yazının fotoğraf üstünde durmasını (tasarımın kendisi) sorun sayıyor:
       // onda yalnızca somut, düzeltilebilir sorunlar geçerli (foto değiştir, logo kaldır, taşan/kesilen/üst üste binen metin)
-      .filter((x) => !usingGemini() || x.fix !== "yok" || /taş|kesil|kesik|üst üste/i.test(x.problem));
+      .filter((x) => !usingGemini() || x.fix !== "yok" || /taş|kesil|kesik|üst üste|başka|alakasız|ilgisiz|yanlış/i.test(x.problem));
     return { ok: issues.length === 0, issues, brand };
   } catch (e) {
     if (/credit balance|billing|spend limit|usage limit/i.test(String(e?.message ?? e))) throw e;

@@ -154,6 +154,7 @@ ${failText(gate.fails).slice(0, 800)}`);
 function botPaused() { try { return JSON.parse(fs.readFileSync("state/posted.json", "utf8")).paused?.reason === "kredi"; } catch { return false; } }
 
 export async function fillStock({ min = 4, target = 6, maxNew = 1, force = 0 } = {}) {
+  if (!(POSTING.maxInfoPerDay > 0)) { console.log("stok: bilgi postları kapalı (kullanıcı kuralı 2026-11-30), üretim atlandı"); return loadStock(); }
   const st = loadStock();
   if (botPaused()) { console.log("stok: Anthropic kredisi yok, stok üretimi atlandı"); return st; }
   const today = istDay();

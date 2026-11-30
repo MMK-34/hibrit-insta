@@ -14,7 +14,8 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import Anthropic from "@anthropic-ai/sdk";
 import sharp from "sharp";
-import { screenPhotos, personPhotos, eventPhotos } from "../src/event-photos.mjs";
+import { screenPhotos, personPhotos, eventPhotos, MULTI_EVENT_ACCOUNTS } from "../src/event-photos.mjs";
+import { POSTING } from "../src/config.mjs";
 import { uploadFiles } from "../src/upload-github.mjs";
 import { notify, push } from "../src/notify.mjs";
 import { IG_WATCH } from "../src/ig-watch.mjs";
@@ -246,7 +247,7 @@ const toImg = (buf, img) => sharp(buf).rotate().resize(1200, 2120, { fit: "cover
 
 /** Bir haber için görüntü bulur. skip: atlanacak adımlar ("own" kendi IG videosu, "photo" fotoğraflar). Döner: bülten öğesi ya da null. */
 // Seri/marka hesapları tek bir yarışın hesabı değildir; videolarında yarışın adı açıklamada geçmelidir
-const SERIES_ACCOUNTS = new Set(["hyroxworld", "hyroxturk", "crossfitgames", "crossfit", "athx_games", "ironmantri", "wmmajors"]);
+const SERIES_ACCOUNTS = new Set(["hyroxworld", "hyroxturk", "crossfitgames", "crossfit", "athx_games", "ironmantri", "wmmajors", ...MULTI_EVENT_ACCOUNTS]); // çok etkinlikli hesaplar "kendi görüntüsü" sayılmaz (NOSTOK)
 async function getMedia(it, k, skip = new Set()) {
   const p = pool[it.n];
   const topic = `${p.eventName ?? ""} ${p.headline ?? ""}`.trim();
@@ -313,7 +314,7 @@ async function getMedia(it, k, skip = new Set()) {
   }
   // c) Stok video KAPALI (kullanıcı kuralı 2026-11-22, kesin): anlatılan olayın kendi görüntüsü yoksa haber çıkarılır.
   // Eski stok yolu yalnızca STOCK_OK=1 ile (elle deneme) açılır.
-  if (!got && !p.athlete && process.env.STOCK_OK === "1") {
+  if (!got && !p.athlete && process.env.STOCK_OK === "1" && POSTING.stockPhotos !== false) { // stok kapalıyken (2026-11-30) hiç açılmaz
     for (const q of it.stockQuery ?? []) {
       if (got) break;
       const r = await fetch(`https://pixabay.com/api/videos/?key=${process.env.PIXABAY_API_KEY}&q=${encodeURIComponent(q)}&per_page=6&safesearch=true&video_type=film`, { signal: AbortSignal.timeout(20000) }).then((x) => x.json()).catch(() => ({}));

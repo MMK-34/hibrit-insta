@@ -3577,5 +3577,18 @@
         "note": "Postta 'Pro' kategorisi geçmektedir, kural gereği yasaktır."
       }
     ]
+  },
+  {
+    "at": "2026-11-30T17:43:48.980Z",
+    "title": "Eskişehir Yarı Maratonu 2027 için Başvurular Açıldı",
+    "url": "https://www.esgazete.com/eskisehir-yari-maratonu-2027-icin-basvurular-acildi",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
   }
 ]

@@ -6059,6 +6059,20 @@
         "https://roxlyfe.com/hyrox-dubai-november-2026/"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-11-30",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMiywFBVV95cUxQY1RmTW11dWtXWVZibmJtOXlRVXQxdFR6ZXg5Z3BDdE5YVE80SXlwRkNIazJWTlFmb3dxbjdCR0tXUTVkMlNwQUkwRGNTa3lEMVVseElGbVNRR1BTeWtGSGVUVUdjWE5RU0tIWFktcEFkNWR0UkJtc2VNUmtYMkhYVkwzRm9Ga1FVb3hwNGR4MDJSemdxMHJVV2xNRXEwYXFPQUpNcjJKdVFfbklPcnE5YUZYWnctZ3kxTFN3TmhoY1Z1c2lWNHpTSlFQRQ"
+      ],
+      "skipped": "tekrar"
+    },
+    {
+      "day": "2026-11-30",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMiggFBVV95cUxPak5kZ0FDeEctaVVUT3B6dFRlQnJLYzJzM250SmIzXzBabUVzaThZbEJxb0w2RFdUZ3VCUnRqcUtMbUtyS0E3bDFJNlc4UEFnZEdCbEFjeFlXUko2REFJNnFBSWUyaTQzMzlKNFVwRmR5UWdpaWk2UllBMVI5NlNEZ2hB"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -6201,10 +6215,10 @@
       "summarySent": true
     },
     "2026-11-30": {
-      "drafts": 19,
+      "drafts": 20,
       "approved": 2,
-      "rejected": 17,
-      "aiCalls": 41
+      "rejected": 18,
+      "aiCalls": 43
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -6236,7 +6250,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-11-30T16:42:52.341Z",
+  "lastRunAt": "2026-11-30T17:43:01.754Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

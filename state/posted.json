@@ -5833,6 +5833,24 @@
         "https://www.boxrox.com/planks-vs-hanging-leg-raises-which-exercise-builds-a-better-6-pack/"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-11-30",
+      "ids": [
+        "manual:hyrox-fast-lane-roxzone-kurallari"
+      ],
+      "kind": "bilgi",
+      "photos": [
+        "pixabay:6625464"
+      ],
+      "media": "18005739489044790",
+      "permalink": "https://www.instagram.com/p/DgXG_uHHX7E/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/hyrox-fast-lane-roxzone-kurallari/01.jpg",
+      "title": "Fast Lane ve Roxzone'da yarışı bozan 2 kural",
+      "headline": "Fast Lane ve Roxzone'da yarışı bozan 2 kural",
+      "eventName": "HYROX",
+      "at": "2026-11-30T09:43:07.115Z",
+      "manual": true
     }
   ],
   "daily": {
@@ -6010,7 +6028,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-11-30T08:42:36.449Z",
+  "lastRunAt": "2026-11-30T09:43:07.555Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

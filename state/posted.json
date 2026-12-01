@@ -6239,6 +6239,66 @@
         "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQc1N0VlFFMGlsZ29MMmVpVndReG5rdEp4bzhkRlFMTXk3bmZjN3ZuYVZzRzJxWHRncWowVk1meWhSRWFKZEFEaElZZnpDSDE5R2tvNkVKcS1VZFhyM2Y0d2VyaU12b0tScjBUc1lfX2hXenBreDlYaGJIRFVkQmdMZzFGLUtRWmxfb3RVdDNHVzZHZ1NJVENhS2tzeHFoVVgxRFlzUklpNFA5dDg"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-01",
+      "ids": [
+        "ig:18145607059721763"
+      ],
+      "skipped": "tekrar"
+    },
+    {
+      "day": "2026-12-01",
+      "ids": [
+        "ig:18471034102189703",
+        "ig:17877896898597026"
+      ],
+      "kind": "duyuru",
+      "photos": [
+        "event:2b199d7672f0fe92"
+      ],
+      "media": "18004066704044212",
+      "permalink": "https://www.instagram.com/p/DgaT_hyj2Zr/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-12-01/mx4uv14f/01.jpg",
+      "title": "@runtalyamarathon Instagram paylaşımı: Set your alarms ⏰",
+      "headline": "Runtalya 2027 kayıtları açılıyor",
+      "eventName": "Runtalya 2027",
+      "at": "2026-12-01T15:34:24.883Z",
+      "ig": "runtalyamarathon",
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "RUNTALYA 2027",
+            "title": "Runtalya 2027 kayıtları açılıyor",
+            "subtitle": "Antalya'da gerçekleşecek yarış için kayıtlar yarın başlıyor.",
+            "hl": "KAYITLARI AÇILIYOR"
+          },
+          {
+            "type": "text",
+            "title": "Yarış Bilgileri",
+            "bullets": [
+              "Tarih: 4 Nisan 2027",
+              "Yer: Antalya",
+              "Mesafe seçenekleri: 42K, 21K, 10K, 10K Takım ve 5K",
+              "Kayıtlar Runtalya resmi web sitesi üzerinden yapılacak"
+            ]
+          },
+          {
+            "type": "end",
+            "title": "Runtalya 2027'de hangi mesafede koşuyorsun?"
+          }
+        ],
+        "caption": "Runtalya 2027 kayıtları yarın açılıyor. 4 Nisan 2027'de Antalya'da gerçekleşecek yarışta 42K, 21K, 10K, 10K Takım ve 5K mesafeleri bulunuyor. Kayıtlar için Runtalya resmi web sitesini ziyaret edebilirsiniz. Runtalya 2027'de hangi mesafede koşuyorsun?\n\nYarışın Instagram hesabı: @runtalyamarathon\n\nKaynak: runtalyamarathon Instagram\nGörsel: Akdenizmanset\n\n#runtalya2027 #koşu #maraton #yarımaraton #running #antalya #hibritportal",
+        "srcUrls": [
+          "https://www.instagram.com/p/DgaG7k7IZVS/",
+          "https://www.instagram.com/reel/DgaGkZFoFA5/"
+        ],
+        "eventName": "Runtalya 2027",
+        "country": "Türkiye",
+        "place": "Antalya"
+      },
+      "story": "18110877274976466"
     }
   ],
   "daily": {
@@ -6388,10 +6448,10 @@
       "summarySent": true
     },
     "2026-12-01": {
-      "drafts": 14,
-      "approved": 3,
+      "drafts": 15,
+      "approved": 4,
       "rejected": 11,
-      "aiCalls": 40
+      "aiCalls": 45
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -6514,6 +6574,10 @@
     {
       "ev": "2026wfpfinals",
       "at": "2026-12-01T05:48:45.077Z"
+    },
+    {
+      "ev": "runtalya2027",
+      "at": "2026-12-01T15:34:24.884Z"
     }
   ]
 }

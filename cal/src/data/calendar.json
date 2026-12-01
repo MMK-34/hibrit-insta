@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-01T07:42:33.040Z",
+  "updated": "2026-12-01T08:42:49.086Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 103,
-      "fetchedAt": "2026-12-01T07:40:55.293Z"
+      "count": 104,
+      "fetchedAt": "2026-12-01T08:40:58.127Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-01T07:42:33.029Z"
+      "fetchedAt": "2026-12-01T08:42:49.074Z"
     }
   },
   "items": [
@@ -3279,6 +3279,24 @@
       },
       "instagram": "https://instagram.com/crossfitbosham",
       "website": "www.crossfitbosham.co.uk"
+    },
+    {
+      "id": "circle21-e1a471f9-ed94-4d73-b04a-ffb5dc8c0bfe",
+      "name": "CrossGames Experience 3",
+      "eventSlug": null,
+      "type": "crossfit",
+      "city": "Almansa",
+      "country": "İspanya",
+      "startDate": "2027-04-17",
+      "endDate": "2027-04-17",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=e1a471f9-ed94-4d73-b04a-ffb5dc8c0bfe",
+      "source": "circle21",
+      "registration": {
+        "to": "2027-04-05",
+        "fee": "0.00 EUR"
+      },
+      "instagram": "https://instagram.com/experience_crossgames"
     },
     {
       "id": "circle21-e764b22d-adb7-4199-8036-fa07cd7dc228",

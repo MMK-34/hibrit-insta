@@ -6167,6 +6167,20 @@
         "country": "Danimarka",
         "place": "Kopenhag"
       }
+    },
+    {
+      "day": "2026-12-01",
+      "ids": [
+        "ig:18188583394424094"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-01",
+      "ids": [
+        "ig:17974356228192136"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -6316,10 +6330,10 @@
       "summarySent": true
     },
     "2026-12-01": {
-      "drafts": 6,
+      "drafts": 8,
       "approved": 3,
-      "rejected": 3,
-      "aiCalls": 20
+      "rejected": 5,
+      "aiCalls": 25
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -6351,7 +6365,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-01T05:42:59.031Z",
+  "lastRunAt": "2026-12-01T06:43:04.672Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

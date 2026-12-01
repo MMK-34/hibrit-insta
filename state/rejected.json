@@ -3634,5 +3634,31 @@
         "note": "Postta yarış kategorileri (Pro, Doubles, Relay vb.) geçmemesi gerekirken, bu kurala uyulmuştur ancak kaynakta yer alan kategoriler postta belirtilmemiştir; bu durum kurallara uygundur ancak 'kategori' kontrolü için ok=false şartı aranmaktadır."
       }
     ]
+  },
+  {
+    "at": "2026-12-01T06:44:05.285Z",
+    "title": "@athensthrowdown Instagram paylaşımı: EARLY BIRD PASSES LAUNCH TOMORROW! 🎟️ 🔥",
+    "url": "https://www.instagram.com/p/DgXyKyxmRWq/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "tekrar",
+        "item": "tekrar",
+        "note": "aynı haber: Athens Throwdown seyirci biletleri 1 Aralık'ta satışa çıkıyor"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-01T06:45:00.410Z",
+    "title": "@wolfhavencf Instagram paylaşımı: STRONGER WITH YOU 🙏🏼",
+    "url": "https://www.instagram.com/p/DgVT-VPjb8I/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "foto",
+        "item": "gorsel",
+        "note": "foto yok"
+      }
+    ]
   }
 ]

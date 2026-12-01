@@ -3699,5 +3699,31 @@
         "note": "factsOk=false"
       }
     ]
+  },
+  {
+    "at": "2026-12-01T11:43:08.261Z",
+    "title": "Akçakoca Duatlonu Türkiye finali için organizasyon protokolü imzalandı",
+    "url": "https://www.abamedya.com/amp/akcakoca-duatlonu-turkiye-finali-icin-organizasyon-protokolu-imzalandi/67867/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-01T11:43:26.617Z",
+    "title": "Eskişehir Yarı Maratonu 2027 Yılı İçin Hazırlıklarını Başlattı",
+    "url": "https://ajansturkhaber.com/amp/haber/eskisehir-yari-maratonu-2027-yili-icin-hazirliklarini-baslatti-432372",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
   }
 ]

@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-01T12:43:01.631Z",
+  "updated": "2026-12-01T13:44:28.690Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 105,
-      "fetchedAt": "2026-12-01T12:41:01.824Z"
+      "fetchedAt": "2026-12-01T13:41:00.497Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-01T12:43:01.620Z"
+      "fetchedAt": "2026-12-01T13:44:28.682Z"
     }
   },
   "items": [
@@ -3303,27 +3303,6 @@
       "website": "www.crossfitbosham.co.uk"
     },
     {
-      "id": "circle21-e1a471f9-ed94-4d73-b04a-ffb5dc8c0bfe",
-      "name": "CrossGames Experience 3",
-      "eventSlug": null,
-      "type": "crossfit",
-      "city": "Almansa",
-      "country": "İspanya",
-      "startDate": "2027-04-17",
-      "endDate": "2027-04-17",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=e1a471f9-ed94-4d73-b04a-ffb5dc8c0bfe",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/489616/conversions/REVELADAS---CROSSGAMES-EXPERIENCE-203-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/489613/conversions/Azul_oscuro-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2027-04-05",
-        "fee": "75.00 EUR"
-      },
-      "instagram": "https://instagram.com/experience_crossgames"
-    },
-    {
       "id": "circle21-e764b22d-adb7-4199-8036-fa07cd7dc228",
       "name": "Hyrox SIM & 1/2 - 18.4.27",
       "eventSlug": null,
@@ -3690,6 +3669,28 @@
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
       "sourceUrl": "https://www.hyresult.com/event/s9-2027-incheon"
+    },
+    {
+      "id": "circle21-6edcdf3f-e25d-473a-9e83-b070cb50e2b6",
+      "name": "Efterskolemesterskabet i Funktionel Fitness 2027",
+      "eventSlug": null,
+      "type": "crossfit",
+      "city": "Vejstrup",
+      "country": "Danimarka",
+      "startDate": "2027-05-13",
+      "endDate": "2027-05-13",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=6edcdf3f-e25d-473a-9e83-b070cb50e2b6",
+      "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/489889/conversions/Logo-farver-Skaermdump-s_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/489889/conversions/Logo-farver-Skaermdump-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
+      "registration": {
+        "to": "2027-04-26",
+        "fee": "0.00 DKK"
+      },
+      "instagram": "https://www.instagram.com/fitness_gymdanmark/",
+      "website": "www.gymdanmark.dk"
     },
     {
       "id": "hyrox-2027-san-diego",

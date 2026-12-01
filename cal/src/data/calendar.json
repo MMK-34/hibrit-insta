@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-01T08:42:49.086Z",
+  "updated": "2026-12-01T09:42:47.861Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 104,
-      "fetchedAt": "2026-12-01T08:40:58.127Z"
+      "count": 105,
+      "fetchedAt": "2026-12-01T09:40:54.514Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-01T08:42:49.074Z"
+      "fetchedAt": "2026-12-01T09:42:47.853Z"
     }
   },
   "items": [
@@ -3144,6 +3144,27 @@
       "sourceUrl": "https://www.hyresult.com/event/s9-2027-helsinki"
     },
     {
+      "id": "circle21-81730ddc-14ed-47e2-b42e-a02f0f6c517e",
+      "name": "Fitness Bundesliga Österreich 2027 - Regional Throwdown",
+      "eventSlug": null,
+      "type": "crossfit",
+      "country": "Almanya",
+      "startDate": "2027-04-16",
+      "endDate": "2027-05-01",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=81730ddc-14ed-47e2-b42e-a02f0f6c517e",
+      "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/489623/conversions/FBL_AT_1440x600-l_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/489622/conversions/FBL_AT_400x400-(1)-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
+      "registration": {
+        "to": "2027-03-31",
+        "fee": "0.00 EUR"
+      },
+      "instagram": "https://www.instagram.com/fitnessbundesliga/",
+      "website": "fitness-bundesliga.de"
+    },
+    {
       "id": "circle21-dbcb3178-6c1f-4750-aaf1-a9cb849080cf",
       "name": "ITA 2027 - Italian Teen Arena",
       "eventSlug": "rogue-invitational",
@@ -3292,9 +3313,12 @@
       "status": "confirmed",
       "url": "https://circle21.events/event?competitionId=e1a471f9-ed94-4d73-b04a-ffb5dc8c0bfe",
       "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/489616/conversions/REVELADAS---CROSSGAMES-EXPERIENCE-203-l_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/489613/conversions/Azul_oscuro-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
       "registration": {
         "to": "2027-04-05",
-        "fee": "0.00 EUR"
+        "fee": "75.00 EUR"
       },
       "instagram": "https://instagram.com/experience_crossgames"
     },

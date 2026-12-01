@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "id": "runtalya-2027-kayit",
+    "publishAt": "2026-12-01T18:35",
+    "urls": [
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/runtalya-2027-kayit/01.jpg",
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/runtalya-2027-kayit/02.jpg",
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/runtalya-2027-kayit/03.jpg"
+    ],
+    "story": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/runtalya-2027-kayit-story/story.jpg",
+    "caption": "Runtalya 2027 kayıtları yarın açılıyor\nYarış 4 Nisan 2027'de Antalya'da koşulacak.\n\nOrganizatörün duyurusuna göre 2027 programında 42K, 21K, 10K, 10K Takım ve 5K Eğlence Koşusu yer alıyor.\n\nKayıtlar yarın, 2 Aralık'ta açılıyor. Fotoğraflar Runtalya'nın önceki yıldaki yarışından.\n\nRuntalya 2027'de hangi mesafeyi koşmayı düşünüyorsun?\n\nKaynak: Runtalya resmi Instagram hesabı\nGörsel: Runtalya\n\n#runtalya #runtalya2027 #antalya #maraton #hibritportal",
+    "photos": [
+      "event:runtalya-2027-kayit",
+      "event:runtalya-2027-kayit"
+    ],
+    "title": "Runtalya 2027 kayıtları yarın açılıyor",
+    "kind": "duyuru",
+    "category": "kosu",
+    "eventName": "Runtalya 2027",
+    "srcUrl": "https://www.instagram.com/p/DgaG7k7IZVS/",
+    "storyOk": false
+  }
+]

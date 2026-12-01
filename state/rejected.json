@@ -3603,5 +3603,36 @@
         "note": "Postun caption kısmında 'Farklı seviyelerdeki sporcuların katılımına açık' ifadesi geçse de, kaynakta 'Elite to Foundations' şeklinde kategoriler belirtilmiştir. Kategori isimlerinin geçmesi yasak olduğu için fail."
       }
     ]
+  },
+  {
+    "at": "2026-12-01T05:44:57.748Z",
+    "title": "Eskişehir Yarı Maratonu için 2027 başvuruları başladı",
+    "url": "https://www.alparslandiyari.com/haber/eskisehir-yari-maratonu-icin-2027-basvurulari-basladi_83847/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-01T05:46:41.953Z",
+    "title": "Yaklaşan yarış: HYROX Paris 2026 (Paris, France) 2026-12-11 – 2026-12-20",
+    "url": "https://hyrox.com/find-my-race/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "tarih",
+        "note": "Postta tarih 11-20 Aralık olarak belirtilmiş, ancak kaynakta etkinlik 12-20 Aralık tarihlerini kapsamaktadır."
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "kategori",
+        "note": "Postta yarış kategorileri (Pro, Doubles, Relay vb.) geçmemesi gerekirken, bu kurala uyulmuştur ancak kaynakta yer alan kategoriler postta belirtilmemiştir; bu durum kurallara uygundur ancak 'kategori' kontrolü için ok=false şartı aranmaktadır."
+      }
+    ]
   }
 ]

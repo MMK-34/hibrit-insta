@@ -3660,5 +3660,44 @@
         "note": "foto yok"
       }
     ]
+  },
+  {
+    "at": "2026-12-01T10:44:26.582Z",
+    "title": "Akçakoca 2027 Duatlon Türkiye Finali'ne hazırlanıyor",
+    "url": "https://www.duzcehurhaber.com/akcakoca-2027-duatlon-turkiye-finaline-hazirlaniyor-5157160",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "foto",
+        "item": "gorsel",
+        "note": "foto yok"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-01T10:44:55.184Z",
+    "title": "Malaysia’s Hyrox debut set to smash Asia-Pacific record with 17,000 racers, extra day added amid huge demand",
+    "url": "https://malaysia.news.yahoo.com/malaysia-hyrox-debut-set-smash-043300008.html",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "kategori",
+        "note": "Postta 'bireysel, çift veya takım' ifadeleriyle yarış kategorileri belirtilmiştir, kural gereği yasaktır."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-01T10:45:08.833Z",
+    "title": "Eskişehir Yarı Maratonu 2027 Yılı İçin Hazırlıklarını Başlattı",
+    "url": "https://ajansturkhaber.com/haber/eskisehir-yari-maratonu-2027-yili-icin-hazirliklarini-baslatti-432372",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
   }
 ]

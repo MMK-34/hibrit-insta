@@ -3725,5 +3725,23 @@
         "note": "factsOk=false"
       }
     ]
+  },
+  {
+    "at": "2026-12-01T12:45:07.476Z",
+    "title": "Hyrox Bans Photographers and Videographers From Races Ahead of New Season",
+    "url": "https://petapixel.com/2026/11/30/hyrox-bans-photographers-and-videographers-from-races-ahead-of-new-season/",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "yer",
+        "note": "Kaynakta kuralın 'Kuzey Amerika' yarışları için geçerli olduğu belirtilmektedir, postta ise genel bir yasak gibi sunulmuştur."
+      },
+      {
+        "model": "claude-sonnet-5-5",
+        "item": "yer",
+        "note": "Kaynakta kuralın 'Kuzey Amerika yarışları' (North American races) için geçerli olduğu belirtilmiş, postta ise genel bir yasak gibi sunulmuştur."
+      }
+    ]
   }
 ]

@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-01T11:42:35.854Z",
+  "updated": "2026-12-01T12:43:01.631Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 105,
-      "fetchedAt": "2026-12-01T11:40:57.551Z"
+      "fetchedAt": "2026-12-01T12:41:01.824Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-01T11:42:35.843Z"
+      "fetchedAt": "2026-12-01T12:43:01.620Z"
     }
   },
   "items": [
@@ -1050,7 +1050,7 @@
       "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/464427/conversions/Circle21_Logo_400x400-s_thumb.jpg",
       "imageCredit": "circle21 / organizatör",
       "registration": {
-        "to": "2026-12-02",
+        "to": "2026-12-03",
         "fee": "0.00 AED"
       },
       "instagram": "https://instagram.com/podiumevents.ae",
@@ -2959,6 +2959,7 @@
         "to": "2027-03-07",
         "fee": "880.00 EUR"
       },
+      "instagram": "https://www.instagram.com/xchallenge.tr/",
       "website": "https://xupfit.com"
     },
     {
@@ -3931,8 +3932,8 @@
       "status": "confirmed",
       "url": "https://circle21.events/event?competitionId=5eddfc5a-2dad-4387-a746-23bb967941ea",
       "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/488653/conversions/Bergwerk-Games-Logo-s_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/488653/conversions/Bergwerk-Games-Logo-s_thumb.jpg",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/489838/conversions/Bergwerk-Games-Logo-l_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/489837/conversions/Bergwerk-Games-Logo-s_thumb.jpg",
       "imageCredit": "circle21 / organizatör",
       "registration": {
         "to": "2027-03-31",

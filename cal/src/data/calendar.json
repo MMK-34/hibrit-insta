@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-01T15:26:51.776Z",
+  "updated": "2026-12-01T15:44:19.169Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 105,
-      "fetchedAt": "2026-12-01T15:24:18.648Z"
+      "fetchedAt": "2026-12-01T15:40:56.188Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-01T15:26:51.767Z"
+      "fetchedAt": "2026-12-01T15:44:19.158Z"
     }
   },
   "items": [
@@ -3410,7 +3410,7 @@
     },
     {
       "id": "circle21-a46ab569-9b09-4f08-a9f6-4288000f0fb4",
-      "name": "DISTRICT L - 24hr BACKYARD CROSSFIT RACE",
+      "name": "DISTRICT L - PURGE24",
       "eventSlug": null,
       "type": "crossfit",
       "city": "Penrith CA11 0US",

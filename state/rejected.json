@@ -3743,5 +3743,31 @@
         "note": "Kaynakta kuralın 'Kuzey Amerika yarışları' (North American races) için geçerli olduğu belirtilmiş, postta ise genel bir yasak gibi sunulmuştur."
       }
     ]
+  },
+  {
+    "at": "2026-12-01T15:45:29.808Z",
+    "title": "12-13 ARALIK 2026 SALON OLİMPİK DENEME",
+    "url": "https://taf.org.tr/12-13-aralik-2026-salon-olimpik-deneme/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-01T15:47:23.798Z",
+    "title": "How to Watch HYROX London 2026 Elite 15 Races (Live from Your Time Zone)",
+    "url": "https://www.boxrox.com/how-to-watch-hyrox-london-2026-elite-15-races/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "süzgeç",
+        "item": "süzgeç",
+        "note": "yarış kategorisi adları yazılmış (Beginner, Scaled, Advanced vb.): kategori adlarını tamamen çıkar"
+      }
+    ]
   }
 ]

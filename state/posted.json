@@ -6299,6 +6299,63 @@
         "place": "Antalya"
       },
       "story": "18110877274976466"
+    },
+    {
+      "day": "2026-12-01",
+      "ids": [
+        "https://taf.org.tr/12-13-aralik-2026-salon-olimpik-deneme/"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-01",
+      "ids": [
+        "https://www.boxrox.com/how-to-watch-hyrox-london-2026-elite-15-races/"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-01",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMipAFBVV95cUxQR2VhNzdtWklmMWFUQ2ZfMnFVZEkwNTlRQ0cwUG01RHNxX1lPckJna1J2aE1IZS1KWEFhS3dHUUtBcW1WYjRVTV9RcFhEWE1hSVd2c0lrQzBUV2hCcTg5TnlTUU1JV2RGYXRuN19Td1pncndOd0x4RF9jLU9LWEt4aGRiTW1WTjZYTmZIakpmZ0RFQXkyWXlMSWtvVE5DZHdCOFFiaA"
+      ],
+      "skipped": "tekrar"
+    },
+    {
+      "day": "2026-12-01",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPN05oN1FUVGdfYm5zOGwzYWs5bU1IYjUxUWJBZFBpbEdxVXdlQ21BY3QtTTlkSmdITWdIcEc3eVNZUjUzMTlFUXFqa181Z0J6dkxUQjVjcTVlNHI4QlU1eFlBX3VfMUQ2NmVtQzhkM2huNGM5N1FwNWYwSWhTUk9jRUQxSkJNUnp2SG5YalItVldBc1ExZE04YXZpbkEyUlRQaFZKNmx4clBVYmJ3VWs3djFEZXJhUWJ2bmlvQzRDR25GNTRDS0ZXMDdqY0lrYUZWdE9HSQ"
+      ],
+      "kind": "haber",
+      "photos": [
+        "event:bb95c379d3478bd1"
+      ],
+      "media": "18149004253593389",
+      "permalink": "https://www.instagram.com/p/DgaV1DVm4sk/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-12-01/mx4vg4qy/01.jpg",
+      "title": "HYROX Africa participation more than doubles to nearly 38,000 as Cairo joins circuit",
+      "headline": "Afrika'da HYROX katılımcı sayısı 38.000'e ulaştı",
+      "eventName": "HYROX",
+      "at": "2026-12-01T15:50:27.570Z",
+      "ig": "hyroxworld",
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "HYROX",
+            "title": "Afrika'da HYROX katılımcı sayısı 38.000'e ulaştı",
+            "subtitle": "Kahire'nin takvime eklenmesiyle bölgedeki yarışçı sayısı 2025'e göre %148 arttı.",
+            "hl": "38.000"
+          }
+        ],
+        "caption": "HYROX, Afrika kıtasındaki büyümesini sürdürerek 2026 yılında toplam 37.935 sporcuya ulaştı. Kahire'nin ev sahipliği yaptığı ilk yarışla genişleyen takvim, bir önceki yıla göre katılımcı sayısını %148 artırdı. Johannesburg'da düzenlenen son yarış ise 12.679 sporcuyla kıta rekorunu kırdı. Siz de bir HYROX yarışına hazırlanıyor musunuz?\n\nYarışın Instagram hesabı: @hyroxworld\n\nKaynak: Businessofsportsafrica\nGörsel: Businessofsportsafrica\n\n#hyrox #hyroxturkiye #fonksiyonelantrenman #amatörspor #sporhaberleri #hibritportal",
+        "srcUrls": [
+          "https://www.businessofsportsafrica.com/latest-insights/hyrox-africa-participation-more-than-doubles-to-nearly-38000-as-cairo-joins-circuit"
+        ],
+        "eventName": "HYROX",
+        "country": "Mısır",
+        "place": "Kahire"
+      }
     }
   ],
   "daily": {
@@ -6448,10 +6505,10 @@
       "summarySent": true
     },
     "2026-12-01": {
-      "drafts": 15,
-      "approved": 4,
-      "rejected": 11,
-      "aiCalls": 45
+      "drafts": 18,
+      "approved": 5,
+      "rejected": 13,
+      "aiCalls": 54
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -6483,7 +6540,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-01T14:44:13.975Z",
+  "lastRunAt": "2026-12-01T15:44:20.113Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {
@@ -6578,6 +6635,10 @@
     {
       "ev": "runtalya2027",
       "at": "2026-12-01T15:34:24.884Z"
+    },
+    {
+      "ev": "hyrox",
+      "at": "2026-12-01T15:50:27.571Z"
     }
   ]
 }

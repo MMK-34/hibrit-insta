@@ -6081,6 +6081,35 @@
         "https://news.google.com/rss/articles/CBMiggFBVV95cUxPak5kZ0FDeEctaVVUT3B6dFRlQnJLYzJzM250SmIzXzBabUVzaThZbEJxb0w2RFdUZ3VCUnRqcUtMbUtyS0E3bDFJNlc4UEFnZEdCbEFjeFlXUko2REFJNnFBSWUyaTQzMzlKNFVwRmR5UWdpaWk2UllBMVI5NlNEZ2hB"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-01",
+      "ids": [
+        "manual:x-challenge-2027-kayit-acildi"
+      ],
+      "kind": "duyuru",
+      "photos": [
+        "ig:xchallenge.tr:5244-1",
+        "ig:xchallenge.tr:5244-7",
+        "ig:xchallenge.tr:5244-2",
+        "ig:xchallenge.tr:5244-6",
+        "ig:xchallenge.tr:5440-0"
+      ],
+      "media": "17891219778652512",
+      "permalink": "https://www.instagram.com/p/DgZJhPDEgTa/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/x-challenge-2027-kayit-acildi/01.jpg",
+      "title": "X Challenge 3. sezon kayıtları açıldı",
+      "headline": "X Challenge 3. sezon kayıtları açıldı",
+      "eventName": "X Challenge 2027",
+      "at": "2026-12-01T04:43:43.632Z",
+      "manual": true
+    },
+    {
+      "day": "2026-12-01",
+      "ids": [
+        "https://thebarbellspin.com/competition/xenom-is-heading-to-paris-in-2027/"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -6228,6 +6257,12 @@
       "rejected": 18,
       "aiCalls": 43,
       "summarySent": true
+    },
+    "2026-12-01": {
+      "drafts": 3,
+      "approved": 2,
+      "rejected": 1,
+      "aiCalls": 12
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -6259,7 +6294,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-11-30T18:42:55.742Z",
+  "lastRunAt": "2026-12-01T04:43:44.165Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {
@@ -6268,7 +6303,24 @@
       "at": "2026-11-09T17:42:33.300Z"
     }
   },
-  "pendingApprovals": {},
+  "pendingApprovals": {
+    "r2baa9755": {
+      "video": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/2026-12-01-kisa/r2baa9755/kisa-2026-12-01.mp4",
+      "caption": "İstanbul Yarı Maratonu Başladı\n\nAyrıntılar profilde.\n\nGörüntüler: @bodrumyarimaratonu\n\nReklam / Tanıtım\n\n#hibritportal #koşu",
+      "kind": "reel",
+      "title": "Kısa duyuru: İstanbul Yarı Maratonu Başladı",
+      "ids": [
+        "reel:r2baa9755"
+      ],
+      "photos": [],
+      "urls": [
+        "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/2026-12-01-kisa/r2baa9755/kisa-2026-12-01.mp4"
+      ],
+      "srcUrls": [],
+      "at": "2026-11-30T21:50:05.999Z",
+      "label": "REELS"
+    }
+  },
   "dmSeen": [
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzA5NzI2NDYyODY3ODM3ODMyNDg2NzA4NjE3MzYwMTc5MgZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzA5ODE3MDc1NzY4OTY1NjU1NTY4MzI4NjQxMDU5MjI1NgZDZD",

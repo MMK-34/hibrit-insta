@@ -3590,5 +3590,18 @@
         "note": "factsOk=false"
       }
     ]
+  },
+  {
+    "at": "2026-12-01T04:48:18.291Z",
+    "title": "XENOM is Heading to Paris in 2027",
+    "url": "https://thebarbellspin.com/competition/xenom-is-heading-to-paris-in-2027/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "kategori",
+        "note": "Postun caption kısmında 'Farklı seviyelerdeki sporcuların katılımına açık' ifadesi geçse de, kaynakta 'Elite to Foundations' şeklinde kategoriler belirtilmiştir. Kategori isimlerinin geçmesi yasak olduğu için fail."
+      }
+    ]
   }
 ]

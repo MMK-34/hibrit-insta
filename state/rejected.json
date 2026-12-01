@@ -3769,5 +3769,31 @@
         "note": "yarış kategorisi adları yazılmış (Beginner, Scaled, Advanced vb.): kategori adlarını tamamen çıkar"
       }
     ]
+  },
+  {
+    "at": "2026-12-01T16:44:17.459Z",
+    "title": "Colten Mertens Will Compete at World Fitness Project Finals, Replacing Roman Khrennikov",
+    "url": "https://www.boxrox.com/colten-mertens-will-compete-at-world-fitness-project-finals-replacing-roman-khrennikov/",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "tekrar",
+        "item": "tekrar",
+        "note": "aynı haber: Roman Khrennikov 2026 WFP Finallerinden çekildi"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-01T16:44:26.445Z",
+    "title": "The North Face 50 Mile Championships Are Back in 2027!",
+    "url": "https://www.irunfar.com/tnf-50-article",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
   }
 ]

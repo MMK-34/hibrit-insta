@@ -6356,6 +6356,27 @@
         "country": "Mısır",
         "place": "Kahire"
       }
+    },
+    {
+      "day": "2026-12-01",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMiugFBVV95cUxPU1pDck5XLXlYTjgyWldXV0tWeDV3bUpYVVJrZ1VhYXJQWF81eGQ0LUE1eFVpQnYyODRvZVQtdklWeEZqSjUzVU1sRjh1X3lJaWtqWEJqR2syWVpYZkw2RHZTc3cxQnRFU25TUUl2NkdKb0lkY2NXNnlHbkFUQnAyOXVuM2Z0MjRCMlYtaXFnTWp4MkpvRXc4UGV3aC1vUmJkMFExS3VaWGdqeXE5MnZtdjRoQlVXM3BreWc"
+      ],
+      "skipped": "tekrar"
+    },
+    {
+      "day": "2026-12-01",
+      "ids": [
+        "https://www.boxrox.com/colten-mertens-will-compete-at-world-fitness-project-finals-replacing-roman-khrennikov/"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-01",
+      "ids": [
+        "https://www.irunfar.com/tnf-50-article"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -6505,10 +6526,10 @@
       "summarySent": true
     },
     "2026-12-01": {
-      "drafts": 18,
+      "drafts": 20,
       "approved": 5,
-      "rejected": 13,
-      "aiCalls": 54
+      "rejected": 15,
+      "aiCalls": 57
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -6540,7 +6561,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-01T15:44:20.113Z",
+  "lastRunAt": "2026-12-01T16:43:46.385Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

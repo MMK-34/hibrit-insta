@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-02T08:42:40.802Z",
+  "updated": "2026-12-02T09:42:50.758Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 103,
-      "fetchedAt": "2026-12-02T08:40:59.766Z"
+      "count": 104,
+      "fetchedAt": "2026-12-02T09:41:00.300Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-02T08:42:40.791Z"
+      "fetchedAt": "2026-12-02T09:42:50.746Z"
     }
   },
   "items": [
@@ -2322,6 +2322,23 @@
       },
       "instagram": "https://www.instagram.com/arenagamesofficial/",
       "website": "https://www.thearenagames.co.uk/"
+    },
+    {
+      "id": "circle21-874988e1-4e2c-42af-8449-f274d49e3bed",
+      "name": "ROMA FSR SHOWDOWN 2027 - FINAL EVENT",
+      "eventSlug": null,
+      "type": "crossfit",
+      "city": "Guidonia Montecelio",
+      "country": "İtalya",
+      "startDate": "2027-02-20",
+      "endDate": "2027-02-21",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=874988e1-4e2c-42af-8449-f274d49e3bed",
+      "source": "circle21",
+      "registration": {
+        "to": "2026-12-31",
+        "fee": "0.00 EUR"
+      }
     },
     {
       "id": "circle21-c12918d7-5ae9-4b56-afc7-cda1ec193013",

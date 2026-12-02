@@ -3938,5 +3938,31 @@
         "note": "aynı etkinlik: Runtalya 2027"
       }
     ]
+  },
+  {
+    "at": "2026-12-02T16:44:52.737Z",
+    "title": "How to Watch HYROX London Elite 15 Series Races",
+    "url": "https://thebarbellspin.com/competition/how-to-watch-hyrox-london-elite-15-series-races/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "süzgeç",
+        "item": "süzgeç",
+        "note": "yarış kategorisi adları yazılmış (Beginner, Scaled, Advanced vb.): kategori adlarını tamamen çıkar"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-02T16:44:57.874Z",
+    "title": "Kenya’s Agnes Ngetich smashes half marathon world record",
+    "url": "https://nation.africa/kenya/sports/athletics/kenya-agnes-ngetich-smashes-half-marathon-world-record-11143784",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "kitle",
+        "item": "kitle",
+        "note": "yurt dışı koşu/dayanıklılık haberi, Türk sporcu yok"
+      }
+    ]
   }
 ]

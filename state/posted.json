@@ -6636,6 +6636,55 @@
         "country": "",
         "place": ""
       }
+    },
+    {
+      "day": "2026-12-02",
+      "ids": [
+        "https://thebarbellspin.com/competition/how-to-watch-hyrox-london-elite-15-series-races/"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-02",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMirAFBVV95cUxPMXVOOXpaVTQ4WlhaQVdVV0N1OHB1eFg3c0NnWjdRTVQ3WVRlaWhkNUJUbTdhWHN3R3YzTC1YRy1vU2Y4cUdsVFBFOEd5cHJDaFRlcDRkNEpzQ0lBSjJiNU5IUXE1M1dJUFZkQS1LNHR0ampkRE5IQS1uY0duaWNxT3VadkNodGh1OWowc0NHRy02X3FYRlp6QU9OMDZrYlRZYjBETU56UzlZRUlZ"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-02",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMirwFBVV95cUxQQ0V6Z3had3YzMC1HWG84REVtdDg4VVEwX25kRkRVbVllQjBuV201UmsxNW0tLTRBbDlQNmpORkhCeEFvc2M4T2JDMUdVNmtQS2JtRjd3ZUZ4WEN6NTVmMnZkQ2w5LVUtZ0FaTmJ1bEo4Q1pUQnowckM2alNJcG1kazkyTWRUMjJ0dXA0ZUd1MUZYS2owd195Y1RkQWNOajRCeTRrOEZaZUZrNXZodE5F"
+      ],
+      "kind": "haber",
+      "photos": [
+        "event:d348d7c31d62901f"
+      ],
+      "media": "18170612779469238",
+      "permalink": "https://www.instagram.com/p/DgdBQ98JZkH/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-12-02/mx6d02ow/01.jpg",
+      "title": "Colten Mertens Will Compete at World Fitness Project Finals, Replacing Roman Khrennikov",
+      "headline": "Colten Mertens World Fitness Project Finalleri'nde yarışacak",
+      "eventName": "World Fitness Project Finals",
+      "at": "2026-12-02T16:48:29.406Z",
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "CROSSFIT",
+            "title": "Colten Mertens World Fitness Project Finalleri'nde yarışacak",
+            "subtitle": "Colten Mertens, Roman Khrennikov'un yerini alarak World Fitness Project Finalleri'nde mücadele edecek.",
+            "hl": "COLTEN MERTENS"
+          }
+        ],
+        "caption": "Colten Mertens, World Fitness Project Finalleri'nde Roman Khrennikov'un yerini alarak yarışacak.\n\nMertens, WFP Sezon Sıralaması'nda 35. sırada yer alıyor.\n\nWorld Fitness Project Finalleri'nde yer alacak bu değişiklik hakkında ne düşünüyorsunuz?\n\nKaynak: BOXROX\nGörsel: Boxrox\n\n#crossfit #fonksiyonelantrenman #sporbilimi #hibritportal",
+        "srcUrls": [
+          "https://www.boxrox.com/colten-mertens-will-compete-at-world-fitness-project-finals-replacing-roman-khrennikov/"
+        ],
+        "eventName": "World Fitness Project Finals",
+        "country": "",
+        "place": ""
+      }
     }
   ],
   "daily": {
@@ -6792,10 +6841,10 @@
       "summarySent": true
     },
     "2026-12-02": {
-      "drafts": 16,
-      "approved": 5,
-      "rejected": 11,
-      "aiCalls": 49
+      "drafts": 19,
+      "approved": 6,
+      "rejected": 13,
+      "aiCalls": 57
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -6827,7 +6876,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-02T15:44:22.718Z",
+  "lastRunAt": "2026-12-02T16:43:42.817Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

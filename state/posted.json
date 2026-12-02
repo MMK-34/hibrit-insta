@@ -6572,6 +6572,27 @@
       "eventName": "French Throwdown 2027",
       "at": "2026-12-02T11:34:47.618Z",
       "manual": true
+    },
+    {
+      "day": "2026-12-02",
+      "ids": [
+        "manual:cagla-ozgur-istanbul-maratonu"
+      ],
+      "kind": "haber",
+      "athlete": "Çağla Özgür",
+      "photos": [
+        "event:cagla-ozgur-istanbul-maratonu",
+        "event:cagla-ozgur-istanbul-maratonu",
+        "event:cagla-ozgur-istanbul-maratonu"
+      ],
+      "media": "17963133507012124",
+      "permalink": "https://www.instagram.com/p/DgcqM7mkg6W/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/cagla-ozgur-istanbul-maratonu/01.jpg",
+      "title": "Doğuştan görmeyen Çağla Özgür 42 km koştu",
+      "headline": "Doğuştan görmeyen Çağla Özgür 42 km koştu",
+      "eventName": "48. İstanbul Maratonu",
+      "at": "2026-12-02T13:26:58.172Z",
+      "manual": true
     }
   ],
   "daily": {

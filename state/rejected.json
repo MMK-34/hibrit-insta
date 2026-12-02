@@ -3925,5 +3925,18 @@
         "note": "factsOk=false"
       }
     ]
+  },
+  {
+    "at": "2026-12-02T15:48:00.509Z",
+    "title": "@runtalyamarathon Instagram paylaşımı: Ready to go? Registration is officially open! 🏁",
+    "url": "https://www.instagram.com/p/DgcgYCEIyOS/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "tekrar",
+        "item": "tekrar",
+        "note": "aynı etkinlik: Runtalya 2027"
+      }
+    ]
   }
 ]

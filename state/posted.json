@@ -6593,6 +6593,49 @@
       "eventName": "48. İstanbul Maratonu",
       "at": "2026-12-02T13:26:58.172Z",
       "manual": true
+    },
+    {
+      "day": "2026-12-02",
+      "ids": [
+        "ig:18100891727447703"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-02",
+      "ids": [
+        "https://thebarbellspin.com/crossfit-games/crossfits-2027-rollout-is-already-behind-schedule-heres-what-were-hearing-about-the-games/"
+      ],
+      "kind": "haber",
+      "photos": [
+        "event:97384a50f6d10857"
+      ],
+      "media": "18027158894706668",
+      "permalink": "https://www.instagram.com/p/Dgc6nwNIZR1/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-12-02/mx6ax77q/01.jpg",
+      "title": "CrossFit’s 2027 Rollout Is Already Behind Schedule—And What We’re Hearing About the Games",
+      "headline": "2027 sezonu takvimi planlanan tarihin gerisinde kaldı",
+      "eventName": "CrossFit Games",
+      "at": "2026-12-02T15:50:29.382Z",
+      "ig": "crossfitgames",
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "CROSSFIT GAMES",
+            "title": "2027 sezonu takvimi planlanan tarihin gerisinde kaldı",
+            "subtitle": "2027 CrossFit Games takvimi ve ev sahibi şehir planlaması henüz duyurulmadı.",
+            "hl": "2027"
+          }
+        ],
+        "caption": "CrossFit'in 2027 sezonu planlaması takvimin gerisinde kaldı.\n\nAdrian Bozman'ın CrossFit Athlete Council üyelerine kasım ayında yapacağını belirttiği 2027 sezonu yarı final duyuruları henüz yapılmadı. Organizatörlere gönderilen sözleşmelerin geciktiği ve takvimin planlanan tarihin gerisinde kaldığı bildirildi.\n\nSezon takvimi ve ev sahibi şehirler ne zaman duyurulacak?\n\nYarışın Instagram hesabı: @crossfitgames\n\nKaynak: The Barbell Spin\nGörsel: Thebarbellspin\n\n#crossfit #crossfitgames #fonksiyonelantrenman #hibritportal",
+        "srcUrls": [
+          "https://thebarbellspin.com/crossfit-games/crossfits-2027-rollout-is-already-behind-schedule-heres-what-were-hearing-about-the-games/"
+        ],
+        "eventName": "CrossFit Games",
+        "country": "",
+        "place": ""
+      }
     }
   ],
   "daily": {
@@ -6749,10 +6792,10 @@
       "summarySent": true
     },
     "2026-12-02": {
-      "drafts": 14,
-      "approved": 4,
-      "rejected": 10,
-      "aiCalls": 42
+      "drafts": 16,
+      "approved": 5,
+      "rejected": 11,
+      "aiCalls": 49
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -6784,7 +6827,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-02T14:44:41.225Z",
+  "lastRunAt": "2026-12-02T15:44:22.718Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

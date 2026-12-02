@@ -6451,6 +6451,15 @@
         "cal:circle21-4b03679e-beda-4bc4-8bd6-0d5ddeeb38a9"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-02",
+      "ids": [
+        "ig:18122715478995438",
+        "ig:18014311754990687",
+        "ig:17967723879219398"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -6607,10 +6616,10 @@
       "summarySent": true
     },
     "2026-12-02": {
-      "drafts": 7,
+      "drafts": 8,
       "approved": 2,
-      "rejected": 5,
-      "aiCalls": 22
+      "rejected": 6,
+      "aiCalls": 25
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -6642,7 +6651,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-02T05:43:01.272Z",
+  "lastRunAt": "2026-12-02T06:42:51.790Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

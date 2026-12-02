@@ -3860,5 +3860,18 @@
         "note": "foto yok"
       }
     ]
+  },
+  {
+    "at": "2026-12-02T06:44:19.740Z",
+    "title": "@hyroxuk Instagram paylaşımı: DAY ONE. AMAZON HYROX LONDON.⚡️",
+    "url": "https://www.instagram.com/reel/Dgb3GKLMtj7/",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "süzgeç",
+        "item": "süzgeç",
+        "note": "yarış kategorisi adları yazılmış (Beginner, Scaled, Advanced vb.): kategori adlarını tamamen çıkar"
+      }
+    ]
   }
 ]

@@ -3964,5 +3964,18 @@
         "note": "yurt dışı koşu/dayanıklılık haberi, Türk sporcu yok"
       }
     ]
+  },
+  {
+    "at": "2026-12-02T17:46:52.666Z",
+    "title": "ZORUNLU ANTRENÖR VİZE/GELİŞİM TELAFİ SEMİNERİ AÇILIYOR",
+    "url": "https://taf.org.tr/zorunlu-antrenor-vize-gelisim-telafi-semineri-aciliyor/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "tarih",
+        "note": "Kaynak metinde 19 Aralık 2026 Cumartesi günü olarak belirtilmiştir, postta gün adı eksiktir ve ayrıca tarih ile gün uyuşmazlığı kontrol edilmelidir (2026 yılında 19 Aralık Cumartesi günüdür ancak postta gün adı yer almamaktadır; ayrıca 04 Aralık 2026 Cuma günü olarak verilmiştir)."
+      }
+    ]
   }
 ]

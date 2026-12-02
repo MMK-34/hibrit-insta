@@ -6685,6 +6685,13 @@
         "country": "",
         "place": ""
       }
+    },
+    {
+      "day": "2026-12-02",
+      "ids": [
+        "https://taf.org.tr/zorunlu-antrenor-vize-gelisim-telafi-semineri-aciliyor/"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -6841,10 +6848,10 @@
       "summarySent": true
     },
     "2026-12-02": {
-      "drafts": 19,
+      "drafts": 20,
       "approved": 6,
-      "rejected": 13,
-      "aiCalls": 57
+      "rejected": 14,
+      "aiCalls": 60
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -6876,7 +6883,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-02T16:43:42.817Z",
+  "lastRunAt": "2026-12-02T17:44:25.774Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-02T10:43:21.696Z",
+  "updated": "2026-12-02T11:27:30.203Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 106,
-      "fetchedAt": "2026-12-02T10:41:15.063Z"
+      "fetchedAt": "2026-12-02T11:26:03.457Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-02T10:43:21.688Z"
+      "fetchedAt": "2026-12-02T11:27:30.192Z"
     }
   },
   "items": [
@@ -3077,6 +3077,7 @@
         "to": "2027-04-10",
         "fee": "70.00 GBP"
       },
+      "instagram": "https://www.instagram.com/175fitness/",
       "website": "www.175fitness.co.uk"
     },
     {
@@ -3659,8 +3660,8 @@
       "status": "confirmed",
       "url": "https://circle21.events/event?competitionId=6edcdf3f-e25d-473a-9e83-b070cb50e2b6",
       "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/489889/conversions/Logo-farver-Skaermdump-s_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/489889/conversions/Logo-farver-Skaermdump-s_thumb.jpg",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/490733/conversions/4289438_gymdanmark_logo_horisontal_sort_roed-(1)-l_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/490732/conversions/logo-dim-s_thumb.jpg",
       "imageCredit": "circle21 / organizatör",
       "registration": {
         "to": "2027-04-26",
@@ -4187,7 +4188,7 @@
       "status": "confirmed",
       "url": "https://circle21.events/event?competitionId=6b35194c-bb40-4450-894d-8708892ff8a4",
       "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/490692/conversions/Logo-farver-Skaermdump-l_thumb.jpg",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/490711/conversions/4289438_gymdanmark_logo_horisontal_sort_roed-(1)-l_thumb.jpg",
       "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/490690/conversions/logo-dim-s_thumb.jpg",
       "imageCredit": "circle21 / organizatör",
       "registration": {

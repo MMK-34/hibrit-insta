@@ -3899,5 +3899,31 @@
         "note": "Postta kategori geçmemesi kuraldır ancak kaynakta 'Full HYROX Team Open' ve 'Half the Run' gibi kategoriler mevcuttur; postta bu ifadeler yer almamalıdır."
       }
     ]
+  },
+  {
+    "at": "2026-12-02T11:29:47.146Z",
+    "title": "Doğuştan görme engelli Çağla Özgür, 42 kilometreyi 5 saatte koştu!",
+    "url": "https://www.gazeteyenigun.com.tr/haber/29264105/dogustan-gorme-engelli-cagla-ozgur-42-kilometreyi-5-saatte-kostu",
+    "kind": "hikaye",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "kaynak_satiri",
+        "note": "Postta kaynak olarak 'Yenigün Gazetesi' belirtilmiş ancak verilen orijinal kaynaklar Yeni Şafak ve En Son Dakika'dır; Yenigün Gazetesi bu kaynaklar arasında yer almamaktadır."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-02T11:29:52.931Z",
+    "title": "Nguyen Thi Thuy Van, Ulusal Spor Oyunları'nda altın madalya kazandı ve bireysel duatlon rekorunu kırdı.",
+    "url": "https://www.vietnam.vn/tr/nguyen-thi-thuy-van-gianh-huy-chuong-vang-pha-ky-luc-duathlon-ca-nhan-tai-dai-hoi-the-thao-toan-quoc",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
   }
 ]

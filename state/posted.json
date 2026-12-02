@@ -6535,6 +6535,22 @@
         "country": "Türkiye",
         "place": "Zonguldak/Çaycuma"
       }
+    },
+    {
+      "day": "2026-12-02",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMisgFBVV95cUxNZzZGbTRNNkJCRnlFeXpZTWdIcGx5QTZ6X1hIMHh2cF9CRDRZTzBfeDdHVWptZkhwaEJ3WW5ZUWVBU2xnenc1d2FFczJkd0Q4T1p3d2VvVTFIZVhhVGhoZlY1czNjeWlCYkJvc1lwOFBmcXZaREF4RHJCTk1wRmVlYkUxRGxDdkkzVkxIYVlDeGl2ZUwwTUdNMDg0WUI4WGQwNlVVLUN3M2lLb0pMM1hwQkln",
+        "https://news.google.com/rss/articles/CBMimgFBVV95cUxNb0RGbUZsbGxuSnUzZ3BhMmtBWTJPZ2ZSOFRobEt5VV9JekZyYmJHZlJmMzd0djBEWVI1MUtnZEU2aEM0UmxQTmhkWllZZHFEakxlcW1ZUlRyVHhsdFhXRl9CRU1oam9DYzhRSXdxazJ0eHlzTkFFRk14MTk0X2R0Q2pwZ2JZQUF4SURzRVhrQWF1eU15cEZ6eGln",
+        "https://news.google.com/rss/articles/CBMinwFBVV95cUxQLUpkNXJidVhHUmxoVkFDS0dGMC1WREdXSlAxeDZER0VIN0J6eWVWVXlJXzNrVjVDbWFmb2ExX01PSnlDdEZES1RmTzJ3S3ZoNmdwM1FfeUtpYXJwTWNPWUticEYzWk9ndlk1NEVWWVNnWGN4RU5LazAtNWFxYUxhUTl1OVV0cUhFaWNucWhoSXdjSjVxTVRWaGNYaGJSM1U"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-02",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMixAFBVV95cUxQamtoRm11M3dvMUZCM2xhUFBtUUVyWkJFWTFYUVRFc0kwS0RHZ3JwaW1hNldfNElqNDNEcUY4eU83ME1wRmREQXZwTEFuT1lhMF9Nd1pCLTVPMFg1cDlfQ05pcGxVSmFLVzRTblhIUmpScUZkbnJDQ3pnbnc0SV9vbXpxbWdXRWVaZkJ5WmszNF9talFjTHFrSzJnR3dfWTJWX3haYzZDSGROY2UwZzRmYXA1NWRkeHlidGtIdDQxeFpGQjNW"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -6691,10 +6707,10 @@
       "summarySent": true
     },
     "2026-12-02": {
-      "drafts": 11,
-      "approved": 3,
-      "rejected": 8,
-      "aiCalls": 34
+      "drafts": 14,
+      "approved": 4,
+      "rejected": 10,
+      "aiCalls": 42
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",

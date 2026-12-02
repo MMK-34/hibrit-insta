@@ -3834,5 +3834,31 @@
         "note": "sayı yazıyla yazılmış (\"iki\"): tüm sayıları rakamla yaz (2, 3, 10)"
       }
     ]
+  },
+  {
+    "at": "2026-12-02T05:43:37.807Z",
+    "title": "Is HYROX Breaking Its Elite Athletes? Inside the Growing Burnout Debate",
+    "url": "https://thebarbellspin.com/competition/is-hyrox-breaking-its-elite-athletes-inside-the-growing-burnout-debate/",
+    "kind": "hikaye",
+    "fails": [
+      {
+        "model": "süzgeç",
+        "item": "süzgeç",
+        "note": "yarış kategorisi adları yazılmış (Beginner, Scaled, Advanced vb.): kategori adlarını tamamen çıkar"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-02T05:46:19.911Z",
+    "title": "Yaklaşan yarış: BASETYL CHRISTMAS EVENT: CLASSIC GYM EDITION (Greece, Yunanistan) 2026-12-12",
+    "url": "https://circle21.events/event?competitionId=4b03679e-beda-4bc4-8bd6-0d5ddeeb38a9",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "foto",
+        "item": "gorsel",
+        "note": "foto yok"
+      }
+    ]
   }
 ]

@@ -6428,6 +6428,29 @@
         "https://thebarbellspin.com/crossfit-games/2-semifinals-1-qualifier/"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-02",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMitgFBVV95cUxPTm91dV81RFhKMDBYOGVKT3hocS1idmpGbGM0bDB3cTJucmNyVVYwaG9lZnJCbm56RDhOREVrWkw0U1dYUW1oaEZYZ1ZtV2oyUkdkdHRnWDJjT2FkQjBkZ1VSUVE4elZPZmE1ZHdpM3k4YnFsQ0VRVUhJZGtEdlk1Q1kzNVhrQVI5TXg3alJHdXpLY0ZvNlFMVXVDUnE4U25MUjFxZXhZenpHLWdNV3ZJMHNNRTZEUdIBtgFBVV95cUxPTm91dV81RFhKMDBYOGVKT3hocS1idmpGbGM0bDB3cTJucmNyVVYwaG9lZnJCbm56RDhOREVrWkw0U1dYUW1oaEZYZ1ZtV2oyUkdkdHRnWDJjT2FkQjBkZ1VSUVE4elZPZmE1ZHdpM3k4YnFsQ0VRVUhJZGtEdlk1Q1kzNVhrQVI5TXg3alJHdXpLY0ZvNlFMVXVDUnE4U25MUjFxZXhZenpHLWdNV3ZJMHNNRTZEUQ",
+        "https://news.google.com/rss/articles/CBMisgFBVV95cUxQYzNTNkFjZE5XMno5N2RJZWtzRVJJQlNZR283Q2ttcHVwRzBtOWRWNVcwaDR3NTF0OUI0YkVZRkIwSExUYm1SV0R3VnpCd0E3WUtBSEZQR1g1SXFIaGFTSHlKV3JCZjBDbzUtdlBfSndZZzlCN1h3NzZ6RHdJWUVJUjNvMmVjX05XSzdOVHlDMWlmYmVKS1NvdGFLVjBtZmgzbnZOZVY0RG1hV2RabG1Pd3lB",
+        "https://news.google.com/rss/articles/CBMipgFBVV95cUxOYnVybHdnMTdfU1dZampPUUluQ0xHWlA2VmdrcTF3NnNQRlJISE5DdWp3WkZmOWdUc0t3OTJYTG1iRk5peFBpTTlXd1pxWC1lSnE3amxUWUo4a2hwUk96RGdCcEZrbkRlb21MQ05Tb21SRFpBc2l5M282VVRuRWYtbFUyWjFnTm5kYnpvbmxkdV9CeEhKRFphTXR4MkpvSWI4N1ZjOEZn0gGmAUFVX3lxTE5idXJsd2cxN19TV1lqak9RSW5DTEdaUDZWZ2txMXc2c1BGUkhITkN1andaRmY5Z1RzS3c5MlhMbWJGTml4UGlNOVd3WnFYLWVKcTdqbFRZSjhraHBST3pEZ0JwRmtuRGVvbUxDTlNvbVJEWkFzaXkzbzZVVG5FZi1sVTJaMWdObmRiem9ubGR1X0J4SEpEWmFNdHgySm9JYjg3VmM4Rmc"
+      ],
+      "skipped": "tekrar"
+    },
+    {
+      "day": "2026-12-02",
+      "ids": [
+        "https://thebarbellspin.com/competition/is-hyrox-breaking-its-elite-athletes-inside-the-growing-burnout-debate/"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-02",
+      "ids": [
+        "cal:circle21-4b03679e-beda-4bc4-8bd6-0d5ddeeb38a9"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -6584,10 +6607,10 @@
       "summarySent": true
     },
     "2026-12-02": {
-      "drafts": 3,
-      "approved": 0,
-      "rejected": 3,
-      "aiCalls": 9
+      "drafts": 7,
+      "approved": 2,
+      "rejected": 5,
+      "aiCalls": 22
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -6619,7 +6642,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-02T04:43:52.683Z",
+  "lastRunAt": "2026-12-02T05:43:01.272Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

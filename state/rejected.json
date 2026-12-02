@@ -3873,5 +3873,31 @@
         "note": "yarış kategorisi adları yazılmış (Beginner, Scaled, Advanced vb.): kategori adlarını tamamen çıkar"
       }
     ]
+  },
+  {
+    "at": "2026-12-02T10:46:54.540Z",
+    "title": "Marbella Championship Joins 2027 World Fitness Project Series Event Roster",
+    "url": "https://thebarbellspin.com/competition/marbella-championship-joins-2027-world-fitness-project-series-event-roster/",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "kategori",
+        "note": "Kaynakta 'Elite', 'RX', 'Intermediate' gibi kategoriler geçiyor ancak postta bu kategoriler belirtilmemiş. Kural gereği kategori adı geçmemeli."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-02T10:49:49.708Z",
+    "title": "Yaklaşan yarış: Santa Hyrox Training Event (Greece, Yunanistan) 2026-12-12",
+    "url": "https://circle21.events/event?competitionId=97d7ab1a-acd4-4169-aa80-ab9861328181",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "kategori",
+        "note": "Postta kategori geçmemesi kuraldır ancak kaynakta 'Full HYROX Team Open' ve 'Half the Run' gibi kategoriler mevcuttur; postta bu ifadeler yer almamalıdır."
+      }
+    ]
   }
 ]

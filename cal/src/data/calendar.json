@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-02T09:42:50.758Z",
+  "updated": "2026-12-02T10:43:21.696Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 104,
-      "fetchedAt": "2026-12-02T09:41:00.300Z"
+      "count": 106,
+      "fetchedAt": "2026-12-02T10:41:15.063Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-02T09:42:50.746Z"
+      "fetchedAt": "2026-12-02T10:43:21.688Z"
     }
   },
   "items": [
@@ -2335,6 +2335,9 @@
       "status": "confirmed",
       "url": "https://circle21.events/event?competitionId=874988e1-4e2c-42af-8449-f274d49e3bed",
       "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/490646/conversions/Bazaart_DEB8C924-405B-48D9-9AB0-2E161AF8790C-l_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/490659/conversions/Bazaart_04114A98-A491-4F14-AB94-BC337D3F1454-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
       "registration": {
         "to": "2026-12-31",
         "fee": "0.00 EUR"
@@ -3738,6 +3741,27 @@
       "website": "www.therainhilltrials.co.uk"
     },
     {
+      "id": "circle21-9bea12dd-5463-4e41-8eeb-844e89cb5fbd",
+      "name": "Weightlifting 101 @ CrossFit St. Gallen",
+      "eventSlug": null,
+      "type": "crossfit",
+      "city": "St. Gallen",
+      "country": "İsviçre",
+      "startDate": "2027-05-15",
+      "endDate": "2027-05-16",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=9bea12dd-5463-4e41-8eeb-844e89cb5fbd",
+      "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/490649/conversions/Titelbild-Circle21-l_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/490657/conversions/Minimalistisches-Gewichtheber-Logo-mit-grüner-Langhantel-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
+      "registration": {
+        "to": "2027-04-11",
+        "fee": "350.00 EUR"
+      },
+      "website": "www.crossfitstgallen.ch"
+    },
+    {
       "id": "circle21-a337c10e-7d2e-46be-ab23-e38585c993ac",
       "name": "Lerumsboxen Hyrox 2027",
       "eventSlug": null,
@@ -4151,6 +4175,25 @@
       },
       "instagram": "https://instagram.com/theteamclash",
       "website": "theteamclash.at"
+    },
+    {
+      "id": "circle21-6b35194c-bb40-4450-894d-8708892ff8a4",
+      "name": "Funktionel Fitness Danmarksmesterskab 2027 - individuelt og hold",
+      "eventSlug": null,
+      "type": "crossfit",
+      "country": "Danimarka",
+      "startDate": "2027-06-25",
+      "endDate": "2027-06-27",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=6b35194c-bb40-4450-894d-8708892ff8a4",
+      "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/490692/conversions/Logo-farver-Skaermdump-l_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/490690/conversions/logo-dim-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
+      "registration": {
+        "to": "2027-06-07",
+        "fee": "0.00 DKK"
+      }
     },
     {
       "id": "crossfit-games-2027-07",

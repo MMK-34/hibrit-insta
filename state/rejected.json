@@ -3795,5 +3795,44 @@
         "note": "factsOk=false"
       }
     ]
+  },
+  {
+    "at": "2026-12-02T04:44:10.412Z",
+    "title": "https://www.instagram.com/p/Dgaay8DIviY/?lqvp=MTVzd2tnOG4wdzdwZQ==",
+    "url": "",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "tekrar",
+        "item": "tekrar",
+        "note": "aynı etkinlik: German Throwdown 2027"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-02T04:44:55.889Z",
+    "title": "Alanyalı sporcular Kuşadası CrossFit yarışında ikinci",
+    "url": "https://www.yenialanya.com/alanyali-sporcular-kusadasinda-parladi",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "foto",
+        "item": "gorsel",
+        "note": "foto yok"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-02T04:45:14.214Z",
+    "title": "2 Semifinals, 1 Qualifier",
+    "url": "https://thebarbellspin.com/crossfit-games/2-semifinals-1-qualifier/",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "süzgeç",
+        "item": "süzgeç",
+        "note": "sayı yazıyla yazılmış (\"iki\"): tüm sayıları rakamla yaz (2, 3, 10)"
+      }
+    ]
   }
 ]

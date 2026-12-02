@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-01T19:42:31.583Z",
+  "updated": "2026-12-02T04:43:08.009Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 105,
-      "fetchedAt": "2026-12-01T19:40:59.833Z"
+      "count": 103,
+      "fetchedAt": "2026-12-02T04:41:14.931Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-01T19:42:31.572Z"
+      "fetchedAt": "2026-12-02T04:43:08.001Z"
     }
   },
   "items": [
@@ -991,49 +991,6 @@
         "fee": "90.00 GBP"
       },
       "instagram": "https://instagram.com/fitboxhorwich"
-    },
-    {
-      "id": "circle21-7ddeaae7-afa1-4185-8bc6-307b7792bb8d",
-      "name": "Foundry Winter Throwdown",
-      "eventSlug": null,
-      "type": "crossfit",
-      "city": "Bedford MK43 8LT",
-      "country": "Birleşik Krallık",
-      "startDate": "2026-12-05",
-      "endDate": "2026-12-05",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=7ddeaae7-afa1-4185-8bc6-307b7792bb8d",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/344895/conversions/b00a4457-345c-430f-86a4-8121d6fb8b2d-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/344889/conversions/4e50297b-a107-4eb4-b2ec-a596df81113c-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2026-12-02",
-        "fee": "50.00 GBP"
-      },
-      "instagram": "https://instagram.com/Foundry.x",
-      "website": "www.foundrybedford.fit"
-    },
-    {
-      "id": "circle21-51705e04-2a55-44fd-865f-ba2d58cac793",
-      "name": "971 Hybrid",
-      "eventSlug": null,
-      "type": "crossfit",
-      "city": "Ajman Cornich - Al Nakhil 2 - Ajman - Emiratos Árabes Unidos",
-      "country": "BAE",
-      "startDate": "2026-12-05",
-      "endDate": "2026-12-05",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=51705e04-2a55-44fd-865f-ba2d58cac793",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/463422/conversions/WhatsApp-Image-2026-11-09-at-19.51.27-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/463408/conversions/WhatsApp-Image-2026-11-09-at-19.57.15-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2026-12-02",
-        "fee": "0.00 AED"
-      },
-      "instagram": "https://instagram.com/971hybrid"
     },
     {
       "id": "circle21-977ffb4e-2ec4-4c5e-be86-bba601925aab",

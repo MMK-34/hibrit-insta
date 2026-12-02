@@ -6392,6 +6392,42 @@
         "https://www.irunfar.com/tnf-50-article"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-02",
+      "ids": [
+        "manual:german-throwdown-2027-tarih"
+      ],
+      "kind": "duyuru",
+      "photos": [
+        "ig:germanthrowdown:2577-4",
+        "ig:germanthrowdown:6854-5",
+        "ig:germanthrowdown:2577-2",
+        "ig:germanthrowdown:3992-2",
+        "ig:germanthrowdown:2577-12"
+      ],
+      "media": "17970053145232424",
+      "permalink": "https://www.instagram.com/p/DgbuVCoGBgK/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/german-throwdown-2027-tarih/01.jpg",
+      "title": "German Throwdown 2027'nin tarihi belli oldu",
+      "headline": "German Throwdown 2027'nin tarihi belli oldu",
+      "eventName": "German Throwdown 2027",
+      "at": "2026-12-02T04:43:52.155Z",
+      "manual": true
+    },
+    {
+      "day": "2026-12-02",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMic0FVX3lxTE1OYWp3VC14ZWdXZldXMWl2N3Fyc0V2VWVHUFpUbEJtNmdJZGxGUHFtVzRBTXlxMkxzWjY4cFJaNTFDeG1HQ2tOWmtjLTBsYkNLMFpJal8xbWJjbDE5czgxbmxIX0wwWXM1T0Zhdi1rNk1wYVU"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-02",
+      "ids": [
+        "https://thebarbellspin.com/crossfit-games/2-semifinals-1-qualifier/"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -6546,6 +6582,12 @@
       "rejected": 15,
       "aiCalls": 57,
       "summarySent": true
+    },
+    "2026-12-02": {
+      "drafts": 3,
+      "approved": 0,
+      "rejected": 3,
+      "aiCalls": 9
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -6577,7 +6619,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-01T18:43:19.806Z",
+  "lastRunAt": "2026-12-02T04:43:52.683Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {
@@ -6628,7 +6670,9 @@
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEyOTQ2OTM2MzIxMTc2Nzk2ODkwNDgwOTQxNzgwMTcyOAZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEyOTQ2OTM3NjI3NzAyNDk0NzI0Njk5OTgzMTMxNDQzMgZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEzMTI2MTU0NTIyNTM3Mjk4MTAyMDQzMzg4NDExOTA0MAZDZD",
-    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEzMTI2MTU1NzQxMzEzNjc5MDUyMDMzNDYzNjgxMDI0MAZDZD"
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEzMTI2MTU1NzQxMzEzNjc5MDUyMDMzNDYzNjgxMDI0MAZDZD",
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEzMzI1NTEyNjA4MjcxODkzNzAyMzc0NDgyMzAwMTA4OAZDZD",
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEzMzI1NTEzNzE0MjU3NTAyNjg4MDc0ODc1MTY4MzU4NAZDZD"
   ],
   "dmPins": {
     "1mehmetkuyucu": "1647030993575389"

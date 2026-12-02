@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "id": "french-mad-ortak-eleme-2027",
+    "publishAt": "2026-12-02T14:30",
+    "urls": [
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/french-mad-ortak-eleme-2027/01.jpg",
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/french-mad-ortak-eleme-2027/02.jpg",
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/french-mad-ortak-eleme-2027/03.jpg",
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/french-mad-ortak-eleme-2027/04.jpg"
+    ],
+    "story": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/french-mad-ortak-eleme-2027-story/story.jpg",
+    "caption": "Tek online eleme ile 2 yarış için şans: Paris ve Ciudad Real\nFrench Throwdown ve MAD Fitness Festival ortak eleme duyurdu.\n\nHer 2 yarışa kayıt yaptıran sporcular 3 ortak workout'u yalnızca 1 kez yaparak 2 yarışa da eleme şansı bulacak. Habere göre duyurulan kayıt tarihi 7 Aralık; French Throwdown eleme kaydı ise şimdiden açık.\n\nFrench Throwdown nedir? 2012'den beri düzenlenen, finali Paris'te Arena Grand Paris'te yapılan bir CrossFit yarışı. MAD Fitness Festival ise İspanya'nın Ciudad Real şehrindeki fitness yarışması.\n\nFinal tarihleri: Paris 14-16 Mayıs 2027, Ciudad Real 11-13 Haziran 2027.\n\nSen 2 yarışın elemesine birden girer miydin?\n\nKaynak: French Throwdown Instagram hesabı ve The Barbell Spin\nGörsel: French Throwdown\n\n#crossfit #frenchthrowdown #madfitnessfestival #onlineeleme #hibritportal",
+    "photos": [
+      "ig:frenchthrowdown:ftd26-f9",
+      "ig:frenchthrowdown:ftd26-f2",
+      "ig:frenchthrowdown:ftd26-f21",
+      "ig:frenchthrowdown:ftd26-f11"
+    ],
+    "title": "Tek online eleme, 2 yarış için şans",
+    "kind": "duyuru",
+    "category": "crossfit",
+    "eventName": "French Throwdown 2027",
+    "srcUrl": "https://thebarbellspin.com/crossfit-games/2-semifinals-1-qualifier/",
+    "storyOk": false
+  }
+]

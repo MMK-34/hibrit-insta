@@ -1,1 +1,25 @@
-[]
+[
+  {
+    "id": "hyrox-londra-aksam-1203",
+    "publishAt": "2026-12-03T10:17",
+    "urls": [
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/hyrox-londra-aksam-1203/01.jpg",
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/hyrox-londra-aksam-1203/02.jpg",
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/hyrox-londra-aksam-1203/03.jpg",
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/hyrox-londra-aksam-1203/04.jpg"
+    ],
+    "story": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/hyrox-londra-aksam-1203-story/story.jpg",
+    "caption": "HYROX Londra'da büyük yarış bu akşam\n\nDünya sıralamasının üst sıralarındaki sporcular 3 Aralık Perşembe akşamı Londra'da yarışacak. Türkiye saatiyle yayın 21.00'de, kadınlar yarışı 21.30'da, erkekler yarışı 23.00'te başlıyor.\n\nSeri, 2027 HYROX Dünya Şampiyonası'na giden yolun parçası: 5 seri yarışının her birinde ilk 3 kadın ve ilk 3 erkek şampiyonaya katılma hakkı kazanıyor. Ekimdeki Hamburg yarışı ilk biletleri dağıttı.\n\n4 Aralık Cuma günü ikili yarışlar var: kadınlar 21.00, erkekler 22.30.\n\nReklam / Tanıtım\n\nBu akşam yayını izleyecek misin?\n\nKaynak: HYROX UK, The Barbell Spin\nGörsel: HYROX UK\n\n#hyrox #hyroxlondon #hyroxturkiye #hibritfitness #hibritportal",
+    "photos": [
+      "event:hyrox-londra-aksam-1203",
+      "event:hyrox-londra-aksam-1203",
+      "event:hyrox-londra-aksam-1203"
+    ],
+    "title": "Londra'da dünya şampiyonası bileti yarışı bu akşam",
+    "kind": "duyuru",
+    "category": "hyrox",
+    "eventName": "HYROX London",
+    "srcUrl": "https://thebarbellspin.com/competition/how-to-watch-hyrox-london-elite-15-series-races/",
+    "storyOk": false
+  }
+]

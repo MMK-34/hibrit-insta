@@ -6903,6 +6903,13 @@
         "https://taf.org.tr/19-20-aralik-salon-olimpik-deneme/"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-03",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMiugFBVV95cUxQNzBOc2NZdWZBeVplTVAxT0tZRmFmM0JkOVBQMW9MNG9uMlllNnRFUG9lOWI3cnRTa01QeG5USU04SjIyMGdaZWtTc0gzcWozOXk3OG1wOVI1VnF6T3AwTTdPMmtNM19qQkxrRHFRellWQUlDWGJ5eEVGc09NTzRrR0hSRTBDaWI1bmpZcHVSNTczeFZSc01lM01rWVdNeHdsQUpuSGI0YTE4Wkoxelc1RkhmeTRFWEZyR3c"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -7066,10 +7073,10 @@
       "summarySent": true
     },
     "2026-12-03": {
-      "drafts": 19,
+      "drafts": 20,
       "approved": 2,
-      "rejected": 17,
-      "aiCalls": 51
+      "rejected": 18,
+      "aiCalls": 53
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -7101,7 +7108,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-03T15:44:37.155Z",
+  "lastRunAt": "2026-12-03T16:44:47.180Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

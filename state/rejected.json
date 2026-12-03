@@ -4198,5 +4198,18 @@
         "note": "factsOk=false"
       }
     ]
+  },
+  {
+    "at": "2026-12-03T16:46:03.554Z",
+    "title": "Londra’da HYROX Heyecanı: Güçlü Olmak Yetmez, Dayanıklı Olmak Gerekir!",
+    "url": "https://www.sokgazetesi.com.tr/kose-yazilari/londrada-hyrox-heyecani-guclu-olmak-yetmez-dayanikli-olmak-gerekir-212270",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
   }
 ]

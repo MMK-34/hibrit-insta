@@ -6896,6 +6896,13 @@
         "ig:18140417551642563"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-03",
+      "ids": [
+        "https://taf.org.tr/19-20-aralik-salon-olimpik-deneme/"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -7059,10 +7066,10 @@
       "summarySent": true
     },
     "2026-12-03": {
-      "drafts": 18,
+      "drafts": 19,
       "approved": 2,
-      "rejected": 16,
-      "aiCalls": 49
+      "rejected": 17,
+      "aiCalls": 51
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -7094,7 +7101,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-03T14:44:14.042Z",
+  "lastRunAt": "2026-12-03T15:44:37.155Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

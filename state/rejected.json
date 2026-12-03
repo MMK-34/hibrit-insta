@@ -4185,5 +4185,18 @@
         "note": "aynı etkinlik: 10. Uluslararası Bodrum Yarı Maratonu"
       }
     ]
+  },
+  {
+    "at": "2026-12-03T15:45:37.125Z",
+    "title": "19-20 ARALIK SALON OLİMPİK DENEME YARIŞMASI",
+    "url": "https://taf.org.tr/19-20-aralik-salon-olimpik-deneme/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
   }
 ]

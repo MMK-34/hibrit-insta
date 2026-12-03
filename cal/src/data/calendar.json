@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-03T12:42:40.711Z",
+  "updated": "2026-12-03T13:44:20.054Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 100,
-      "fetchedAt": "2026-12-03T12:40:57.109Z"
+      "count": 99,
+      "fetchedAt": "2026-12-03T13:41:03.081Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-03T12:42:40.705Z"
+      "fetchedAt": "2026-12-03T13:44:20.043Z"
     }
   },
   "items": [
@@ -2995,27 +2995,6 @@
       "sourceUrl": "https://www.hyresult.com/event/s9-2027-helsinki"
     },
     {
-      "id": "circle21-81730ddc-14ed-47e2-b42e-a02f0f6c517e",
-      "name": "Fitness Bundesliga Österreich 2027 - Regional Throwdown",
-      "eventSlug": null,
-      "type": "crossfit",
-      "country": "Almanya",
-      "startDate": "2027-04-16",
-      "endDate": "2027-04-17",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=81730ddc-14ed-47e2-b42e-a02f0f6c517e",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/489623/conversions/FBL_AT_1440x600-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/489622/conversions/FBL_AT_400x400-(1)-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2027-03-31",
-        "fee": "0.00 EUR"
-      },
-      "instagram": "https://www.instagram.com/fitnessbundesliga_at/",
-      "website": "fitness-bundesliga.at"
-    },
-    {
       "id": "circle21-dbcb3178-6c1f-4750-aaf1-a9cb849080cf",
       "name": "ITA 2027 - Italian Teen Arena",
       "eventSlug": "rogue-invitational",
@@ -3532,7 +3511,7 @@
       "status": "confirmed",
       "url": "https://circle21.events/event?competitionId=6edcdf3f-e25d-473a-9e83-b070cb50e2b6",
       "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/490733/conversions/4289438_gymdanmark_logo_horisontal_sort_roed-(1)-l_thumb.jpg",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/491836/conversions/Logo-farver-Skaermdump-l_thumb.jpg",
       "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/490732/conversions/logo-dim-s_thumb.jpg",
       "imageCredit": "circle21 / organizatör",
       "registration": {
@@ -4066,7 +4045,9 @@
       "registration": {
         "to": "2027-06-07",
         "fee": "0.00 DKK"
-      }
+      },
+      "instagram": "https://www.instagram.com/fitness_gymdanmark/",
+      "website": "www.gymdanmark.dk"
     },
     {
       "id": "crossfit-games-2027-07",

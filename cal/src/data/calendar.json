@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-03T11:42:44.994Z",
+  "updated": "2026-12-03T12:42:40.711Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 100,
-      "fetchedAt": "2026-12-03T11:41:01.033Z"
+      "fetchedAt": "2026-12-03T12:40:57.109Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-03T11:42:44.986Z"
+      "fetchedAt": "2026-12-03T12:42:40.705Z"
     }
   },
   "items": [
@@ -3001,7 +3001,7 @@
       "type": "crossfit",
       "country": "Almanya",
       "startDate": "2027-04-16",
-      "endDate": "2027-05-01",
+      "endDate": "2027-04-17",
       "status": "confirmed",
       "url": "https://circle21.events/event?competitionId=81730ddc-14ed-47e2-b42e-a02f0f6c517e",
       "source": "circle21",
@@ -4060,7 +4060,7 @@
       "status": "confirmed",
       "url": "https://circle21.events/event?competitionId=6b35194c-bb40-4450-894d-8708892ff8a4",
       "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/490711/conversions/4289438_gymdanmark_logo_horisontal_sort_roed-(1)-l_thumb.jpg",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/491812/conversions/Header_v4_tight_nederst_hoejre-l_thumb.jpg",
       "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/490690/conversions/logo-dim-s_thumb.jpg",
       "imageCredit": "circle21 / organizatör",
       "registration": {

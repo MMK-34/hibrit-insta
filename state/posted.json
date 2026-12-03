@@ -6845,6 +6845,27 @@
         "https://news.google.com/rss/articles/CBMikAFBVV95cUxPQzBmT094NlhqUHJOV2hrbERLaU8wbVV0N2x2OHZTcm0weDhkTFJXTTFMb1gxV1Q2UHpwN3FiR3VGQzNadENLSS0yaGtHdkhQNm4wSDkwRy0wQzRIZG9HTU9BaTg1ejBLLXBqT3ppc2dfRlpDN2ZGcl9QSm93SXBrd0lreHlHMUhGM1oxblRfbzM"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-03",
+      "ids": [
+        "manual:wolves-throwdown-son-kayit-1203"
+      ],
+      "kind": "duyuru",
+      "photos": [
+        "event:wolves-throwdown-son-kayit-1203",
+        "event:wolves-throwdown-son-kayit-1203",
+        "event:wolves-throwdown-son-kayit-1203",
+        "event:wolves-throwdown-son-kayit-1203"
+      ],
+      "media": "18655972630048102",
+      "permalink": "https://www.instagram.com/p/DgfJ_sjIPjb/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/wolves-throwdown-son-kayit-1203/01.jpg",
+      "title": "Wolves Throwdown'da son kayıt 6 Aralık",
+      "headline": "Wolves Throwdown'da son kayıt 6 Aralık",
+      "eventName": "Wolves Throwdown 2026",
+      "at": "2026-12-03T12:43:15.944Z",
+      "manual": true
     }
   ],
   "daily": {
@@ -7043,7 +7064,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-03T11:42:45.615Z",
+  "lastRunAt": "2026-12-03T12:43:16.432Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

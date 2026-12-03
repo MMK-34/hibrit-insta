@@ -6720,6 +6720,41 @@
         "https://taf.org.tr/zorunlu-antrenor-vize-gelisim-telafi-semineri-aciliyor/"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-03",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMirgFBVV95cUxPQ0l2NDRqbnhxVVBPYmw0NjJxVl9xNnV2SXJ6MENYUU5WLWNzc2pfWUxQc2ZHS2RPZWQ5TFhXLWRvOWpUN2EtYWZtUG5qem0ydjNNRU1nTkdSd2p6WGRYVnd0QXlVdWhyNUVBaDhjWHdoSURUemhBNDdNN2VQNFNvdHRnX2Y2UVk0bDR3M2MyUkJPemVyTzBTUDRpZUFBSEY4YnVfbmt3bC1xUVBOQ1E"
+      ],
+      "skipped": "tekrar"
+    },
+    {
+      "day": "2026-12-03",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMidEFVX3lxTE9YYVkzdEVPVE1Jb1UtaW1TR0hLTnNLcGJ1VTd1eTl4ZjBHMmpON2ZFUlFNOGxTcDlscnI2czVWTFg2TDBVQnBvcnJOTXZUNlVGS2ZjdVlpVWFqWW5kMUNaR2xHWUhyNVRxdFBucTdLcERnRTdq"
+      ],
+      "skipped": "tekrar"
+    },
+    {
+      "day": "2026-12-03",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMioAFBVV95cUxNVURnYnliVjI5ZUdTVkN5eUhuZThUd2ZSYW5GTXNfNXJldm0tZ01RZWdwSk14ZWlMc0NocFBndGZPMVFWQW9DZHBPTUg4UWFOQWNpNGpfdWRZNkV4TWNNS3E0aHdYU1dEY19lN1lDeUNUVjluMG1INkF0V0FGM3kxRXFERkczTF91RklJcVFpdlEyU0ZLOEFZeXhGQUhoSDNJ0gGcAUFVX3lxTFBaS2FORWxvQ1Z4OXZXaVIwWkJSdFNNbGVRZnZjREktaklObnFwOTBPOU1EZGNETWROMlRPMzFDRGtZc3drcmFnS0RmaVpEYUZ4YkRlemJ5ZjBvNDVJb2dvV3pQYTV0dGJOY052RTVZZ3ZFdEdMaE9mSWR1ckFObmN3UlFzUHNhRDlhVVFES3ZfbW5CcUdsc3pRWHV4Rw"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-03",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMicEFVX3lxTE10clVCamJtVUQwdUsyVnE1UTdMM252bEpTZFRKMDVtWGFoVWFlTjZaNWh4dFNpUHFnUDR5djdlYTlldWV5Z20zTlpVbjRLbDVNcDRGQ3Q2TkkxV2pIN1FPakJkRFpUOV8tN3lvTUQ5Tnc"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-03",
+      "ids": [
+        "cal:circle21-4058c08b-adf6-4710-9c1b-32d477b96999"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -6881,6 +6916,12 @@
       "rejected": 14,
       "aiCalls": 60,
       "summarySent": true
+    },
+    "2026-12-03": {
+      "drafts": 3,
+      "approved": 0,
+      "rejected": 3,
+      "aiCalls": 6
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -6912,7 +6953,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-02T18:42:52.282Z",
+  "lastRunAt": "2026-12-03T04:42:58.933Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

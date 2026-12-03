@@ -3977,5 +3977,44 @@
         "note": "Kaynak metinde 19 Aralık 2026 Cumartesi günü olarak belirtilmiştir, postta gün adı eksiktir ve ayrıca tarih ile gün uyuşmazlığı kontrol edilmelidir (2026 yılında 19 Aralık Cumartesi günüdür ancak postta gün adı yer almamaktadır; ayrıca 04 Aralık 2026 Cuma günü olarak verilmiştir)."
       }
     ]
+  },
+  {
+    "at": "2026-12-03T04:43:54.329Z",
+    "title": "Görme engelli Çağla Özgür, 42 kilometreyi 5 saat 24 dakikada tamamladı",
+    "url": "https://www.sondakika.com/guncel/haber-gorme-engelli-cagla-ozgur-42-kilometreyi-5-saat-24-20482619/",
+    "kind": "hikaye",
+    "fails": [
+      {
+        "model": "tekrar",
+        "item": "tekrar",
+        "note": "aynı etkinlik: 48. İstanbul Maratonu"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-03T04:43:57.738Z",
+    "title": "Hyrox Bars Freelance Photographers From North American Races, Naming Sportograf Sole Partner",
+    "url": "https://freeyork.org/photography/hyrox-freelance-photographers/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "kitle",
+        "item": "kitle",
+        "note": "yurt dışı koşu/dayanıklılık haberi, Türk sporcu yok"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-03T04:44:05.870Z",
+    "title": "Yaklaşan yarış: BAM BURN TEAM CHALLENGE (XW Hoofddorp, Hollanda) 2026-12-13",
+    "url": "https://circle21.events/event?competitionId=4058c08b-adf6-4710-9c1b-32d477b96999",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "süzgeç",
+        "item": "süzgeç",
+        "note": "metin çok uzun, kısalt (yarım cümle olmasın): slayt 1 body 254>240"
+      }
+    ]
   }
 ]

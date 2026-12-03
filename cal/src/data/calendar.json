@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-02T19:43:04.985Z",
+  "updated": "2026-12-03T04:42:58.335Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 106,
-      "fetchedAt": "2026-12-02T19:41:17.676Z"
+      "count": 100,
+      "fetchedAt": "2026-12-03T04:40:58.598Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-02T19:43:04.977Z"
+      "fetchedAt": "2026-12-03T04:42:58.326Z"
     }
   },
   "items": [
@@ -810,69 +810,6 @@
       "note": "Elite Series Race 2: 3–4 Aralık (confirmed). Genel yarış tarihi GOWOD/HFM takviminden."
     },
     {
-      "id": "circle21-afdbbd92-53cd-4e72-989e-e6eccff8da60",
-      "name": "iF3 World Record Trials \"ALBION\" - LIVE EVENT",
-      "eventSlug": null,
-      "type": "crossfit",
-      "country": "Birleşik Krallık",
-      "startDate": "2026-12-03",
-      "endDate": "2026-12-06",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=afdbbd92-53cd-4e72-989e-e6eccff8da60",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/160556/conversions/ChatGPT-Image-31-jan-2026,-13_47_33-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/160555/conversions/Ontwerp-zonder-titel-74-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2026-12-03",
-        "fee": "30.00 EUR"
-      },
-      "instagram": "https://www.instagram.com/internationalfunctionalfitness",
-      "website": "https://functionalfitness.sport"
-    },
-    {
-      "id": "circle21-20bea5ed-00d7-40ef-9cf4-2559bf3df855",
-      "name": "iF3 World Record Trials \"HEAVY DT\" - LIVE EVENT",
-      "eventSlug": null,
-      "type": "crossfit",
-      "country": "Birleşik Krallık",
-      "startDate": "2026-12-03",
-      "endDate": "2026-12-06",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=20bea5ed-00d7-40ef-9cf4-2559bf3df855",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/160552/conversions/ChatGPT-Image-23-jan-2026,-17_28_29-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/160551/conversions/Ontwerp-zonder-titel-74-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2026-12-03",
-        "fee": "30.00 EUR"
-      },
-      "instagram": "https://www.instagram.com/internationalfunctionalfitness",
-      "website": "https://functionalfitness.sport"
-    },
-    {
-      "id": "circle21-e7853b03-37f9-439f-a592-ba4dcbe803be",
-      "name": "iF3 World Record Trials \"FRAN\" - LIVE EVENT",
-      "eventSlug": null,
-      "type": "crossfit",
-      "country": "Belçika",
-      "startDate": "2026-12-03",
-      "endDate": "2026-12-06",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=e7853b03-37f9-439f-a592-ba4dcbe803be",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/160407/conversions/ChatGPT-Image-23-jan-2026,-17_28_07-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/160401/conversions/Ontwerp-zonder-titel-74-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2026-12-03",
-        "fee": "0.00 EUR"
-      },
-      "instagram": "https://www.instagram.com/internationalfunctionalfitness",
-      "website": "https://functionalfitness.sport"
-    },
-    {
       "id": "hyrox-2026-anaheim",
       "name": "HYROX Anaheim 2026",
       "eventSlug": null,
@@ -899,27 +836,6 @@
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
       "sourceUrl": "https://www.hyresult.com/event/s9-2026-milan"
-    },
-    {
-      "id": "circle21-0f01ce17-2259-4d10-a619-8d54cb6ab4ff",
-      "name": "Blitz Series | Tenerife 2026",
-      "eventSlug": null,
-      "type": "crossfit",
-      "city": "Santa Cruz de Tenerife",
-      "country": "İspanya",
-      "startDate": "2026-12-04",
-      "endDate": "2026-12-04",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=0f01ce17-2259-4d10-a619-8d54cb6ab4ff",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/484292/conversions/Cover-Circle-31-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/404299/conversions/Imagen-de-Codex-27-ago-2026,-17-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2026-12-03",
-        "fee": "50.00 EUR"
-      },
-      "instagram": "https://instagram.com/blitzseries"
     },
     {
       "id": "hyrox-2026-sanya",
@@ -949,29 +865,6 @@
       "source": "https://socal.wodapalooza.com/"
     },
     {
-      "id": "circle21-2a4ac925-1bae-48d3-adcd-3d0350288149",
-      "name": "The Amsterdam Throwdown 2026 Finals",
-      "eventSlug": null,
-      "type": "crossfit",
-      "city": "KP Amsterdam",
-      "country": "Hollanda",
-      "startDate": "2026-12-05",
-      "endDate": "2026-12-06",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=2a4ac925-1bae-48d3-adcd-3d0350288149",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/216348/conversions/banner-circle-21-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/175427/conversions/Woordmerk-Logo-(zwarte-achtergrond)-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2026-12-03",
-        "fee": "150.00 EUR"
-      },
-      "instagram": "https://instagram.com/theamsterdamthrowdown",
-      "website": "www.theamsterdamthrowdown.com",
-      "maxParticipants": 195
-    },
-    {
       "id": "circle21-371f8139-51e8-4b9d-a69a-f277e1d504f9",
       "name": "FBX FULL SEND 3",
       "eventSlug": null,
@@ -991,27 +884,6 @@
         "fee": "90.00 GBP"
       },
       "instagram": "https://instagram.com/fitboxhorwich"
-    },
-    {
-      "id": "circle21-977ffb4e-2ec4-4c5e-be86-bba601925aab",
-      "name": "Challenge Peak",
-      "eventSlug": null,
-      "type": "crossfit",
-      "country": "BAE",
-      "startDate": "2026-12-05",
-      "endDate": "2026-12-05",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=977ffb4e-2ec4-4c5e-be86-bba601925aab",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/464431/conversions/Circle21_Cover_1440x600_v2-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/464427/conversions/Circle21_Logo_400x400-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2026-12-03",
-        "fee": "0.00 AED"
-      },
-      "instagram": "https://instagram.com/podiumevents.ae",
-      "website": "https://www.instagram.com/podiumevents.ae"
     },
     {
       "id": "st-nicholas-yari-maratonu-2026-12",

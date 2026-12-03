@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-03T17:43:00.868Z",
+  "updated": "2026-12-03T18:42:47.122Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 99,
-      "fetchedAt": "2026-12-03T17:41:05.166Z"
+      "count": 100,
+      "fetchedAt": "2026-12-03T18:40:53.274Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-03T17:43:00.859Z"
+      "fetchedAt": "2026-12-03T18:42:47.115Z"
     }
   },
   "items": [
@@ -3151,6 +3151,28 @@
         "fee": "0.00 GBP"
       },
       "website": "crossfitmendip.com"
+    },
+    {
+      "id": "circle21-e449ec9a-c092-404d-9daf-94ae2541d11a",
+      "name": "WELCH FITNESS HYROX SIM",
+      "eventSlug": null,
+      "type": "hyrox",
+      "city": "Crickhowell NP8 1DF",
+      "country": "Birleşik Krallık",
+      "startDate": "2027-04-18",
+      "endDate": "2027-04-18",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=e449ec9a-c092-404d-9daf-94ae2541d11a",
+      "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/492144/conversions/Welch-Fitness-HYROX-Sim-Poster-l_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/492168/conversions/IMG_2250-2-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
+      "registration": {
+        "to": "2027-04-02",
+        "fee": "30.00 GBP"
+      },
+      "website": "www.welchfitness.org",
+      "maxParticipants": 30
     },
     {
       "id": "circle21-911a9261-0e80-4b80-98e3-ebd3904ccafc",

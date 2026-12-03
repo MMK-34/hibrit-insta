@@ -6755,6 +6755,27 @@
         "cal:circle21-4058c08b-adf6-4710-9c1b-32d477b96999"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-03",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMivwFBVV95cUxQZzdCRzVPYTh4cEQxSDFNYmdDSnJPVHlVQUtuOE5QREh6eTZ6UU14LUEwQ2NfN0pJWXd0UE9IOWNnUk54Z3F0NDRQRkIwRW9zT2cyNkFQZlhoZzJ5bmVXcXZNZGotNF9nRE5YQndud0RPZnF0dTNuYTU2VzVWZUc3cEIzU0F0Q2VBRzJuVWtCYkdKdV9pQUxPdFJqd2dYWE52OTdqZXhHamRWRHVNSXB1UkdjdUxQQl9HbjVKUmJQcw"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-03",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMitgFBVV95cUxPVHpNY3J3N3hBYnkzano4OS1TbFBpT1JsU0V0NmFhX09ob29LSE5pUHFvWEdDTjNDNW9NQS03TWhiRkpKWVJQOFZUOTFaakMwdkl1QnhBWkZ3VjM4aEZLemo4bENUc1ZLdDItX0lkMG1vSU5RZlZOVmptem5LaGVWUll6NzFCa1V1SkxZYlJKTmJFZ3pXMzQ5VlV3NHluNkhhdlZoTUY3X2FmaE5EU2Y5U2tSempFQQ"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-03",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMingFBVV95cUxNV09XcDl2NDJlTy1kMTAyNjhLU2tuZEE1QVN3R3JXamhaVExFYm81OUVPY3cyWXJuVmI4LXFGLWNROFdTWGlpNXoyTFVsM1BpYzVKRDZkdmNxeWMxWUMwMmpnaXFaQUltTkcwTV9HWkpEWVpnaXRyWWRELXI5eTFmMGNBMFNjMmhBMnIzWWxOTy1yQ2d6RDd0V1dsTHR4UQ"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -6918,10 +6939,10 @@
       "summarySent": true
     },
     "2026-12-03": {
-      "drafts": 3,
+      "drafts": 6,
       "approved": 0,
-      "rejected": 3,
-      "aiCalls": 6
+      "rejected": 6,
+      "aiCalls": 12
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -6953,7 +6974,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-03T04:42:58.933Z",
+  "lastRunAt": "2026-12-03T05:42:42.445Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

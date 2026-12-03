@@ -4016,5 +4016,44 @@
         "note": "metin çok uzun, kısalt (yarım cümle olmasın): slayt 1 body 254>240"
       }
     ]
+  },
+  {
+    "at": "2026-12-03T05:43:18.135Z",
+    "title": "XENOM expands fitness racing European footprint, with first French event in Paris",
+    "url": "https://endurance.biz/2026/industry-news/xenom-expands-fitness-racing-european-footprint-with-first-french-event-in-paris/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "kategori",
+        "note": "Kaynakta 'Elite' kategorisi geçmektedir, ancak postta bu kategoriye dair bir ifade bulunmamaktadır. Kural gereği postta kategori adı geçmemelidir."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-03T05:43:26.769Z",
+    "title": "Run Mongolia Opens Registration for 160km Altai Odyssey Ultra-Trail in July 2027",
+    "url": "https://alvinology.com/2026/12/03/run-mongolia-opens-registration-for-160km-altai-odyssey-ultra-trail-in-july-2027/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "kitle",
+        "item": "kitle",
+        "note": "yurt dışı koşu/dayanıklılık haberi, Türk sporcu yok"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-03T05:43:29.244Z",
+    "title": "iF3 World Championships 2026 Schedule And How To Watch",
+    "url": "https://www.floelite.com/articles/16489907-if3-world-championships-2026-schedule-and-how-to-watch",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
   }
 ]

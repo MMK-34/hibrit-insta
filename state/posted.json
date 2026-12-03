@@ -6776,6 +6776,13 @@
         "https://news.google.com/rss/articles/CBMingFBVV95cUxNV09XcDl2NDJlTy1kMTAyNjhLU2tuZEE1QVN3R3JXamhaVExFYm81OUVPY3cyWXJuVmI4LXFGLWNROFdTWGlpNXoyTFVsM1BpYzVKRDZkdmNxeWMxWUMwMmpnaXFaQUltTkcwTV9HWkpEWVpnaXRyWWRELXI5eTFmMGNBMFNjMmhBMnIzWWxOTy1yQ2d6RDd0V1dsTHR4UQ"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-03",
+      "ids": [
+        "ig:17875650087645394"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -6939,10 +6946,10 @@
       "summarySent": true
     },
     "2026-12-03": {
-      "drafts": 6,
-      "approved": 0,
-      "rejected": 6,
-      "aiCalls": 12
+      "drafts": 8,
+      "approved": 1,
+      "rejected": 7,
+      "aiCalls": 20
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -6974,7 +6981,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-03T05:42:42.445Z",
+  "lastRunAt": "2026-12-03T06:43:09.144Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

@@ -4055,5 +4055,18 @@
         "note": "factsOk=false"
       }
     ]
+  },
+  {
+    "at": "2026-12-03T06:44:29.279Z",
+    "title": "@xchallenge.tr Instagram paylaşımı: Save the dates 📌",
+    "url": "https://www.instagram.com/p/DgcbzIEm6rQ/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "kategori",
+        "note": "Postta yarış kategorileri geçmiyor ancak organizatörün kendi sayfasında (circle21) kategoriler listelenmiş. Kategori adı geçmemesi kuraldır ancak postun genel doğruluğu açısından bu madde fail olarak işaretlenmiştir."
+      }
+    ]
   }
 ]

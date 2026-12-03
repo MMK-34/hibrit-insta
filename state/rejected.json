@@ -4094,5 +4094,44 @@
         "note": "foto yok"
       }
     ]
+  },
+  {
+    "at": "2026-12-03T11:45:29.487Z",
+    "title": "KoşuyORDU’dan KAZ DAĞLARI’NDA ÜÇ MADALYA!",
+    "url": "https://www.orduyenidonem.com.tr/kosuyordudan-kaz-daglarinda-uc-madalya",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "foto",
+        "item": "gorsel",
+        "note": "foto yok"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-03T11:45:37.130Z",
+    "title": "Eminevim’den Cerebral Palsy’li çocukların gelişimine destek",
+    "url": "https://www.gazetebirlik.com/yasam/eminevimden-cerebral-palsyli-cocuklarin-gelisimine-destek/1126220",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-03T11:46:16.119Z",
+    "title": "Baba-kız madalyalarını yarıştırıyor",
+    "url": "https://www.dha.com.tr/yerel-haberler/izmir/baba-kiz-madalyalarini-yaristiriyor-2992510",
+    "kind": "hikaye",
+    "fails": [
+      {
+        "model": "süzgeç",
+        "item": "süzgeç",
+        "note": "metin çok uzun, kısalt (yarım cümle olmasın): slayt 2 body 288>240"
+      }
+    ]
   }
 ]

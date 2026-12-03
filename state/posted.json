@@ -6824,6 +6824,27 @@
         "https://thebarbellspin.com/fitness/whoop-unveils-motiontrace-ai-technology-to-track-weightlifting-automatically/"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-03",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMie0FVX3lxTE16SWNuRlk1Q1FYazI1OUVXZ2xuUnk0S0JxN0syaGpFRDI0OUtiN29jY2hYOVFPTkxxZTJjYnBsV3JaajVvMjg2Q0NnTTZrWDcxU0Z1WkxXVngxZUcyU0FNQVc5aDFuZXB2blltQmc3bVIweldTR19jVkF6VQ"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-03",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMiogFBVV95cUxOWGxjM2tmaWxjR0huZE55akdaU29GZl9jYTZHMzlNZFdIX0txWDdPT1VzMmRuelZmdmlIek5ySnpUWndyYk1rRzlLdlVGX29VMUZkYXJFX3NMWDlYRmxsemRmYUw4bHNmQ21GSHRFNUVKUnRiWXEzS0hwYWthalp6dVFUNmRWWm1SQ2E0VThUQkxlV2dRZlBBdXZjSWs2SG0zX0E"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-03",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMikAFBVV95cUxPQzBmT094NlhqUHJOV2hrbERLaU8wbVV0N2x2OHZTcm0weDhkTFJXTTFMb1gxV1Q2UHpwN3FiR3VGQzNadENLSS0yaGtHdkhQNm4wSDkwRy0wQzRIZG9HTU9BaTg1ejBLLXBqT3ppc2dfRlpDN2ZGcl9QSm93SXBrd0lreHlHMUhGM1oxblRfbzM"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -6987,10 +7008,10 @@
       "summarySent": true
     },
     "2026-12-03": {
-      "drafts": 10,
-      "approved": 1,
-      "rejected": 9,
-      "aiCalls": 27
+      "drafts": 14,
+      "approved": 2,
+      "rejected": 12,
+      "aiCalls": 41
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -7022,7 +7043,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-03T10:42:40.107Z",
+  "lastRunAt": "2026-12-03T11:42:45.615Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

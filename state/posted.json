@@ -6783,6 +6783,26 @@
         "ig:17875650087645394"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-03",
+      "ids": [
+        "manual:hyrox-londra-aksam-1203"
+      ],
+      "kind": "duyuru",
+      "photos": [
+        "event:hyrox-londra-aksam-1203",
+        "event:hyrox-londra-aksam-1203",
+        "event:hyrox-londra-aksam-1203"
+      ],
+      "media": "18007317033019407",
+      "permalink": "https://www.instagram.com/p/DgelMAKEb_S/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/hyrox-londra-aksam-1203/01.jpg",
+      "title": "Londra'da dünya şampiyonası bileti yarışı bu akşam",
+      "headline": "Londra'da dünya şampiyonası bileti yarışı bu akşam",
+      "eventName": "HYROX London",
+      "at": "2026-12-03T07:21:40.947Z",
+      "manual": true
     }
   ],
   "daily": {

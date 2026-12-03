@@ -6866,6 +6866,36 @@
       "eventName": "Wolves Throwdown 2026",
       "at": "2026-12-03T12:43:15.944Z",
       "manual": true
+    },
+    {
+      "day": "2026-12-03",
+      "ids": [
+        "ig:17991777441089884",
+        "ig:18111149066458441",
+        "ig:18122943992049965"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-03",
+      "ids": [
+        "ig:18100835849132334"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-03",
+      "ids": [
+        "ig:17882234556562625"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-03",
+      "ids": [
+        "ig:18140417551642563"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -7029,10 +7059,10 @@
       "summarySent": true
     },
     "2026-12-03": {
-      "drafts": 14,
+      "drafts": 18,
       "approved": 2,
-      "rejected": 12,
-      "aiCalls": 41
+      "rejected": 16,
+      "aiCalls": 49
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",

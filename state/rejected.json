@@ -4133,5 +4133,57 @@
         "note": "metin çok uzun, kısalt (yarım cümle olmasın): slayt 2 body 288>240"
       }
     ]
+  },
+  {
+    "at": "2026-12-03T15:29:26.073Z",
+    "title": "@trabzonyarimaratonu Instagram paylaşımı: 47. Uluslararası Trabzon Yarı Maratonu 21 Mart 2027’de başlıyor. Kollarını aç, Karadeniz’in havasını içine çek ve bu coşkunun bir parçası ol",
+    "url": "https://www.instagram.com/p/DgfNzwMsdao/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "foto",
+        "item": "gorsel",
+        "note": "foto yok"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-03T15:29:57.047Z",
+    "title": "@hyroxturk Instagram paylaşımı: Hayat arkadaşı, yarış partneri. 🖤",
+    "url": "https://www.instagram.com/reel/DgfYkSJt-pH/",
+    "kind": "hikaye",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "kategori",
+        "note": "Post caption kısmında yarış kategorisi adı ('HYROX Doubles') geçmektedir; yasak kontrolüne takılmıştır."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-03T15:31:01.958Z",
+    "title": "@uludagultratrail Instagram paylaşımı: Bazıları için “zirve”, bazıları için “sabır”, bazıları içinse “özgürlük”… 💙",
+    "url": "https://www.instagram.com/p/Dgb29lSAPKO/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "tekrar",
+        "item": "tekrar",
+        "note": "aynı etkinlik: Uludağ Premium Ultra Trail 2027"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-03T15:31:09.747Z",
+    "title": "@bodrumyarimaratonu Instagram paylaşımı: Sarı yaz, begonviller, deniz ve 10. yıl festival enerjisi…⚡️ ",
+    "url": "https://www.instagram.com/p/Dgb3vm-DQFP/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "tekrar",
+        "item": "tekrar",
+        "note": "aynı etkinlik: 10. Uluslararası Bodrum Yarı Maratonu"
+      }
+    ]
   }
 ]

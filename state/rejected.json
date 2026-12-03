@@ -4068,5 +4068,31 @@
         "note": "Postta yarış kategorileri geçmiyor ancak organizatörün kendi sayfasında (circle21) kategoriler listelenmiş. Kategori adı geçmemesi kuraldır ancak postun genel doğruluğu açısından bu madde fail olarak işaretlenmiştir."
       }
     ]
+  },
+  {
+    "at": "2026-12-03T10:46:26.076Z",
+    "title": "AirAsia HYROX KL Targets Asia-Pacific Debut Record With 17,000 Racers",
+    "url": "https://www.bernama.com/en/sports/news.php?id=2642138",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "kategori",
+        "note": "Yasak kontrolü ihlali: Postun açıklama kısmında 'Singles, Doubles, Relay and Adaptive categories' ifadesi geçerek yarış kategorileri/divizyonları yer almaktadır."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-03T10:47:03.381Z",
+    "title": "WHOOP Unveils MotionTrace AI Technology to Track Weightlifting Automatically",
+    "url": "https://thebarbellspin.com/fitness/whoop-unveils-motiontrace-ai-technology-to-track-weightlifting-automatically/",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "foto",
+        "item": "gorsel",
+        "note": "foto yok"
+      }
+    ]
   }
 ]

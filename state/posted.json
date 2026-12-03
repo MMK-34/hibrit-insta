@@ -6803,6 +6803,27 @@
       "eventName": "HYROX London",
       "at": "2026-12-03T07:21:40.947Z",
       "manual": true
+    },
+    {
+      "day": "2026-12-03",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMisgFBVV95cUxQYzNTNkFjZE5XMno5N2RJZWtzRVJJQlNZR283Q2ttcHVwRzBtOWRWNVcwaDR3NTF0OUI0YkVZRkIwSExUYm1SV0R3VnpCd0E3WUtBSEZQR1g1SXFIaGFTSHlKV3JCZjBDbzUtdlBfSndZZzlCN1h3NzZ6RHdJWUVJUjNvMmVjX05XSzdOVHlDMWlmYmVKS1NvdGFLVjBtZmgzbnZOZVY0RG1hV2RabG1Pd3lB0gFXQVVfeXFMUHBLaGpwMW85VTNyMXhsMU5lTV9BUXZrR3B1OGN6TlJYNWEyZnZRVzFXMGdUS1VKc0lJSFZEb21hNU9NNFZkN3ZmZnhuNGZKQVM1OHh0azJB"
+      ],
+      "skipped": "tekrar"
+    },
+    {
+      "day": "2026-12-03",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5uRTBWVzh4cks5TmJMemVaajlsTTAzVU0wbmU1UmFQMXR4Tjg5ODVhRTdkT0twQzBuYzJ6NktGMXNicXBiRTA0aTNHQXhGQVE0QkxBWE1RcGdWTzU4SHZlYUtkOA"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-03",
+      "ids": [
+        "https://thebarbellspin.com/fitness/whoop-unveils-motiontrace-ai-technology-to-track-weightlifting-automatically/"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -6966,10 +6987,10 @@
       "summarySent": true
     },
     "2026-12-03": {
-      "drafts": 8,
+      "drafts": 10,
       "approved": 1,
-      "rejected": 7,
-      "aiCalls": 20
+      "rejected": 9,
+      "aiCalls": 27
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -7001,7 +7022,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-03T09:43:10.323Z",
+  "lastRunAt": "2026-12-03T10:42:40.107Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

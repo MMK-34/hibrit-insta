@@ -7232,10 +7232,10 @@
       "summarySent": true
     },
     "2026-12-04": {
-      "drafts": 7,
-      "approved": 3,
+      "drafts": 8,
+      "approved": 4,
       "rejected": 4,
-      "aiCalls": 23
+      "aiCalls": 28
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -7267,7 +7267,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-04T04:42:58.975Z",
+  "lastRunAt": "2026-12-04T05:44:38.020Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

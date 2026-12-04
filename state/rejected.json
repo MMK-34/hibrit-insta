@@ -4211,5 +4211,57 @@
         "note": "factsOk=false"
       }
     ]
+  },
+  {
+    "at": "2026-12-04T04:43:29.374Z",
+    "title": "SON KAYIT ALARMI: Olympos Games kayıtları 6 Aralık 2026 tarihinde kapanıyor (yarış 19 Aralık 2026)",
+    "url": "https://circle21.events/events/olympos-games",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "kategori",
+        "note": "Postta yarış kategorileri (PRO, OPEN) geçmemektedir ancak kaynakta bu kategoriler açıkça belirtilmiştir. Kategori adlarının geçmesi yasak olduğu için fail verilmiştir."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-04T04:43:38.143Z",
+    "title": "HYROX London Elite 15 Results",
+    "url": "https://thebarbellspin.com/competition/hyrox-london-elite-results/",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "süzgeç",
+        "item": "süzgeç",
+        "note": "yarış kategorisi adları yazılmış (Beginner, Scaled, Advanced vb.): kategori adlarını tamamen çıkar"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-04T04:45:53.160Z",
+    "title": "From Netflix to the World Stage: Munirah Alatas's journey to the British Rowing Indoor Championships",
+    "url": "https://www.britishrowing.org/2026/12/from-netflix-to-the-world-stage-munirah-alatass-journey-to-the-british-rowing-indoor-championships/",
+    "kind": "hikaye",
+    "fails": [
+      {
+        "model": "kitle",
+        "item": "kitle",
+        "note": "yurt dışı hikâye, Türk sporcu yok"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-04T04:45:59.936Z",
+    "title": "KoşuyORDU’dan Kaz Dağlarında üç madalya!",
+    "url": "https://unyekent.com/haber/kosuyordudan-kaz-daglarinda-uc-madalya-73730",
+    "kind": "hikaye",
+    "fails": [
+      {
+        "model": "süzgeç",
+        "item": "süzgeç",
+        "note": "sayı yazıyla yazılmış (\"üç\"): tüm sayıları rakamla yaz (2, 3, 10)"
+      }
+    ]
   }
 ]

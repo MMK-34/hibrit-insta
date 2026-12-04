@@ -6952,6 +6952,35 @@
         "https://news.google.com/rss/articles/CBMiugFBVV95cUxQNzBOc2NZdWZBeVplTVAxT0tZRmFmM0JkOVBQMW9MNG9uMlllNnRFUG9lOWI3cnRTa01QeG5USU04SjIyMGdaZWtTc0gzcWozOXk3OG1wOVI1VnF6T3AwTTdPMmtNM19qQkxrRHFRellWQUlDWGJ5eEVGc09NTzRrR0hSRTBDaWI1bmpZcHVSNTczeFZSc01lM01rWVdNeHdsQUpuSGI0YTE4Wkoxelc1RkhmeTRFWEZyR3c"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-04",
+      "ids": [
+        "c21son:adb01a7c-b8bd-4d38-a053-124b329fa2ab"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-04",
+      "ids": [
+        "https://thebarbellspin.com/competition/hyrox-london-elite-results/",
+        "https://www.boxrox.com/full-results-from-the-elite-15-singles-and-challenger-races-at-hyrox-london-2026/"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-04",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPazF1SkNHVVd3WGlFNkRqNEFFTGRTaVh0U1B3dFBYRENkSHFxaGx1aTUxQXZDUS1IWndHZWJfOW4tTkR5QXlhanFMcHNpRDl5QnBNLWVyUHJEdHJ0VUZ0MW5ZaVk5M1g0UndJU1JjSGJmVnhvQUM4Q28zQnUzaE5jZW15WXZTQUNURS1HOUdPUVNxUkNIdkhHUFhEMW42YzRXTUdxbnd6eExveTdnRWVyUDRIMzJrMlZsS0FHeGg4eTJ4bVRMbjg5SzdMaHBwSE5HT2lz"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-04",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMie0FVX3lxTFBSYVZfRVY1UXhaTDlnWlg2TVFER2d1bzl1cXc1RjlDRjNZUlNpc0RPZUdWWlVoaS16RVEwZE4xMWRNUFdGQzdNalU5Y1lrdE41cXdIUFczaS1EZjRPZUxkU3FWLXh1QjRhZjFyUTgtSDNmM3pfWG1NeWhpVQ"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -7120,6 +7149,12 @@
       "rejected": 18,
       "aiCalls": 53,
       "summarySent": true
+    },
+    "2026-12-04": {
+      "drafts": 5,
+      "approved": 1,
+      "rejected": 4,
+      "aiCalls": 13
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -7151,7 +7186,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-03T18:42:47.667Z",
+  "lastRunAt": "2026-12-04T04:42:58.975Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

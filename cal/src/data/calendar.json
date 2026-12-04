@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-03T19:43:08.136Z",
+  "updated": "2026-12-04T04:42:58.162Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 100,
-      "fetchedAt": "2026-12-03T19:41:11.876Z"
+      "fetchedAt": "2026-12-04T04:40:58.299Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-03T19:43:08.128Z"
+      "fetchedAt": "2026-12-04T04:42:58.151Z"
     }
   },
   "items": [
@@ -918,28 +918,6 @@
         "to": "2026-12-05",
         "fee": "30.00 GBP"
       }
-    },
-    {
-      "id": "circle21-670df2c1-7f17-4cad-9dc4-8e624123a88c",
-      "name": "APHOBOS x ATHX Simulation",
-      "eventSlug": null,
-      "type": "crossfit",
-      "city": "Bromley BR2 9JH",
-      "country": "Birleşik Krallık",
-      "startDate": "2026-12-06",
-      "endDate": "2026-12-06",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=670df2c1-7f17-4cad-9dc4-8e624123a88c",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/464406/conversions/ATHX_Brand_Logos_-_APHOBOS_Black_1440x600-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/464403/conversions/Poster-2-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2026-12-04",
-        "fee": "50.00 GBP"
-      },
-      "instagram": "https://instagram.com/AphobosCrossfit",
-      "website": "www.apoboscrossfit.com"
     },
     {
       "id": "hyrox-2026-melbourne",
@@ -3323,6 +3301,27 @@
       },
       "instagram": "https://www.instagram.com/nexothrowdown/",
       "website": "www.februarychallenge.es"
+    },
+    {
+      "id": "circle21-b585ee5d-4769-4826-bdd1-ba65de7458d1",
+      "name": "BATTLE OF THE JUNIORS 2027",
+      "eventSlug": null,
+      "type": "crossfit",
+      "country": "Belçika",
+      "startDate": "2027-04-24",
+      "endDate": "2027-04-24",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=b585ee5d-4769-4826-bdd1-ba65de7458d1",
+      "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/492358/conversions/DSC02310_BOTJ2027-l_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/492355/conversions/60276ACB-47D2-4CA4-86FC-7D12EB571255-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
+      "registration": {
+        "to": "2027-03-10",
+        "fee": "42.00 EUR"
+      },
+      "instagram": "https://instagram.com/battleofthejuniors",
+      "website": "https://crooksfit.be/"
     },
     {
       "id": "circle21-53e02c30-e9dc-4aa1-8367-d074ef549d93",

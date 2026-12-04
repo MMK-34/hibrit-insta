@@ -4315,5 +4315,70 @@
         "note": "aynı etkinlik: Valencia Maratonu"
       }
     ]
+  },
+  {
+    "at": "2026-12-04T15:45:59.015Z",
+    "title": "@trabzonyarimaratonu Instagram paylaşımı: Rüzgâr Karadeniz’den, hız senden! 💨",
+    "url": "https://www.instagram.com/p/Dgh6zmQM_pc/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "foto",
+        "item": "gorsel",
+        "note": "foto yok"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-04T15:47:03.729Z",
+    "title": "@runtalyamarathon Instagram paylaşımı: What’s your distance? 🏃‍♀️🏃‍♂️",
+    "url": "https://www.instagram.com/p/DghdtjeiOWv/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "tekrar",
+        "item": "tekrar",
+        "note": "aynı etkinlik: Runtalya 2027"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-04T15:50:58.947Z",
+    "title": "İSTANBUL ÇOCUK ATLETİZMİ EĞİTİM PROGRAMI DUYURUSU",
+    "url": "https://taf.org.tr/istanbul-cocuk-atletizmi-egitim-programi-duyurusu-2/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-04T15:52:19.283Z",
+    "title": "@athensthrowdown Instagram paylaşımı: 1.536 athletes from 60+ nations will battle inside Tae Kwon Do Stadium this April. ",
+    "url": "https://www.instagram.com/reel/Dgh-h43hpZ-/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "foto",
+        "item": "gorsel",
+        "note": "foto yok"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-04T15:52:28.731Z",
+    "title": "Roncevic and Wietrzyk Storm to Elite 15 Victory in London",
+    "url": "https://roxlyfe.com/hyrox-london-december-2026/",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "süzgeç",
+        "item": "süzgeç",
+        "note": "yarış kategorisi adları yazılmış (Beginner, Scaled, Advanced vb.): kategori adlarını tamamen çıkar"
+      }
+    ]
   }
 ]

@@ -7090,6 +7090,42 @@
         "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOc1BiZjRLVDZyWlZ4MkxBUXAwVU9jcnA3cDVqSG5RZDR5ZW9PX2pwZDVvbnRFY01wWFZMMVFlTmpZd1JkV2V1aDhEbmo3SWRUZlJzVVpjeGtiaTlTejRFNTFtZmx3M3A5N3VhYS0zdVdQTXNQTUphY3poZkJ3enZFMVE1cnk0VFlxcnBSVWhFYWYwMmRiWm5ibVZJclVVUWNkZElOT2VZQXpkdmZUbUJXY2ZGWHlRaUpQSVk5c1hWbmllbVptYzVkWE9IWG1xS2FWZHJr"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-04",
+      "ids": [
+        "ig:18380332849214946"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-04",
+      "ids": [
+        "ig:18068547200794984"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-04",
+      "ids": [
+        "https://taf.org.tr/istanbul-cocuk-atletizmi-egitim-programi-duyurusu-2/"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-04",
+      "ids": [
+        "ig:18110768270647196",
+        "ig:18141403384649980"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-04",
+      "ids": [
+        "https://roxlyfe.com/hyrox-london-december-2026/"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -7260,10 +7296,10 @@
       "summarySent": true
     },
     "2026-12-04": {
-      "drafts": 14,
-      "approved": 6,
-      "rejected": 8,
-      "aiCalls": 45
+      "drafts": 20,
+      "approved": 7,
+      "rejected": 13,
+      "aiCalls": 60
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -7295,7 +7331,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-04T14:44:43.632Z",
+  "lastRunAt": "2026-12-04T15:42:34.411Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

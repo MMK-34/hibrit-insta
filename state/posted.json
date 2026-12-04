@@ -7062,6 +7062,34 @@
         "country": "Türkiye",
         "place": "İzmir"
       }
+    },
+    {
+      "day": "2026-12-04",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMif0FVX3lxTE5Gc3FhbjJzc0JhRS1EVDNzYmxsY1p6Mlctck9seG9XYXZJV19zNkE3ekRObzFtNGQyMk1BNk1ibF9LRjRGNXlpYTNUWWRETFMwbllLeFBuR21uWHJJWjVCYk5nX3p4ZXhxWkk3cGRucDdRd0VIWkN2T0ZsUTVLSjQ"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-04",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMifEFVX3lxTE85NWxiQ20tU01ObEZGZGlNbkhwQ0ZNbFBEZDlPaldZcUhQT3lham5mbTltcTkwUkctUVFpRnZMTEp2WWlRNXFDZm1kQnNfaGlfbm9tdjJZd2dUOGpyOGFvVHhRa2FmenNYNlE2MVVoU2FvZlZpZzNBM0FoNTI"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-04",
+      "ids": [
+        "https://thebarbellspin.com/fitness/i-was-in-a-very-sad-hopeless-place-mat-fraser-opens-up-about-relapsing-after-retirement/"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-04",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOc1BiZjRLVDZyWlZ4MkxBUXAwVU9jcnA3cDVqSG5RZDR5ZW9PX2pwZDVvbnRFY01wWFZMMVFlTmpZd1JkV2V1aDhEbmo3SWRUZlJzVVpjeGtiaTlTejRFNTFtZmx3M3A5N3VhYS0zdVdQTXNQTUphY3poZkJ3enZFMVE1cnk0VFlxcnBSVWhFYWYwMmRiWm5ibVZJclVVUWNkZElOT2VZQXpkdmZUbUJXY2ZGWHlRaUpQSVk5c1hWbmllbVptYzVkWE9IWG1xS2FWZHJr"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -7232,10 +7260,10 @@
       "summarySent": true
     },
     "2026-12-04": {
-      "drafts": 8,
-      "approved": 4,
-      "rejected": 4,
-      "aiCalls": 28
+      "drafts": 14,
+      "approved": 6,
+      "rejected": 8,
+      "aiCalls": 45
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -7267,7 +7295,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-04T09:42:41.280Z",
+  "lastRunAt": "2026-12-04T10:42:47.002Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

@@ -4263,5 +4263,57 @@
         "note": "sayı yazıyla yazılmış (\"üç\"): tüm sayıları rakamla yaz (2, 3, 10)"
       }
     ]
+  },
+  {
+    "at": "2026-12-04T10:53:22.592Z",
+    "title": "Göbeklitepe yarı maratonu ve 10K koşusu başlıyor",
+    "url": "https://www.medyaurfa.com/gobeklitepe-yari-maratonu-ve-10k-kosusu-basliyor",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "foto",
+        "item": "gorsel",
+        "note": "foto yok"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-04T10:53:32.952Z",
+    "title": "HYROX competition coming to Portland",
+    "url": "https://www.kbtx.com/video/2026/12/04/hyrox-competition-coming-portland/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-04T10:55:13.991Z",
+    "title": "\"I Was in a Very Sad, Hopeless Place\": Mat Fraser Opens Up About Relapsing After Retirement",
+    "url": "https://thebarbellspin.com/fitness/i-was-in-a-very-sad-hopeless-place-mat-fraser-opens-up-about-relapsing-after-retirement/",
+    "kind": "hikaye",
+    "fails": [
+      {
+        "model": "süzgeç",
+        "item": "süzgeç",
+        "note": "sayı yazıyla yazılmış (\"Beş\"): tüm sayıları rakamla yaz (2, 3, 10)"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-04T10:56:52.500Z",
+    "title": "Runners must break the marathon world record this Sunday in Valencia, or lose the million-euro prize",
+    "url": "https://runningmagazine.ca/the-scene/runners-must-break-the-marathon-world-record-this-sunday-in-valencia-or-lose-the-million-euro-prize/",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "tekrar",
+        "item": "tekrar",
+        "note": "aynı etkinlik: Valencia Maratonu"
+      }
+    ]
   }
 ]

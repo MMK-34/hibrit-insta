@@ -1,1 +1,51 @@
-[]
+[
+  {
+    "id": "cf-takim-games-2027-socal-1204",
+    "publishAt": "2026-12-04T08:25",
+    "urls": [
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/cf-takim-games-2027-socal-1204/01.jpg",
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/cf-takim-games-2027-socal-1204/02.jpg",
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/cf-takim-games-2027-socal-1204/03.jpg",
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/cf-takim-games-2027-socal-1204/04.jpg"
+    ],
+    "story": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/cf-takim-games-2027-socal-1204-story/story.jpg",
+    "caption": "2027 takım CrossFit Games'in adresi belli oldu\n\nCrossFit, takımlar yarışını 2027'de Gymreapers Wodapalooza SoCal'a taşıyor. Yarış ABD'nin Kaliforniya eyaletinde, Huntington Beach'te yapılacak ve bireysel yarıştan ayrı düzenlenecek.\n\nWodapalooza, Güney Florida'da başlayan bir fitness yarışı festivali; SoCal ayağının geçen yılki yarışında 1.900'den fazla sporcu ve 32.000 seyirci vardı.\n\nTüm takımlar CrossFit Open'dan takım elemelerine geçecek. Elemeler nisan-haziran arasında yapılacak. Takım Games'in tarihi henüz açıklanmadı. The Barbell Spin'in aktardığına göre CrossFit CEO'su, bireysel yarışan sporcuların takımda da yarışabileceğini doğruladı.\n\nReklam / Tanıtım\n\n2027'de takımınla Open'a girecek misin?\n\nKaynak: CrossFit Games, The Barbell Spin\nGörsel: CrossFit Games\n\n#crossfit #crossfitgames #wodapalooza #hibritfitness #hibritportal",
+    "photos": [
+      "event:cf-takim-games-2027-socal-1204",
+      "event:cf-takim-games-2027-socal-1204",
+      "event:cf-takim-games-2027-socal-1204"
+    ],
+    "title": "Takım CrossFit Games'in 2027 adresi belli oldu",
+    "kind": "haber",
+    "category": "crossfit",
+    "eventName": "CrossFit Team Games 2027",
+    "srcUrl": "https://thebarbellspin.com/crossfit-games/wodapalooza-socal-to-host-standalone-2027-team-crossfit-games/",
+    "storyOk": false
+  },
+  {
+    "id": "hyrox-londra-sonuc-1204",
+    "publishAt": "2026-12-04T08:25",
+    "urls": [
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/hyrox-londra-sonuc-1204/01.jpg",
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/hyrox-londra-sonuc-1204/02.jpg",
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/hyrox-londra-sonuc-1204/03.jpg",
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/hyrox-londra-sonuc-1204/04.jpg",
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/hyrox-londra-sonuc-1204/05.jpg"
+    ],
+    "story": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/hyrox-londra-sonuc-1204-story/story.jpg",
+    "caption": "HYROX Londra'da kazananlar belli oldu\n\n3 Aralık'taki seri yarışında kadınlarda Joanna Wietrzyk 54:53, erkeklerde Alexander Roncevic 52:28 ile birinci oldu. Roncevic, wall ball istasyonunda Hunter McIntyre'ı geçti.\n\nDaha önce hakkı olmayan ilk 3 kadın ve ilk 3 erkek, gelecek haziranda Hong Kong'da yapılacak dünya şampiyonasına katılma hakkı kazandı. Wietrzyk, Weeks ve Greer bu hakkı daha önce almıştı.\n\nErkekler yarışında 6 sporcu süre cezası aldı. Wall ball istasyonuna 2. ve 3. sırada giren 2 sporcu, cezaların ardından 7. ve 8. sıraya geriledi.\n\nReklam / Tanıtım\n\nLondra'da seni en çok hangi sonuç şaşırttı?\n\nKaynak: HYROX, The Barbell Spin\nGörsel: HYROX UK, HYROX\n\n#hyrox #hyroxlondon #hyroxturkiye #hibritfitness #hibritportal",
+    "photos": [
+      "event:hyrox-londra-sonuc-1204",
+      "event:hyrox-londra-sonuc-1204",
+      "event:hyrox-londra-sonuc-1204",
+      "event:hyrox-londra-sonuc-1204"
+    ],
+    "title": "HYROX Londra'da dünya şampiyonası biletleri dağıtıldı",
+    "kind": "haber",
+    "category": "hyrox",
+    "eventName": "HYROX London",
+    "srcUrl": "https://thebarbellspin.com/competition/hyrox-london-elite-results/",
+    "storyOk": false,
+    "allowRepeat": true
+  }
+]

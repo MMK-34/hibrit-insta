@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-04T10:42:46.376Z",
+  "updated": "2026-12-04T11:42:20.212Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 100,
-      "fetchedAt": "2026-12-04T10:41:07.742Z"
+      "fetchedAt": "2026-12-04T11:40:57.360Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-04T10:42:46.368Z"
+      "fetchedAt": "2026-12-04T11:42:20.203Z"
     }
   },
   "items": [
@@ -3110,6 +3110,28 @@
       "website": "www.crossfitbosham.co.uk"
     },
     {
+      "id": "circle21-a46ab569-9b09-4f08-a9f6-4288000f0fb4",
+      "name": "DISTRICT L - PURGE24",
+      "eventSlug": null,
+      "type": "crossfit",
+      "city": "Penrith CA11 0US",
+      "country": "Birleşik Krallık",
+      "startDate": "2027-04-17",
+      "endDate": "2027-04-18",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=a46ab569-9b09-4f08-a9f6-4288000f0fb4",
+      "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/485668/conversions/District-L-Transparent-l_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/485622/conversions/logoorangeDLnoLift-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
+      "registration": {
+        "to": "2027-01-06",
+        "fee": "80.00 GBP"
+      },
+      "instagram": "https://instagram.com/districtl_",
+      "website": "https://www.instagram.com/districtl_/"
+    },
+    {
       "id": "circle21-e764b22d-adb7-4199-8036-fa07cd7dc228",
       "name": "Hyrox SIM & 1/2 - 18.4.27",
       "eventSlug": null,
@@ -3236,28 +3258,6 @@
       },
       "instagram": "https://www.instagram.com/grit_gravity/",
       "website": "https://www.instagram.com/grit_gravity/"
-    },
-    {
-      "id": "circle21-a46ab569-9b09-4f08-a9f6-4288000f0fb4",
-      "name": "DISTRICT L - PURGE24",
-      "eventSlug": null,
-      "type": "crossfit",
-      "city": "Penrith CA11 0US",
-      "country": "Birleşik Krallık",
-      "startDate": "2027-04-24",
-      "endDate": "2027-04-25",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=a46ab569-9b09-4f08-a9f6-4288000f0fb4",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/485668/conversions/District-L-Transparent-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/485622/conversions/logoorangeDLnoLift-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2027-01-05",
-        "fee": "80.00 GBP"
-      },
-      "instagram": "https://instagram.com/districtl_",
-      "website": "https://www.instagram.com/districtl_/"
     },
     {
       "id": "circle21-5aa46697-1162-4e29-a901-e375b7d5526c",

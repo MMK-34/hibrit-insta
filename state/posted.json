@@ -7276,6 +7276,27 @@
         "ig:18106759361653237"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-05",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMiygFBVV95cUxOTWNuWDVna3hiZ0llTUVoZnN2bEJuLTVRT0RGUW9QU2VKbWszSTNteGhMYnFhTnFIeVk4ajAwX3dweHJXOGd4Z3BkcmtRd2pXY3hIbEFMUkVTUHdiYThMVTBkRDAyMUI2cXJhS29pbVlhOE5NQ3J2MWNiV01WTVZQcU9MQUtKWkE3RDJZWmVEVEtFYVpQcnhaR29jb1FsU2d3U1hmWUpyd2xrZS1vekwyUkxZM1BKRG9oeUtZUTJqTDFsT2doT2FqTzB3"
+      ],
+      "skipped": "tekrar"
+    },
+    {
+      "day": "2026-12-05",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMikwFBVV95cUxORFZSNXhleVUtM0hoSW1GWG15SHNTdXN5ekdNZnhXaWtDZHlmLU5UdGtPejdSbUNIaEYzcDdzQnU3eGljU05McmxtLWJpMjZTcWpTeDg5dU80UHBSZE5odXlRMXFNLTNERExaRmxKUjFIS2czU1JqZjU2aHF0ZE9zOHpWQ2hmMDdIc21ZMVNFcFdTd2M"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-05",
+      "ids": [
+        "https://thebarbellspin.com/fitness/hyrox-takes-adaptive-mission-beyond-the-race-floor-with-new-all-abilities-fund/"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -7453,10 +7474,10 @@
       "summarySent": true
     },
     "2026-12-05": {
-      "drafts": 18,
+      "drafts": 20,
       "approved": 2,
-      "rejected": 16,
-      "aiCalls": 47
+      "rejected": 18,
+      "aiCalls": 54
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -7488,7 +7509,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-05T15:42:50.326Z",
+  "lastRunAt": "2026-12-05T16:42:37.404Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

@@ -1,51 +1,5 @@
 [
   {
-    "at": "2026-11-07T23:23:26.514Z",
-    "title": "HYROX formatı: 8 km koşu + 8 istasyon",
-    "url": "stok",
-    "kind": "stok",
-    "fails": [
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "sayilar",
-        "note": "8 koşu, istasyon sırası, mesafeler ve 100 tekrar doğru. Wall ball hedef yüksekliği yanlış: 'diğer kategorilerde 2,7 m' ifadesi hatalı. Open erkekte hedef 3,0 m (6 kg), kadınlarda 2,7 m (4 kg). Pro kategorilerinin yüksekliğini resmî kural kitabından doğrulayamadım. Stat slaytındaki '3 m' ve caption'daki cümle düzeltilmeli."
-      },
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "kaynak_satiri",
-        "note": "Red Bull sayfası web_fetch ile boş geldi, içeriği doğrulanamadı. Format bilgileri Red Bull'dan değil, Centr ve ikinci kaynaklardan doğrulandı. 'Kaynak: Red Bull' satırı postun dayandığı kaynağı göstermiyor olabilir."
-      },
-      {
-        "model": "claude-opus-5-5",
-        "item": "sayilar",
-        "note": "İstasyon sırası ve mesafeler doğru: 1000 m SkiErg, 50 m sled push (4x12,5 m), 50 m sled pull, 80 m burpee broad jump, 1000 m row, 200 m farmers carry, 100 m lunges, 100 wall ball. Ancak wall ball yüksekliği yanlış. 3 m (10 ft) hedef yalnızca Men's Pro'ya özel değil; Men Open'da ve Men Doubles'ta da 3 m. 2,7 m (9 ft) kadın kategorilerine ve Mixed/Women Doubles'a ait. Ayrımı Pro/diğer değil, erkek/kadın olarak yaz."
-      },
-      {
-        "model": "claude-opus-5-5",
-        "item": "kaynak_satiri",
-        "note": "'Kaynak: Red Bull' yazıyor ama Red Bull sayfası açıldığında içerik boş geldi, yalnızca meta veri vardı. Postu doğrulayan içerik Centr makalesinde ve HYROX kural kitabında. Kaynak satırı postun gerçekte dayandığı kaynağı göstermiyor, Centr/HYROX Rulebook olarak düzeltilmeli."
-      }
-    ]
-  },
-  {
-    "at": "2026-11-07T23:26:42.224Z",
-    "title": "Türkiye'de yılda kaç yarışma yapılıyor?",
-    "url": "stok",
-    "kind": "stok",
-    "fails": [
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "sayilar",
-        "note": "17 edisyon, 9 yarışma, 14 CrossFit / 3 HYROX, yıl bazlı tablo, 2,25 ortalama, 4 yarışma ve 8 / 5 tahmini tarih sistem verisiyle uyuşuyor. Sorun 3. slaytta: '2026'nın kalanı için 4 yarışma' deniyor ama yalnızca 3 ad sayılıyor, biri yarım kalmış, Olympos Games eksik. Düzeltme: dört yarışmanın hepsi tam adıyla yazılmalı. Arşiv dışı doğrulama sınırlıydı. HYROX sayfasında 2026'daki 3 HYROX etkinliği görünmüyor, bu sayı yalnızca sistem verisine dayanıyor."
-      },
-      {
-        "model": "claude-opus-5-5",
-        "item": "sayilar",
-        "note": "Sayıların çoğu sistem verisiyle birebir uyuşuyor: 17 edisyon, 9 yarışma, 14 CrossFit, 3 HYROX, yıllık tablo, 2,25 ortalama, 2026'da 4 yarışma, sonrası için 8 yarışma ve bunlardan 5'inin tarihi tahmini. Tablo notundaki 14 edisyon da 2020–2026 toplamına eşit. HATA: 5. slayt '2026'nın kalanı için 4 yarışma' diyor ama yalnızca 3 ad sayıyor ve madde yarıda kesilmiş. 'Olympos Games' eksik, 'VU BOX HYROX-style 50%' de kesik. Doğrusu: Battle of Anatolia, Kuşadası Uluslararası CrossFit Şampiyonası, VU BOX HYROX-style 50% ve Olympos Games."
-      }
-    ]
-  },
-  {
     "at": "2026-11-07T23:30:03.520Z",
     "title": "Türkiye'de en çok yarışma yapılan şehirler",
     "url": "stok",
@@ -4446,6 +4400,32 @@
         "model": "claude-sonnet-5-5",
         "item": "kaynak",
         "note": "Orijinal kaynak açılamadı (paywall/403)"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-05T16:43:14.272Z",
+    "title": "Şanlıurfa’da Göbeklitepe Yarı Maratonu İçin Geri Sayım Başladı",
+    "url": "https://www.sanliurfa63.com/sanliurfada-gobeklitepe-yari-maratonu-icin-geri-sayim-basladi",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "foto",
+        "item": "gorsel",
+        "note": "foto yok"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-05T16:46:23.154Z",
+    "title": "HYROX Takes Adaptive Mission Beyond the Race Floor with New All Abilities Fund",
+    "url": "https://thebarbellspin.com/fitness/hyrox-takes-adaptive-mission-beyond-the-race-floor-with-new-all-abilities-fund/",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "alinti_yok",
+        "note": "Postta alıntı bulunmamaktadır ancak kaynak metinde Moritz Fürste'nin alıntısı yer almaktadır. Kural gereği alıntı içermemesi istendiği için pass olması gerekirken, postta alıntı olmadığı için pass olarak işaretlenmiştir."
       }
     ]
   }

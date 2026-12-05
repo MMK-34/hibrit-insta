@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-04T22:48:53.611Z",
+  "updated": "2026-12-05T04:42:35.784Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 100,
-      "fetchedAt": "2026-12-04T22:47:10.709Z"
+      "count": 98,
+      "fetchedAt": "2026-12-05T04:40:55.824Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-04T22:48:53.600Z"
+      "fetchedAt": "2026-12-05T04:42:35.770Z"
     }
   },
   "items": [
@@ -865,27 +865,6 @@
       "source": "https://socal.wodapalooza.com/"
     },
     {
-      "id": "circle21-371f8139-51e8-4b9d-a69a-f277e1d504f9",
-      "name": "FBX FULL SEND 3",
-      "eventSlug": null,
-      "type": "crossfit",
-      "city": "Bolton",
-      "country": "Birleşik Krallık",
-      "startDate": "2026-12-05",
-      "endDate": "2026-12-05",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=371f8139-51e8-4b9d-a69a-f277e1d504f9",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/447328/conversions/FULL-SEN-COVER-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/447258/conversions/PHOTO-2026-10-15-14-03-17-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2026-12-05",
-        "fee": "90.00 GBP"
-      },
-      "instagram": "https://instagram.com/fitboxhorwich"
-    },
-    {
       "id": "st-nicholas-yari-maratonu-2026-12",
       "name": "St. Nicholas Yarı Maratonu",
       "type": "kosu",
@@ -898,26 +877,6 @@
       "source": "manual",
       "sourceUrl": "https://www.passtiming.org/etkinlikler",
       "eventSlug": null
-    },
-    {
-      "id": "circle21-64e26db1-c17c-4c3b-9b84-2af5494157e6",
-      "name": "REDLINE",
-      "eventSlug": null,
-      "type": "crossfit",
-      "city": "Wigan",
-      "country": "Birleşik Krallık",
-      "startDate": "2026-12-06",
-      "endDate": "2026-12-06",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=64e26db1-c17c-4c3b-9b84-2af5494157e6",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/457937/conversions/SATURDAY-28TH-JUNE-FUNCTIONAL-FITNESS-SUNDAY-29TH-JUNE-HYBRID-(1080-x-1350-px)-(1440-x-600-px)-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/457941/conversions/2-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2026-12-05",
-        "fee": "30.00 GBP"
-      }
     },
     {
       "id": "hyrox-2026-melbourne",

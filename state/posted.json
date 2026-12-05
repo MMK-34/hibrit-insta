@@ -7140,6 +7140,35 @@
         "https://roxlyfe.com/hyrox-london-december-2026/"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-05",
+      "ids": [
+        "https://thebarbellspin.com/crossfit-games/wodapalooza-socal-to-host-standalone-2027-team-crossfit-games/",
+        "https://news.google.com/rss/articles/CBMitwFBVV95cUxQVUNmd3ZVdW0wZ3R3ZE5vOGhTNDV3ZWJ3dDhBNThxQ0R4RlZjTGM4ZUJuYTlxSjNpaDNJZno1TjZQYnVjZW9EaktLazNEYjhPMTFSamo2bzRvX2R4MlR5N2dXTU1QVHc3VndyOVBkaXVUM0dHMk5KM1lMSldSSnQ3ZUVPaTB1UkR2UG84UnI0dEVkajVJTF96LWhiLVltMkFPVTRlS3pZS05fbVZMeDdvZW1NdlVfUUk"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-05",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPYlhibnJRdmNobEthNVJLbk41VGVwanZqcldfNWpwdzNYN1BCdjdjd2RfYUZtRXlHYUV5cDlFa2ZQenQzMmxXYkhOUHF1UU93bExOc3pBSjBpYVNmajd3Ums3M2F4S3VoSG04bXB5dmNfZHIyYzVXMjZBZVNSQ1UzLVZKNlpLcVB4X2NnN0ZoQi1ISXViWlFEUy05c3FBOWVNZVlMSGZqVUI2d9IBrwFBVV95cUxPSG5pNWZBb0VZbWMyYmR4UWZWSkpaSm5NeTdxbzY3a2d1OElnM0ZTODFSV09TMDZWcHJ3cjE0M0doNnF6aVc0ZVdHX2I2WEVNVFFYektsUk5ZQmJGdFU3NTVmcFFZQUVQeUhUdVBDeXYyak9feHExeW80OGpmVmgtYU5HR1c4d3dvQ01wekNpckxRN19RSTlGSjYtdXB1UEI2WlRCaHVzZ3FQc0VBeW9v"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-05",
+      "ids": [
+        "https://www.boxrox.com/full-results-from-the-elite-15-doubles-and-challenger-doubles-races-at-hyrox-london-2026/"
+      ],
+      "skipped": "tekrar"
+    },
+    {
+      "day": "2026-12-05",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNb0FOMkdWX1pKYUFKMnUwVlpRZGlFODlVSkw4LXFPeEdrT095cGdBbHZfdFVDTXA4eTJUUFRKTmVCQkxfMk1zYnF5cVJLZWF0dmhBejNBcHlYQVZySEdkNnhkMVFmWVE3SmY4LXA1TEM5aFVDUThsUFdueTZlOWJMYnRuUXBwenJxaWlfLTM2ZV9icTdpd0FJdEV2Z3F4VXVxQ0xCc3JzQUItb1BUcmxTMFdhNERJOXFOMm5TenZjTXJ2X05zdmtJbm1mSW9hNzRP"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -7317,9 +7346,10 @@
       "summarySent": true
     },
     "2026-12-05": {
-      "drafts": 0,
-      "approved": 0,
-      "rejected": 0
+      "drafts": 4,
+      "approved": 1,
+      "rejected": 3,
+      "aiCalls": 13
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -7351,7 +7381,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-04T18:42:36.375Z",
+  "lastRunAt": "2026-12-05T04:42:36.726Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

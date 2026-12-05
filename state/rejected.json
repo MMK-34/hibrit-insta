@@ -4380,5 +4380,44 @@
         "note": "yarış kategorisi adları yazılmış (Beginner, Scaled, Advanced vb.): kategori adlarını tamamen çıkar"
       }
     ]
+  },
+  {
+    "at": "2026-12-05T04:45:41.604Z",
+    "title": "Gymreapers Wodapalooza SoCal to Host Standalone 2027 Team CrossFit Games",
+    "url": "https://thebarbellspin.com/crossfit-games/wodapalooza-socal-to-host-standalone-2027-team-crossfit-games/",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "alinti_yok",
+        "note": "Postta Dave Castro'nun alıntısı yer alıyor."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-05T04:45:50.236Z",
+    "title": "10. Uluslararası Giresun Yarı Maratonu İçin Kayıtlar Başladı",
+    "url": "https://www.yesilgiresun.com.tr/haber/29271177/10-uluslararasi-giresun-yari-maratonu-icin-kayitlar-basladi",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "foto",
+        "item": "gorsel",
+        "note": "foto yok"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-05T04:45:52.664Z",
+    "title": "Former UTMB neurosurgery resident sues over termination",
+    "url": "https://www.galvnews.com/news/former-utmb-neurosurgery-resident-sues-over-termination/article_9ba8079a-ab15-4b60-b406-64db5964379d.html",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
   }
 ]

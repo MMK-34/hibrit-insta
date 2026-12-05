@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-05T19:43:00.993Z",
+  "updated": "2026-12-05T22:00:24.581Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 98,
-      "fetchedAt": "2026-12-05T19:40:59.109Z"
+      "count": 99,
+      "fetchedAt": "2026-12-05T21:58:20.065Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-05T19:43:00.984Z"
+      "fetchedAt": "2026-12-05T22:00:24.570Z"
     }
   },
   "items": [
@@ -1390,6 +1390,27 @@
         "fee": "70.00 EUR"
       },
       "instagram": "https://instagram.com/clsc.comp"
+    },
+    {
+      "id": "circle21-1ed30838-e73d-4374-82c9-e33f8edb7db8",
+      "name": "Winter Throwdown 27",
+      "eventSlug": null,
+      "type": "crossfit",
+      "city": "Dübendorf",
+      "country": "İsviçre",
+      "startDate": "2027-01-09",
+      "endDate": "2027-01-09",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=1ed30838-e73d-4374-82c9-e33f8edb7db8",
+      "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/425078/conversions/G10-Throwdowns-Logo-l_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/425069/conversions/New-Gleis-10-bigger-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
+      "registration": {
+        "to": "2026-12-24",
+        "fee": "70.00 CHF"
+      },
+      "website": "Www.crossfitgleis10.ch"
     },
     {
       "id": "circle21-8df30ec7-7668-4217-a8e9-166a159ba52f",

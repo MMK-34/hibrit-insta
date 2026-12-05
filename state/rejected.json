@@ -4419,5 +4419,44 @@
         "note": "factsOk=false"
       }
     ]
+  },
+  {
+    "at": "2026-12-05T05:43:42.347Z",
+    "title": "WFP Taps Angelo DiCicco to Program Elite Team Workouts for 2026 World Fitness Finals",
+    "url": "https://thebarbellspin.com/competition/wfp-taps-angelo-dicicco-to-program-elite-team-workouts-for-2026-world-fitness-finals/",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "kategori",
+        "note": "Postta 'Elite' kategorisi geçmektedir, yasaklıdır."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-05T05:43:45.868Z",
+    "title": "Kars'ta Eksi 13 Derecede Olimpiyat Yolculuğu",
+    "url": "https://ajansturkhaber.com/amp/haber/karsta-eksi-13-derecede-olimpiyat-yolculugu-433154",
+    "kind": "hikaye",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-05T05:44:36.765Z",
+    "title": "‘I don’t consider myself an athlete’: Meet the Co Antrim mum balancing family life with international fitness competitions",
+    "url": "https://www.irishnews.com/life/health/i-dont-consider-myself-an-athlete-meet-the-co-antrim-mum-balancing-family-life-with-international-fitness-competitions-BEIHVXHO3NEMVNJMFKMDMB6N7A/",
+    "kind": "hikaye",
+    "fails": [
+      {
+        "model": "süzgeç",
+        "item": "süzgeç",
+        "note": "kategori/seviye adı yazılmış (\"yaş grubunda\"): kategori ve seviye adlarını tamamen çıkar"
+      }
+    ]
   }
 ]

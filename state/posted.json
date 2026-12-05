@@ -7169,6 +7169,41 @@
         "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNb0FOMkdWX1pKYUFKMnUwVlpRZGlFODlVSkw4LXFPeEdrT095cGdBbHZfdFVDTXA4eTJUUFRKTmVCQkxfMk1zYnF5cVJLZWF0dmhBejNBcHlYQVZySEdkNnhkMVFmWVE3SmY4LXA1TEM5aFVDUThsUFdueTZlOWJMYnRuUXBwenJxaWlfLTM2ZV9icTdpd0FJdEV2Z3F4VXVxQ0xCc3JzQUItb1BUcmxTMFdhNERJOXFOMm5TenZjTXJ2X05zdmtJbm1mSW9hNzRP"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-05",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMixwFBVV95cUxPbDd0eVdRc2VzZUhHN1hDMnhkcmIwOTdVSnhYVUNacHVBRVVMelhFaFF3RlRVbHJMMHZGUTJSaUJPNzNBSlJob3lnUE05Y3RBRmZMcmxSVDJfall4Y3RqQVFNZC1HbGpQYkczUHJONmFQLS1oNnBHbDlkczQycl9MeEdFZ1ZmX1phdDVId1pKTkVPR29ZYXZ5azlNSGJfdjEtOHNNUnNxd0xhMk02YjBLeV8tbnh6aW1Tb0Y0NVFqcDZmTE5Jd0g0"
+      ],
+      "skipped": "tekrar"
+    },
+    {
+      "day": "2026-12-05",
+      "ids": [
+        "https://thebarbellspin.com/competition/wfp-taps-angelo-dicicco-to-program-elite-team-workouts-for-2026-world-fitness-finals/"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-05",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQX3VoY2FCTXM2Ull5UVYzenlxSHR1MUhsbkdiSTc5Y1R5akFBUFVyVTRpRktZaWVNVVFVNFBQcEduRUtjeFZnMVdaMl9qdmUxbFlJOHluajNQNk1Rcm5wYzRrZ3d0NDdQYzNmdHhvbU5qdkR4TnBzREFFT1FrSHVBbEU2dEFqTDAtTFBGV2ZNQnk4RzFaOG1PY3RrTGRYNUJqZGFpT1dYaDNWSWF2eW1wUWdWeVRiSE1UU3kyV1h4ekxjdWpTdWtUZGhmMHZxQjJP"
+      ],
+      "skipped": "tekrar"
+    },
+    {
+      "day": "2026-12-05",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMikAFBVV95cUxNeVM5bXZmNEZOTkhZaHAzZ1FEcnZHU1VibE1DWlpZV191SDJkMzg0bDdhLVJqR1loeEw4UFhYQ3B3T1JNdVhWalR3ZjhEUzVNRzlnMURvOVN3UUsxUmhqQXk3eHpvQlp6M0s5OUhwbGRQdEtlS09vNHpDWkppSWNsaVpGdHZGLVhMQjc4aF9Va0M"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-05",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMikgJBVV95cUxOSWhEZGJlbTVRMW9QZUctYnd0cU02NXN6OHd3Snc2bEEzVnFjZExaSFdzUHByOEtLdUFONTA0Z2RLYTRLbDJoTkVNR2gzLUhJdHRIZHJOQWh5R1ZpWS00VE10czYtNjUxUWY0OWoxNjRCV3kzUlpDNVVGbFBfbW1aSl93TTdSblRHX2lOQVhqWDRQdzRFTmJWaEZ5cWxBNGF2dTdoeEN0V21sRi1FTmo1Z2JmQWgwdWlQTHlvMFc4X3FjNTZYSEVoVnVtb1UxdktOX245UHhTX1BkOTNuUDMtVmJxak94TlhFdGVENGlXY240Z0hFY3R1ZU50bGp1OEdTT29iWmVMZU5YamhMRjZCejVR"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -7346,10 +7381,10 @@
       "summarySent": true
     },
     "2026-12-05": {
-      "drafts": 4,
-      "approved": 1,
-      "rejected": 3,
-      "aiCalls": 13
+      "drafts": 8,
+      "approved": 2,
+      "rejected": 6,
+      "aiCalls": 24
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -7381,7 +7416,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-05T04:42:36.726Z",
+  "lastRunAt": "2026-12-05T05:42:56.631Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

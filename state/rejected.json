@@ -1,23 +1,5 @@
 [
   {
-    "at": "2026-11-07T23:03:50.194Z",
-    "title": "HYROX formatı: 8 km koşu + 8 istasyon",
-    "url": "stok",
-    "kind": "stok",
-    "fails": [
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "kaynak_satiri",
-        "note": "Kaynak satırında \"HYROX Rulebook\" yazıyor. Fetch edilen rulebook sayfası yalnızca kural kitabı indeksi. İstasyon listesi ve mesafeler hyrox.com/the-fitness-race/ sayfasında. Roxzone bilgisi o sayfada çıkmadı, Red Bull'da çıktı. Kaynak satırı \"HYROX (hyrox.com)\" olarak düzeltilmeli. \"Dünyanın her yerinde aynı\" ifadesi okunan sayfada açıkça doğrulanmadı."
-      },
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "gorsel",
-        "note": "Pexels lisansı henüz seçilmedi (\"yayında seçilecek\"), bu yüzden lisans ve konuya uygunluk doğrulanamadı. Açıklama genel. Belirli bir Pexels fotoğrafı seçilip doğrulanmalı."
-      }
-    ]
-  },
-  {
     "at": "2026-11-07T23:05:59.188Z",
     "title": "HYROX kategorileri: Open, Pro, Doubles, Relay",
     "url": "stok",
@@ -4521,6 +4503,19 @@
         "model": "kitle",
         "item": "kitle",
         "note": "yurt dışı hikâye, Türk sporcu yok"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-05T12:45:26.840Z",
+    "title": "@varnathrowdown Instagram paylaşımı: 🔥 Save 22% with Early Bird pricing for Varna Throwdown 2027!",
+    "url": "https://www.instagram.com/p/DgiMxqcKT8B/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "foto",
+        "item": "gorsel",
+        "note": "foto yok"
       }
     ]
   }

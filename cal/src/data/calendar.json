@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-05T13:54:33.590Z",
+  "updated": "2026-12-05T14:42:41.213Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 98,
-      "fetchedAt": "2026-12-05T13:52:52.721Z"
+      "count": 97,
+      "fetchedAt": "2026-12-05T14:40:59.693Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-05T13:54:33.582Z"
+      "fetchedAt": "2026-12-05T14:42:41.201Z"
     }
   },
   "items": [
@@ -1005,26 +1005,6 @@
       },
       "instagram": "https://instagram.com/basetyl",
       "website": "basetyl.gr"
-    },
-    {
-      "id": "circle21-97d7ab1a-acd4-4169-aa80-ab9861328181",
-      "name": "Santa Hyrox Training Event",
-      "eventSlug": null,
-      "type": "hyrox",
-      "city": "Greece",
-      "country": "Yunanistan",
-      "startDate": "2026-12-12",
-      "endDate": "2026-12-12",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=97d7ab1a-acd4-4169-aa80-ab9861328181",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/472624/conversions/Χριστουγεννιάτικη-κάρτα-Santa-Hyrox-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/472615/conversions/Ρετρό-Χριστουγεννιάτικη-Επιστολή-στον-Άγιο-Βασίλη-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2026-12-06",
-        "fee": "0.00 EUR"
-      }
     },
     {
       "id": "circle21-4058c08b-adf6-4710-9c1b-32d477b96999",

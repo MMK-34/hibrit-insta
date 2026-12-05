@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-05T17:42:28.271Z",
+  "updated": "2026-12-05T18:42:24.370Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 97,
-      "fetchedAt": "2026-12-05T17:40:56.603Z"
+      "count": 98,
+      "fetchedAt": "2026-12-05T18:40:51.699Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-05T17:42:28.263Z"
+      "fetchedAt": "2026-12-05T18:42:24.363Z"
     }
   },
   "items": [
@@ -1856,6 +1856,27 @@
         "to": "2027-02-01",
         "fee": "0.00 EUR"
       }
+    },
+    {
+      "id": "circle21-7937fe24-4eeb-4c96-9789-35c943f0489d",
+      "name": "Love2Lift",
+      "eventSlug": null,
+      "type": "crossfit",
+      "city": "Keighley BD20 0DE",
+      "country": "Birleşik Krallık",
+      "startDate": "2027-02-06",
+      "endDate": "2027-02-06",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=7937fe24-4eeb-4c96-9789-35c943f0489d",
+      "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/496801/conversions/3a2d0a9f-58b9-487f-adb1-468ea40c8801-l_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/496798/conversions/FORGED_IN_COBBYDALE-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
+      "registration": {
+        "to": "2027-01-27",
+        "fee": "50.00 GBP"
+      },
+      "instagram": "https://instagram.com/cobbydaleforge"
     },
     {
       "id": "circle21-b3f5c60f-f227-45c9-a6c7-986c2be17c42",

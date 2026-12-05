@@ -4510,5 +4510,18 @@
         "note": "aynı etkinlik: Kar Spor İda Ultra Maraton"
       }
     ]
+  },
+  {
+    "at": "2026-12-05T11:44:45.503Z",
+    "title": "\"My body wasn't meant to do marathons\": How Alyssa McElheny found HYROX",
+    "url": "https://www.redbull.com/ca-en/alyssa-mcelheny-marathon-runner-to-hyrox-world-champion",
+    "kind": "hikaye",
+    "fails": [
+      {
+        "model": "kitle",
+        "item": "kitle",
+        "note": "yurt dışı hikâye, Türk sporcu yok"
+      }
+    ]
   }
 ]

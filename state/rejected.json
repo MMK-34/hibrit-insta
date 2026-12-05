@@ -4458,5 +4458,57 @@
         "note": "kategori/seviye adı yazılmış (\"yaş grubunda\"): kategori ve seviye adlarını tamamen çıkar"
       }
     ]
+  },
+  {
+    "at": "2026-12-05T10:46:03.732Z",
+    "title": "ADANA’DA KURTULUŞ YARI MARATONU KAYIT TAKVİMİ",
+    "url": "https://kozanekspres.com/haber/adana-kurtulus-yari-maratonu-basvuru-tarihi-8672",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "kaynak_satiri",
+        "note": "Kaynak site 'Kozan Ekspres' olmasına rağmen postta 'Kozan Haberleri' olarak yazılmış."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-05T10:47:03.777Z",
+    "title": "Ünye'de her yaşa hitap eden CrossFit buluşması",
+    "url": "https://unyekent.com/haber/unyede-her-yasa-hitap-eden-crossfit-bulusmasi-73800",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-05T10:48:38.188Z",
+    "title": "Hunter McIntyre: Addiction, Hyrox and the ‘game of masculine theatre’ - The Athletic",
+    "url": "https://www.nytimes.com/athletic/7831196/2026/12/04/hunter-mcintyre-hyrox/",
+    "kind": "hikaye",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-05T10:50:12.731Z",
+    "title": "Algın çifti, Kaz Dağları’ndaki patika yarışlarından dört yaş kategorisi şampiyonluğu çıkardı",
+    "url": "https://www.dikgazete.com/haber/algin-cifti-kaz-daglari-ndaki-patika-yarislarindan-dort-yas-kategorisi-sampiyonlugu-cikardi-1043354.html",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "tekrar",
+        "item": "tekrar",
+        "note": "aynı etkinlik: Kar Spor İda Ultra Maraton"
+      }
+    ]
   }
 ]

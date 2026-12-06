@@ -1,44 +1,5 @@
 [
   {
-    "at": "2026-11-08T12:27:08.075Z",
-    "title": "American athlete makes history by running over 1,000 km in 6 days",
-    "url": "https://e.vnexpress.net/news/sports/marathon/american-athlete-makes-history-by-running-over-1-000-km-in-6-days-5119177.html",
-    "kind": "arastirma",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
-    "at": "2026-11-08T15:45:20.658Z",
-    "title": "Doğuştan Sol Kolu Olmayan Tuğçe Melis Eminoğlu, CrossFit Yarışmasında Nasıl Başarı Elde Etti",
-    "url": "https://www.iscihaber.net/gundem/dogustan-sol-kolu-olmayan-tugce-melis-eminoglu-crossfit-yarismasinda-nasil-basari-elde-etti/279893",
-    "kind": "hikaye",
-    "fails": [
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "kaynak",
-        "note": "Orijinal kaynak açılamadı (paywall/403)"
-      }
-    ]
-  },
-  {
-    "at": "2026-11-08T16:46:29.727Z",
-    "title": "Varda Ultra Trail’de 11 ülkeden 1200 sporcu Toroslar’da yarıştı",
-    "url": "https://www.bolgegundemi.com/adana/varda-ultra-trailde-11-ulkeden-1200-sporcu-toroslarda-yaristi-230731.html",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "gorsel",
-        "note": "Fotoğraf 1, karla kaplı zirveye yürüyen dağcıları gösteriyor. Bu görsel, Adana Toroslar'daki patika koşusuyla ilgili değil ve yanıltıcı. Fotoğraf 2 ve 3 uygun, üçü de Pexels lisanslı."
-      }
-    ]
-  },
-  {
     "at": "2026-11-08T17:51:56.698Z",
     "title": "Harun Reşit Yiğit : 'Likya Yarı Maratonu'na Yaklaşık 900 Sporcu Katıldı'",
     "url": "https://www.gercekfethiye.com/amp/harun-resit-yigit-likya-yari-maratonu-na-yaklasik-900-sporcu-katildi/132668/",
@@ -4406,6 +4367,45 @@
         "model": "yazar",
         "item": "kaynak",
         "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-06T12:47:29.703Z",
+    "title": "@wolfhavencf Instagram paylaşımı: ARE YOU READY ?!?! 🏋🏼‍♀️🔥",
+    "url": "https://www.instagram.com/p/DgiKEEAgwcy/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "foto",
+        "item": "gorsel",
+        "note": "foto yok"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-06T12:48:35.322Z",
+    "title": "@athensthrowdown Instagram paylaşımı: Get your team ready: Team Elite of 4 registration opens in 7 days! ",
+    "url": "https://www.instagram.com/p/DgmlxacDZid/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "foto",
+        "item": "gorsel",
+        "note": "foto yok"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-06T12:52:08.991Z",
+    "title": "@fallseriesthrowdown Instagram paylaşımı: EVENT 26.5 - “O Mia Bela Madunina!”",
+    "url": "https://www.instagram.com/p/Dgj9lSkkcmQ/",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "foto",
+        "item": "gorsel",
+        "note": "foto yok"
       }
     ]
   }

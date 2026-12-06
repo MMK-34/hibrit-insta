@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-05T22:04:05.607Z",
+  "updated": "2026-12-06T04:42:53.582Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 99,
-      "fetchedAt": "2026-12-05T22:02:25.340Z"
+      "count": 96,
+      "fetchedAt": "2026-12-06T04:40:57.080Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-05T22:04:05.597Z"
+      "fetchedAt": "2026-12-06T04:42:53.571Z"
     }
   },
   "items": [
@@ -1106,50 +1106,6 @@
       "website": "www.vubox.com"
     },
     {
-      "id": "circle21-adb01a7c-b8bd-4d38-a053-124b329fa2ab",
-      "name": "Olympos Games",
-      "eventSlug": null,
-      "type": "crossfit",
-      "city": "Antalya",
-      "country": "Türkiye",
-      "startDate": "2026-12-19",
-      "endDate": "2026-12-20",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=adb01a7c-b8bd-4d38-a053-124b329fa2ab",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/422432/conversions/olympos-etkinlik-kapak-1440x600-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/422349/conversions/IMG_3668-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2026-12-06",
-        "fee": "300.00 USD"
-      },
-      "instagram": "https://instagram.com/olympos.games",
-      "website": "www.olympos.games"
-    },
-    {
-      "id": "circle21-0d6cdd9a-9364-456b-a8c3-fbfeda9c1fd6",
-      "name": "RCFN Liftmas 26",
-      "eventSlug": null,
-      "type": "crossfit",
-      "city": "Nürnberg-West",
-      "country": "Almanya",
-      "startDate": "2026-12-19",
-      "endDate": "2026-12-19",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=0d6cdd9a-9364-456b-a8c3-fbfeda9c1fd6",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/448379/conversions/19.12.2026-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/448376/conversions/Gemini_Generated_Image_3i4z5w3i4z5w3i4z-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2026-12-06",
-        "fee": "70.00 EUR"
-      },
-      "instagram": "https://www.instagram.com/riginal_crossfit_nuernberg/",
-      "website": "https://www.rcfn-training.de/"
-    },
-    {
       "id": "circle21-b3a85d9b-4360-4b5a-85d6-1a0d6047fd4d",
       "name": "LAB CHARITY GAMES 2026",
       "eventSlug": null,
@@ -1606,28 +1562,6 @@
       "status": "announced",
       "url": "https://hyrox.com/find-your-race/",
       "source": "https://endurance.biz/2026/industry-news/targeting-2-million-athletes-hyrox-expands-global-calendar-for-2026-27-season/"
-    },
-    {
-      "id": "circle21-c265616e-e3f8-4a9f-9992-69c77e262d22",
-      "name": "FEBRUARY CHALLENGE 2027",
-      "eventSlug": null,
-      "type": "crossfit",
-      "city": "Espanha",
-      "country": "İspanya",
-      "startDate": "2027-01-22",
-      "endDate": "2027-01-24",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=c265616e-e3f8-4a9f-9992-69c77e262d22",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/322424/conversions/10-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/322423/conversions/12-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2026-12-06",
-        "fee": "560.00 EUR"
-      },
-      "instagram": "https://instagram.com/februarychallenge_2026",
-      "website": "www.februarychallenge.es"
     },
     {
       "id": "hyrox-beijing-2027-01",

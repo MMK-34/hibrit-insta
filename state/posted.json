@@ -7318,6 +7318,34 @@
         "https://thebarbellspin.com/fitness/hyrox-takes-adaptive-mission-beyond-the-race-floor-with-new-all-abilities-fund/"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-06",
+      "ids": [
+        "cal:hyrox-2026-ghent"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-06",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMipgFBVV95cUxPNjFFYVZGU0tfVGFDcVdqaUpVcmJodWZWLVJ4b3hyQU9Nd3BxZUlDeHRsM1UtemkteF8ydE41SVV0V0RsTXEyN0dtRFRWSEpMaUMyQkt0bmZKZ3RkdVYwSEVta2VnTnRaTGx1SzMzXzBYVUxPVURiVWlSX3dBbnRXMUg1UURtcVVvR2xXaWNYMWJiUS1WejlDMk1MYmVhWldVOGNzTWdB"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-06",
+      "ids": [
+        "https://www.irunfar.com/2027-hardrock-100-lottery-results"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-06",
+      "ids": [
+        "https://www.irunfar.com/2027-western-states-100-top-entrants"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -7502,9 +7530,10 @@
       "summarySent": true
     },
     "2026-12-06": {
-      "drafts": 0,
+      "drafts": 4,
       "approved": 0,
-      "rejected": 0
+      "rejected": 4,
+      "aiCalls": 6
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -7536,7 +7565,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-05T18:42:24.995Z",
+  "lastRunAt": "2026-12-06T04:42:54.217Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

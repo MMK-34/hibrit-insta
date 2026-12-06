@@ -7554,7 +7554,7 @@
       "drafts": 8,
       "approved": 1,
       "rejected": 7,
-      "aiCalls": 15
+      "aiCalls": 16
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -7586,7 +7586,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-06T09:42:25.923Z",
+  "lastRunAt": "2026-12-06T10:42:49.453Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

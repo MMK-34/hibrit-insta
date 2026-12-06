@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-06T07:42:44.874Z",
+  "updated": "2026-12-06T08:42:35.858Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 96,
-      "fetchedAt": "2026-12-06T07:40:58.649Z"
+      "fetchedAt": "2026-12-06T08:40:54.766Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-06T07:42:44.859Z"
+      "fetchedAt": "2026-12-06T08:42:35.847Z"
     }
   },
   "items": [
@@ -4195,6 +4195,8 @@
       "status": "confirmed",
       "url": "https://circle21.events/event?competitionId=00fc2013-ace2-4001-b63c-3a1e96918214",
       "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/497482/conversions/WhatsApp-Image-2026-12-03-at-11.17.23-(2)-l_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
       "registration": {
         "to": "2027-03-31",
         "fee": "190.00 EUR"

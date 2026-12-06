@@ -1,44 +1,5 @@
 [
   {
-    "at": "2026-11-08T12:18:55.443Z",
-    "title": "Adana Varda Ultra Trail'de 973 sporcu yarışı tamamladı",
-    "url": "https://www.medyayenigun.net/foto/29123329/adana-varda-ultra-trail-sonuclari",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "claude-opus-5-5",
-        "item": "kaynak_satiri",
-        "note": "Kaynak satırında 'Medya Yenigün Gazetesi' yazıyor, ama verilen medyayenigun.net bağlantısı başka bir habere ait. Adres adına göre konu 'Adana Varda Ultra Trail sonuçları', yani Gran Fondo ile ilgisi yok. Sayfa açılamadı (url_not_accessible), bu yüzden posttaki bilgiler orada doğrulanamadı. Postun tüm içeriği aksiyon.com.tr haberine dayanıyor. Doğrusu: 'Kaynak: Aksiyon' (aksiyon.com.tr)."
-      }
-    ]
-  },
-  {
-    "at": "2026-11-08T12:21:49.229Z",
-    "title": "Adana Varda Ultra Trail'de 973 sporcu yarışı tamamladı",
-    "url": "https://www.medyayenigun.net/foto/29123329/adana-varda-ultra-trail-sonuclari",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
-    "at": "2026-11-08T12:24:36.916Z",
-    "title": "Magnus Ditlev Sets New Iron-Distance World Best With 7:19:17 at Ironman Florida",
-    "url": "https://www.triathlete.com/culture/news/magnus-ditlev-new-ironman-world-best-ironman-florida/",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "süzgeç",
-        "item": "süzgeç",
-        "note": "metin çok uzun, kısalt (yarım cümle olmasın): slayt 1 subtitle 182>160"
-      }
-    ]
-  },
-  {
     "at": "2026-11-08T12:27:08.075Z",
     "title": "American athlete makes history by running over 1,000 km in 6 days",
     "url": "https://e.vnexpress.net/news/sports/marathon/american-athlete-makes-history-by-running-over-1-000-km-in-6-days-5119177.html",
@@ -4400,6 +4361,45 @@
     "at": "2026-12-06T04:46:32.436Z",
     "title": "2027 Western States 100 Top Entrants: Top Returnees, Golden Ticket Winners, Lucky Lotto Selections",
     "url": "https://www.irunfar.com/2027-western-states-100-top-entrants",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-06T05:44:23.509Z",
+    "title": "Kasım 2027'de Paris'te izlenebilecek tiyatro oyunları: ayın seçkimiz",
+    "url": "https://www.sortiraparis.com/tr/pariste-ne-gormeli/tiyatro/guides/154425-kasim-2027-de-paris-te-izlenecek-tiyatro-oyunlari-ayin-oyunlarindan-seckimiz",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-06T05:44:28.668Z",
+    "title": "Shanghai Marathon marks 30th anniversary",
+    "url": "https://www.ecns.cn/m/news/sports/2026-12-04/detail-ihfnrfsz5111082.shtml",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "kitle",
+        "item": "kitle",
+        "note": "yurt dışı koşu/dayanıklılık haberi, Türk sporcu yok"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-06T05:45:13.076Z",
+    "title": "Why PUMA Stopped Adapting Marathon Shoes for HYROX",
+    "url": "https://www.nicekicks.com/puma-hybrid-rcn-hyrox-romain-girard-interview/",
     "kind": "haber",
     "fails": [
       {

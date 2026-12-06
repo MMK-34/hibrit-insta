@@ -7346,6 +7346,27 @@
         "https://www.irunfar.com/2027-western-states-100-top-entrants"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-06",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNV1ZzbEpucFp2WmI3NUJSWWd0S0w5VElVcmx5VnFFWmlJUEdTMURtOVJFUG5jTlhXZVJjR3ZtdXI0eDNPMEwxdk0zZlZQa1R1bHoxS2JLb3F4bTFJOHk4em5oQmhlR05NMjl4dXNiYjVzZXFlUU8tb05JZC1oSkFHY2FaNTBFQUdvTkctaDhQM29oSkhxeURxRTZ6dVFzMDBrQ3hwMVRsTkM4TmU4eWptQmk0U0NHYVpLTmdkNndzbTVPN3VtWmVqem53TEY1TnU2cWN3NG5ycUh5NEFTXzBDamdWQQ"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-06",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMifkFVX3lxTE1BTlhmaC1ndGpERi1WOFA0T1lGLXhwb0cyaHBwNUJCQ3A0R250bWJHRkNuYl81MWp4TnZJWHRSX08xOHFaUk5YX0FLUDBUMWdGYm5DTGF3My1tQnVUc2ZWQmJwTnFJdlhlbmhOZGdlNDQ0Q285a0QxZnlDdzZwQQ"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-06",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMifEFVX3lxTE1vSktOSUVRVklFTzlLMTBmUE11TXA1ejY1ZHVTVWkzWFlvUEVtWmROZXJ2LWpLVkN1dHZNVkl0NVR3bW9fbmRTdnc1VzktQlc3dThuc2U2ZkxERDBxWEVWMzNRcVp4ckN3TFJVMEhhamZVOS1DZkJFQXg1NEM"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -7530,10 +7551,10 @@
       "summarySent": true
     },
     "2026-12-06": {
-      "drafts": 4,
-      "approved": 0,
-      "rejected": 4,
-      "aiCalls": 6
+      "drafts": 8,
+      "approved": 1,
+      "rejected": 7,
+      "aiCalls": 15
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -7565,7 +7586,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-06T04:42:54.217Z",
+  "lastRunAt": "2026-12-06T05:42:58.073Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

@@ -12,7 +12,7 @@ import { findImages } from "./images.mjs";
 import { eventPhotos, screenPhotos, personPhotos } from "./event-photos.mjs";
 import { circle21Candidates, circle21Reference, circle21Events, circle21ById, c21Handle, c21Text, c21Facts } from "./circle21.mjs";
 import { igWatchCandidates, verifiedEventHandle, IG_WATCH_TR } from "./ig-watch.mjs";
-import { selectNews, writePost, reviewPost, creditProbe, isCreditError, spend, useGemini, calls, callsLeft, BudgetError, usingGemini } from "./plan.mjs";
+import { selectNews, writePost, reviewPost, creditProbe, isCreditError, spend, useGemini, calls, callsLeft, BudgetError, usingGemini, monthUsd, readReelSpend } from "./plan.mjs";
 import { renderPost, renderStory, renderCountdown, renderSpecial } from "./render.mjs";
 import { upcomingSpecial, specialContent } from "./special-days.mjs";
 import { dmTips, dmCategory } from "./dm.mjs";
@@ -99,6 +99,16 @@ function bump(k) { state.daily[today] ??= { drafts: 0, approved: 0, rejected: 0 
 state.daily[today] ??= { drafts: 0, approved: 0, rejected: 0 };
 spend.usd = state.daily[today].usd ?? 0;
 spend.limit = POSTING.dailyUsd ?? 2;
+// Aylık tavan (kullanıcı kararı 2026-12-06: 60 USD): bugünkü tavan, ayın kalanını aşamaz. Dolduysa ay sonuna kadar yalnızca ücretsiz Gemini.
+{
+  const monthLeft = (POSTING.monthlyUsd ?? 60) - monthUsd(state.daily, today.slice(0, 7), { excludeDay: today, reelSpend: readReelSpend() });
+  spend.limit = Math.max(0, Math.min(spend.limit, monthLeft));
+  if (spend.usd >= spend.limit && monthLeft <= spend.usd) {
+    log(`Aylık API tavanı (${POSTING.monthlyUsd ?? 60} USD) doldu; ay sonuna kadar Claude çağrısı yapılmaz.`);
+    if (useGemini("aylık API tavanı doldu")) spend.limit = Infinity; // Gemini ücretsiz: harcama sayacına eklenmez
+    if (state.monthCapNotified !== today.slice(0, 7) && !DRY) { state.monthCapNotified = today.slice(0, 7); await notify(`⚠️ Hibrit Portal: aylık ${POSTING.monthlyUsd ?? 60} USD API tavanı doldu. Ay sonuna kadar Claude kullanılmayacak, ödeme yapılmaz.`); }
+  }
+}
 spend.onAdd = () => { state.daily[today].usd = Math.round(spend.usd * 1000) / 1000; };
 // Yapay zekâ çağrı tavanı: çalışma başına aiCallsPerRun, günde aiCallsPerDay (hangisi önce dolarsa)
 calls.n = 0;

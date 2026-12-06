@@ -1,12 +1,24 @@
 // Yapay zekâ ile haber seçimi + Türkçe post yazımı. JSON çıktı araç çağrısı (function calling) ile zorlanır.
 // Sağlayıcı: Claude; Anthropic kredisi bitince ya da anahtar yoksa GEMINI_API_KEY ile ücretsiz Gemini
 // (web araması yok, kaynak URL'leri url_context ile okunur).
+import fs from "node:fs";
 import Anthropic from "@anthropic-ai/sdk";
 import { MODEL, MODEL_WRITE, BRAND, PRICES, WEB_SEARCH_USD } from "./config.mjs";
 
 /** Harcama sayacı: run.mjs günün harcamasını ve tavanı yükler; her çağrıdan sonra artar. Tavan aşılınca yeni çağrı yapılmaz. */
 export const spend = { usd: 0, limit: Infinity, onAdd: null };
 export class BudgetError extends Error {}
+/** Bu ayın (YYYY-MM) API harcaması: bot günlük kayıtları (state.daily[gün].usd) + video işinin kayıtları (state/reel-spend.json). excludeDay o günü saymaz. */
+export function monthUsd(daily = {}, month, { excludeDay = "", reelSpend = [] } = {}) {
+  let usd = 0;
+  for (const [d, v] of Object.entries(daily ?? {})) if (d.startsWith(month) && d !== excludeDay) usd += Number(v?.usd ?? 0);
+  for (const r of Array.isArray(reelSpend) ? reelSpend : []) if (String(r?.day ?? "").startsWith(month)) usd += Number(r?.usd ?? 0);
+  return usd;
+}
+export function readReelSpend() {
+  // fs bu modülde yalnızca burada gerekir
+  try { return JSON.parse(fs.readFileSync("state/reel-spend.json", "utf8")); } catch { return []; }
+}
 export function addSpend(model, usage = {}) {
   let [pi, po] = PRICES[model] ?? PRICES["claude-opus-5-5"]; // bilinmeyen model: en pahalı fiyatla say (tavan eksik saymasın)
   // Haiku 5.5: istem 100K token'ı aşarsa ikinci fiyat kartı ($0,50 / $2,50)

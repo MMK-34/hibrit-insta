@@ -20,7 +20,7 @@ import { uploadFiles } from "../src/upload-github.mjs";
 import { notify, push } from "../src/notify.mjs";
 import { IG_WATCH } from "../src/ig-watch.mjs";
 import { designCheck } from "../src/design-check.mjs";
-import { claude } from "../src/plan.mjs"; // Anthropic; kredi yoksa Gemini (ödeme yok)
+import { claude, spend, monthUsd, readReelSpend, useGemini } from "../src/plan.mjs"; // Anthropic; kredi yoksa Gemini (ödeme yok)
 import { TR_CAT_RE, NUM_WORD_RE, NUM_WORD2_RE, stripCta } from "../src/guard.mjs"; // ortak kategori/sayı/CTA kuralları (G18)
 import { brandInText } from "../src/brand.mjs"; // metinde marka tespiti (G18)
 
@@ -38,6 +38,7 @@ if (SHORT && !shortQ.length) { console.log("kısa Reels sırası boş"); process
 // Beklenmeyen her hata telefona ve rapor issue'suna bildirilir (sessiz başarısızlık yok)
 for (const ev of ["uncaughtException", "unhandledRejection"]) process.on(ev, async (e) => {
   console.error(e);
+  try { await saveReelSpend(); } catch { /* harcama kaydı hatası asıl hatayı gizlemesin */ }
   // Kredi bitti: iş başarısız sayılmaz (GitHub hata e-postası gitmesin); kuyruk korunur, kredi gelince sonraki çalışmada üretilir. Ödeme yapılmaz.
   if (/credit balance is too low|insufficient credit|spend limit|usage limit/i.test(String(e?.message ?? e))) {
     try { await notify("⚠️ Haftalık bülten üretilemedi: Anthropic kredisi yok. Kredi yüklenince sonraki çalışmada denenir."); } finally { process.exit(0); }
@@ -94,6 +95,22 @@ async function dropShort() {
 
 // ---------- 1) adaylar ----------
 const state = JSON.parse(fs.readFileSync("state/posted.json", "utf8"));
+// Aylık API tavanı (kullanıcı kararı 2026-12-06, 60 USD; bot ile ortak) + video başına en çok 1 USD.
+// Harcama state/reel-spend.json'a yazılır; bot da aylık toplamda bunu sayar.
+{
+  const left = (POSTING.monthlyUsd ?? 60) - monthUsd(state.daily, today.slice(0, 7), { reelSpend: readReelSpend() });
+  spend.limit = Math.max(0, Math.min(1, left));
+  if (spend.limit <= 0) { log("Aylık API tavanı doldu; metin ücretsiz Gemini ile yazılacak"); if (useGemini("aylık API tavanı doldu")) spend.limit = Infinity; }
+}
+let spendSaved = false;
+async function saveReelSpend() {
+  if (spendSaved || DRY || !process.env.GH_TOKEN || !(spend.usd > 0) || !Number.isFinite(spend.usd)) return;
+  spendSaved = true;
+  const usd = Math.round(spend.usd * 1000) / 1000;
+  const r = await putGhQueue("state/reel-spend.json", `reels: API harcaması ${today} ${usd} USD`, (q) => [...q.filter((x) => Date.parse(x.day) > Date.now() - 62 * 864e5), { day: today, usd, job: LABEL }]).catch((e) => ({ ok: false, status: String(e?.message ?? e) }));
+  if (!r.ok) log(`video API harcaması kaydedilemedi: ${r.status}`);
+}
+process.on("beforeExit", () => { saveReelSpend(); });
 const since = Date.now() - 7 * 864e5;
 const cands = SHORT
   ? state.posts.filter((p) => p.media === shortQ[0].media && !p.deleted && p.audited !== "yanlis")
@@ -176,7 +193,7 @@ plan = plan.filter((it, k) => {
   if (!bad && (/^\d{1,2}\s*[-–]\s*\d{1,2}$/.test(String(it.stat ?? "").trim()) || /(ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık|kasim|subat|agustos|eylul|aralik)/i.test(String(it.statLabel ?? "")))) { it.stat = ""; it.statLabel = ""; }
   return !bad;
 }).map((it) => ({ ...it, line: stripCta(it.line) })).map((it) => ({ ...it, kicker: hats(it.kicker).slice(0, 30), headline: hats(it.headline).slice(0, 34), stat: hats(it.stat).slice(0, 8), statLabel: hats(it.statLabel).slice(0, 28), line: hats(it.line) }));
-if (plan.length < MIN) { if (SHORT) await dropShort(); log(`denetimden geçen haber ${MIN}'den az:`, plan.length); await push(`${LABEL} hazırlanmadı: denetimden geçen haber ${MIN}'den az.`, { title: LABEL, level: "warn" }); process.exit(0); }
+if (plan.length < MIN) { if (SHORT) await dropShort(); log(`denetimden geçen haber ${MIN}'den az:`, plan.length); await push(`${LABEL} hazırlanmadı: denetimden geçen haber ${MIN}'den az.`, { title: LABEL, level: "warn" }); await saveReelSpend(); process.exit(0); }
 log("seçilen:", plan.map((p) => p.headline).join(" | "));
 
 // ---------- 3) görüntüler ----------
@@ -340,7 +357,7 @@ for (const [k, it] of plan.entries()) {
   const m = await getMedia(it, k);
   if (m) items.push(m); else log("görüntü bulunamadı, haber çıkarıldı:", it.headline);
 }
-if (items.length < MIN) { if (SHORT) await dropShort(); log(`görüntü bulunan haber ${MIN}'den az`); await push(`${LABEL} hazırlanmadı: yeterli görüntü bulunamadı.`, { title: LABEL, level: "warn" }); process.exit(0); }
+if (items.length < MIN) { if (SHORT) await dropShort(); log(`görüntü bulunan haber ${MIN}'den az`); await push(`${LABEL} hazırlanmadı: yeterli görüntü bulunamadı.`, { title: LABEL, level: "warn" }); await saveReelSpend(); process.exit(0); }
 
 // ---------- 4) müzik (bir kez) ----------
 const EL = { "xi-api-key": process.env.ELEVENLABS_API_KEY, "content-type": "application/json" };
@@ -421,7 +438,7 @@ if (bad.length) {
     if (m) next.push(m); else log("yerine uygun görüntü yok, haber çıkarıldı:", it.headline);
   }
   final = next;
-  if (final.length < MIN) { if (SHORT) await dropShort(); await push(`${LABEL} onaya gönderilmedi: kalite kontrolünden geçen sahne ${MIN}'den az.\n${bad.map((b) => b.problem).join(" | ").slice(0, 300)}`, { title: LABEL, level: "warn" }); process.exit(0); }
+  if (final.length < MIN) { if (SHORT) await dropShort(); await push(`${LABEL} onaya gönderilmedi: kalite kontrolünden geçen sahne ${MIN}'den az.\n${bad.map((b) => b.problem).join(" | ").slice(0, 300)}`, { title: LABEL, level: "warn" }); await saveReelSpend(); process.exit(0); }
   await produce(final);
   bad = await qa(final);
   if (bad.length) {
@@ -430,7 +447,7 @@ if (bad.length) {
     const kept = final.filter((_, k) => !bad.some((b) => b.k === k));
     if (kept.length >= MIN) { final = kept; await produce(final); bad = []; }
   }
-  if (bad.length) { await push(`${LABEL} onaya gönderilmedi: ikinci kalite kontrolü de geçmedi.\n${bad.map((b) => b.problem).join(" | ").slice(0, 300)}`, { title: LABEL, level: "warn" }); process.exit(0); }
+  if (bad.length) { await push(`${LABEL} onaya gönderilmedi: ikinci kalite kontrolü de geçmedi.\n${bad.map((b) => b.problem).join(" | ").slice(0, 300)}`, { title: LABEL, level: "warn" }); await saveReelSpend(); process.exit(0); }
 }
 const N = final.length;
 
@@ -456,3 +473,4 @@ await notify(`🎬 ONAY BEKLEYEN ${KIND} (kod: ${code})\n\nVideo: ${url}\n\n${qa
 if (SHORT) await dropShort();
 await push(`${SHORT ? "Kısa duyuru Reels'i" : "Haftalık bülten Reels'i"} hazır, onayını bekliyor. Onay: rapor issue'suna "ONAY ${code}" yaz.`, { title: "Bülten onayı", level: "approve", click: url });
 log("onaya gönderildi:", code);
+await saveReelSpend();

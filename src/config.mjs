@@ -16,6 +16,8 @@ export const POSTING = {
   maxDraftsPerDayGemini: 20, // Gemini (ücretsiz) modunda; aiCallsPerDay tavanı yine geçerli
   // Günlük API harcama tavanı (USD): aşılınca o gün yeni ücretli çağrı yapılmaz
   dailyUsd: 2,
+  // Aylık API harcama tavanı (USD, kullanıcı kararı 2026-12-06): bot + video işi birlikte. Dolunca ay sonuna kadar Claude çağrısı yok (yalnızca ücretsiz Gemini).
+  monthlyUsd: 60,
   // Yapay zekâ çağrı tavanı (Claude ya da Gemini; kullanıcı kuralı 2026-11-17: gereksiz çağrı yok, döngü yok)
   aiCallsPerRun: 25,
   aiCallsPerDay: 120,

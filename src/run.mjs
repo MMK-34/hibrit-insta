@@ -1440,16 +1440,14 @@ try {
     d.summarySent = true;
     saveState();
   }
-  // Sağlık alarmı: 48 saattir hiç paylaşım yoksa (hiç paylaşım olmadıysa: ilk canlı çalışmadan bu yana) iş "başarısız" biter,
-  // GitHub hesap sahibine e-posta atar.
+  // Paylaşımsız süre yalnızca günlüğe yazılır (kullanıcı kararı 2026-12-06: "haber olduğunda paylaşalım yeter").
+  // Haber yokken iş başarısız bitmez, saat başı e-posta/bildirim gitmez; gerçek hatalar aşağıdaki catch ile yine başarısız biter.
   if (r !== SKIPPED && !DRY) {
     const last = state.posts.filter((p) => p.media && p.at).map((p) => p.at).sort().pop();
     const ref = last ?? state.deployedAt;
     if (ref && Date.now() - new Date(ref).getTime() > 48 * 36e5) {
       const what = last ? `son paylaşım: ${last}` : `hiç paylaşım yok, ilk çalışma: ${state.deployedAt}`;
-      console.error(`UYARI: 48 saattir paylaşım yok (${what}), kontrol gerekli.`);
-      await notify(`⚠️ Hibrit Portal: 48 saattir paylaşım yok (${what}).`);
-      process.exitCode = 1;
+      log(`Bilgi: 48 saattir paylaşım yok (${what}); uygun haber çıkınca paylaşılacak.`);
     }
   }
 } catch (e) {

@@ -8,7 +8,10 @@ import { MODEL, MODEL_WRITE, BRAND, PRICES, WEB_SEARCH_USD } from "./config.mjs"
 export const spend = { usd: 0, limit: Infinity, onAdd: null };
 export class BudgetError extends Error {}
 export function addSpend(model, usage = {}) {
-  const [pi, po] = PRICES[model] ?? PRICES["claude-sonnet-5-5"];
+  let [pi, po] = PRICES[model] ?? PRICES["claude-opus-5-5"]; // bilinmeyen model: en pahalı fiyatla say (tavan eksik saymasın)
+  // Haiku 5.5: istem 100K token'ı aşarsa ikinci fiyat kartı ($0,50 / $2,50)
+  const promptTok = (usage.input_tokens ?? 0) + (usage.cache_creation_input_tokens ?? 0) + (usage.cache_read_input_tokens ?? 0);
+  if (/haiku-5-5/.test(model) && promptTok > 100000) [pi, po] = [0.5, 2.5];
   const inTok = (usage.input_tokens ?? 0) + (usage.cache_creation_input_tokens ?? 0) * 1.25 + (usage.cache_read_input_tokens ?? 0) * 0.1;
   const usd = (inTok * pi + (usage.output_tokens ?? 0) * po) / 1e6 + (usage.server_tool_use?.web_search_requests ?? 0) * WEB_SEARCH_USD;
   spend.usd += usd;
@@ -184,6 +187,8 @@ async function claudeCall({ system, user, tool, maxTokens = 4000, model = MODEL,
   const messages = [{ role: "user", content: user }];
   let res;
   for (let turn = 0; turn < 4; turn++) {
+    // Devam turları da ücretli: her turdan önce günlük tavan yeniden denetlenir (tek çağrı zinciri tavanı aşamasın)
+    if (turn && spend.usd >= spend.limit) throw new BudgetError(`Günlük API bütçesi doldu ($${spend.usd.toFixed(2)} / $${spend.limit})`);
     // Arama + düşünme uzun sürebilir: streaming + finalMessage (HTTP zaman aşımı olmaz)
     res = await anthropic.beta.messages.stream({
       model, max_tokens: maxOut, system, messages,
@@ -193,8 +198,8 @@ async function claudeCall({ system, user, tool, maxTokens = 4000, model = MODEL,
       ] } : {}),
       // effort "medium": "high" web aramasıyla 64k token sınırını aşıp zaman/maliyet israf etti
       output_config: { effort, format: { type: "json_schema", schema: toStrictSchema(tool.input_schema) } },
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
+      // Sunucu tarafı yedek model yalnızca Sonnet/Opus'ta var; Haiku 5.5 "fallbacks" alanına 400 döner
+      ...(/haiku/.test(model) ? {} : { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" }),
     }).finalMessage();
     addSpend(res.model ?? model, res.usage);
     if (res.stop_reason !== "pause_turn") break;
@@ -204,7 +209,7 @@ async function claudeCall({ system, user, tool, maxTokens = 4000, model = MODEL,
   if (res.stop_reason === "refusal") throw new Error(`Claude reddetti: ${res.stop_details?.category ?? "?"}`);
   if (res.stop_reason === "max_tokens") {
     // Tek yeniden deneme: effort "low" ile. Zaten "low" ise vazgeç.
-    if (effort !== "low") {
+    if (effort !== "low" && spend.usd < spend.limit) {
       console.warn(`max_tokens sınırı (${res.usage?.output_tokens} çıktı token); effort=low ile yeniden deneniyor`);
       return claudeCall({ system, user, tool, maxTokens, model, webSearch: Math.min(webSearch, 3), webFetch, effortOverride: "low" });
     }

@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-07T18:42:46.082Z",
+  "updated": "2026-12-07T19:42:38.224Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 96,
-      "fetchedAt": "2026-12-07T18:40:58.947Z"
+      "count": 97,
+      "fetchedAt": "2026-12-07T19:40:55.198Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-07T18:42:46.071Z"
+      "fetchedAt": "2026-12-07T19:42:38.216Z"
     }
   },
   "items": [
@@ -2351,6 +2351,26 @@
         "to": "2027-03-07",
         "fee": "0.00 GBP"
       }
+    },
+    {
+      "id": "circle21-6dc29a8e-e7bb-4b1e-9606-b7791f8199d4",
+      "name": "WELCH FITNESS TURBO",
+      "eventSlug": null,
+      "type": "crossfit",
+      "country": "Birleşik Krallık",
+      "startDate": "2027-03-14",
+      "endDate": "2027-03-14",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=6dc29a8e-e7bb-4b1e-9606-b7791f8199d4",
+      "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/500573/conversions/Turbo_-Run-and-Machines-Fitness-Event-l_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/500561/conversions/IMG_2250-2-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
+      "registration": {
+        "to": "2027-02-28",
+        "fee": "0.00 GBP"
+      },
+      "instagram": "https://instagram.com/welchfitness_wf"
     },
     {
       "id": "circle21-8206005d-8b09-4778-8faf-193b6e3ee7b3",

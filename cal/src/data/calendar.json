@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-07T06:42:44.822Z",
+  "updated": "2026-12-07T07:42:32.645Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 95,
-      "fetchedAt": "2026-12-07T06:40:57.449Z"
+      "count": 96,
+      "fetchedAt": "2026-12-07T07:41:01.436Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-07T06:42:44.814Z"
+      "fetchedAt": "2026-12-07T07:42:32.637Z"
     }
   },
   "items": [
@@ -1967,6 +1967,23 @@
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
       "sourceUrl": "https://www.hyresult.com/event/s9-2027-basel"
+    },
+    {
+      "id": "circle21-cfe7cd92-5930-4d8c-9274-2ce5292f3b33",
+      "name": "FLATOUT London 2027",
+      "eventSlug": null,
+      "type": "crossfit",
+      "city": "London EC3R 6DX",
+      "country": "Birleşik Krallık",
+      "startDate": "2027-02-12",
+      "endDate": "2027-02-13",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=cfe7cd92-5930-4d8c-9274-2ce5292f3b33",
+      "source": "circle21",
+      "registration": {
+        "to": "2027-02-12",
+        "fee": "0.00 EUR"
+      }
     },
     {
       "id": "crossfit-open-2027-02",

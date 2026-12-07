@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-07T10:42:43.193Z",
+  "updated": "2026-12-07T11:42:42.560Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 96,
-      "fetchedAt": "2026-12-07T10:40:59.098Z"
+      "count": 97,
+      "fetchedAt": "2026-12-07T11:40:54.873Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-07T10:42:43.184Z"
+      "fetchedAt": "2026-12-07T11:42:42.549Z"
     }
   },
   "items": [
@@ -2356,6 +2356,23 @@
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
       "sourceUrl": "https://www.hyresult.com/event/s9-2027-las-vegas"
+    },
+    {
+      "id": "circle21-9828be27-77e4-4df5-8649-1a8da58a9b63",
+      "name": "CF-AX",
+      "eventSlug": null,
+      "type": "crossfit",
+      "city": "Bolton",
+      "country": "Birleşik Krallık",
+      "startDate": "2027-03-13",
+      "endDate": "2027-03-13",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=9828be27-77e4-4df5-8649-1a8da58a9b63",
+      "source": "circle21",
+      "registration": {
+        "to": "2027-03-07",
+        "fee": "0.00 GBP"
+      }
     },
     {
       "id": "circle21-8206005d-8b09-4778-8faf-193b6e3ee7b3",

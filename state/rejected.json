@@ -1,33 +1,5 @@
 [
   {
-    "at": "2026-11-08T18:47:34.923Z",
-    "title": "Hybrid Level 2 Seminar - Athens: Atina (Yunanistan), 2026-11-28, ev sahibi Dark Ace CrossFit",
-    "url": "https://registrations.crossfit.com/athenshl2november2026",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "editör",
-        "item": "editör",
-        "note": "Konu dışı: Bu bir yarış ya da yarış hazırlığı haberi değil. Ücretli bir CrossFit antrenörlük sertifika kursunun takvim kaydı. Kapsam, herkesin katılabildiği yarışlar ve bu yarışlara hazırlıkla sınırlı."
-      },
-      {
-        "model": "editör",
-        "item": "editör",
-        "note": "Haber değeri düşük: Atina'da tek bir salonda yapılacak kursun takvime eklenmesi haber sayılmaz. Ücret ve kayıt yönlendirmesi öne çıktığı için içerik reklam gibi duruyor. Türkiye'deki kitle için de doğrudan bir karşılığı yok."
-      },
-      {
-        "model": "editör",
-        "item": "editör",
-        "note": "Doğruluk notu: Kaynakta kursun adı 'Hybrid Level 2 Seminar - Athens' olarak geçiyor. 'CrossFit Hybrid Level 2 Certificate Course' adı ise kaynak metinde yok, yalnızca yazarın kanıt listesinde var. Ayrıca 'Hybrid' formatındaki kurslarda çevrim içi bölüm de bulunabilir. Kaynak bunu açıklamadığı için yalnızca '28 Kasım'da Atina'da yapılacak' demek eksik ya da yanıltıcı olabilir."
-      },
-      {
-        "model": "editör",
-        "item": "editör",
-        "note": "Kapanıştaki soru ('takviminize uyuyor mu?') etkileşim için eklenmiş, bilgi taşımıyor ve tanıtım havasını güçlendiriyor."
-      }
-    ]
-  },
-  {
     "at": "2026-11-08T18:53:51.796Z",
     "title": "Kuşadası’nda CrossFit Şampiyonası başladı",
     "url": "https://www.halikarnashaber.com/haber/9336/kusadasinda-crossfit-sampiyonasi-basladi",
@@ -4401,6 +4373,64 @@
         "model": "yazar",
         "item": "kaynak",
         "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-07T11:46:07.444Z",
+    "title": "Down Under Championship: geçmiş edisyonlarda neler oldu?",
+    "url": "https://competitioncorner.net",
+    "kind": "bilgi",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "kaynak",
+        "note": "Orijinal kaynak açılamadı (paywall/403)"
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "tarih",
+        "note": "Araç sınırı: etkinlik sayfası 90 sn zaman aşımıyla açılamadı, bu yüzden 24-26 Ekim 2025 tarihi doğrulanamadı. Ana sayfada etkinlik bilgisi yok."
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "yer",
+        "note": "Araç sınırı: Win Stadium ve Wollongong bilgisi okunabilen bir kaynakta doğrulanamadı."
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "resmi_ad",
+        "note": "Etkinlik adı 'Down Under Championship' ve yıl 2025 okunabilen kaynakta doğrulanamadı. Ayrıca Functional Sports Network organizatör adı da doğrulanamadı."
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "sayilar",
+        "note": "'3 gün' süresi ve '2 kişilik ve 3 kişilik takım' bilgisi okunabilen bir kaynakta yok."
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "baslik",
+        "note": "'Avustralya'nın CrossFit yarışı' ifadesi, bu yarışı ülkenin tek ya da ana CrossFit yarışıymış gibi gösteriyor; doğrulanamadığı için abartılı. Doğrusu: 'Down Under Championship 2025 Wollongong'da yapıldı' gibi etkinliğin adını ve yerini belirten bir başlık olmalı."
+      },
+      {
+        "model": "claude-sonnet-5-5",
+        "item": "kaynak",
+        "note": "Orijinal kaynak açılamadı (paywall/403)"
+      },
+      {
+        "model": "claude-sonnet-5-5",
+        "item": "tarih",
+        "note": "Sayfa yalnızca meta verisini döndürdü. Meta verisinde 3 günlük yarış geçiyor ama 24-26 Ekim 2025 tarihi geçmiyor. Tarih doğrulanamadı."
+      },
+      {
+        "model": "claude-sonnet-5-5",
+        "item": "yer",
+        "note": "Win Stadium, Wollongong ve Yeni Güney Galler okunan içerikte geçmiyor. Doğrulanamadı."
+      },
+      {
+        "model": "claude-sonnet-5-5",
+        "item": "resmi_ad",
+        "note": "Down Under Championship 2025 adı doğrulandı. Functional Sports Network organizatör adı kaynakta geçmiyor, doğrulanamadı."
       }
     ]
   }

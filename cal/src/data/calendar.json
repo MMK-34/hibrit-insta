@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-07T09:42:19.330Z",
+  "updated": "2026-12-07T10:42:43.193Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 96,
-      "fetchedAt": "2026-12-07T09:40:54.812Z"
+      "fetchedAt": "2026-12-07T10:40:59.098Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-07T09:42:19.323Z"
+      "fetchedAt": "2026-12-07T10:42:43.184Z"
     }
   },
   "items": [
@@ -2496,6 +2496,8 @@
       "status": "confirmed",
       "url": "https://circle21.events/event?competitionId=2e7e6f02-48cc-44d6-b016-f563c725ff51",
       "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/499851/conversions/Screenshot-2026-12-07-at-10.32.15-l_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
       "registration": {
         "to": "2027-03-07",
         "fee": "0.00 GBP"
@@ -3967,7 +3969,7 @@
     },
     {
       "id": "circle21-6b35194c-bb40-4450-894d-8708892ff8a4",
-      "name": "Funktionel Fitness Danmarksmesterskab 2027 - individuelt og hold",
+      "name": "Funktionel Fitness Danmarksmesterskab 2027 - individuelt og teams",
       "eventSlug": null,
       "type": "crossfit",
       "country": "Danimarka",

@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-08T18:46:16.766Z",
-    "title": "Yaklaşan yarış: HYROX Cairo 2026 (Cairo, Cairo) 2026-11-13 – 2026-11-15",
-    "url": "https://hyrox.com/find-my-race/",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "yer",
-        "note": "Mekân doğru: Egypt's International Exhibition Center Hall 4, Nasr City, Kahire. Ancak postun 'bölgede İstanbul, İzmir, Dubai, Abu Dhabi, Şarika ve Doha'da da yarış var' iddiasının tamamı doğrulanamadı. Bu liste için bakılan kaynaklarda şehirler dağınık çıktı. Doha için yalnızca 2023/24 ve 2024 sezonuna ait kayıtlar buldum, güncel sezon kaydı bulamadım. Şüphe olduğu için fail."
-      }
-    ]
-  },
-  {
     "at": "2026-11-08T18:47:34.923Z",
     "title": "Hybrid Level 2 Seminar - Athens: Atina (Yunanistan), 2026-11-28, ev sahibi Dark Ace CrossFit",
     "url": "https://registrations.crossfit.com/athenshl2november2026",
@@ -4401,6 +4388,19 @@
         "model": "claude-haiku-5-5",
         "item": "baslik",
         "note": "Kapak başlığı ve hl alanı '17-21 Aralık' diyor; resmi tarih 17-20 Aralık 2026. Başlık yanlış tarih içerdiği için yanıltıcı."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-07T10:43:35.015Z",
+    "title": "Wodapalooza Mexico: geçmiş yıllarda çıkan antrenmanlar",
+    "url": "https://socal.wodapalooza.com/",
+    "kind": "bilgi",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
       }
     ]
   }

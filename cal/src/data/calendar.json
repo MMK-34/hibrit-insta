@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-07T13:42:06.758Z",
+  "updated": "2026-12-07T14:42:58.677Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 97,
-      "fetchedAt": "2026-12-07T13:40:52.935Z"
+      "fetchedAt": "2026-12-07T14:41:12.834Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-07T13:42:06.750Z"
+      "fetchedAt": "2026-12-07T14:42:58.670Z"
     }
   },
   "items": [
@@ -2433,7 +2433,7 @@
     },
     {
       "id": "circle21-c104f4e1-c3e4-44bb-b8a2-4cb9d7a389d5",
-      "name": "The Battle of Beesbridge // Indy",
+      "name": "The Battle of Beesbridge",
       "eventSlug": null,
       "type": "crossfit",
       "country": "Birleşik Krallık",
@@ -2442,8 +2442,8 @@
       "status": "confirmed",
       "url": "https://circle21.events/event?competitionId=c104f4e1-c3e4-44bb-b8a2-4cb9d7a389d5",
       "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/464459/conversions/Untitled-Design-(6)-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/464458/conversions/BeersbridGe-(1)-s_thumb.jpg",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/500349/conversions/The-Battle-of-Beersbridge-Individual-edition-l_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/500352/conversions/Untitled-design-s_thumb.jpg",
       "imageCredit": "circle21 / organizatör",
       "registration": {
         "to": "2027-03-07",

@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-07T07:42:32.645Z",
+  "updated": "2026-12-07T08:42:42.527Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 96,
-      "fetchedAt": "2026-12-07T07:41:01.436Z"
+      "fetchedAt": "2026-12-07T08:41:04.653Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-07T07:42:32.637Z"
+      "fetchedAt": "2026-12-07T08:42:42.518Z"
     }
   },
   "items": [
@@ -1980,10 +1980,15 @@
       "status": "confirmed",
       "url": "https://circle21.events/event?competitionId=cfe7cd92-5930-4d8c-9274-2ce5292f3b33",
       "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/499776/conversions/Flatout-Logo-l_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/499775/conversions/Flatout-Logo-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
       "registration": {
         "to": "2027-02-12",
         "fee": "0.00 EUR"
-      }
+      },
+      "instagram": "https://www.instagram.com/weareflatout/",
+      "website": "https://weareflatout.co.uk/"
     },
     {
       "id": "crossfit-open-2027-02",

@@ -1,31 +1,5 @@
 [
   {
-    "at": "2026-11-08T18:28:19.083Z",
-    "title": "Kuşadası’nda CrossFit Şampiyonası başladı",
-    "url": "https://www.halikarnashaber.com/haber/9336/kusadasinda-crossfit-sampiyonasi-basladi",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "sayilar",
-        "note": "12 ülke ve yaklaşık 500 sporcu doğru. Ancak 'Dereceye girenler kupa ve madalya alacak' ifadesi kaynaklarda yok. Kaynaklar sporcuların kupa ve madalya hedefiyle yarıştığını söylüyor. Ödül dağıtımı ya da derece alanların ne alacağı belirtilmiyor. Bu ifade hem slayttan hem caption'dan çıkarılmalı ya da 'kupa ve madalya hedefiyle' diye düzeltilmeli."
-      }
-    ]
-  },
-  {
-    "at": "2026-11-08T18:42:27.685Z",
-    "title": "AA Kürek Yarışı'nda birinciliği Kürek Tasarımcıları takımı elde etti",
-    "url": "https://aa.com.tr/tr/spor/aa-kurek-yarisinda-birinciligi-kurek-tasarimcilari-takimi-elde-etti/4115473",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-08T18:46:16.766Z",
     "title": "Yaklaşan yarış: HYROX Cairo 2026 (Cairo, Cairo) 2026-11-13 – 2026-11-15",
     "url": "https://hyrox.com/find-my-race/",
@@ -4396,6 +4370,37 @@
         "model": "yazar",
         "item": "kaynak",
         "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-07T05:43:58.560Z",
+    "title": "Joan Poh wins Singapore's first rowing world title at World Rowing Indoor Championships",
+    "url": "https://www.channelnewsasia.com/watch/joan-poh-wins-singapores-first-rowing-world-title-world-rowing-indoor-championships-6607921",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-07T05:44:26.124Z",
+    "title": "Yaklaşan yarış: HYROX Vancouver 2026 (Vancouver, Canada) 2026-12-17 – 2026-12-21",
+    "url": "https://hyrox.com/find-my-race/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "tarih",
+        "note": "Post 17-21 Aralık 2026 diyor. HYROX resmi yarış bulma sayfasında Vancouver 17. Dec. 2026 – 20. Dec. 2026 olarak listeleniyor; doğrusu 17-20 Aralık 2026. Hibrit Portal kaydındaki 21 Aralık bitiş tarihi resmi sayfayla çelişiyor. Başlık ve kapaktaki 17-21 da yanlış."
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "baslik",
+        "note": "Kapak başlığı ve hl alanı '17-21 Aralık' diyor; resmi tarih 17-20 Aralık 2026. Başlık yanlış tarih içerdiği için yanıltıcı."
       }
     ]
   }

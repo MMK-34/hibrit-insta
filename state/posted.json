@@ -7439,6 +7439,29 @@
         "cal:hyrox-2026-helsinki"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-07",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMinAFBVV95cUxPczJidEp1ZzExWnpIWFAwS3RwdFgyeXpaSjJHVzQtVlRWb3RHaFY1R29NektGaWpfSlBVYm1YMEdOZ1pSYXRUMVNTSm43NVhIWkdTTEZlT2IwNG01cmNlUHZYWEljV0hrTGdvNmZaeFA0MHNRMmhUNFdoRFo3dFlqb2NrYUNJbExPWnlRaWd4V1lZUnE4STVXaUowQVbSAaIBQVVfeXFMTlZTQlZycVdRN2pJNDRLd2JVWlVtcnR1VmNNdzFFUFBqcV9vQ2ZBS2o3VTFmWGVrSGNMUW9IdUlmMzNuOU1OQ2h1ajJac0d4VG9OY1hWdGVLcVJBdHVwR2NETGgxcjNBLXFIY2RBUVJITVliY2U2RFRVTFRzd3o2WU9lU3h1UHFsMHhoeFprN3VrWG4tLTNGWFlwS0g4cldLb0h3",
+        "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOd3RmRm1nNDR0RFJBRkFJTHJrbjdpZlg4ZmlLMVp5dmtvSWRSWFZVaGcwMll1ZDBUYllWdW1pdTJBWkdqSWFhU0dNMk44aXozbkVRLWhNb3RvT0Z3RG40dXZEYTh2VDNTYTAxdHhtQjN6alZ3bjFSZEY1R1h3U25CdXVJdk5mSmEyYndoNENTQzlsNHd0MjVfX1RuRGphY0xLeDdnMmIzNXc",
+        "https://news.google.com/rss/articles/CBMimgFBVV95cUxQRElJRFNmdDhzcjBvMG51WWEwVG9PaEV0Mm15U3dYSU5GOUxna0wxaGZqN0lFR0wzeXdYZWZvV0dzMFV4eHo4UE9tZW9fWUwyMEJ4THZRQ0t3d1g2U3NENXV6RUlCeUlWaXRuNlBwbjYzLWFiN3p5S2pWbjdTUngxZEhBMnlQMWh5QzQyNFhWWHZVZldCTndLcVN3"
+      ],
+      "skipped": "tekrar"
+    },
+    {
+      "day": "2026-12-07",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQcjAxNjNWcTRGTTd1S1V6NmpmMEFkX2xVRzJLUHdqVm1zd2NqLW01VHdPc29TRndNYU9wbDlMNGhuZ1AxSkhJak9jSkVZUXVJRVloX0RrSkc5Y1g3LVJxUEhoM2xPTURHZmRGMEY0SzItYjE2QnNjRkFtX3VweTJOS3d0NkhibHU5NlVKWm1TYmN6NjNGM3N0UWNNVzAtQ3dOZEFSdkFDSTNjLTJJM1UzdjhFajVTV0FtV0IwbmNOdEp3RWVSNnRMMQ"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-07",
+      "ids": [
+        "cal:hyrox-2026-vancouver"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -7630,11 +7653,11 @@
       "summarySent": true
     },
     "2026-12-07": {
-      "drafts": 2,
+      "drafts": 4,
       "approved": 0,
-      "rejected": 2,
-      "aiCalls": 4,
-      "usd": 0.115
+      "rejected": 4,
+      "aiCalls": 8,
+      "usd": 0.22
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -7666,7 +7689,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-07T04:43:09.539Z",
+  "lastRunAt": "2026-12-07T05:42:59.466Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

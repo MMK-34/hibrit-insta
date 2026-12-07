@@ -7462,6 +7462,20 @@
         "cal:hyrox-2026-vancouver"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-07",
+      "ids": [
+        "ig:18422584168085944"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-07",
+      "ids": [
+        "ig:18122570507072373"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -7653,11 +7667,11 @@
       "summarySent": true
     },
     "2026-12-07": {
-      "drafts": 6,
+      "drafts": 8,
       "approved": 0,
-      "rejected": 6,
-      "aiCalls": 15,
-      "usd": 0.827
+      "rejected": 8,
+      "aiCalls": 21,
+      "usd": 0.972
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -7689,7 +7703,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-07T14:42:59.003Z",
+  "lastRunAt": "2026-12-07T15:42:54.281Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

@@ -1,56 +1,5 @@
 [
   {
-    "at": "2026-11-08T18:53:51.796Z",
-    "title": "Kuşadası’nda CrossFit Şampiyonası başladı",
-    "url": "https://www.halikarnashaber.com/haber/9336/kusadasinda-crossfit-sampiyonasi-basladi",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "yer",
-        "note": "Kuşadası/Aydın doğru. \"Atlantique Holiday Club\" mekân adı Halikarnas Haber, Aksiyon ve aramada çıkan diğer kaynaklarda geçmiyor, bu yüzden doğrulanamadı."
-      },
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "resmi_ad",
-        "note": "Etkinlik adı resmî kayda uygun. Ancak \"CrossFit Alsancak\" organizatör adı, \"2014'te kurulan\" ifadesi ve \"8. kez\" bilgisi kaynaklarda yok. Haberlerde kulüp \"Alsancak Team Kulübü\" olarak geçiyor."
-      },
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "sayilar",
-        "note": "12 ülke, yaklaşık 500 sporcu, 2017'den beri ve 950 EUR ücret doğru. \"2014'te kurulan\" ve \"bu yıl 8. kez\" kaynaklarda yok. 2017'den 2026'ya düzenlenen kaç yarış olduğu da kaynaklarda belirtilmiyor."
-      },
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "kategori",
-        "note": "Post Beginner, Scaled ve Advanced kategori adlarını hem slaytta hem caption'da kullanıyor. Bu madde kategori adı geçmesine izin vermiyor."
-      },
-      {
-        "model": "claude-opus-5-5",
-        "item": "sayilar",
-        "note": "12 ülke, yaklaşık 500 sporcu, 950 EUR ve 2017/2014 yılları doğrulandı. Ancak caption'daki 'bu yıl 8. kez yapılıyor' bilgisi hiçbir kaynakta geçmiyor. 2017'den beri her yıl yapıldıysa 2026 10. yarış olur. İfade kaldırılmalı."
-      },
-      {
-        "model": "claude-opus-5-5",
-        "item": "kategori",
-        "note": "Postta 'Beginner, Scaled ve Advanced' kategori adları geçiyor: 3. slaytta ve caption'da. Kategori adı hiç geçmemeli, bu ifadeler kaldırılmalı."
-      }
-    ]
-  },
-  {
-    "at": "2026-11-08T19:01:32.004Z",
-    "title": "Kuşadası’nda CrossFit Şampiyonası başladı",
-    "url": "https://www.halikarnashaber.com/haber/9336/kusadasinda-crossfit-sampiyonasi-basladi",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "süzgeç",
-        "item": "süzgeç",
-        "note": "yarış kategorisi adları yazılmış (Beginner, Scaled, Advanced vb.): kategori adlarını tamamen çıkar"
-      }
-    ]
-  },
-  {
     "at": "2026-11-08T19:11:36.190Z",
     "title": "Kuşadası’nda CrossFit Şampiyonası başladı",
     "url": "https://www.halikarnashaber.com/haber/9336/kusadasinda-crossfit-sampiyonasi-basladi",
@@ -4431,6 +4380,32 @@
         "model": "claude-sonnet-5-5",
         "item": "resmi_ad",
         "note": "Down Under Championship 2025 adı doğrulandı. Functional Sports Network organizatör adı kaynakta geçmiyor, doğrulanamadı."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-07T15:44:43.642Z",
+    "title": "@tiranathrowdown Instagram paylaşımı: 3 DAYS LEFT. ⏳",
+    "url": "https://www.instagram.com/p/DgpvC3II9rA/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "foto",
+        "item": "gorsel",
+        "note": "foto yok"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-07T15:44:55.338Z",
+    "title": "@bodrumyarimaratonu Instagram paylaşımı: Kış soğuğuna kısa bir mola: Yeni haftaya Bodrum’un en güzel zamanı ve yarışın birbirinden sıcak anlarıyla başlıyoruz! ☀️🤩",
+    "url": "https://www.instagram.com/p/DgouYpvDXnS/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "tekrar",
+        "item": "tekrar",
+        "note": "aynı etkinlik: 10. Uluslararası Bodrum Yarı Maratonu"
       }
     ]
   }

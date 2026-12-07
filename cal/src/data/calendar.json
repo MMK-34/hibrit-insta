@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-07T14:42:58.677Z",
+  "updated": "2026-12-07T15:42:53.888Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 97,
-      "fetchedAt": "2026-12-07T14:41:12.834Z"
+      "count": 96,
+      "fetchedAt": "2026-12-07T15:41:03.288Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-07T14:42:58.670Z"
+      "fetchedAt": "2026-12-07T15:42:53.879Z"
     }
   },
   "items": [
@@ -983,28 +983,6 @@
       },
       "instagram": "https://instagram.com/therainhilltrials",
       "website": "www.therainhilltrials.co.uk"
-    },
-    {
-      "id": "circle21-4b03679e-beda-4bc4-8bd6-0d5ddeeb38a9",
-      "name": "BASETYL CHRISTMAS EVENT: CLASSIC GYM EDITION",
-      "eventSlug": null,
-      "type": "crossfit",
-      "city": "Greece",
-      "country": "Yunanistan",
-      "startDate": "2026-12-12",
-      "endDate": "2026-12-12",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=4b03679e-beda-4bc4-8bd6-0d5ddeeb38a9",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/490052/conversions/viber_image_2026-12-01_17-58-34-720-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/465512/conversions/Festive-Christmas-Gym-Challenge-Poster-(1)-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2026-12-12",
-        "fee": "0.00 EUR"
-      },
-      "instagram": "https://instagram.com/basetyl",
-      "website": "basetyl.gr"
     },
     {
       "id": "mersin-maratonu-2026-12",
@@ -3472,7 +3450,7 @@
       "imageCredit": "circle21 / organizatör",
       "registration": {
         "to": "2027-04-26",
-        "fee": "0.00 DKK"
+        "fee": "975.00 DKK"
       },
       "instagram": "https://www.instagram.com/fitness_gymdanmark/",
       "website": "www.gymdanmark.dk"

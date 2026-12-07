@@ -127,7 +127,8 @@
     "category": "crossfit",
     "createdDay": "2026-11-19",
     "due": "2026-11-28",
-    "status": "bekliyor"
+    "status": "iptal",
+    "doneAt": "2026-12-07T04:44:19.023Z"
   },
   {
     "key": "wolfhavencompetition",
@@ -148,7 +149,8 @@
     "category": "crossfit",
     "createdDay": "2026-11-19",
     "due": "2026-11-28",
-    "status": "bekliyor"
+    "status": "iptal",
+    "doneAt": "2026-12-07T04:44:19.024Z"
   },
   {
     "key": "gaziyarimaratonu",
@@ -169,7 +171,8 @@
     "category": "kosu",
     "createdDay": "2026-11-19",
     "due": "2026-11-28",
-    "status": "bekliyor"
+    "status": "iptal",
+    "doneAt": "2026-12-07T04:44:19.055Z"
   },
   {
     "key": "ironman703vietnam",
@@ -189,7 +192,8 @@
     "category": "kosu",
     "createdDay": "2026-11-21",
     "due": "2026-11-30",
-    "status": "bekliyor"
+    "status": "iptal",
+    "doneAt": "2026-12-07T04:44:19.055Z"
   },
   {
     "key": "tiranathrowdown",
@@ -209,7 +213,8 @@
     "category": "crossfit",
     "createdDay": "2026-11-21",
     "due": "2026-11-30",
-    "status": "bekliyor"
+    "status": "iptal",
+    "doneAt": "2026-12-07T04:44:19.056Z"
   },
   {
     "key": "8gaziyarimaratonu",
@@ -229,7 +234,8 @@
     "category": "kosu",
     "createdDay": "2026-11-22",
     "due": "2026-12-01",
-    "status": "bekliyor"
+    "status": "iptal",
+    "doneAt": "2026-12-07T04:44:19.056Z"
   },
   {
     "key": "karsporidaultramaraton",
@@ -249,7 +255,8 @@
     "category": "doga",
     "createdDay": "2026-11-22",
     "due": "2026-12-01",
-    "status": "bekliyor"
+    "status": "iptal",
+    "doneAt": "2026-12-07T04:44:19.057Z"
   },
   {
     "key": "wodapaloozamexico",
@@ -259,7 +266,8 @@
     "category": "crossfit",
     "createdDay": "2026-11-24",
     "due": "2026-11-28",
-    "status": "bekliyor"
+    "status": "reddedildi",
+    "doneAt": "2026-12-07T04:44:23.067Z"
   },
   {
     "key": "wodapaloozamexico",

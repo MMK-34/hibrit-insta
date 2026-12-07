@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-06T22:09:11.413Z",
+  "updated": "2026-12-07T04:43:09.152Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 96,
-      "fetchedAt": "2026-12-06T22:07:05.985Z"
+      "count": 95,
+      "fetchedAt": "2026-12-07T04:40:54.068Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-06T22:09:11.405Z"
+      "fetchedAt": "2026-12-07T04:43:09.143Z"
     }
   },
   "items": [
@@ -1005,27 +1005,6 @@
       },
       "instagram": "https://instagram.com/basetyl",
       "website": "basetyl.gr"
-    },
-    {
-      "id": "circle21-4058c08b-adf6-4710-9c1b-32d477b96999",
-      "name": "BAM BURN TEAM CHALLENGE",
-      "eventSlug": null,
-      "type": "crossfit",
-      "city": "XW Hoofddorp",
-      "country": "Hollanda",
-      "startDate": "2026-12-13",
-      "endDate": "2026-12-13",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=4058c08b-adf6-4710-9c1b-32d477b96999",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/451158/conversions/96830cde-f754-42b1-8407-dc15993392bd-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/451166/conversions/burn-challenge-400x400-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2026-12-07",
-        "fee": "89.85 EUR"
-      },
-      "website": "https://www.bamchallenge.nl"
     },
     {
       "id": "mersin-maratonu-2026-12",

@@ -1,31 +1,5 @@
 [
   {
-    "at": "2026-11-08T17:52:44.922Z",
-    "title": "Jandarma uyardı: Para isteğine inanmayın... WhatsApp'ı korumak için bunları yapın",
-    "url": "https://www.haberizlenim.com/jandarma-uyardi-para-istegine-inanmayin-whatsapp-i-korumak-icin-bunlari-yapin/199075",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
-    "at": "2026-11-08T18:20:58.667Z",
-    "title": "Kuşadası’nda CrossFit Şampiyonası başladı",
-    "url": "https://www.halikarnashaber.com/haber/9336/kusadasinda-crossfit-sampiyonasi-basladi",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-08T18:28:19.083Z",
     "title": "Kuşadası’nda CrossFit Şampiyonası başladı",
     "url": "https://www.halikarnashaber.com/haber/9336/kusadasinda-crossfit-sampiyonasi-basladi",
@@ -4386,6 +4360,42 @@
         "model": "claude-haiku-5-5",
         "item": "kategori",
         "note": "Postta 'Open' kategorisi geçmemektedir ancak kaynakta 'Open 800' şeklinde bir kategori ismi yer almaktadır."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-07T04:44:18.976Z",
+    "title": "Yaklaşan yarış: HYROX Helsinki 2026 (Helsinki, Finland) 2026-12-17 – 2026-12-20",
+    "url": "https://hyrox.com/find-my-race/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "tarih",
+        "note": "Resmi HYROX takvim sayfasında Helsinki etkinliği 18-20 Aralık 2026 olarak geçiyor; post 17-20 Aralık diyor. Hibrit Portal kaydı 17-20 Aralık gösteriyor ama resmi sayfayla çelişiyor. Doğrusu resmi sayfadaki 18-20 Aralık 2026 olmalı."
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "resmi_ad",
+        "note": "Resmi takvimdeki ad 'HYROX HELSINKI I'. Postta 'HYROX Helsinki 2026' yazıyor; resmi ad 'HYROX HELSINKI I' olarak kullanılmalı."
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "baslik",
+        "note": "Kapak başlığı ve alt başlık yanlış tarih (17-20 Aralık) içeriyor; resmi takvimdeki 18-20 Aralık 2026 ile değiştirilmeli."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-07T04:44:23.054Z",
+    "title": "Wodapalooza Mexico: geçmiş edisyonlarda neler oldu?",
+    "url": "https://socal.wodapalooza.com/",
+    "kind": "bilgi",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
       }
     ]
   }

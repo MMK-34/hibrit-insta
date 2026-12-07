@@ -7424,6 +7424,21 @@
         "https://news.google.com/rss/articles/CBMihwFBVV95cUxONUt1c1Z3Z3ktSXU5MVlpVzRLQ0ljMFRtbkVuZm1ZWE5lV0pIZWlDcEpYTmtlQ0dXekI0R1RhZjZBWlRmb1NhZ0RZd0M4Yk5RTldZVU1BMUItTXV6TnlJclB4Y3VTMkNiSVJfQmlaamJVbzRENFU3SFdYc1p4ajV2dU9FaVBrUVk"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-07",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMikwFBVV95cUxOUGlLdlphMmNxdUY1SFpQdE9Ec2l0UElkS24yOXlwbkN1amxZQm1aVk5QMWdnbzBMM3NBU2tFSnlhNHE0bzZWdnZWTXFuSlFHbG5hck5jWnhpWnQ5SnRzb3RTWDVPWmZHc3psS3NvY3o3bGVLMVFTeEluc0lLLU4zMmdIS1hrQ2dvWjcxNmVJdUJ3WHc",
+        "https://news.google.com/rss/articles/CBMiswFBVV95cUxNbHU0ZkRrcjNrc3RjM3M4R2FCVEllYUc5NTFWOUZfc2xhbjlfZzEydmpCMG10cGFhTm9nYmR6SlhQRTZVTk01eGVKRnRuaTd1ZTVjYm9iVkdIa3JMdVh2LXFQZUNaQVUxOTdfZmYxTE94Wktob0FpNXJBNnE1V3d1WVBQYm0tNDBzd0JsS0VQMndKS2hnVlRvN3ZYUDNOTVZTVnhLbzQwQ3dJSHpYdTFsVnYtMA"
+      ],
+      "skipped": "tekrar"
+    },
+    {
+      "day": "2026-12-07",
+      "ids": [
+        "cal:hyrox-2026-helsinki"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -7615,9 +7630,11 @@
       "summarySent": true
     },
     "2026-12-07": {
-      "drafts": 0,
+      "drafts": 2,
       "approved": 0,
-      "rejected": 0
+      "rejected": 2,
+      "aiCalls": 4,
+      "usd": 0.115
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -7649,7 +7666,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-06T18:43:03.822Z",
+  "lastRunAt": "2026-12-07T04:43:09.539Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

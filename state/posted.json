@@ -7476,6 +7476,61 @@
         "ig:18122570507072373"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-08",
+      "ids": [
+        "https://thebarbellspin.com/crossfit-games/inside-the-2027-mad-fitness-festival-format-40-qualifier-spots-20-wildcards/"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-08",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMinwFBVV95cUxQUHJZRHFPZHdpZ2pUcFJPckNzcU5kSXd6N3gtY2pld3FTbk1DTVNvZ2VHZk9fTXZoR0ZPd3VrUEttdXMzVENMaVcxdlI2dDNlRGhYUjVhOW90Znk0QUVEVXAyNEt2a1RyZHFHUm5nTmkwekVWN09DWVhCVzUySTZnNHEwdENDODFNS2hxM19ERF9DbjhCSkVCU3kxRFQtTmM"
+      ],
+      "skipped": "tekrar"
+    },
+    {
+      "day": "2026-12-08",
+      "ids": [
+        "https://www.runnersworld.com/news/a74632115/houston-we-have-a-marathoner-nasa-astronaut-runs-262-miles-in-space-in-under-4-hours/"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-08",
+      "ids": [
+        "https://roxlyfe.com/hyrox-milan-december-2026/"
+      ],
+      "kind": "haber",
+      "photos": [
+        "event:a0dca53cf471ab6d"
+      ],
+      "media": "18112997531305374",
+      "permalink": "https://www.instagram.com/p/DgrLNR3nEPH/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-12-08/mxe7sv3d/01.jpg",
+      "title": "Tvrdik and Ravera Claim Pro Singles Titles at HYROX Milan",
+      "headline": "HYROX Milano'da tekli yarışların kazananları belli oldu",
+      "eventName": "HYROX Milan",
+      "at": "2026-12-08T04:44:48.766Z",
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "HYROX MILANO",
+            "title": "HYROX Milano'da tekli yarışların kazananları belli oldu",
+            "subtitle": "Erkeklerde 55:13 ile Çekya'dan bir sporcu, kadınlarda 57:22 ile Fransa'dan bir sporcu birinci oldu."
+          }
+        ],
+        "caption": "HYROX Milano'da tekli birincilikler 55:13 ve 57:22 ile belli oldu\n\nHYROX Milan, 4-6 Aralık 2026'da Fiera Milano'da yapıldı.\n\nErkeklerde Çekya'dan Tomas Tvrdik 55:13 ile birinci oldu. Polonya'dan Krystian Patryk Poremba 55:35 ile ikinci oldu.\n\nKadınlarda Fransa'dan Elodie Ravera 57:22 ile birinciliği aldı. İngiltere'den Caitlin Tweed 1:00:30 ile ikinci oldu.\n\nÇiftlerde erkeklerde Gaetan Gianni ve Gregory Pereira 50:41, kadınlarda Anna-Lena Schreijäg ve Viola Oberländer 56:56 ile kazandı.\n\nHYROX Milan'ı yakından takip ediyor musunuz?\n\nReklam / Tanıtım\n\nKaynak: Rox Lyfe\nGörsel: Nordicmag\n\n#hyrox #hyroxturkiye #hyroxmilan #fonksiyonelantrenman #milano #hibritportal",
+        "srcUrls": [
+          "https://roxlyfe.com/hyrox-milan-december-2026/"
+        ],
+        "eventName": "HYROX Milan",
+        "country": "İtalya",
+        "place": "Milano"
+      }
     }
   ],
   "daily": {
@@ -7673,6 +7728,13 @@
       "aiCalls": 21,
       "usd": 0.972,
       "summarySent": true
+    },
+    "2026-12-08": {
+      "drafts": 3,
+      "approved": 1,
+      "rejected": 2,
+      "aiCalls": 8,
+      "usd": 0.144
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -7704,7 +7766,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-07T18:42:46.583Z",
+  "lastRunAt": "2026-12-08T04:42:37.963Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {
@@ -7713,24 +7775,7 @@
       "at": "2026-11-09T17:42:33.300Z"
     }
   },
-  "pendingApprovals": {
-    "r2baa9755": {
-      "video": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/2026-12-01-kisa/r2baa9755/kisa-2026-12-01.mp4",
-      "caption": "İstanbul Yarı Maratonu Başladı\n\nAyrıntılar profilde.\n\nGörüntüler: @bodrumyarimaratonu\n\nReklam / Tanıtım\n\n#hibritportal #koşu",
-      "kind": "reel",
-      "title": "Kısa duyuru: İstanbul Yarı Maratonu Başladı",
-      "ids": [
-        "reel:r2baa9755"
-      ],
-      "photos": [],
-      "urls": [
-        "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/2026-12-01-kisa/r2baa9755/kisa-2026-12-01.mp4"
-      ],
-      "srcUrls": [],
-      "at": "2026-11-30T21:50:05.999Z",
-      "label": "REELS"
-    }
-  },
+  "pendingApprovals": {},
   "dmSeen": [
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzA5NzI2NDYyODY3ODM3ODMyNDg2NzA4NjE3MzYwMTc5MgZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzA5ODE3MDc1NzY4OTY1NjU1NTY4MzI4NjQxMDU5MjI1NgZDZD",

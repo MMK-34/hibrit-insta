@@ -1,32 +1,18 @@
 {
-  "updated": "2026-12-07T19:42:38.224Z",
+  "updated": "2026-12-08T04:42:37.377Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 97,
-      "fetchedAt": "2026-12-07T19:40:55.198Z"
+      "count": 98,
+      "fetchedAt": "2026-12-08T04:40:59.636Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-07T19:42:38.216Z"
+      "fetchedAt": "2026-12-08T04:42:37.364Z"
     }
   },
   "items": [
-    {
-      "id": "hyrox-2026-chiba",
-      "name": "HYROX Chiba 2026",
-      "eventSlug": null,
-      "type": "hyrox",
-      "city": "Chiba",
-      "country": "Japan",
-      "startDate": "2026-08-05",
-      "endDate": "2026-08-09",
-      "status": "confirmed",
-      "url": "https://hyrox.com/find-my-race/",
-      "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-chiba"
-    },
     {
       "id": "hyrox-2026-bangkok",
       "name": "HYROX Bangkok 2026",
@@ -3586,6 +3572,27 @@
         "fee": "1200.00 SEK"
       },
       "instagram": "https://instagram.com/lerumsboxen"
+    },
+    {
+      "id": "circle21-62d6efcb-1445-4a66-ba91-ef20abbb1d29",
+      "name": "WELCH FITNESS HYROX YOUTH SIM",
+      "eventSlug": null,
+      "type": "hyrox",
+      "city": "Crickhowell NP8 1DF",
+      "country": "Birleşik Krallık",
+      "startDate": "2027-05-16",
+      "endDate": "2027-05-16",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=62d6efcb-1445-4a66-ba91-ef20abbb1d29",
+      "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/500629/conversions/hyrox-youth-sim-1440x600-l_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/500625/conversions/IMG_2250-2-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
+      "registration": {
+        "to": "2027-05-02",
+        "fee": "0.00 GBP"
+      },
+      "website": "www.welchfitness.org"
     },
     {
       "id": "hyrox-2027-bengaluru",

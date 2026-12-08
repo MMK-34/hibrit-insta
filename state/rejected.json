@@ -1,56 +1,5 @@
 [
   {
-    "at": "2026-11-08T19:11:36.190Z",
-    "title": "Kuşadası’nda CrossFit Şampiyonası başladı",
-    "url": "https://www.halikarnashaber.com/haber/9336/kusadasinda-crossfit-sampiyonasi-basladi",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "editör",
-        "item": "editör",
-        "note": "Tazelik ve yanıltıcı tarih: 'başladı' haberi (Kaynak 1 ve 2) büyük olasılıkla önceki bir edisyona ait. aksiyon.com.tr sayfasının yanındaki haberler Aralık 2025 ve Ocak 2026 tarihli. Taslak ise bu haberi 2026 edisyonuna bağlayıp '8 Kasım 2026'da sona erecek' diyor. Resmî kayıt sayfasına göre 2026 edisyonu 6-8 Kasım 2026'da yapılacak, yani 'başladı' ifadesi 2026 için doğru değil. Eski bir olay yeni gibi sunulmuş."
-      },
-      {
-        "model": "editör",
-        "item": "editör",
-        "note": "'12 ülkeden yaklaşık 500 sporcu' rakamı önceki edisyona ait. 2026 edisyonu için bir kaynakta geçmiyor."
-      },
-      {
-        "model": "editör",
-        "item": "editör",
-        "note": "Stat slaytı bozuk: '500+12'den' anlamsız bir değer ve etiket (label) alanı da yok."
-      },
-      {
-        "model": "editör",
-        "item": "editör",
-        "note": "Post yarım kalmış: caption, hashtag'ler, imageQueries, eventName, officialSite ve officialInstagram alanları boş, end slaytı da yok."
-      },
-      {
-        "model": "editör",
-        "item": "editör",
-        "note": "Kaynaklarda başlangıç haberi 'Uluslararası CrossFit Şampiyonası' diye geçiyor. Resmî ad ALSANCAK TEAM SERIES 2026, ama taslak eski yarışın haberini bu adla birleştiriyor."
-      },
-      {
-        "model": "editör",
-        "item": "editör",
-        "note": "Bu konu ancak 2026 edisyonunun duyurusu olarak yeniden yazılabilir: 6-8 Kasım 2026, Atlantique Holiday Club Kuşadası, 8. edisyon, yeni HYBRID kategorisi. Ancak kayıt dönemi 25 Eylül 2026'da kapanıyor, duyurunun zamanlaması buna göre kontrol edilmeli. Mevcut taslak küçük düzeltmelerle yayımlanamaz."
-      }
-    ]
-  },
-  {
-    "at": "2026-11-08T19:44:34.671Z",
-    "title": "Yeni yarış duyurusu (resmî kayıt platformu): VU BOX HYROX-style 50%, 19 Aralık 2026",
-    "url": "https://circle21.events/events/vu-box-hyrox-style-50",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "süzgeç",
-        "item": "süzgeç",
-        "note": "metin çok uzun, kısalt (yarım cümle olmasın): slayt 4 madde 1 136>125"
-      }
-    ]
-  },
-  {
     "at": "2026-11-08T19:45:41.010Z",
     "title": "CrossFit Level 1 Certificate Course: Dubai (BAE), 2027-01-23 - 2027-01-24, ev sahibi CrossFit WH",
     "url": "https://registrations.crossfit.com/dubaijanuary2027",
@@ -4406,6 +4355,32 @@
         "model": "tekrar",
         "item": "tekrar",
         "note": "aynı etkinlik: 10. Uluslararası Bodrum Yarı Maratonu"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-08T04:43:42.560Z",
+    "title": "Inside the 2027 MAD Fitness Festival Format: 40 Qualifier Spots, 20 Wildcards",
+    "url": "https://thebarbellspin.com/crossfit-games/inside-the-2027-mad-fitness-festival-format-40-qualifier-spots-20-wildcards/",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "sayilar",
+        "note": "Kaynakta ön eleme davetleri 40 erkek, 40 kadın ve 40 takım için ayrı ayrı; wildcard 20 erkek, 20 kadın ve 20 takım için. Başlık 'MAD Fitness Festival 2027'de 40 ön eleme yeri var' toplam 40 yer izlenimi verebilir ve 'Kalan 20 yer' ifadesi toplamı 60 gibi okutabilir. Her kategori için sayıyı açıkça belirtmek gerekir. Diğer sayılar (60, 3, 2 yıl) doğru."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-08T04:43:45.149Z",
+    "title": "Houston, We Have a Marathoner: NASA Astronaut Runs 26.2 Miles in Space in Under 4 Hours",
+    "url": "https://www.runnersworld.com/news/a74632115/houston-we-have-a-marathoner-nasa-astronaut-runs-262-miles-in-space-in-under-4-hours/",
+    "kind": "hikaye",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
       }
     ]
   }

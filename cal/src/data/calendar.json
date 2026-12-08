@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-08T12:42:54.499Z",
+  "updated": "2026-12-08T13:43:10.400Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 98,
-      "fetchedAt": "2026-12-08T12:41:14.903Z"
+      "fetchedAt": "2026-12-08T13:40:58.642Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-08T12:42:54.491Z"
+      "fetchedAt": "2026-12-08T13:43:10.389Z"
     }
   },
   "items": [
@@ -2198,13 +2198,15 @@
       "status": "confirmed",
       "url": "https://circle21.events/event?competitionId=00c74433-558d-45b6-8159-11aebf62510a",
       "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/452199/conversions/IMG_6195-s_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/452199/conversions/IMG_6195-s_thumb.jpg",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/500928/conversions/IMG_6588-l_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/500929/conversions/IMG_6590-s_thumb.jpg",
       "imageCredit": "circle21 / organizatör",
       "registration": {
-        "to": "2027-02-25",
+        "to": "2027-02-19",
         "fee": "150.00 USD"
-      }
+      },
+      "instagram": "https://instagram.com/wonderwomanscup",
+      "website": "www.womanscup.com"
     },
     {
       "id": "circle21-ccdc5308-5b44-45fd-a4ad-a180be55a081",

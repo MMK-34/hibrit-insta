@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-08T13:43:10.400Z",
+  "updated": "2026-12-08T14:42:38.282Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 98,
-      "fetchedAt": "2026-12-08T13:40:58.642Z"
+      "fetchedAt": "2026-12-08T14:40:59.452Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-08T13:43:10.389Z"
+      "fetchedAt": "2026-12-08T14:42:38.271Z"
     }
   },
   "items": [
@@ -2341,7 +2341,9 @@
       "registration": {
         "to": "2027-03-07",
         "fee": "100.00 GBP"
-      }
+      },
+      "instagram": "https://instagram.com/cfuf_strengthandfitness",
+      "website": "www.crossfit-uf.co.uk"
     },
     {
       "id": "circle21-6dc29a8e-e7bb-4b1e-9606-b7791f8199d4",

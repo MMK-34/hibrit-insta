@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-08T22:27:39.659Z",
-    "title": "@athensthrowdown Instagram paylaşımı: Athens Throwdown is part of the 2027 World Fitness Series. 🌍",
-    "url": "https://www.instagram.com/p/DfaF9UtBJ-a/",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-08T22:28:44.815Z",
     "title": "@olympos.games Instagram paylaşımı: Ana sponsorumuz ve ev sahibimiz: 4x4 Sport Center.",
     "url": "https://www.instagram.com/p/DfZCSTzCAEI/",
@@ -4351,6 +4338,19 @@
     "title": "HYROX Milan: katılım istatistikleri",
     "url": "",
     "kind": "haber",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-08T10:43:23.913Z",
+    "title": "Down Under Championship: geçmiş yıllarda çıkan antrenmanlar",
+    "url": "https://competitioncorner.net",
+    "kind": "bilgi",
     "fails": [
       {
         "model": "yazar",

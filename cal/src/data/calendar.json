@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-08T09:42:30.721Z",
+  "updated": "2026-12-08T10:42:31.604Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 98,
-      "fetchedAt": "2026-12-08T09:40:54.666Z"
+      "fetchedAt": "2026-12-08T10:40:54.761Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-08T09:42:30.713Z"
+      "fetchedAt": "2026-12-08T10:42:31.597Z"
     }
   },
   "items": [
@@ -2333,6 +2333,9 @@
       "status": "confirmed",
       "url": "https://circle21.events/event?competitionId=9828be27-77e4-4df5-8649-1a8da58a9b63",
       "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/500833/conversions/long-cf-ax-l_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/500831/conversions/CF-AX-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
       "registration": {
         "to": "2027-03-07",
         "fee": "0.00 GBP"

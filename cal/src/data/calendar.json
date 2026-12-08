@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-08T10:42:31.604Z",
+  "updated": "2026-12-08T11:43:03.751Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 98,
-      "fetchedAt": "2026-12-08T10:40:54.761Z"
+      "fetchedAt": "2026-12-08T11:40:55.569Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-08T10:42:31.597Z"
+      "fetchedAt": "2026-12-08T11:43:03.743Z"
     }
   },
   "items": [
@@ -2338,7 +2338,7 @@
       "imageCredit": "circle21 / organizatör",
       "registration": {
         "to": "2027-03-07",
-        "fee": "0.00 GBP"
+        "fee": "100.00 GBP"
       }
     },
     {

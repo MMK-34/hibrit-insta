@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-08T22:27:19.819Z",
-    "title": "@kackarbyutmb Instagram paylaşımı: Registration for all is now open! 🔥",
-    "url": "https://www.instagram.com/reel/DfZIQcxgQpO/",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "kaynak",
-        "note": "Orijinal kaynak açılamadı (paywall/403)"
-      }
-    ]
-  },
-  {
     "at": "2026-11-08T22:27:39.659Z",
     "title": "@athensthrowdown Instagram paylaşımı: Athens Throwdown is part of the 2027 World Fitness Series. 🌍",
     "url": "https://www.instagram.com/p/DfaF9UtBJ-a/",
@@ -4351,6 +4338,19 @@
     "title": "Kürek Federasyonundan 2027 taslak faaliyet takvimi açıklaması",
     "url": "https://www.canligaste.com/kurek-federasyonundan-2027-taslak-faaliyet-takvimi-aciklamasi/965653/",
     "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-08T09:42:38.630Z",
+    "title": "HYROX Milan: katılım istatistikleri",
+    "url": "",
+    "kind": "haber",
     "fails": [
       {
         "model": "yazar",

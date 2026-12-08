@@ -1,31 +1,5 @@
 [
   {
-    "at": "2026-11-08T22:28:44.815Z",
-    "title": "@olympos.games Instagram paylaşımı: Ana sponsorumuz ve ev sahibimiz: 4x4 Sport Center.",
-    "url": "https://www.instagram.com/p/DfZCSTzCAEI/",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "süzgeç",
-        "item": "süzgeç",
-        "note": "link benzeri ifade: \"olympos.games\" (alan adı/link yazma; nokta sonrası boşluk bırak)"
-      }
-    ]
-  },
-  {
-    "at": "2026-11-08T22:30:20.945Z",
-    "title": "@varnathrowdown Instagram paylaşımı: For the first time in the competition’s history, we’ll have teams of two!",
-    "url": "https://www.instagram.com/p/DfaJy_NOtft/",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "süzgeç",
-        "item": "süzgeç",
-        "note": "yarış kategorisi adları yazılmış (Beginner, Scaled, Advanced vb.): kategori adlarını tamamen çıkar"
-      }
-    ]
-  },
-  {
     "at": "2026-11-09T06:48:02.558Z",
     "title": "kayit-acik:2026-W46",
     "url": "seri",
@@ -4351,6 +4325,32 @@
     "title": "Down Under Championship: geçmiş yıllarda çıkan antrenmanlar",
     "url": "https://competitioncorner.net",
     "kind": "bilgi",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-08T15:44:21.834Z",
+    "title": "@athensthrowdown Instagram paylaşımı: The road to the 2027 World Fitness Championship runs straight through Athens!",
+    "url": "https://www.instagram.com/p/DgsRqNBmUcb/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "foto",
+        "item": "gorsel",
+        "note": "foto yok"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-08T15:44:26.175Z",
+    "title": "@trabzonyarimaratonu Instagram paylaşımı: Surların gölgesinde 21 kilometre! 🏰",
+    "url": "https://www.instagram.com/p/DgrumHQMnh1/",
+    "kind": "duyuru",
     "fails": [
       {
         "model": "yazar",

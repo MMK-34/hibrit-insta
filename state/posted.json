@@ -7531,6 +7531,13 @@
         "country": "İtalya",
         "place": "Milano"
       }
+    },
+    {
+      "day": "2026-12-08",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMinAFBVV95cUxQMkFWcVJ1V0dXRXNtR2Q1R1oxelJ5LUllc1NDSW1wYXpzV29EWkxleGZ6al9hMHh2UDBwdFlpZjB3a0dsenVoNXJGNmJHNFdNSVltb2d5YzBoYUN1WDBSbERYRzVITzZ2RXZqRjVvOTBLZDRFVUFucFFlM3AxN3JQdXJDRk1ORVYzcm0xNjhneWlJZldQUXFUUjhCMG0"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -7730,11 +7737,11 @@
       "summarySent": true
     },
     "2026-12-08": {
-      "drafts": 3,
+      "drafts": 4,
       "approved": 1,
-      "rejected": 2,
-      "aiCalls": 8,
-      "usd": 0.144
+      "rejected": 3,
+      "aiCalls": 10,
+      "usd": 0.187
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -7766,7 +7773,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-08T04:42:37.963Z",
+  "lastRunAt": "2026-12-08T05:30:49.355Z",
   "collabInvites": {},
   "countdowns": {},
   "specials": {

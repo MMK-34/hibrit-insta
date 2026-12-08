@@ -1,43 +1,5 @@
 [
   {
-    "at": "2026-11-08T19:45:41.010Z",
-    "title": "CrossFit Level 1 Certificate Course: Dubai (BAE), 2027-01-23 - 2027-01-24, ev sahibi CrossFit WH",
-    "url": "https://registrations.crossfit.com/dubaijanuary2027",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "editör",
-        "item": "editör",
-        "note": "Haber değeri yetersiz: CrossFit'in resmî takviminde dünya genelinde sürekli yüzlerce Level 1 kursu yer alıyor. Dubai'deki tek bir rutin kurs kaydı, Türkiye'deki kitle için haber ya da duyuru değeri taşımıyor."
-      },
-      {
-        "model": "editör",
-        "item": "editör",
-        "note": "Kapsam dışı: Post herkesin katılabildiği bir yarışı ya da yarışa hazırlığı değil, yurt dışında yapılacak ücretli bir antrenörlük sertifika kursunu anlatıyor. Bu yüzden ticari bir kurs ilanına yakın duruyor."
-      },
-      {
-        "model": "editör",
-        "item": "editör",
-        "note": "Tarafsızlık: 'Türkiye'den kolay ulaşılabilen Dubai… seçeneklerden biri' cümlesi kaynakta yok. Bu, yazarın kendi yorumu ve yönlendirmesi."
-      },
-      {
-        "model": "editör",
-        "item": "editör",
-        "note": "Doğruluk: 'CrossFit antrenörlüğüne başlangıç sertifikası' tanımı kaynakta ve kanıt URL'sinde açıkça geçmiyor. Kaynaktaki ev sahibi salon (CrossFit WH), ücret (1.150 dolar) ve kursun İngilizce yapılacağı bilgisi ise posta alınmamış."
-      },
-      {
-        "model": "editör",
-        "item": "editör",
-        "note": "İçerik zayıf: Post tek bir kapak slaydından oluşuyor ve başlık ile alt başlıktaki bilgiyi yalnızca tekrar ediyor. Caption'daki 'hangi şehri tercih edersiniz?' sorusu da etkileşim amaçlı ve içeriği boş."
-      },
-      {
-        "model": "editör",
-        "item": "editör",
-        "note": "Resmî Instagram hesabı ('crossfittraining') kanıt listesinde doğrulanmamış."
-      }
-    ]
-  },
-  {
     "at": "2026-11-08T22:27:19.819Z",
     "title": "@kackarbyutmb Instagram paylaşımı: Registration for all is now open! 🔥",
     "url": "https://www.instagram.com/reel/DfZIQcxgQpO/",
@@ -4376,6 +4338,19 @@
     "title": "Houston, We Have a Marathoner: NASA Astronaut Runs 26.2 Miles in Space in Under 4 Hours",
     "url": "https://www.runnersworld.com/news/a74632115/houston-we-have-a-marathoner-nasa-astronaut-runs-262-miles-in-space-in-under-4-hours/",
     "kind": "hikaye",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-08T05:31:53.658Z",
+    "title": "Kürek Federasyonundan 2027 taslak faaliyet takvimi açıklaması",
+    "url": "https://www.canligaste.com/kurek-federasyonundan-2027-taslak-faaliyet-takvimi-aciklamasi/965653/",
+    "kind": "duyuru",
     "fails": [
       {
         "model": "yazar",

@@ -1,31 +1,5 @@
 [
   {
-    "at": "2026-11-09T06:48:02.558Z",
-    "title": "kayit-acik:2026-W46",
-    "url": "seri",
-    "kind": "seri",
-    "fails": [
-      {
-        "model": "-",
-        "item": "seri",
-        "note": "- [claude-sonnet-5-5] tarih: Çatalkaya Ultra'nın parkur başlangıçları 21.11 (74K, 45K, 29K) ve 22.11 (14K, 5K). Tabloda \"20-22 Kas\" yazıyor, doğrusu 21-22 Kasım. Okuduğum sayfada 20 Kasım'a ait bir program yok. Diğer tarihler kaynaklarla uyumlu: Gazi 22 Kas, KEŞİFRUN 22 Kas, Göbeklitepe 6 Ara, Mersin 13 Ara, Quattro 13 Ara, Atatürk Koşusu 27 Ara.\n- [claude-sonnet-5-5] baslik: Başlık ve kicker tüm yarışlar için kaydın açık olduğunu söylüyor. Çatalkaya Ultra sayfasında son kayıt tarihi 4 Kasım 202"
-      }
-    ]
-  },
-  {
-    "at": "2026-11-09T08:47:19.796Z",
-    "title": "Kemalpaşa'da rekor katılım: 3. Geleneksel Ekinoks Atatürk Dağ Koşusu tamamlandı!",
-    "url": "https://www.sonmuhur.com/kemalpasada-rekor-katilim-3-geleneksel-ekinoks-ataturk-dag-kosusu-tamamlandi",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "kategori",
-        "note": "Postta Elite, RX gibi bir kategori adı yok. Ancak 'farklı kategorilerde dereceye giren' ifadesi kaynaklarda geçmiyor. Kaynaklar yalnızca 'dereceye giren sporcular' diyor. İfade çıkarılmalı."
-      }
-    ]
-  },
-  {
     "at": "2026-11-09T09:44:24.389Z",
     "title": "Dünyada Ses Getiren 2026 Uluslararası İstanbul Maratonu’nun Yankıları",
     "url": "https://turksporajansi.com/2026/11/09/dunyada-ses-getiren-2026-uluslararasi-istanbul-maratonunun-yankilari/",
@@ -4350,6 +4324,32 @@
     "at": "2026-12-08T15:44:26.175Z",
     "title": "@trabzonyarimaratonu Instagram paylaşımı: Surların gölgesinde 21 kilometre! 🏰",
     "url": "https://www.instagram.com/p/DgrumHQMnh1/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-09T04:43:46.452Z",
+    "title": "‘So tough’: how senior Singaporean couple conquered Hyrox after cancer battle",
+    "url": "https://www.scmp.com/lifestyle/health-wellness/article/3377282/so-tough-how-senior-singaporean-couple-conquered-hyrox-after-cancer-battle",
+    "kind": "hikaye",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-09T04:43:49.261Z",
+    "title": "Yaklaşan yarış: LAB CHARITY GAMES 2026 (Greece, Yunanistan) 2026-12-19",
+    "url": "https://circle21.events/event?competitionId=b3a85d9b-4360-4b5a-85d6-1a0d6047fd4d",
     "kind": "duyuru",
     "fails": [
       {

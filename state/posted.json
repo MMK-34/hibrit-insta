@@ -7553,6 +7553,62 @@
         "ig:18136590115808898"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-09",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNSndXODRYQVRUUGZwY2g5ZG14S1J0OTJzc2JnY2p5ek5hRFlKOEV1VFByeGUyNEU5MXNUbV9BZGZvdlJqOG1vMXFzRjRoTXB3bmpCS0NfRVRCQldfT1JTWWtobTM5RE1GUTZyUXBMOUtoNDVCSmJOSFRKNkIyandHU3dEbS03ZVhHM2pzX3hOS1ZqelE3d2hVMW1Vbm1wYlFNYmtPZnEtM2Rya2FsZjE4XzU5emN0NkhGeVA5eVB5Y0E0czNCWTM3djFET1RrV25CZzhZ0gHTAUFVX3lxTE94WHo3TWZ4YjRSWVAzY2FHN2NBNXQ1TEp2ajg2dTdxcHZzSlo5TmRmbUFBamlRRzZCRTNKaUFLcW1MdVRTWDRxNDhnTHlLVkxLeE5GOXh2WHNLQjRXdnNGdHJqaXFPZ3VadFBpWmhHX1NBSkU3RWdVOE5TdThkMmM5U0Y1UnhqblVoRFhIN1R0OVRIUkc0U2J3dkMzSVc5dHBFVlhVcDFkeFBTNHMzUlFmVVlBSGw5c0NtYTJCcGNqR3c3S1NKMDBYbUJtX0tsYlAwVGc"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-09",
+      "ids": [
+        "cal:circle21-b3a85d9b-4360-4b5a-85d6-1a0d6047fd4d"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-09",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMiigFBVV95cUxONEV6R2k3dVJCWmlHY2MzNHZKZnV0T1E2VzJUV2xyNXN2NTVlaW9wYVBvMFlkaEkyUzNWTmQ2WnVpcDZGcVRCZ3AwRjVUVVZDc3NqUThwUkJhNll4emJRbEZreEhCWFVlQ0s4bXc3WHlzbUM2ZEJQdlcwLTZ3YzdLODZrbmZpb1dGU3c"
+      ],
+      "skipped": "tekrar"
+    },
+    {
+      "day": "2026-12-09",
+      "ids": [
+        "https://roxlyfe.com/hyrox-anaheim-december-2026/"
+      ],
+      "kind": "haber",
+      "photos": [
+        "event:7bbaa7c31b7cd141"
+      ],
+      "media": "18062689202563966",
+      "permalink": "https://www.instagram.com/p/DgtwByoDRxG/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-12-09/mxfn8tep/01.jpg",
+      "title": "Callahan and Eybergen Secure Pro Singles Wins at HYROX Anaheim",
+      "headline": "HYROX Anaheim'da 56:59 ve 59:14'lük kazanan dereceler",
+      "eventName": "HYROX Anaheim",
+      "at": "2026-12-09T04:44:56.797Z",
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "HYROX ANAHEIM",
+            "title": "HYROX Anaheim'da 56:59 ve 59:14'lük kazanan dereceler",
+            "subtitle": "Anaheim Convention Center'daki yarış 3-6 Aralık 2026'da yapıldı; bireysel kazananlar 56:59 ve 59:14 ile bitirdi.",
+            "hl": "56:59"
+          }
+        ],
+        "caption": "HYROX Anaheim'da bireysel kazananlar 56:59 ve 59:14 ile bitirdi\nYarış, 3-6 Aralık 2026 tarihleri arasında Anaheim Convention Center'da yapıldı.\n\nErkeklerde ABD'li Ryan Callahan 56:59 ile birinci oldu. Greyson Kilgore 57:50 ile ikinci, Macklin Kortebein 58:16 ile üçüncü oldu.\n\nKadınlarda Kanadalı Madelyn Eybergen 59:14 ile bitirerek 1 saatin altına indi. Kris Azar 1:04:18 ile ikinci, Chelsea Ribeiro 1:04:59 ile üçüncü oldu.\n\nÇiftlerde Christopher MonPere ve Blake Mistretta 54:06, Briana Carbonell ve Nadine Fadelle 58:44 ile kazandı.\n\nHYROX Istanbul'da kaç dakikada bitirmeyi hedefliyorsunuz?\n\nKaynak: Rox Lyfe\nGörsel: Roxlyfe\n\n#hyrox #hyroxturkiye #crossfit #fonksiyonelantrenman #anaheim #hibritportal",
+        "srcUrls": [
+          "https://roxlyfe.com/hyrox-anaheim-december-2026/"
+        ],
+        "eventName": "HYROX Anaheim",
+        "country": "ABD",
+        "place": "Anaheim"
+      }
     }
   ],
   "daily": {
@@ -7760,9 +7816,11 @@
       "summarySent": true
     },
     "2026-12-09": {
-      "drafts": 0,
-      "approved": 0,
-      "rejected": 0
+      "drafts": 3,
+      "approved": 1,
+      "rejected": 2,
+      "aiCalls": 8,
+      "usd": 0.238
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -7794,7 +7852,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-08T18:42:39.386Z",
+  "lastRunAt": "2026-12-09T04:42:38.333Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z"

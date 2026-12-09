@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-08T19:43:05.483Z",
+  "updated": "2026-12-09T02:53:22.249Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 98,
-      "fetchedAt": "2026-12-08T19:40:57.077Z"
+      "count": 97,
+      "fetchedAt": "2026-12-09T02:51:26.704Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-08T19:43:05.476Z"
+      "fetchedAt": "2026-12-09T02:53:22.242Z"
     }
   },
   "items": [
@@ -947,28 +947,6 @@
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
       "sourceUrl": "https://www.hyresult.com/event/s9-2026-paris"
-    },
-    {
-      "id": "circle21-44feee0f-bb42-4597-a1e5-cd3024a53607",
-      "name": "THE XMAS BOX TRIALS // SANTAS SHOWDOWN - DECEMBER 12TH & 13TH 2026",
-      "eventSlug": null,
-      "type": "crossfit",
-      "city": "Manchester M22 5LB",
-      "country": "Birleşik Krallık",
-      "startDate": "2026-12-12",
-      "endDate": "2026-12-13",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=44feee0f-bb42-4597-a1e5-cd3024a53607",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/337766/conversions/Screenshot-2026-08-04-at-13.47.12-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/337764/conversions/RAINHILL-LOGO-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2026-12-09",
-        "fee": "125.00 GBP"
-      },
-      "instagram": "https://instagram.com/therainhilltrials",
-      "website": "www.therainhilltrials.co.uk"
     },
     {
       "id": "mersin-maratonu-2026-12",

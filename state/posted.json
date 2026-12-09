@@ -7816,11 +7816,11 @@
       "summarySent": true
     },
     "2026-12-09": {
-      "drafts": 3,
-      "approved": 1,
+      "drafts": 4,
+      "approved": 2,
       "rejected": 2,
-      "aiCalls": 8,
-      "usd": 0.238
+      "aiCalls": 13,
+      "usd": 0.303
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -7852,7 +7852,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-09T04:42:38.333Z",
+  "lastRunAt": "2026-12-09T05:42:30.279Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z"

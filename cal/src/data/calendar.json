@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-09T15:42:36.539Z",
+  "updated": "2026-12-09T17:42:42.131Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 98,
-      "fetchedAt": "2026-12-09T15:40:59.201Z"
+      "fetchedAt": "2026-12-09T17:40:55.869Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-09T15:42:36.528Z"
+      "fetchedAt": "2026-12-09T17:42:42.124Z"
     }
   },
   "items": [
@@ -1062,7 +1062,7 @@
       "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/483706/conversions/charity_games_square-s_thumb.jpg",
       "imageCredit": "circle21 / organizatör",
       "registration": {
-        "to": "2026-12-18",
+        "to": "2026-12-11",
         "fee": "0.00 EUR"
       },
       "instagram": "https://instagram.com/thelabfitness",

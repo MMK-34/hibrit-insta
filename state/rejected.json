@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-09T09:44:24.389Z",
-    "title": "Dünyada Ses Getiren 2026 Uluslararası İstanbul Maratonu’nun Yankıları",
-    "url": "https://turksporajansi.com/2026/11/09/dunyada-ses-getiren-2026-uluslararasi-istanbul-maratonunun-yankilari/",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-09T10:47:11.248Z",
     "title": "Demre'nin Tarihi Rotalarında St. Nicholas Yarı Maratonu Koşulacak",
     "url": "https://ajansturkhaber.com/haber/demrenin-tarihi-rotalarinda-st-nicholas-yari-maratonu-kosulacak-427959",
@@ -4356,6 +4343,19 @@
         "model": "yazar",
         "item": "kaynak",
         "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-09T10:42:59.328Z",
+    "title": "https://www.instagram.com/reel/DguGGl6Bkjm/?cnvx=NXdzN2RlY2Z1dzZr",
+    "url": "",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "süzgeç",
+        "item": "süzgeç",
+        "note": "sayı yazıyla yazılmış (\"dört\"): tüm sayıları rakamla yaz (2, 3, 10)"
       }
     ]
   }

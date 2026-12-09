@@ -7630,6 +7630,58 @@
       "eventName": "CrossFit Games 2027",
       "at": "2026-12-09T08:34:08.136Z",
       "manual": true
+    },
+    {
+      "day": "2026-12-09",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMinAFBVV95cUxPY3o3N0hoSUVHWWdyZmxRMjZkdzQwQXpESEU0OGlXNjRTdnkxVVc4cHplLXNvXzR2bThtOEtaVHl0eVZxVHdndDF5R0hXdmpYWElYTFU1OXp0U2hpTmMwY3ZPYWV4T1BHRW83MVZ1a0RoVUpBcG5qaUtTY2RkX19wak9zdjFlMjFubGdOVWUtd3FWcjc3MHBER3lPSmE",
+        "https://news.google.com/rss/articles/CBMikAFBVV95cUxOTFFBZy1QN2NsMko0MkR5RHRuSElobzJaSnNUTWZNLTJuOE9ySnRaQVU5LUxaY3hKOHBySlMxUHpScG1XeDMzYzNDZHZ4clN2QlAyT1VtTDB4ZWF2MkFWb3B0M0lQZ05ydGl5eWl4blo1S1JMUFA1NGl1NGpPM1lKR056WmhfSmhVcy02VkRjeWw"
+      ],
+      "kind": "duyuru",
+      "photos": [
+        "event:fa7a3cd35fd61a28",
+        "event:0ef0ccddbdfef43b"
+      ],
+      "media": "17999701131067653",
+      "permalink": "https://www.instagram.com/p/DguZbqoIPIw/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-12-09/mxg03pxp/01.jpg",
+      "title": "6. Uluslararası Antalya Ultra Maratonu için kayıtlar başladı",
+      "headline": "Antalya Ultra Maratonu kayıtları açıldı",
+      "eventName": "Uluslararası Antalya Ultra Maratonu",
+      "at": "2026-12-09T10:46:45.074Z",
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "ANTALYA ULTRA",
+            "title": "Antalya Ultra Maratonu kayıtları açıldı",
+            "subtitle": "6. Uluslararası Antalya Ultra Maratonu 26-27 Aralık 2026'da Konyaaltı'nda koşulacak."
+          },
+          {
+            "type": "text",
+            "title": "Yarış bilgileri",
+            "bullets": [
+              "Tarih: 26-27 Aralık 2026",
+              "Düzenleyen: Konyaaltı Belediyesi",
+              "Parkurlar: 5, 12, 22, 33 ve 57 km",
+              "Çocuklara yönelik çocuk koşusu da yapılacak"
+            ]
+          },
+          {
+            "type": "end",
+            "title": "Antalya Ultra'da hangi mesafeyi koşacaksın?",
+            "subtitle": "5 km mi, 57 km mi? Yorumlara yazın."
+          }
+        ],
+        "caption": "Antalya Ultra Maratonu için kayıtlar açıldı\nKonyaaltı Belediyesi'nin altıncı kez düzenleyeceği yarış 26-27 Aralık 2026'da koşulacak.\n5, 12, 22, 33 ve 57 km parkurlar var, çocuklar için ayrı koşu yapılacak.\nKayıtlar adresinden alınıyor.\nHangi mesafeyi koşmayı düşünüyorsunuz?\n\nKaynak: Anka Haber\nGörsel: Antalyaultra, Ankahaber\n\n#antalyaultra #ultratrail #koşu #maraton #running #antalya #hibritportal",
+        "srcUrls": [
+          "https://ankahaber.net/haber/6-uluslararasi-antalya-ultra-maratonu-icin-kayitlar-basladi-faa5ba85",
+          "https://www.gunhaber.com.tr/haber/konyaalti-nda-ultra-maraton-heyecani-basliyor/579162/"
+        ],
+        "eventName": "Uluslararası Antalya Ultra Maratonu",
+        "country": "Türkiye",
+        "place": "Antalya/Konyaaltı"
+      }
     }
   ],
   "daily": {
@@ -7837,11 +7889,11 @@
       "summarySent": true
     },
     "2026-12-09": {
-      "drafts": 4,
-      "approved": 2,
-      "rejected": 2,
-      "aiCalls": 13,
-      "usd": 0.303
+      "drafts": 6,
+      "approved": 3,
+      "rejected": 3,
+      "aiCalls": 21,
+      "usd": 0.455
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -7873,7 +7925,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-09T09:42:52.156Z",
+  "lastRunAt": "2026-12-09T10:42:30.497Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z"
@@ -7930,7 +7982,8 @@
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEzMTI2MTU0NTIyNTM3Mjk4MTAyMDQzMzg4NDExOTA0MAZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEzMTI2MTU1NzQxMzEzNjc5MDUyMDMzNDYzNjgxMDI0MAZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEzMzI1NTEyNjA4MjcxODkzNzAyMzc0NDgyMzAwMTA4OAZDZD",
-    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEzMzI1NTEzNzE0MjU3NTAyNjg4MDc0ODc1MTY4MzU4NAZDZD"
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEzMzI1NTEzNzE0MjU3NTAyNjg4MDc0ODc1MTY4MzU4NAZDZD",
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE0NTE3NzIwNjkwMTM5ODM2NzY4OTg2OTY0MDA3MzIxNgZDZD"
   ],
   "dmPins": {
     "1mehmetkuyucu": "1647030993575389"

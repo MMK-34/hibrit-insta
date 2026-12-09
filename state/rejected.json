@@ -1,36 +1,5 @@
 [
   {
-    "at": "2026-11-09T10:47:11.248Z",
-    "title": "Demre'nin Tarihi Rotalarında St. Nicholas Yarı Maratonu Koşulacak",
-    "url": "https://ajansturkhaber.com/haber/demrenin-tarihi-rotalarinda-st-nicholas-yari-maratonu-kosulacak-427959",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "kaynak_satiri",
-        "note": "Postta 'Kaynak: Hibrit Portal derlemesi' yazıyor. Bu, verilen kaynakların yayıncısı (Ajans Türk Haber / ajansturkhaber.com) değil. Satır orijinal yayıncıyı göstermeli."
-      },
-      {
-        "model": "claude-opus-5-5",
-        "item": "kaynak_satiri",
-        "note": "Caption'daki satır 'Kaynak: Hibrit Portal derlemesi' diyor. Bu ad, orijinal kaynağın yayıncısı değil ve post bu yayına dayanmıyor. Bilgilerin geldiği yer Ajansturkhaber olduğu için satır 'Kaynak: Ajansturkhaber' olmalı."
-      }
-    ]
-  },
-  {
-    "at": "2026-11-09T10:50:35.425Z",
-    "title": "PN: La Croisée des Chemins’te psikolojik tahakküm üzerine bir komedi",
-    "url": "https://www.sortiraparis.com/tr/pariste-ne-gormeli/tiyatro/articles/357728-yol-ayriminda-tahakkum-uzerine-bir-komedi",
-    "kind": "hikaye",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-09T12:48:57.096Z",
     "title": "Noel Baba'nın izinden: St. Nicholas Yarı Maratonu için geri sayım",
     "url": "https://www.cumhuriyet.com.tr/diger-sporlar/noel-baba-nin-izinden-st-nicholas-yari-maratonu-icin-geri-sayim-2554717",
@@ -4356,6 +4325,32 @@
         "model": "süzgeç",
         "item": "süzgeç",
         "note": "sayı yazıyla yazılmış (\"dört\"): tüm sayıları rakamla yaz (2, 3, 10)"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-09T15:43:57.531Z",
+    "title": "İzmir Maratonu için 11 Nisan 2027 tarihi onaylandı",
+    "url": "https://www.egealternatif.com/haber/izmir-maratonu-icin-11-nisan-2027-tarihi-onaylandi_105655/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "baslik",
+        "note": "Başlık ve kapak doğru. Ancak caption'daki 'Kayıt bilgisi henüz açıklanmadı' cümlesi kaynaklarda hiç yer almıyor; kaynaklar kayıt konusuna değinmiyor. Doğrulanamayan bu iddia kaldırılmalı ya da 'kaynakta kayıt bilgisi yok' gibi nötr bir ifadeyle yazılmalı."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-09T15:44:03.596Z",
+    "title": "@uludagultratrail Instagram paylaşımı: Birden fazla mevsimi yaşayabileceğin doğanın kalbinde teknik bir arazi deneyimi…",
+    "url": "https://www.instagram.com/p/DgrT_tAgP2A/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "tekrar",
+        "item": "tekrar",
+        "note": "aynı etkinlik: Uludağ Premium Ultra Trail 2027"
       }
     ]
   }

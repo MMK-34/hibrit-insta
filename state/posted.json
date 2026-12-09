@@ -7682,6 +7682,21 @@
         "country": "Türkiye",
         "place": "Antalya/Konyaaltı"
       }
+    },
+    {
+      "day": "2026-12-09",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMimgFBVV95cUxOMHRWZGQwS1dJYUI3TWtjSWVyOUNDRy1wREV6bkxpWWlldVhGVVFjMldUV2Rwd295TjhqenltSEtBbVNYZEg5bHFjVTloVE5ubUpjQy1mZ2xkaHNaOXplRHpBTXppcHI4YU9zWkNjeFJCM1RLeEVBelEwMlN4cUQxcXhRQ0NkLXROTjJRRXlObmh2LXhwbEszZTJn",
+        "https://news.google.com/rss/articles/CBMitgFBVV95cUxQTzFNSnBnYlVMZE1IUi1Od014MmlDeXlrZlQ4YTVyRzVTQ0Y3ZE80MEMwUnlPNzZ1MmpzLUcyVmM0RHhYeTFUeXFiRDlma3FrYWsyWk9JNUVVdVFDYm5US1pXZlZtNjc5TllMTjdlSGhxQ3ZEcGMzbGF3a01ZMW9DaEV2cGtYMkZ1LWlFMU9hU210UUF0YkotTjRIYVZCcWxKWlZPaG5CMUh4dF9rd3NXcTFQaDNsUQ"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-09",
+      "ids": [
+        "ig:18118742372025464"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -7889,11 +7904,11 @@
       "summarySent": true
     },
     "2026-12-09": {
-      "drafts": 6,
+      "drafts": 8,
       "approved": 3,
-      "rejected": 3,
-      "aiCalls": 21,
-      "usd": 0.455
+      "rejected": 5,
+      "aiCalls": 25,
+      "usd": 0.556
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -7925,7 +7940,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-09T14:42:36.914Z",
+  "lastRunAt": "2026-12-09T15:42:37.026Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z"

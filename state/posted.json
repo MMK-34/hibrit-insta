@@ -7609,6 +7609,27 @@
         "country": "ABD",
         "place": "Anaheim"
       }
+    },
+    {
+      "day": "2026-12-09",
+      "ids": [
+        "manual:crossfit-games-2027-pamplona"
+      ],
+      "kind": "duyuru",
+      "photos": [
+        "ig:crossfitgames:DguGGl6Bkjm-0",
+        "ig:crossfitgames:DguGGl6Bkjm-28",
+        "ig:crossfitgames:DguGGl6Bkjm-18",
+        "ig:crossfitgames:DguGGl6Bkjm-20"
+      ],
+      "media": "18113652454919738",
+      "permalink": "https://www.instagram.com/p/DguKP3TDeXq/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/crossfit-games-2027-pamplona/01.jpg",
+      "title": "CrossFit Games ilk kez Avrupa'da: 2027'de Pamplona",
+      "headline": "CrossFit Games ilk kez Avrupa'da: 2027'de Pamplona",
+      "eventName": "CrossFit Games 2027",
+      "at": "2026-12-09T08:34:08.136Z",
+      "manual": true
     }
   ],
   "daily": {

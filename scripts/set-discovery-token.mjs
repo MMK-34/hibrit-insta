@@ -9,12 +9,15 @@ import readline from "node:readline";
 const PAGE_ID = process.env.FB_PAGE_ID || "1341037402435449";
 const IG_USER_ID = process.env.IG_USER_ID;
 const G = "https://graph.facebook.com/v23.0";
-const get = (u) => fetch(u, { signal: AbortSignal.timeout(20000) }).then((r) => r.json()).catch((e) => ({ error: { message: String(e.message) } }));
+// Meta hata mesajları anahtarı geri yansıtabiliyor: mesajdaki her EA... dizisi gizlenir
+const hide = (j) => { if (j?.error?.message) j.error.message = String(j.error.message).replace(/EA[A-Za-z0-9]{20,}/g, "[gizli]"); return j; };
+const get = (u) => fetch(u, { signal: AbortSignal.timeout(20000) }).then((r) => r.json()).then(hide).catch((e) => ({ error: { message: String(e.message) } }));
 
 // Yapıştırılan token ekranda görünmesin
 const rl = readline.createInterface({ input: process.stdin, output: process.stdout, terminal: true });
 rl._writeToOutput = (s) => { if (/Token/.test(s)) process.stdout.write(s); };
-const pasted = (await new Promise((res) => rl.question("Token'ı yapıştır ve Enter'a bas (ekranda görünmez): ", res))).trim();
+// Çift yapıştırma (EA...EA...) olursa ilk anahtar alınır
+const pasted = ((await new Promise((res) => rl.question("Token'ı yapıştır ve Enter'a bas (ekranda görünmez): ", res))).trim().match(/EA[A-Za-z0-9]+?(?=EA[A-Za-z0-9]{50,}$|$)/) ?? [""])[0];
 rl.close();
 console.log("");
 if (!/^EA[A-Za-z0-9]{50,}$/.test(pasted)) { console.log("HATA: Bu bir Meta erişim anahtarına benzemiyor (EA ile başlamalı). Hiçbir şey değişmedi."); process.exit(1); }

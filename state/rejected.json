@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-09T19:47:11.846Z",
-    "title": "Demre’de tarih ve spor buluşuyor: St. Nicholas Yarı Maratonu 6 Aralık’ta",
-    "url": "https://www.turkiyeturizm.com/demrede-tarih-ve-spor-bulusuyor-st-nicholas-yari-maratonu-6-aralikta-81938h.htm",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "süzgeç",
-        "item": "süzgeç",
-        "note": "metin çok uzun, kısalt (yarım cümle olmasın): slayt 3 body 263>240"
-      }
-    ]
-  },
-  {
     "at": "2026-11-10T06:51:59.739Z",
     "title": "https://www.instagram.com/p/Dfh9Z0SFNnD/?img_index=2&mdxt=aDR6dTkyZmE1ZTg5",
     "url": "",
@@ -4291,6 +4278,19 @@
         "model": "claude-haiku-5-5",
         "item": "sayilar",
         "note": "Araç sınırı: '4 gün' sayısı yalnızca 11-14 Aralık aralığından çıkarılıyor; kaynakta teyit edilemedi. Doğrulanamayan tarih aralığı nedeniyle fail."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-10T16:45:41.787Z",
+    "title": "HYROX Melbourne 2026: geçmiş yıllarda çıkan antrenmanlar",
+    "url": "https://hyrox.com/find-my-race/",
+    "kind": "bilgi",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
       }
     ]
   }

@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-10T07:58:50.882Z",
+  "updated": "2026-12-10T08:42:37.603Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 99,
-      "fetchedAt": "2026-12-10T07:57:15.254Z"
+      "count": 100,
+      "fetchedAt": "2026-12-10T08:40:56.508Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-10T07:58:50.874Z"
+      "fetchedAt": "2026-12-10T08:42:37.592Z"
     }
   },
   "items": [
@@ -4031,6 +4031,25 @@
       },
       "instagram": "https://www.instagram.com/fitness_gymdanmark/",
       "website": "www.gymdanmark.dk"
+    },
+    {
+      "id": "circle21-355952b5-6388-48bd-b946-19c62a8065f5",
+      "name": "CF-AX P200",
+      "eventSlug": null,
+      "type": "crossfit",
+      "city": "Bolton BL1 2QE",
+      "country": "Birleşik Krallık",
+      "startDate": "2027-06-26",
+      "endDate": "2027-06-26",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=355952b5-6388-48bd-b946-19c62a8065f5",
+      "source": "circle21",
+      "registration": {
+        "to": "2027-06-20",
+        "fee": "0.00 GBP"
+      },
+      "instagram": "https://instagram.com/cfuf_strengthandfitness",
+      "website": "www.crossfit-uf.co.uk"
     },
     {
       "id": "crossfit-games-2027-07",

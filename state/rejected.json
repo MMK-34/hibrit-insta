@@ -1,107 +1,5 @@
 [
   {
-    "at": "2026-11-09T12:48:57.096Z",
-    "title": "Noel Baba'nın izinden: St. Nicholas Yarı Maratonu için geri sayım",
-    "url": "https://www.cumhuriyet.com.tr/diger-sporlar/noel-baba-nin-izinden-st-nicholas-yari-maratonu-icin-geri-sayim-2554717",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "gorsel",
-        "note": "Fotoğraf 1 (Demre kaya mezarları, cumhuriyet.com.tr) konuyla ilgili. Fotoğraf 2 (göl kıyısında dağ manzarası, gazetekalem.com.tr) Demre'yi göstermiyor; gazetekalem.com.tr de verilen kaynaklar arasında değil. Konuyla ilgisi doğrulanamadı."
-      },
-      {
-        "model": "claude-opus-5-5",
-        "item": "gorsel",
-        "note": "1. görsel konuyla ilgili: Demre kaya mezarları önünde koşucular, kaynak Cumhuriyet. 2. görselde göl kıyısı ve dağ manzarası var. Bu, asfalt ve Akdeniz kıyısındaki Demre parkuruyla uyuşmuyor; muhtemelen başka bir yarışa ait. Ayrıca gazetekalem.com.tr verilen kaynaklar arasında yok. Görsel değiştirilmeli."
-      }
-    ]
-  },
-  {
-    "at": "2026-11-09T12:53:49.134Z",
-    "title": "8. Uluslararası Mersin Maratonu İçin Kayıtlar Başladı! Son Başvuru 8 Aralık",
-    "url": "https://www.mersinportal.com/8-uluslararasi-mersin-maratonu-icin-kayitlar-basladi-son-basvuru-8-aralik",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "sayilar",
-        "note": "42K, 10K, halk koşusu, 18 yaş ve göğüs numarası/kit dağıtımı yapılmayacağı bilgileri doğrulandı. \"Yarışı bitiren her sporcu madalya alacak\" iddiasını okuduğum hiçbir kaynakta bulamadım. Statüde yalnızca madalya ve kupa töreninden söz ediliyor. Araç sınırı: Mersin Portal haber metninin tamamını okuyamadım."
-      }
-    ]
-  },
-  {
-    "at": "2026-11-09T13:04:32.884Z",
-    "title": "Wonder Woman's Cup 2027 İstanbul'da, kayıtlar 27 Kasım'da açılıyor",
-    "url": "https://circle21.events/events/wonder-womans-cup-2026",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "kaynak",
-        "note": "Orijinal kaynak açılamadı (paywall/403)"
-      },
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "tarih",
-        "note": "6-7 Mart 2027, 27 Kasım 2026 ve 25 Şubat 2027 sistem verisiyle uyuşuyor. Ancak captiondaki 'İlki 8 Mart 2026'da düzenlenen' ve 'ikinci yılında' ifadelerini hiçbir kaynakta doğrulayamadım. Circle21 sayfası boş döndü. Araç sınırı: ikinci arama yapılamadı. Doğrulanamayan olgusal iddia olduğu için fail."
-      },
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "yer",
-        "note": "Sistem verisinde yalnızca Zeytinburnu, İstanbul var. 'Biruni Üniversitesi' mekânını hiçbir kaynakta doğrulayamadım. Arama sonuçları yalnızca üniversitenin Zeytinburnu'nda olduğunu gösteriyor, yarışla bağlantı kurmuyor. Araç sınırı: ikinci arama yapılamadı."
-      },
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "baslik",
-        "note": "Alt başlıktaki 'Biruni Üniversitesi'nde yapılacak' iddiası doğrulanamadı. Başlığın İstanbul ve tarih kısmı sistem verisiyle uyuşuyor."
-      },
-      {
-        "model": "claude-opus-5-5",
-        "item": "kaynak",
-        "note": "Orijinal kaynak açılamadı (paywall/403)"
-      },
-      {
-        "model": "claude-opus-5-5",
-        "item": "tarih",
-        "note": "6-7 Mart 2027 ile 27 Kasım 2026-25 Şubat 2027 kayıt tarihleri circle21 sistem verisiyle uyuşuyor. Ancak captiondaki 'İlki 8 Mart 2026'da düzenlenen' ifadesi doğrulanamadı. Haberler 2026 yarışmasının 8 Mart Kadınlar Günü kapsamında yapıldığını yazıyor ama kesin yarış tarihini ve bunun ilk yarışma olduğunu belirtmiyor. Araç sınırı: circle21 sayfası boş döndü."
-      },
-      {
-        "model": "claude-opus-5-5",
-        "item": "yer",
-        "note": "Sistem verisi yalnızca 'Zeytinburnu, İstanbul' diyor. Biruni Üniversitesi 2026 yarışmasının mekânıydı; 2027 yarışmasının Biruni'de yapılacağını gösteren bir kaynak yok. 2027 için mekân olarak yalnızca Zeytinburnu/İstanbul yazılmalı."
-      },
-      {
-        "model": "claude-opus-5-5",
-        "item": "sayilar",
-        "note": "150 USD kayıt ücreti sistem verisiyle uyuşuyor. Ancak 'ikinci yılında' ifadesi, yani yarışmanın kaçıncı kez yapıldığı, hiçbir kaynakta doğrulanamadı."
-      },
-      {
-        "model": "claude-opus-5-5",
-        "item": "baslik",
-        "note": "Kapak alt başlığında 'Biruni Üniversitesi'nde yapılacak' yazıyor. Bu, 2027 yarışması için doğrulanmamış bir mekân iddiası ve yanıltıcı olabilir. Alt başlıkta mekân olarak Zeytinburnu/İstanbul kullanılmalı."
-      }
-    ]
-  },
-  {
-    "at": "2026-11-09T13:09:13.346Z",
-    "title": "Wonder Woman's Cup 2027 İstanbul'da, kayıtlar 27 Kasım'da açılıyor",
-    "url": "https://circle21.events/events/wonder-womans-cup-2026",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "resmi_ad",
-        "note": "Resmî kayıt adı 'Wonder Womans Cup'. Postta 'Wonder Woman's Cup 2027' kullanılıyor. Açıklama metni 'Wonder Woman's Cup' yazıyor ama eventName resmî kayıttaki adla uyuşmuyor ve '2027' eklenmiş. Resmî kayıt adı kullanılmalı."
-      },
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "kategori",
-        "note": "Postta kategori adı geçmiyor, ancak etkinlik adı resmî kayıttaki 'Wonder Womans Cup' ile uyuşmuyor ('Wonder Woman's Cup 2027')."
-      }
-    ]
-  },
-  {
     "at": "2026-11-09T14:51:29.964Z",
     "title": "@alsancakteam_series Instagram paylaşımı: INDIVIDUAL ELITE MEN TOP 3",
     "url": "https://www.instagram.com/p/Dfg-maFI_jX/",
@@ -4351,6 +4249,58 @@
         "model": "tekrar",
         "item": "tekrar",
         "note": "aynı etkinlik: Uludağ Premium Ultra Trail 2027"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-10T04:44:37.283Z",
+    "title": "Eda Savcıgil Amsterdam'da buz yüzme dünya kupası için kulaç atacak",
+    "url": "https://dosyahaber.com/post/eda-savcigil-amsterdam-da-buz-yuzme-dunya-kupasi-icin-kulac-atacak-1796764377",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "foto",
+        "item": "gorsel",
+        "note": "foto yok"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-10T04:44:43.903Z",
+    "title": "2027 Chicago Marathon Applications Skyrocket to a Record-Breaking 350,000",
+    "url": "https://www.runnersworld.com/news/a74639686/chicago-marathon-applications-record-2027/",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-10T04:44:58.397Z",
+    "title": "Joan Poh Wins Singapore's First World Title in Indoor Rowing",
+    "url": "https://sportplus.sg/blogs/news/joan-poh-world-rowing-indoor-championships-lightweight-500m-singapore-first-title",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "kitle",
+        "item": "kitle",
+        "note": "yurt dışı koşu/dayanıklılık haberi, Türk sporcu yok"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-10T04:45:27.680Z",
+    "title": "Wodapalooza: geçmiş edisyonlarda neler oldu?",
+    "url": "https://wodapalooza.com",
+    "kind": "bilgi",
+    "fails": [
+      {
+        "model": "süzgeç",
+        "item": "süzgeç",
+        "note": "sayı yazıyla yazılmış (\"iki\"): tüm sayıları rakamla yaz (2, 3, 10)"
       }
     ]
   }

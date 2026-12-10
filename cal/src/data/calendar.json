@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-09T19:42:30.497Z",
+  "updated": "2026-12-10T04:42:54.101Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 98,
-      "fetchedAt": "2026-12-09T19:40:55.623Z"
+      "count": 99,
+      "fetchedAt": "2026-12-10T04:40:56.865Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-09T19:42:30.489Z"
+      "fetchedAt": "2026-12-10T04:42:54.092Z"
     }
   },
   "items": [
@@ -3841,6 +3841,23 @@
       },
       "instagram": "https://www.instagram.com/forgefitness_uk/",
       "website": "https://forgefunctionalfitness.uk/forge-fitness-series/"
+    },
+    {
+      "id": "circle21-b19bf412-7868-4346-8961-b600571b5e44",
+      "name": "L'Odyssée des Abysses - 3ème Édition",
+      "eventSlug": null,
+      "type": "crossfit",
+      "city": "Cherbourg-en-Cotentin",
+      "country": "Fransa",
+      "startDate": "2027-06-05",
+      "endDate": "2027-06-06",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=b19bf412-7868-4346-8961-b600571b5e44",
+      "source": "circle21",
+      "registration": {
+        "to": "2027-02-06",
+        "fee": "160.00 EUR"
+      }
     },
     {
       "id": "circle21-f3757d84-fe48-477e-8788-6cb819000036",

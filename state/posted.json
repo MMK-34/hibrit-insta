@@ -7704,6 +7704,34 @@
         "ig:18118742372025464"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-10",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOb19rNDBvYXVfT2k4NVllTDRIaVBrMmxhWVFvSFhkT2k2OEJEWDNGalZUN1p3R3BmeXVza1pZWTdfdW0telNHSXRSQWdPRTdEZFpGRHVPZVZ5eUJRamJyZG90T1hESlZGN2ZrYi1Bek4xRmpFamFsSkZTTS1wVGx2QzJzeE8yUDNwcDBwOEw5Q25lZ1hBWHVyLTZYWkIyN1BYQVhTQjVCT2s"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-10",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQLVBUYjhpN3JHYXlXdnpZaXFtMzVIVDk3V19BOE40aHBhUVNZZTFEa2Q0RHl2bWNvcTVQXzFIaVRNeGdERFdQU1VVbFltSlZ4MWtXejhLQy1JQ012QlVBa0c3UFN1ZmtZMWdCcTRqbkc0Zml3S0ZMSjBwbmdVWXpQZDFHYlctNFFDWlJSXzJQbXdicFVBZWRNaEV2RVRmUVhOS0V0eF9PYkdzQQ"
+      ],
+      "skipped": "tekrar"
+    },
+    {
+      "day": "2026-12-10",
+      "ids": [
+        "https://www.runnersworld.com/news/a74639686/chicago-marathon-applications-record-2027/"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-10",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMiswFBVV95cUxPZnA2QTZEckNteFlBUW1BMVl4Nmh5TVpLVFY1SU40d2JGcGZQT0tmS3hsdHBhN2oxMy04N3RqZU5iZlVEb0ctUl95ZXRqekYtZy1DeGNZVzBuRURPN2pMMGVWVkRKQTNlTEJHajl5Zl82TExDUVJ6ZTdhVmVGWW1qMDgtb3kybFBaUVBTTUFleFdPRUlkOUU3U28tZEM0T2o5bzBPVlNvV2NVaDNYRFl1QzhUMA"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -7917,6 +7945,13 @@
       "aiCalls": 25,
       "usd": 0.556,
       "summarySent": true
+    },
+    "2026-12-10": {
+      "drafts": 4,
+      "approved": 0,
+      "rejected": 4,
+      "aiCalls": 9,
+      "usd": 0.333
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -7948,7 +7983,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-09T18:34:27.290Z",
+  "lastRunAt": "2026-12-10T04:42:54.484Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z"
@@ -8011,7 +8046,7 @@
   "dmPins": {
     "1mehmetkuyucu": "1647030993575389"
   },
-  "dmErr": "2026-11-09",
+  "dmErr": "2026-12-10",
   "statEvents": [
     "CrossFit Games",
     "HYROX Milan"

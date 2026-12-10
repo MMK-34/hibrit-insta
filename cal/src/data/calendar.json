@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-10T08:42:37.603Z",
+  "updated": "2026-12-10T09:42:55.328Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 100,
-      "fetchedAt": "2026-12-10T08:40:56.508Z"
+      "count": 101,
+      "fetchedAt": "2026-12-10T09:41:16.236Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-10T08:42:37.592Z"
+      "fetchedAt": "2026-12-10T09:42:55.320Z"
     }
   },
   "items": [
@@ -4044,6 +4044,9 @@
       "status": "confirmed",
       "url": "https://circle21.events/event?competitionId=355952b5-6388-48bd-b946-19c62a8065f5",
       "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/501820/conversions/CF-AX-200-banner-l_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/501819/conversions/CF-AX-200-Sq-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
       "registration": {
         "to": "2027-06-20",
         "fee": "0.00 GBP"
@@ -4288,6 +4291,28 @@
         "fee": "0.00 EUR"
       },
       "website": "www.coburg-crossfit.com"
+    },
+    {
+      "id": "circle21-2871bbee-6fe1-42b1-856b-6c6f9557ace2",
+      "name": "CF-AX P300",
+      "eventSlug": null,
+      "type": "crossfit",
+      "city": "Bolton BL1 2QE",
+      "country": "Birleşik Krallık",
+      "startDate": "2027-09-25",
+      "endDate": "2027-09-25",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=2871bbee-6fe1-42b1-856b-6c6f9557ace2",
+      "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/501825/conversions/CF-AX-300-banner-l_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/501824/conversions/CF-AX-300-sq-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
+      "registration": {
+        "to": "2027-09-19",
+        "fee": "0.00 GBP"
+      },
+      "instagram": "https://instagram.com/cfuf_strengthandfitness",
+      "website": "www.crossfit-uf.co.uk"
     },
     {
       "id": "circle21-35468b2c-d79e-4252-91d8-5cca609db220",

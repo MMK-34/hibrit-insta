@@ -6846,7 +6846,7 @@
       "at": "2026-12-03T07:21:40.947Z",
       "manual": true,
       "ins": {
-        "at": "2026-12-09T18:34:30.669Z",
+        "at": "2026-12-10T18:42:41.878Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -6916,7 +6916,7 @@
       "at": "2026-12-03T12:43:15.944Z",
       "manual": true,
       "ins": {
-        "at": "2026-12-09T18:34:31.010Z",
+        "at": "2026-12-10T18:42:42.502Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -7016,8 +7016,8 @@
       "at": "2026-12-04T05:35:25.655Z",
       "manual": true,
       "ins": {
-        "at": "2026-12-09T18:34:31.555Z",
-        "likes": 1,
+        "at": "2026-12-10T18:42:43.024Z",
+        "likes": 3,
         "comments": 0,
         "basic": true,
         "why": "IG 18034978460687524/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
@@ -7044,7 +7044,7 @@
       "at": "2026-12-04T05:36:18.610Z",
       "manual": true,
       "ins": {
-        "at": "2026-12-09T18:34:31.928Z",
+        "at": "2026-12-10T18:42:43.615Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -7091,7 +7091,7 @@
         "place": "İzmir"
       },
       "ins": {
-        "at": "2026-12-09T18:34:32.385Z",
+        "at": "2026-12-10T18:42:44.123Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -7532,7 +7532,7 @@
         "place": "Milano"
       },
       "ins": {
-        "at": "2026-12-09T18:34:27.293Z",
+        "at": "2026-12-10T18:42:44.686Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -7615,6 +7615,13 @@
         "eventName": "HYROX Anaheim",
         "country": "ABD",
         "place": "Anaheim"
+      },
+      "ins": {
+        "at": "2026-12-10T18:42:39.826Z",
+        "likes": 1,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18062689202563966/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
       }
     },
     {
@@ -7636,7 +7643,14 @@
       "headline": "CrossFit Games ilk kez Avrupa'da: 2027'de Pamplona",
       "eventName": "CrossFit Games 2027",
       "at": "2026-12-09T08:34:08.136Z",
-      "manual": true
+      "manual": true,
+      "ins": {
+        "at": "2026-12-10T18:42:40.783Z",
+        "likes": 64,
+        "comments": 1,
+        "basic": true,
+        "why": "IG 18113652454919738/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
+      }
     },
     {
       "day": "2026-12-09",
@@ -7688,6 +7702,13 @@
         "eventName": "Uluslararası Antalya Ultra Maratonu",
         "country": "Türkiye",
         "place": "Antalya/Konyaaltı"
+      },
+      "ins": {
+        "at": "2026-12-10T18:42:41.370Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 17999701131067653/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
       }
     },
     {
@@ -7958,7 +7979,8 @@
       "approved": 0,
       "rejected": 8,
       "aiCalls": 18,
-      "usd": 0.714
+      "usd": 0.714,
+      "summarySent": true
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -7990,7 +8012,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-10T17:44:18.923Z",
+  "lastRunAt": "2026-12-10T18:42:39.823Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z"
@@ -8064,7 +8086,7 @@
     "rb4c0e99c",
     "rdd751651"
   ],
-  "insDay": "2026-12-09",
+  "insDay": "2026-12-10",
   "shortReels": [
     {
       "ev": "wolfhaven2event",

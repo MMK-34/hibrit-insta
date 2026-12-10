@@ -24,7 +24,8 @@ for (const s of specs) {
   if ((s.photos ?? []).some((p) => /^(pixabay|pexels|ov|openverse|local|unsplash):/i.test(String(p.id ?? "")) || /pixabay|pexels|unsplash|openverse/i.test(String(p.credit ?? "")))) { console.log("YASAK:", s.id, "stok fotoğraf kullanılamaz (kullanıcı kuralı 2026-11-30)"); continue; }
   // Kullanıcı kuralı (2026-11-11): karoselde her slaytın fotoğrafı farklı ve konuyla ilgili
   // Fotoğraf yetmezse kalan slaytlar fotoğrafsız (sade zemin) çizilir; ilgisiz fotoğraf ve tekrar yok
-  if (!s.photos.length || new Set(s.photos.map((p) => p.file)).size !== s.photos.length) { console.log("FOTOĞRAF:", s.id, "en az 1 ve birbirinden farklı fotoğraf gerekli"); continue; }
+  // noPhoto: kullanıcı kararıyla fotoğrafsız post (etkinliğin kendi fotoğrafı yok; 2026-12-10 Ergo Fest)
+  if ((!s.photos.length && s.noPhoto !== true) || new Set(s.photos.map((p) => p.file)).size !== s.photos.length) { console.log("FOTOĞRAF:", s.id, "en az 1 ve birbirinden farklı fotoğraf gerekli"); continue; }
   // Koşu/doğa/su/bisiklet yarışları: yarış başına tek kısa post, en fazla 3 slayt (bot ile aynı kural, denetim G1)
   if (["kosu", "doga", "su", "bisiklet"].includes(s.category) && g.post.slides.length > 3) { console.log("SLAYT:", s.id, `${s.category} postu en fazla 3 slayt (şu an ${g.post.slides.length})`); continue; }
   const post = { ...g.post, athleteName: s.post.athleteName, country: s.post.country, place: s.post.place };
@@ -52,7 +53,9 @@ for (const s of specs) {
   const files = await renderPost({ ...post, photos, category: s.category, source: s.sourceName, dateLabel: `${d} ${AY[m - 1]} ${y}` }, outDir);
   const storyFile = path.join(outDir, "story.jpg");
   await renderStory(files[0], storyFile);
-  let caption = post.caption.replace(/(Kaynak:[^\n]*)/, `$1\nGörsel: ${[...new Set(s.photos.map((p) => String(p.credit ?? "").replace(/[âÂîÎûÛ]/g, (c) => ({ â: "a", Â: "A", î: "i", Î: "İ", û: "u", Û: "U" })[c])))].join(", ")}`);
+  let caption = !s.photos.length ? post.caption : post.caption.replace(/(Kaynak:[^\n]*)/, `$1\nGörsel: ${[...new Set(s.photos.map((p) => String(p.credit ?? "").replace(/[âÂîÎûÛ]/g, (c) => ({ â: "a", Â: "A", î: "i", Î: "İ", û: "u", Û: "U" })[c])))].join(", ")}`);
+  // Etkinliğin IG hesabı etiketlenir (botla aynı satır, run.mjs); kullanıcı adı guard'da doğrulanır
+  if (post.officialInstagram && !caption.includes(`@${post.officialInstagram}`)) caption = /\nKaynak:/.test(caption) ? caption.replace(/\nKaynak:/, `\nYarışın Instagram hesabı: @${post.officialInstagram}\n\nKaynak:`) : `${caption}\n\nYarışın Instagram hesabı: @${post.officialInstagram}`;
   // Metinde, slaytlarda veya görsel kredisinde ticari marka geçiyorsa Reklam / Tanıtım eklenir (G18)
   if ((s.brand === true || brandInText({ ...post, caption })) && !/Reklam \/ Tanıtım/.test(caption)) caption = /\nKaynak:/.test(caption) ? caption.replace(/\nKaynak:/, "\nReklam / Tanıtım\n\nKaynak:") : `${caption}\n\nReklam / Tanıtım`;
   fs.writeFileSync(path.join(outDir, "caption.txt"), caption);

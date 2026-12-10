@@ -28,7 +28,9 @@ const me = await get(`${G}/me?fields=id,name&access_token=${pasted}`);
 if (me.error) { console.log("HATA: Token geçersiz:", me.error.message); process.exit(1); }
 if (me.id !== PAGE_ID) {
   const acc = await get(`${G}/me/accounts?fields=id,name,access_token&limit=100&access_token=${pasted}`);
-  const page = (acc.data ?? []).find((p) => p.id === PAGE_ID);
+  let page = (acc.data ?? []).find((p) => p.id === PAGE_ID);
+  // İşletme portföyüne bağlı sayfa me/accounts'ta çıkmayabiliyor (2026-12-11): sayfa anahtarı doğrudan sayfadan istenir
+  if (!page) { const d = await get(`${G}/${PAGE_ID}?fields=id,name,access_token&access_token=${pasted}`); if (d.access_token) page = d; }
   if (!page) {
     console.log("HATA: Bu hesapta Hibrit Portal Facebook sayfası bulunamadı.", acc.error?.message ?? "");
     console.log("Hesap:", me.name, "| görünen sayfalar:", (acc.data ?? []).map((p) => `${p.name} (${p.id})`).join(", ") || "hiç yok");

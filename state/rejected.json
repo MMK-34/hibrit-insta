@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-09T18:45:34.553Z",
-    "title": "@crossfitgames Instagram paylaşımı: Here’s some important information about 2027 Team Qualifiers!",
-    "url": "https://www.instagram.com/p/Dfh9Z0SFNnD/",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "foto",
-        "item": "gorsel",
-        "note": "foto yok"
-      }
-    ]
-  },
-  {
     "at": "2026-11-09T19:47:11.846Z",
     "title": "Demre’de tarih ve spor buluşuyor: St. Nicholas Yarı Maratonu 6 Aralık’ta",
     "url": "https://www.turkiyeturizm.com/demrede-tarih-ve-spor-bulusuyor-st-nicholas-yari-maratonu-6-aralikta-81938h.htm",
@@ -4271,6 +4258,39 @@
         "model": "yazar",
         "item": "kaynak",
         "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-10T15:44:33.675Z",
+    "title": "HYROX Melbourne 2026: geçmiş edisyonlarda neler oldu?",
+    "url": "https://hyrox.com/find-my-race/",
+    "kind": "bilgi",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "kaynak",
+        "note": "Orijinal kaynak açılamadı (paywall/403)"
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "tarih",
+        "note": "Araç sınırı: web_fetch kullanım hakkı bitti, sayfalar okunamadı. Kaynak metni de verilmedi. 11-14 Aralık 2025 ve 9-13 Aralık 2026 tarihleri doğrulanamadı; yayından önce kaynaktan teyit edilmeli."
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "yer",
+        "note": "Araç sınırı: Melbourne Convention & Exhibition Centre / South Wharf bilgisi okunabilen bir kaynakta doğrulanamadı."
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "resmi_ad",
+        "note": "Araç sınırı: 'HYROX Melbourne' resmî adı ve Melbourne Convention & Exhibition Centre yazımı kaynakta kontrol edilemedi."
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "sayilar",
+        "note": "Araç sınırı: '4 gün' sayısı yalnızca 11-14 Aralık aralığından çıkarılıyor; kaynakta teyit edilemedi. Doğrulanamayan tarih aralığı nedeniyle fail."
       }
     ]
   }

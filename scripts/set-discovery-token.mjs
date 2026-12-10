@@ -26,7 +26,13 @@ if (me.error) { console.log("HATA: Token geçersiz:", me.error.message); process
 if (me.id !== PAGE_ID) {
   const acc = await get(`${G}/me/accounts?fields=id,name,access_token&limit=100&access_token=${pasted}`);
   const page = (acc.data ?? []).find((p) => p.id === PAGE_ID);
-  if (!page) { console.log("HATA: Bu hesapta Hibrit Portal Facebook sayfası bulunamadı. Explorer'da sayfaya erişim izni verildi mi?", acc.error?.message ?? ""); process.exit(1); }
+  if (!page) {
+    console.log("HATA: Bu hesapta Hibrit Portal Facebook sayfası bulunamadı.", acc.error?.message ?? "");
+    console.log("Hesap:", me.name, "| görünen sayfalar:", (acc.data ?? []).map((p) => `${p.name} (${p.id})`).join(", ") || "hiç yok");
+    const perms = await get(`${G}/me/permissions?access_token=${pasted}`);
+    console.log("Verilen izinler:", (perms.data ?? []).filter((p) => p.status === "granted").map((p) => p.permission).join(", ") || perms.error?.message);
+    process.exit(1);
+  }
   token = page.access_token;
   console.log("Sayfa token'ı alındı:", page.name);
 }

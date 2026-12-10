@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-10T18:42:39.321Z",
+  "updated": "2026-12-10T19:42:34.622Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 102,
-      "fetchedAt": "2026-12-10T18:41:01.802Z"
+      "count": 103,
+      "fetchedAt": "2026-12-10T19:40:58.727Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-10T18:42:39.309Z"
+      "fetchedAt": "2026-12-10T19:42:34.614Z"
     }
   },
   "items": [
@@ -1264,6 +1264,23 @@
       "source": "circle21",
       "registration": {
         "to": "2027-01-08",
+        "fee": "0.00 EUR"
+      }
+    },
+    {
+      "id": "circle21-40096a29-31b9-408b-b2a7-b49d2b6e2d17",
+      "name": "FIT ESCAPE SOCIALS",
+      "eventSlug": null,
+      "type": "crossfit",
+      "city": "London",
+      "country": "Birleşik Krallık",
+      "startDate": "2027-01-09",
+      "endDate": "2027-01-10",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=40096a29-31b9-408b-b2a7-b49d2b6e2d17",
+      "source": "circle21",
+      "registration": {
+        "to": "2027-01-07",
         "fee": "0.00 EUR"
       }
     },

@@ -1075,7 +1075,9 @@ async function processApprovals() {
   const codes = Object.keys(pend);
   if (!codes.length || DRY) return;
   const owner = String(process.env.GH_REPO ?? "").split("/")[0].toLowerCase();
-  const since = new Date(Math.min(...codes.map((c) => Date.parse(pend[c].at)))).toISOString();
+  // Onay, öğe kuyruğa girmeden hemen önce yazılabilir (r3a58f097: onay 08:38Z, kuyruk 08:40Z, hiç okunmadı).
+  // Yorumlar 1 gün geriden çekilir; kod eşleşmesi ve sahip süzgeci aynı kalır.
+  const since = new Date(Math.min(...codes.map((c) => Date.parse(pend[c].at))) - 24 * 3600 * 1000).toISOString();
   const issues = (await ghApi("/issues?state=open&per_page=100")) ?? [];
   // notify.mjs ile aynı güvenilir issue süzgeci: yalnızca sahibin ya da botun açtığı rapor issue'su
   const rep = issues.filter((i) => i.title === "Bot raporları (otomatik)" && !i.pull_request && [owner, "github-actions[bot]"].includes(String(i.user?.login ?? "").toLowerCase())).sort((a, b) => a.number - b.number)[0];

@@ -7732,6 +7732,13 @@
         "https://news.google.com/rss/articles/CBMiswFBVV95cUxPZnA2QTZEckNteFlBUW1BMVl4Nmh5TVpLVFY1SU40d2JGcGZQT0tmS3hsdHBhN2oxMy04N3RqZU5iZlVEb0ctUl95ZXRqekYtZy1DeGNZVzBuRURPN2pMMGVWVkRKQTNlTEJHajl5Zl82TExDUVJ6ZTdhVmVGWW1qMDgtb3kybFBaUVBTTUFleFdPRUlkOUU3U28tZEM0T2o5bzBPVlNvV2NVaDNYRFl1QzhUMA"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-10",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPZFgtclVuckJTb2Vna0xjV3dnUUlzTnA4aFlHWWZMd0ViNDhEQmpPTHBFRm5UTnl5UmFTanFuM1Mxcl90TEdlWkp1cTcxYkQwd3l2aDNMX0kxbmctUzZJWm5FZjU0aUl6OEJEUk1Kd2tCdEE2UUZqU2pvVy03blVwalpmemQ1bTdjek9YdHNTWFItcVFHa1RvNnFzSno0SGlRTWw3eHl2ejY1MlFCUFpSd1dEVjRKSi1xUUl0UWlBTlBxYTNsZzBfYtIByAFBVV95cUxPLVJSRTBOQWNhZ0gyTnZvZEpGajd1VjhLQTUyRVRwTS1ReFA4MTV6YmxVcEh0cGZmSDNtNXphSk9sVTRtMS01QjdQc1Jkem1OanBGOVpfN1V3S1Zad2RqSFZUcW42eHZFTEVoQ3k1RW9UYkNEQmFWNmFIRjdSaHdJVWhKNXdvQVpjYkNCQXhDbjU4U3FsZTMyTm1aMDlSSHgyZEFQb3VCQXpwOFZvaGZnS1F3azZKYUY1T2dhMk84aDJZRjFvSGtJZQ"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -7947,11 +7954,11 @@
       "summarySent": true
     },
     "2026-12-10": {
-      "drafts": 4,
+      "drafts": 6,
       "approved": 0,
-      "rejected": 4,
-      "aiCalls": 9,
-      "usd": 0.333
+      "rejected": 6,
+      "aiCalls": 12,
+      "usd": 0.439
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -7983,7 +7990,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-10T09:42:55.658Z",
+  "lastRunAt": "2026-12-10T10:42:35.461Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z"

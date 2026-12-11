@@ -7760,6 +7760,50 @@
         "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPZFgtclVuckJTb2Vna0xjV3dnUUlzTnA4aFlHWWZMd0ViNDhEQmpPTHBFRm5UTnl5UmFTanFuM1Mxcl90TEdlWkp1cTcxYkQwd3l2aDNMX0kxbmctUzZJWm5FZjU0aUl6OEJEUk1Kd2tCdEE2UUZqU2pvVy03blVwalpmemQ1bTdjek9YdHNTWFItcVFHa1RvNnFzSno0SGlRTWw3eHl2ejY1MlFCUFpSd1dEVjRKSi1xUUl0UWlBTlBxYTNsZzBfYtIByAFBVV95cUxPLVJSRTBOQWNhZ0gyTnZvZEpGajd1VjhLQTUyRVRwTS1ReFA4MTV6YmxVcEh0cGZmSDNtNXphSk9sVTRtMS01QjdQc1Jkem1OanBGOVpfN1V3S1Zad2RqSFZUcW42eHZFTEVoQ3k1RW9UYkNEQmFWNmFIRjdSaHdJVWhKNXdvQVpjYkNCQXhDbjU4U3FsZTMyTm1aMDlSSHgyZEFQb3VCQXpwOFZvaGZnS1F3azZKYUY1T2dhMk84aDJZRjFvSGtJZQ"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-11",
+      "ids": [
+        "manual:ergo-fest-2027-istanbul"
+      ],
+      "kind": "duyuru",
+      "photos": [],
+      "media": "17932698789438579",
+      "permalink": "https://www.instagram.com/p/Dgy5YkqFLDO/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/ergo-fest-2027-istanbul/01.jpg",
+      "title": "İstanbul'da herkese açık kürek ergometresi yarışı: Ergo Fest",
+      "headline": "İstanbul'da herkese açık kürek ergometresi yarışı: Ergo Fest",
+      "eventName": "Ergo Fest 2027",
+      "at": "2026-12-11T04:42:59.371Z",
+      "manual": true
+    },
+    {
+      "day": "2026-12-11",
+      "ids": [
+        "reel:r3a58f097"
+      ],
+      "kind": "reel",
+      "photos": [],
+      "media": "18102278111119136",
+      "permalink": "https://www.instagram.com/reel/Dgy5bdzADMS/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/anlatim/hyrox-roncevic-anlatim-kapak.jpg",
+      "title": "Anlatım: HYROX 52 dakika duvarı (Rončević)",
+      "approved": "r3a58f097",
+      "at": "2026-12-11T04:44:07.983Z"
+    },
+    {
+      "day": "2026-12-11",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZmNvX3R6dG1xUTFtN29EM0N4TlIzcThzZkludjBaU1JfZENqY2pOY2FiSjk1Z0FZOGtKZ2NMRWhRbFpDWGE1R18zQ0toSVltam9rQjNTTkF1YWo5bkd3WjRWelJxbDhNM3d5S281dWZsYXdmMlhzek8yVVM2bnBmdXQ2VE83Skp2eW5JTU9PSkpZSmtGR0RTZHlQR1h0cDdUUng1YUl1cF9LV3dCa2c"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-11",
+      "ids": [
+        "https://thebarbellspin.com/crossfit-games/bye-buddy-rich-froning-signals-the-end-of-the-mayhem-classic-for-2027/"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -7983,9 +8027,11 @@
       "summarySent": true
     },
     "2026-12-11": {
-      "drafts": 0,
+      "drafts": 3,
       "approved": 0,
-      "rejected": 0
+      "rejected": 3,
+      "aiCalls": 6,
+      "usd": 0.204
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -8017,7 +8063,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-10T18:42:39.823Z",
+  "lastRunAt": "2026-12-11T04:42:59.548Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z"
@@ -8028,26 +8074,7 @@
       "at": "2026-11-09T17:42:33.300Z"
     }
   },
-  "pendingApprovals": {
-    "r3a58f097": {
-      "video": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/anlatim/hyrox-roncevic-anlatim.mp4",
-      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/anlatim/hyrox-roncevic-anlatim-kapak.jpg",
-      "caption": "HYROX'ta 52 dakikanın altına inen tek insan bu Avusturyalı. Dünya rekorunu kaybetti... ve sadece 26 gün sonra geri aldı.\n\nRekor Aralık 2023'ten beri Hunter McIntyre'daydı. Sonra 6 ayda 3 kez el değiştirdi:\n\n📌 Ekim 2025, Hamburg: Alexander Rončević rekoru kırdı.\n📌 Mart 2026, Londra: Hidde Weersma 52:42 koştu, 53'ün altına inen ilk erkek oldu.\n📌 16 Nisan 2026, Varşova: Rončević 51:59 ile 52 dakika duvarını yıktı. Eski rekordan 43 saniye hızlı.\n📌 3 Aralık 2026, Londra: Rončević 52:28 ile yine kazandı. HYROX tarihinin en hızlı 2. derecesi. McIntyre 2. oldu.\n\n8 km koşu ve 8 istasyon: her kilometre ve istasyon için ortalama 6,5 dakika.\n\nKaynaklar: BOXROX, Red Bull, Hyranking, Rox Lyfe\nGörüntüler: HYROX resmi yarış özetleri, BOXROX\n\nReklam / Tanıtım\n\n#hibritportal #hyrox #hyroxturkiye #hyroxworldrecord #fitnessracing #hibritantrenman #fonksiyonelfitness",
-      "kind": "reel",
-      "title": "Anlatım: HYROX 52 dakika duvarı (Rončević)",
-      "ids": [
-        "reel:r3a58f097"
-      ],
-      "photos": [],
-      "urls": [
-        "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/anlatim/hyrox-roncevic-anlatim.mp4"
-      ],
-      "srcUrls": [],
-      "at": "2026-12-09T11:40:00+03:00",
-      "label": "REELS",
-      "publishAt": "2026-12-10T10:00"
-    }
-  },
+  "pendingApprovals": {},
   "dmSeen": [
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzA5NzI2NDYyODY3ODM3ODMyNDg2NzA4NjE3MzYwMTc5MgZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzA5ODE3MDc1NzY4OTY1NjU1NTY4MzI4NjQxMDU5MjI1NgZDZD",
@@ -8075,7 +8102,9 @@
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEzMTI2MTU1NzQxMzEzNjc5MDUyMDMzNDYzNjgxMDI0MAZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEzMzI1NTEyNjA4MjcxODkzNzAyMzc0NDgyMzAwMTA4OAZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEzMzI1NTEzNzE0MjU3NTAyNjg4MDc0ODc1MTY4MzU4NAZDZD",
-    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE0NTE3NzIwNjkwMTM5ODM2NzY4OTg2OTY0MDA3MzIxNgZDZD"
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE0NTE3NzIwNjkwMTM5ODM2NzY4OTg2OTY0MDA3MzIxNgZDZD",
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE0NzcwOTE2NzQyOTE5MDcwODE5MTY3ODcxNDM0NzUyMAZDZD",
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE0NzYwNjY1Nzc4MDczMTY4MzQxOTM2NDc1NjgxNTg3MgZDZD"
   ],
   "dmPins": {
     "1mehmetkuyucu": "1647030993575389"
@@ -8089,7 +8118,8 @@
   "reelsDone": [
     "r2f20b103",
     "rb4c0e99c",
-    "rdd751651"
+    "rdd751651",
+    "r3a58f097"
   ],
   "insDay": "2026-12-10",
   "shortReels": [

@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-11T16:42:44.295Z",
+  "updated": "2026-12-11T18:42:43.399Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 104,
-      "fetchedAt": "2026-12-11T16:40:58.536Z"
+      "count": 105,
+      "fetchedAt": "2026-12-11T18:40:56.618Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-11T16:42:44.288Z"
+      "fetchedAt": "2026-12-11T18:42:43.388Z"
     }
   },
   "items": [
@@ -3676,6 +3676,26 @@
       "instagram": "https://instagram.com/crossfitleamington",
       "website": "www.crossfitleamington.com",
       "maxParticipants": 200
+    },
+    {
+      "id": "circle21-1ebc1e3c-51d9-4b78-ac2d-9cc61986d42e",
+      "name": "Hungry Games",
+      "eventSlug": null,
+      "type": "crossfit",
+      "city": "Goven",
+      "country": "Fransa",
+      "startDate": "2027-05-22",
+      "endDate": "2027-05-22",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=1ebc1e3c-51d9-4b78-ac2d-9cc61986d42e",
+      "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/502494/conversions/logo-hungry-games-s_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/502494/conversions/logo-hungry-games-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
+      "registration": {
+        "to": "2027-05-22",
+        "fee": "150.00 EUR"
+      }
     },
     {
       "id": "circle21-e84ab82f-2026-4a15-8daf-c427ca3d554d",

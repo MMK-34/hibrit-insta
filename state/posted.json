@@ -7016,7 +7016,7 @@
       "at": "2026-12-04T05:35:25.655Z",
       "manual": true,
       "ins": {
-        "at": "2026-12-10T18:42:43.024Z",
+        "at": "2026-12-11T18:42:43.886Z",
         "likes": 3,
         "comments": 0,
         "basic": true,
@@ -7044,7 +7044,7 @@
       "at": "2026-12-04T05:36:18.610Z",
       "manual": true,
       "ins": {
-        "at": "2026-12-10T18:42:43.615Z",
+        "at": "2026-12-11T18:42:45.867Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -7091,7 +7091,7 @@
         "place": "İzmir"
       },
       "ins": {
-        "at": "2026-12-10T18:42:44.123Z",
+        "at": "2026-12-11T18:42:46.418Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -7532,7 +7532,7 @@
         "place": "Milano"
       },
       "ins": {
-        "at": "2026-12-10T18:42:44.686Z",
+        "at": "2026-12-11T18:42:47.060Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -7617,7 +7617,7 @@
         "place": "Anaheim"
       },
       "ins": {
-        "at": "2026-12-10T18:42:39.826Z",
+        "at": "2026-12-11T18:42:48.007Z",
         "likes": 1,
         "comments": 0,
         "basic": true,
@@ -7645,7 +7645,7 @@
       "at": "2026-12-09T08:34:08.136Z",
       "manual": true,
       "ins": {
-        "at": "2026-12-10T18:42:40.783Z",
+        "at": "2026-12-11T18:42:48.851Z",
         "likes": 64,
         "comments": 1,
         "basic": true,
@@ -7704,7 +7704,7 @@
         "place": "Antalya/Konyaaltı"
       },
       "ins": {
-        "at": "2026-12-10T18:42:41.370Z",
+        "at": "2026-12-11T18:42:49.458Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -8113,7 +8113,8 @@
       "approved": 1,
       "rejected": 7,
       "aiCalls": 22,
-      "usd": 0.561
+      "usd": 0.561,
+      "summarySent": true
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -8145,7 +8146,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-11T17:44:41.952Z",
+  "lastRunAt": "2026-12-11T18:42:43.882Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z"
@@ -8203,7 +8204,7 @@
     "rdd751651",
     "r3a58f097"
   ],
-  "insDay": "2026-12-10",
+  "insDay": "2026-12-11",
   "shortReels": [
     {
       "ev": "wolfhaven2event",

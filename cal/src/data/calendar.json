@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-11T12:42:41.687Z",
+  "updated": "2026-12-11T13:43:07.640Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 103,
-      "fetchedAt": "2026-12-11T12:41:02.761Z"
+      "count": 104,
+      "fetchedAt": "2026-12-11T13:41:11.351Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-11T12:42:41.677Z"
+      "fetchedAt": "2026-12-11T13:43:07.632Z"
     }
   },
   "items": [
@@ -2473,6 +2473,23 @@
       "instagram": "https://instagram.com/stranger_games_"
     },
     {
+      "id": "circle21-c2478f1c-9f80-485c-b206-f44b8e9a4c87",
+      "name": "Funktionel Fitness Unge Challenge",
+      "eventSlug": null,
+      "type": "crossfit",
+      "city": "Silkeborg",
+      "country": "Danimarka",
+      "startDate": "2027-03-20",
+      "endDate": "2027-03-20",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=c2478f1c-9f80-485c-b206-f44b8e9a4c87",
+      "source": "circle21",
+      "registration": {
+        "to": "2027-03-01",
+        "fee": "0.00 EUR"
+      }
+    },
+    {
       "id": "hyrox-2027-buenos-aires",
       "name": "HYROX Buenos Aires 2027",
       "eventSlug": null,
@@ -3914,7 +3931,7 @@
       "name": "Foundry Summer Throwdown",
       "eventSlug": null,
       "type": "crossfit",
-      "city": "Bedford",
+      "city": "Bedford MK43 8LT",
       "country": "Birleşik Krallık",
       "startDate": "2027-06-12",
       "endDate": "2027-06-12",
@@ -3926,8 +3943,10 @@
       "imageCredit": "circle21 / organizatör",
       "registration": {
         "to": "2027-06-11",
-        "fee": "0.00 EUR"
-      }
+        "fee": "50.00 GBP"
+      },
+      "instagram": "https://instagram.com/Foundry.x",
+      "website": "www.foundrybedford.fit"
     },
     {
       "id": "circle21-e9e8a614-c2b5-4c30-bb38-32ff7cabda43",

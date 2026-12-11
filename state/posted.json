@@ -8037,8 +8037,8 @@
       "drafts": 4,
       "approved": 0,
       "rejected": 4,
-      "aiCalls": 9,
-      "usd": 0.307
+      "aiCalls": 10,
+      "usd": 0.313
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -8070,7 +8070,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-11T09:42:37.237Z",
+  "lastRunAt": "2026-12-11T10:42:37.793Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z"
@@ -8116,7 +8116,7 @@
   "dmPins": {
     "1mehmetkuyucu": "1647030993575389"
   },
-  "dmErr": "2026-12-10",
+  "dmErr": "2026-12-11",
   "statEvents": [
     "CrossFit Games",
     "HYROX Milan"

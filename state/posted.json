@@ -7811,6 +7811,67 @@
         "https://news.google.com/rss/articles/CBMitgFBVV95cUxPRks5b0Z4OEhsc2ZzVlNGLU5PaWFZa2ZoV2FPeDlSdWF1NWk3eWJILUtZV2ExUDBSQ1MwRnpRQW9RVE5KbVRaSjhkMlBnUENoR2huc2hRNE43NDNCaWVnQkd4YTB0OTIyenBVb2xiREc0Y1VhVkNEa2RMR2g4V3p4UFJqSnBvMXVmSV9lU0M0OURIdmtxaE8wQlE1bnk5TjNqTnRsMkc2Qkl3R2h6RExsY05hNnBvUQ"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-11",
+      "ids": [
+        "ig:17978201850152975"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-11",
+      "ids": [
+        "ig:18353679385282201",
+        "ig:18033431051859248"
+      ],
+      "kind": "duyuru",
+      "photos": [
+        "event:44674aedf3e281ab",
+        "event:eade6101265c41ec"
+      ],
+      "media": "18159478720536637",
+      "permalink": "https://www.instagram.com/p/DgzwxJcmjN1/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-12-11/mxizarwp/01.jpg",
+      "title": "@trabzonyarimaratonu Instagram paylaşımı: Küçük koşucular, büyük heyecan! 🧒👧",
+      "headline": "47. Uluslararası Trabzon Yarı Maratonu 21 Mart 2027'de koşulacak",
+      "eventName": "Uluslararası Trabzon Yarı Maratonu",
+      "at": "2026-12-11T12:46:51.121Z",
+      "ig": "trabzonyarimaratonu",
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "TRABZON YARI MARATONU",
+            "title": "47. Uluslararası Trabzon Yarı Maratonu 21 Mart 2027'de koşulacak",
+            "subtitle": "Trabzon'da 21K, 10K, 4K ve 1K mesafeleri var, kayıt organizatörün bağlantısından yapılıyor.",
+            "hl": "21 MART 2027"
+          },
+          {
+            "type": "text",
+            "title": "Tarih, yer ve mesafeler",
+            "bullets": [
+              "Tarih: 21 Mart 2027",
+              "Yer: Trabzon",
+              "Mesafeler: 21K Yarı Maraton, 10K Çeyrek Maraton, 4K Halk Koşusu, 1K Çocuk Koşusu",
+              "Kayıt: organizatörün Instagram hesabındaki bağlantıdan"
+            ]
+          },
+          {
+            "type": "end",
+            "title": "Trabzon'da hangi mesafede koşacaksınız?",
+            "subtitle": "Yorumlara yazın."
+          }
+        ],
+        "caption": "47. Uluslararası Trabzon Yarı Maratonu 21 Mart 2027'de koşulacak\nYarış Trabzon'da yapılacak ve 4 farklı mesafe sunuyor.\n\n21K Yarı Maraton, 10K Çeyrek Maraton, 4K Halk Koşusu ve 1K Çocuk Koşusu programda.\nKayıt, organizatörün Instagram hesabındaki bağlantıdan yapılıyor.\nHangi mesafede koşacaksınız?\n\nReklam / Tanıtım\n\nYarışın Instagram hesabı: @trabzonyarimaratonu\n\nKaynak: trabzonyarimaratonu Instagram\nGörsel: Haberton, Aa\n\n#trabzonyarimaratonu #koşu #yarımaraton #running #runningturkey #trabzon #hibritportal",
+        "srcUrls": [
+          "https://www.instagram.com/p/DgwyWOlO9nn/",
+          "https://www.instagram.com/p/DguYQoLoRw3/"
+        ],
+        "eventName": "Uluslararası Trabzon Yarı Maratonu",
+        "country": "Türkiye",
+        "place": "Trabzon"
+      }
     }
   ],
   "daily": {
@@ -8034,11 +8095,11 @@
       "summarySent": true
     },
     "2026-12-11": {
-      "drafts": 4,
-      "approved": 0,
-      "rejected": 4,
-      "aiCalls": 11,
-      "usd": 0.32
+      "drafts": 6,
+      "approved": 1,
+      "rejected": 5,
+      "aiCalls": 18,
+      "usd": 0.451
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -8070,7 +8131,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-11T11:42:40.474Z",
+  "lastRunAt": "2026-12-11T12:42:42.118Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z"

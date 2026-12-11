@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-11T11:42:39.986Z",
+  "updated": "2026-12-11T12:42:41.687Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 101,
-      "fetchedAt": "2026-12-11T11:41:01.422Z"
+      "count": 103,
+      "fetchedAt": "2026-12-11T12:41:02.761Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-11T11:42:39.975Z"
+      "fetchedAt": "2026-12-11T12:42:41.677Z"
     }
   },
   "items": [
@@ -947,6 +947,27 @@
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
       "sourceUrl": "https://www.hyresult.com/event/s9-2026-paris"
+    },
+    {
+      "id": "circle21-4058c08b-adf6-4710-9c1b-32d477b96999",
+      "name": "BAM BURN TEAM CHALLENGE",
+      "eventSlug": null,
+      "type": "crossfit",
+      "city": "XW Hoofddorp",
+      "country": "Hollanda",
+      "startDate": "2026-12-13",
+      "endDate": "2026-12-13",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=4058c08b-adf6-4710-9c1b-32d477b96999",
+      "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/451158/conversions/96830cde-f754-42b1-8407-dc15993392bd-l_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/451166/conversions/burn-challenge-400x400-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
+      "registration": {
+        "to": "2026-12-12",
+        "fee": "89.85 EUR"
+      },
+      "website": "https://www.bamchallenge.nl"
     },
     {
       "id": "mersin-maratonu-2026-12",
@@ -3887,6 +3908,26 @@
       },
       "instagram": "https://www.instagram.com/legadodelbisonte",
       "website": "legadobisonte.com"
+    },
+    {
+      "id": "circle21-78eafdbe-9090-4a57-b29f-51be9317f3e8",
+      "name": "Foundry Summer Throwdown",
+      "eventSlug": null,
+      "type": "crossfit",
+      "city": "Bedford",
+      "country": "Birleşik Krallık",
+      "startDate": "2027-06-12",
+      "endDate": "2027-06-12",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=78eafdbe-9090-4a57-b29f-51be9317f3e8",
+      "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/502402/conversions/Foundry-Summer-Throwdown-logo-s_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/502402/conversions/Foundry-Summer-Throwdown-logo-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
+      "registration": {
+        "to": "2027-06-11",
+        "fee": "0.00 EUR"
+      }
     },
     {
       "id": "circle21-e9e8a614-c2b5-4c30-bb38-32ff7cabda43",

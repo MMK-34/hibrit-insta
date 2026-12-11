@@ -1,28 +1,5 @@
 [
   {
-    "at": "2026-11-17T17:19:56.213Z",
-    "title": "CrossFit Games: katılım istatistikleri",
-    "url": "",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "claude-haiku-5-5",
-        "item": "kaynak",
-        "note": "Orijinal kaynak açılamadı (paywall/403)"
-      },
-      {
-        "model": "claude-haiku-5-5",
-        "item": "sayilar",
-        "note": "araç sınırı: Kaynak sayfası okunamadığı için 120 ülke, 330.000 sporcu ve 1.500 Türkiye kaydı verileri doğrulanamadı."
-      },
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "hata",
-        "note": "Error: Gemini yanıt vermedi: gemini-3.8-flash: 429; gemini-3.1-flash-lite: 503; gemini-flash-lite-latest: 503; gemini-3.5-flash: 503; gemini-3.1-flash-lite: 503; gemini-flash-lite-latest: 503; gemini-"
-      }
-    ]
-  },
-  {
     "at": "2026-11-17T17:22:09.793Z",
     "title": "Hybrid Level 2 Seminar: İstanbul (Türkiye), 2027-02-13, ev sahibi CrossFit 34",
     "url": "https://registrations.crossfit.com/istanbulhl2february2027",
@@ -4261,6 +4238,19 @@
         "model": "kitle",
         "item": "kitle",
         "note": "yurt dışı hikâye, Türk sporcu yok"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-11T12:44:22.291Z",
+    "title": "@xchallenge.tr Instagram paylaşımı: X Challenge is back, stronger than ever.",
+    "url": "https://www.instagram.com/p/Dfrm5nvsq0O/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
       }
     ]
   }

@@ -7872,6 +7872,20 @@
         "country": "Türkiye",
         "place": "Trabzon"
       }
+    },
+    {
+      "day": "2026-12-11",
+      "ids": [
+        "ig:18121188836118320"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-11",
+      "ids": [
+        "ig:18469541086140555"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -8095,11 +8109,11 @@
       "summarySent": true
     },
     "2026-12-11": {
-      "drafts": 6,
+      "drafts": 8,
       "approved": 1,
-      "rejected": 5,
-      "aiCalls": 18,
-      "usd": 0.451
+      "rejected": 7,
+      "aiCalls": 22,
+      "usd": 0.561
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -8131,7 +8145,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-11T14:44:41.965Z",
+  "lastRunAt": "2026-12-11T15:44:08.595Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z"

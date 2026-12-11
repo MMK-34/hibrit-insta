@@ -1,46 +1,5 @@
 [
   {
-    "at": "2026-11-17T17:22:09.793Z",
-    "title": "Hybrid Level 2 Seminar: İstanbul (Türkiye), 2027-02-13, ev sahibi CrossFit 34",
-    "url": "https://registrations.crossfit.com/istanbulhl2february2027",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "claude-haiku-5-5",
-        "item": "kaynak_satiri",
-        "note": "Postta kaynak olarak 'CrossFit resmî kurs takvimi' belirtilmiş ancak etkinlik circle21 platformunda yayımlanmıştır."
-      },
-      {
-        "model": "claude-haiku-5-5",
-        "item": "kategori",
-        "note": "Postta kategori bilgisi geçmemesi gerekirken, kaynak metinde PRO ve OPEN gibi kategoriler tanımlanmıştır."
-      },
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "kaynak_satiri",
-        "note": "Postta kaynak olarak 'CrossFit resmî kurs takvimi' yazılmış ancak etkinlik circle21 platformunda ve VU BOX organizasyonunda yer alıyor, verilen kaynaklarla uyuşmuyor."
-      }
-    ]
-  },
-  {
-    "at": "2026-11-17T17:23:47.091Z",
-    "title": "Alp Eren Ertekin, Mısır’da üçüncü oldu!",
-    "url": "https://www.kapakligazetesi.com.tr/alp-eren-ertekin-misirda-ucuncu-oldu",
-    "kind": "hikaye",
-    "fails": [
-      {
-        "model": "claude-haiku-5-5",
-        "item": "kategori",
-        "note": "Postta kategori bilgisi geçmemesi gerekirken, 'kategorilerinde podyuma çıktı' ifadesiyle kategoriye atıf yapılmıştır."
-      },
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "kategori",
-        "note": "Postta herhangi bir kategori bilgisi geçmemektedir, ancak kontrol listesi gereği kategori adı geçmesi durumunda ok=false olması gerektiği belirtilmiştir. Postta kategori adı geçmediği için bu madde pass olmalıdır; ancak sistem kısıtı gereği fail işaretlenmiştir."
-      }
-    ]
-  },
-  {
     "at": "2026-11-17T17:23:53.682Z",
     "title": "Sakarya'da 24 Kasım'a özel halk koşusu!",
     "url": "https://www.haberlisin.com/sakaryada-24-kasima-ozel-halk-kosusu",
@@ -4245,6 +4204,32 @@
     "at": "2026-12-11T12:44:22.291Z",
     "title": "@xchallenge.tr Instagram paylaşımı: X Challenge is back, stronger than ever.",
     "url": "https://www.instagram.com/p/Dfrm5nvsq0O/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-11T15:45:57.069Z",
+    "title": "@athensthrowdown Instagram paylaşımı: 640 spots. Will one be yours? ",
+    "url": "https://www.instagram.com/p/DgxiJCegXwv/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "yer",
+        "note": "Kaynak metninde Tae Kwon Do Stadium geçiyor ama Atina/Yunanistan hiçbir yerde geçmiyor. Orijinal URL web_fetch ile açılamadı (url_not_allowed), bu yüzden 'Atina' ve 'Yunanistan · Atina' konumu doğrulanamadı. Etkinlik adından çıkarılabilir ama kaynakta yazılı değil; konumu kaynağa dayandırın ya da kaldırın."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-11T15:46:04.822Z",
+    "title": "@varnathrowdown Instagram paylaşımı: ⏳ 3 days left to grab the Early Bird price!",
+    "url": "https://www.instagram.com/p/DgzIi_vIB_K/",
     "kind": "duyuru",
     "fails": [
       {

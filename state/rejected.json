@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-17T17:16:27.529Z",
-    "title": "—-\nhttps://www.instagram.com/p/Dft8P6uHKGA/?cplk=MWV3YXc2eHZpbXVkZw==",
-    "url": "",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "claude-haiku-5-5",
-        "item": "hata",
-        "note": "Error: Gemini yanıt vermedi: gemini-3.8-flash: 429; gemini-3.1-flash-lite: boş yanıt (?); gemini-flash-lite-latest: 503; gemini-3.5-flash: 503; gemini-3.1-flash-lite: TimeoutError; gemini-flash-lite-l"
-      }
-    ]
-  },
-  {
     "at": "2026-11-17T17:19:56.213Z",
     "title": "CrossFit Games: katılım istatistikleri",
     "url": "",
@@ -4261,6 +4248,19 @@
         "model": "yazar",
         "item": "kaynak",
         "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-11T05:43:42.531Z",
+    "title": "Aysun Yavuzcan TEGV çocukları için 4 ultra maratonda 245 kilometre koştu",
+    "url": "https://www.gazetebirlik.com/yasam/aysun-yavuzcan-tegv-cocuklari-icin-4-ultra-maratonda-245-kilometre-kostu/1127709",
+    "kind": "hikaye",
+    "fails": [
+      {
+        "model": "kitle",
+        "item": "kitle",
+        "note": "yurt dışı hikâye, Türk sporcu yok"
       }
     ]
   }

@@ -7804,6 +7804,13 @@
         "https://thebarbellspin.com/crossfit-games/bye-buddy-rich-froning-signals-the-end-of-the-mayhem-classic-for-2027/"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-11",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMitgFBVV95cUxPRks5b0Z4OEhsc2ZzVlNGLU5PaWFZa2ZoV2FPeDlSdWF1NWk3eWJILUtZV2ExUDBSQ1MwRnpRQW9RVE5KbVRaSjhkMlBnUENoR2huc2hRNE43NDNCaWVnQkd4YTB0OTIyenBVb2xiREc0Y1VhVkNEa2RMR2g4V3p4UFJqSnBvMXVmSV9lU0M0OURIdmtxaE8wQlE1bnk5TjNqTnRsMkc2Qkl3R2h6RExsY05hNnBvUQ"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -8027,11 +8034,11 @@
       "summarySent": true
     },
     "2026-12-11": {
-      "drafts": 3,
+      "drafts": 4,
       "approved": 0,
-      "rejected": 3,
-      "aiCalls": 6,
-      "usd": 0.204
+      "rejected": 4,
+      "aiCalls": 9,
+      "usd": 0.307
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -8063,7 +8070,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-11T04:42:59.548Z",
+  "lastRunAt": "2026-12-11T05:42:35.957Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z"

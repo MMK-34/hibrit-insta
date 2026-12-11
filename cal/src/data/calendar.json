@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-10T19:42:34.622Z",
+  "updated": "2026-12-11T01:49:04.473Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 103,
-      "fetchedAt": "2026-12-10T19:40:58.727Z"
+      "count": 101,
+      "fetchedAt": "2026-12-11T01:47:19.672Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-10T19:42:34.614Z"
+      "fetchedAt": "2026-12-11T01:49:04.461Z"
     }
   },
   "items": [
@@ -949,26 +949,6 @@
       "sourceUrl": "https://www.hyresult.com/event/s9-2026-paris"
     },
     {
-      "id": "circle21-a9259f08-4f0d-46ee-b44c-3a86767bd88c",
-      "name": "CFA TEAM BATTLE 2026",
-      "eventSlug": null,
-      "type": "crossfit",
-      "country": "Portekiz",
-      "startDate": "2026-12-12",
-      "endDate": "2026-12-12",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=a9259f08-4f0d-46ee-b44c-3a86767bd88c",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/498041/conversions/WhatsApp-Image-2026-12-06-at-11.25.37-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/498040/conversions/WhatsApp-Image-2026-12-06-at-11.25.37-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2026-12-11",
-        "fee": "0.00 EUR"
-      },
-      "website": "www.crossfitalvalade.com"
-    },
-    {
       "id": "mersin-maratonu-2026-12",
       "name": "8. Uluslararası Mersin Maratonu",
       "type": "kosu",
@@ -1045,28 +1025,6 @@
       },
       "instagram": "https://www.instagram.com/vu.box/",
       "website": "www.vubox.com"
-    },
-    {
-      "id": "circle21-b3a85d9b-4360-4b5a-85d6-1a0d6047fd4d",
-      "name": "LAB CHARITY GAMES 2026",
-      "eventSlug": null,
-      "type": "crossfit",
-      "city": "Greece",
-      "country": "Yunanistan",
-      "startDate": "2026-12-19",
-      "endDate": "2026-12-19",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=b3a85d9b-4360-4b5a-85d6-1a0d6047fd4d",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/483707/conversions/charity_games_facebook_cover-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/483706/conversions/charity_games_square-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2026-12-11",
-        "fee": "0.00 EUR"
-      },
-      "instagram": "https://instagram.com/thelabfitness",
-      "website": "https://thelabfitness.gr/"
     },
     {
       "id": "runnight-aydos-2026-12",

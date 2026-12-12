@@ -7886,6 +7886,41 @@
         "ig:18469541086140555"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-12",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMijAFBVV95cUxOMWNvRlgxUF93Szl6Q254cGthVHFQUWwxMDkzMVQ5OGdrSEF0TUo4NDliaWRqYklndUx3UDkwZFBkREMwTlJHa3o5V01KZ3A5aXBoMXZwZjdIclgzekxETS05ZXRZRFU2cGFGSy1oTFhDeTZLS3J6a0Jua3FWNU9lMUNqXzdaSUFqVkt3SA"
+      ],
+      "kind": "haber",
+      "photos": [
+        "event:cbb302ba8d14bacb"
+      ],
+      "media": "17965496817268290",
+      "permalink": "https://www.instagram.com/p/Dg1eZvyjuLa/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-12-12/mxjxjw2n/01.jpg",
+      "title": "Arda Dölen Kapadokya Ultra-Traıl’de Şampiyon Oldu",
+      "headline": "Kapadokya Ultra-Trail'de 38 km takım yarışını HET Atletizm kazandı",
+      "eventName": "Kapadokya Ultra-Trail",
+      "at": "2026-12-12T04:44:52.948Z",
+      "athlete": "Arda Dölen",
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "KAPADOKYA ULTRA-TRAIL",
+            "title": "Kapadokya Ultra-Trail'de 38 km takım yarışını HET Atletizm kazandı",
+            "subtitle": "Arda Dölen'in de yer aldığı HET Atletizm Spor Kulübü, en yakın rakibine 15 dakika fark attı."
+          }
+        ],
+        "caption": "Kapadokya Ultra-Trail'de 38 km takım yarışını HET Atletizm kazandı\n\nNevşehir'in Ürgüp ilçesinde yapılan yarışta 78 ülkeden yaklaşık 3000 sporcu parkura çıktı.\n\nİskenderun Teknik Üniversitesi öğrencisi Arda Dölen, HET Atletizm Spor Kulübü ile 38 kilometre takım yarışında birinci oldu. Ekip, en yakın rakibine 15 dakika fark atarak bitiş çizgisini ilk sırada geçti.\n\nTebrikler.\n\nKapadokya Ultra-Trail'de hangi mesafede koşmayı düşünüyorsunuz?\n\nReklam / Tanıtım\n\nKaynak: Hatay Ekspres\nGörsel: Hatayekspres\n\n#kapadokyaultratrail #trailrunning #patikakoşusu #ultratrail #ultrarunning #nevşehir #hibritportal",
+        "srcUrls": [
+          "https://www.hatayekspres.com/arda-dolen-kapadokya-ultra-trailde-sampiyon-oldu/169039"
+        ],
+        "eventName": "Kapadokya Ultra-Trail",
+        "country": "Türkiye",
+        "place": "Nevşehir/Ürgüp"
+      }
     }
   ],
   "daily": {
@@ -8117,9 +8152,11 @@
       "summarySent": true
     },
     "2026-12-12": {
-      "drafts": 0,
-      "approved": 0,
-      "rejected": 0
+      "drafts": 1,
+      "approved": 1,
+      "rejected": 0,
+      "aiCalls": 6,
+      "usd": 0.106
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -8151,7 +8188,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-11T18:42:43.882Z",
+  "lastRunAt": "2026-12-12T04:42:36.266Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z"
@@ -8238,6 +8275,10 @@
     {
       "ev": "hyrox",
       "at": "2026-12-01T15:50:27.571Z"
+    },
+    {
+      "ev": "kapadokyaultratrail",
+      "at": "2026-12-12T04:44:52.949Z"
     }
   ]
 }

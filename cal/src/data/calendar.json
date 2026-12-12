@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-12T05:42:36.544Z",
+  "updated": "2026-12-12T06:42:52.782Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 104,
-      "fetchedAt": "2026-12-12T05:41:02.111Z"
+      "fetchedAt": "2026-12-12T06:41:01.322Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-12T05:42:36.533Z"
+      "fetchedAt": "2026-12-12T06:42:52.773Z"
     }
   },
   "items": [
@@ -1928,6 +1928,20 @@
       "website": "https://weareflatout.co.uk/"
     },
     {
+      "id": "hyrox-2027-cancun",
+      "name": "HYROX Cancún 2027",
+      "eventSlug": null,
+      "type": "hyrox",
+      "city": "Cancún",
+      "country": "Mexico",
+      "startDate": "2027-02-17",
+      "endDate": "2027-02-22",
+      "status": "confirmed",
+      "url": "https://hyrox.com/find-my-race/",
+      "source": "hyrox",
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-cancun"
+    },
+    {
       "id": "crossfit-open-2027-02",
       "name": "CrossFit Open 2027 (27.1 / 27.2 / 27.3)",
       "eventSlug": "crossfit-open",
@@ -1940,20 +1954,6 @@
       "url": "https://games.crossfit.com/open/overview",
       "source": "https://games.crossfit.com/open/overview",
       "note": "Kaynaklar gün konusunda çelişkili: CrossFit X paylaşımı 27.1 = 18 Şub, 27.2 = 25 Şub, 27.3 = 4 Mar; games.crossfit.com takvimi 17 / 24 Şub / 3 Mar (saat dilimi farkı olabilir). Open penceresi 17 Şub – 8 Mar."
-    },
-    {
-      "id": "hyrox-2027-cancun",
-      "name": "HYROX Cancún 2027",
-      "eventSlug": null,
-      "type": "hyrox",
-      "city": "Cancún",
-      "country": "Mexico",
-      "startDate": "2027-02-18",
-      "endDate": "2027-02-22",
-      "status": "confirmed",
-      "url": "https://hyrox.com/find-my-race/",
-      "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-cancun"
     },
     {
       "id": "hyrox-2027-katowice",

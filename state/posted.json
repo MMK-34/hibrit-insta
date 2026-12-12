@@ -7937,6 +7937,69 @@
         "https://news.google.com/rss/articles/CBMikwFBVV95cUxQYlA4N1VXeEJDZXE2d1dmT2pvWDEzUUdHRVRDQmN5QkJKNlBCRzQ0MEJDRUtWUnNDSjJPeW8yMFAxR2MtWkw0NS04NzlaMHMzaVduZW1BNjRlRlJzdGhiOHcwU1hiOTQ0dkpMQTZuZ3U3MUs2XzN0bVE0LS16YlpneGNkWFpoYmQtYnBfYkxxRjF5Y2M"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-12",
+      "ids": [
+        "ig:17918919054472466"
+      ],
+      "kind": "duyuru",
+      "photos": [
+        "event:ab5b2a0fd790a9d8",
+        "event:9de924c178fe58be",
+        "event:dbb5a4eee3022bc6",
+        "event:6c1ffaae1daf6716"
+      ],
+      "media": "18134565955844810",
+      "permalink": "https://www.instagram.com/p/Dg1sYa7DHWt/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-12-12/mxk1vv3s/01.jpg",
+      "title": "@hyroxuk Instagram paylaşımı: ORIGINAL SOURCE HYROX LONDON OLYMPIA 2027 | PUBLIC LAUNCH IS LIVE FROM 1PM!🇬🇧",
+      "headline": "HYROX London Olympia 2027 kayıtları 11 Aralık'ta açılıyor",
+      "eventName": "Original Source HYROX London Olympia 2027",
+      "at": "2026-12-12T06:47:05.141Z",
+      "ig": "hyroxuk",
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "HYROX LONDON",
+            "title": "HYROX London Olympia 2027 kayıtları 11 Aralık'ta açılıyor",
+            "subtitle": "Yarış, Olympia London'da 24 Nisan-2 Mayıs 2027 arasındaki Week of Fitness kapsamında yapılacak.",
+            "hl": "11 ARALIK"
+          },
+          {
+            "type": "text",
+            "title": "Tarih ve yer",
+            "bullets": [
+              "Etkinlik: Original Source HYROX London Olympia 2027",
+              "Yer: Olympia London, Birleşik Krallık",
+              "Tarih: 24 Nisan-2 Mayıs 2027",
+              "Kayıt açılışı: 11 Aralık 2026"
+            ]
+          },
+          {
+            "type": "text",
+            "title": "Week of Fitness programı",
+            "bullets": [
+              "HYROX Corporate Race: 27 Nisan 2027",
+              "HYROX Coaches Summit: 30 Nisan-1 Mayıs 2027",
+              "Tüm etkinlikler aynı çatı altında, Olympia London'da"
+            ]
+          },
+          {
+            "type": "end",
+            "title": "Londra'daki start çizgisinde yer alacak mısınız?",
+            "body": "Olympia London'da HYROX'a katılmayı düşünüyor musunuz? Yorumlara yazın."
+          }
+        ],
+        "caption": "HYROX London Olympia 2027 için kayıt 11 Aralık 2026'da açılıyor\n\nOriginal Source HYROX London, Olympia London'da 24 Nisan-2 Mayıs 2027 arasında düzenlenecek Week of Fitness kapsamında yapılacak.\n\nProgram:\n- Kayıt açılışı: 11 Aralık 2026\n- HYROX Corporate Race: 27 Nisan 2027\n- HYROX Coaches Summit: 30 Nisan-1 Mayıs 2027\n\nOrganizatör, bu yıl tüm etkinliklerin aynı çatı altında toplanacağını duyurdu. Kayıt bilgileri için HYROX'un resmi sayfaları takip edilebilir.\n\nLondra'daki start çizgisinde yer almayı düşünüyor musunuz?\n\nReklam / Tanıtım\n\nKaynak: hyroxuk Instagram\nGörsel: @hyroxuk\n\n#hyroxlondon #hyrox #hyroxturkiye #crossfit #fonksiyonelantrenman #londra #hibritportal",
+        "srcUrls": [
+          "https://www.instagram.com/p/DgzCThCDcCf/"
+        ],
+        "eventName": "Original Source HYROX London Olympia 2027",
+        "country": "Birleşik Krallık",
+        "place": "Londra"
+      }
     }
   ],
   "daily": {
@@ -8168,11 +8231,11 @@
       "summarySent": true
     },
     "2026-12-12": {
-      "drafts": 3,
-      "approved": 1,
+      "drafts": 4,
+      "approved": 2,
       "rejected": 2,
-      "aiCalls": 10,
-      "usd": 0.193
+      "aiCalls": 15,
+      "usd": 0.255
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -8204,10 +8267,11 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-12T05:42:36.993Z",
+  "lastRunAt": "2026-12-12T06:42:53.170Z",
   "collabInvites": {},
   "countdowns": {
-    "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z"
+    "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
+    "cd:athens throwdown individuals qualifiers|2027-01-11:start:30": "2026-12-12T06:43:11.634Z"
   },
   "specials": {
     "10-kasim:2026": {
@@ -8295,6 +8359,10 @@
     {
       "ev": "kapadokyaultratrail",
       "at": "2026-12-12T04:44:52.949Z"
+    },
+    {
+      "ev": "originalsourcehyroxlondonolympia2027",
+      "at": "2026-12-12T06:47:05.142Z"
     }
   ]
 }

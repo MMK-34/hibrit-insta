@@ -1,46 +1,5 @@
 [
   {
-    "at": "2026-11-17T18:50:54.458Z",
-    "title": "@bodrumyarimaratonu Instagram paylaşımı: Yarışın her anı ayrı bir hikaye, ayrı bir eğlence… Hepsi birer film sahnesi gibi! 🎬🌊",
-    "url": "https://www.instagram.com/p/Df1II8oDQYg/",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "claude-haiku-5-5",
-        "item": "kaynak",
-        "note": "Orijinal kaynak açılamadı (paywall/403)"
-      },
-      {
-        "model": "claude-haiku-5-5",
-        "item": "kategori",
-        "note": "Postta yarış kategorileri (21K, 10K, 5K) açıkça geçiyor; kurala göre postta yarış kategorisi/divizyonu adı HİÇ geçmemelidir."
-      }
-    ]
-  },
-  {
-    "at": "2026-11-18T04:47:13.950Z",
-    "title": "Kemer’de triatlon şöleni!",
-    "url": "https://www.kemergozcu.com/amp/haber/kemerde-triatlon-soleni-32740.html",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "claude-haiku-5-5",
-        "item": "kategori",
-        "note": "Post metninde yarış kategorisi adları (M1, M2 ve M3 kategorileri) yer almaktadır; kurala göre kategori adı hiç geçmemelidir."
-      },
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "kaynak",
-        "note": "Orijinal kaynak açılamadı (paywall/403)"
-      },
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "kategori",
-        "note": "Postta 'M1, M2 ve M3 kategorilerinde' ifadesi geçiyor; kural gereği kategorilerin (Elite, RX, vb. veya M1-M2-M3 gibi alt divizyonlar) postta hiç geçmemesi gerekiyor."
-      }
-    ]
-  },
-  {
     "at": "2026-11-18T04:47:16.458Z",
     "title": "How Affiliate Owners Can Monetize the 2027 CrossFit Open Bulk Purchase Program",
     "url": "https://thebarbellspin.com/crossfit-games/how-affiliate-owners-can-monetize-the-2027-crossfit-open-bulk-program/",
@@ -4226,6 +4185,32 @@
         "model": "tekrar",
         "item": "tekrar",
         "note": "aynı etkinlik: Uluslararası Trabzon Yarı Maratonu"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-12T15:43:50.410Z",
+    "title": "@xchallenge.tr Instagram paylaşımı: April 2027.",
+    "url": "https://www.instagram.com/p/Dg2CjC7DLhB/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-12T15:44:10.413Z",
+    "title": "@tiranathrowdown Instagram paylaşımı: You had the cheaper option.",
+    "url": "https://www.instagram.com/p/DgzcUJzo-XW/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "baslik",
+        "note": "Caption'daki 'Tiran, Türkiye'den kolay ulaşılabilen bölge yarışlarından biri' iddiası kaynakta yok ve doğrulanamıyor. Bu cümle çıkarılmalı. Kapak başlığı ('erken kayıt bitti, normal kayıt açıldı') kaynakla uyumlu."
       }
     ]
   }

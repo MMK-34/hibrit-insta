@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-12T14:43:06.785Z",
+  "updated": "2026-12-12T15:42:35.284Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 104,
-      "fetchedAt": "2026-12-12T14:41:06.318Z"
+      "count": 105,
+      "fetchedAt": "2026-12-12T15:40:58.416Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-12T14:43:06.776Z"
+      "fetchedAt": "2026-12-12T15:42:35.276Z"
     }
   },
   "items": [
@@ -2081,6 +2081,27 @@
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
       "sourceUrl": "https://www.hyresult.com/event/s9-2027-phoenix"
+    },
+    {
+      "id": "circle21-31452821-e792-433d-86c1-32d753392aa3",
+      "name": "UBL | The Italian Championship - Live Turin 2027",
+      "eventSlug": null,
+      "type": "crossfit",
+      "city": "Italy",
+      "country": "İtalya",
+      "startDate": "2027-02-27",
+      "endDate": "2027-02-28",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=31452821-e792-433d-86c1-32d753392aa3",
+      "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/502724/conversions/Immagine-Torino-partner-timer-l_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
+      "registration": {
+        "to": "2027-01-31",
+        "fee": "0.00 EUR"
+      },
+      "instagram": "https://www.instagram.com/ubl_italianchampionship/",
+      "website": "www.italianchampionship.it"
     },
     {
       "id": "circle21-2324f922-b19b-4497-8113-4d82d16756d4",

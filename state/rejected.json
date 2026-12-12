@@ -1,31 +1,5 @@
 [
   {
-    "at": "2026-11-17T17:23:53.682Z",
-    "title": "Sakarya'da 24 Kasım'a özel halk koşusu!",
-    "url": "https://www.haberlisin.com/sakaryada-24-kasima-ozel-halk-kosusu",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
-    "at": "2026-11-17T17:31:35.674Z",
-    "title": "HYROX Weekly Roundup: A Huge Weekend of Racing Across Six Cities",
-    "url": "https://www.boxrox.com/hyrox-weekly-roundup-a-huge-weekend-of-racing-across-six-cities/",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "kategori",
-        "note": "Postun 2. slaytında 'Erkeklerde İlk 8 Sporcu' başlığı altında genel bir istatistik verilmiş olsa da, haberin içeriğinde 'Pro' ve 'Open' gibi kategori ayrımları geçmektedir; postta bu ayrımlar belirtilmemiştir."
-      }
-    ]
-  },
-  {
     "at": "2026-11-17T17:36:10.026Z",
     "title": "Athens Throwdown: geçmiş edisyonlarda neler oldu?",
     "url": "https://www.athensthrowdown.com",
@@ -4231,6 +4205,32 @@
     "title": "@varnathrowdown Instagram paylaşımı: ⏳ 3 days left to grab the Early Bird price!",
     "url": "https://www.instagram.com/p/DgzIi_vIB_K/",
     "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-12T05:43:41.589Z",
+    "title": "2027 CrossFit Games Tickets to Go on Sale in January",
+    "url": "https://thebarbellspin.com/crossfit-games/2027-crossfit-games-tickets-to-go-on-sale-in-january/",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "tarih",
+        "note": "Tarihler kaynakla uyuşuyor: 2026 biletleri 24 Mart, 2025 biletleri 1 Nisan, 2024 Fort Worth biletleri 29 Ocak. Ancak caption'daki 'Önceki yıllarda satış daha geç açılmıştı' genellemesi yanlış: kaynağa göre 2024 satışı da 29 Ocak'taydı ve 2027 zamanlamasının 2024 ile aynı olması bekleniyor. Doğrusu: 'Son iki yılda satış daha geç açılmıştı' ya da benzeri, 2024 tarihine atıfla düzeltilmeli."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-12T05:43:45.770Z",
+    "title": "Mersinli sporcu Burcu Çetin, Göbeklitepe Yarı Maratonu’nda ikinci oldu",
+    "url": "https://www.mersinportal.com/mersinli-sporcu-burcu-cetin-gobeklitepe-yari-maratonunda-ikinci-oldu",
+    "kind": "haber",
     "fails": [
       {
         "model": "yazar",

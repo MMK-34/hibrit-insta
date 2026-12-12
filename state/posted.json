@@ -7921,6 +7921,22 @@
         "country": "Türkiye",
         "place": "Nevşehir/Ürgüp"
       }
+    },
+    {
+      "day": "2026-12-12",
+      "ids": [
+        "https://www.thebarbellspin.com/crossfit-games/2027-crossfit-games-tickets-to-go-on-sale-in-january/",
+        "https://thebarbellspin.com/crossfit-games/2027-crossfit-games-tickets-to-go-on-sale-in-january/"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-12",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMingFBVV95cUxNYnNOZFRpTUdEWThDX3BkZmc2LXZNYW5mYXVQOVlyemVveUpTZS1yMXhiVXYxdGxva1EtblJBSjd2XzJiX05oaGFqdmhEVkF2cXhwTDEwbnFuOF8tRmpuYTVCbU5JT0lsY25QX2NPU1R0NC12MVQzOUs1NzBHRl9Jd3VaT2g1dHNTRmp6blRkNnFETFpPUjNoemdRLWp4dw",
+        "https://news.google.com/rss/articles/CBMikwFBVV95cUxQYlA4N1VXeEJDZXE2d1dmT2pvWDEzUUdHRVRDQmN5QkJKNlBCRzQ0MEJDRUtWUnNDSjJPeW8yMFAxR2MtWkw0NS04NzlaMHMzaVduZW1BNjRlRlJzdGhiOHcwU1hiOTQ0dkpMQTZuZ3U3MUs2XzN0bVE0LS16YlpneGNkWFpoYmQtYnBfYkxxRjF5Y2M"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -8152,11 +8168,11 @@
       "summarySent": true
     },
     "2026-12-12": {
-      "drafts": 1,
+      "drafts": 3,
       "approved": 1,
-      "rejected": 0,
-      "aiCalls": 6,
-      "usd": 0.106
+      "rejected": 2,
+      "aiCalls": 10,
+      "usd": 0.193
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -8188,7 +8204,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-12T04:42:36.266Z",
+  "lastRunAt": "2026-12-12T05:42:36.993Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z"

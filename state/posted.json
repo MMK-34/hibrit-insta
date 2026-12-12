@@ -8000,6 +8000,14 @@
         "country": "Birleşik Krallık",
         "place": "Londra"
       }
+    },
+    {
+      "day": "2026-12-12",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMimwFBVV95cUxOMWR5NW50ZmpOVlFzUk1EalNJc1V6Z3ZjNDlsajl6VVVwQWdkMUpoQkNXSXdYdllfOVhWNl9jTC1jdVBjd0JZS3JSd01RYmk1ejlSbDNWbFdvVk13ME03NWdxY0x3a3VhU1hrNkZsSEMyYnpjcXRqWEdtdTJaeldJUUZwcVE5LWNZRUVpcHM1MlRoNWkzcXdfa0wwTQ",
+        "https://news.google.com/rss/articles/CBMidEFVX3lxTE0xMlhmTUgzbF94Qk9mX2Y4VkE0a0hwMFJoa3R3aTNGcU15aFZyVkoyTUVVUG5NZzU1aHNJQndXclBkbnlyVS1zQWFTTUFEdkF4WEVubGptbktzbjYyN2xaNXZabmdSMW94cFQ2X1ZZY253TVRV"
+      ],
+      "skipped": "tekrar"
     }
   ],
   "daily": {
@@ -8234,8 +8242,8 @@
       "drafts": 4,
       "approved": 2,
       "rejected": 2,
-      "aiCalls": 15,
-      "usd": 0.255
+      "aiCalls": 16,
+      "usd": 0.261
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -8267,7 +8275,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-12T09:43:12.917Z",
+  "lastRunAt": "2026-12-12T10:42:40.509Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

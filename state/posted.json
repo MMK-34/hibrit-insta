@@ -7532,7 +7532,7 @@
         "place": "Milano"
       },
       "ins": {
-        "at": "2026-12-11T18:42:47.060Z",
+        "at": "2026-12-12T18:43:07.377Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -7617,7 +7617,7 @@
         "place": "Anaheim"
       },
       "ins": {
-        "at": "2026-12-11T18:42:48.007Z",
+        "at": "2026-12-12T18:43:08.832Z",
         "likes": 1,
         "comments": 0,
         "basic": true,
@@ -7645,8 +7645,8 @@
       "at": "2026-12-09T08:34:08.136Z",
       "manual": true,
       "ins": {
-        "at": "2026-12-11T18:42:48.851Z",
-        "likes": 64,
+        "at": "2026-12-12T18:43:09.405Z",
+        "likes": 65,
         "comments": 1,
         "basic": true,
         "why": "IG 18113652454919738/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
@@ -7704,7 +7704,7 @@
         "place": "Antalya/Konyaaltı"
       },
       "ins": {
-        "at": "2026-12-11T18:42:49.458Z",
+        "at": "2026-12-12T18:43:11.056Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -7775,7 +7775,14 @@
       "headline": "İstanbul'da herkese açık kürek ergometresi yarışı: Ergo Fest",
       "eventName": "Ergo Fest 2027",
       "at": "2026-12-11T04:42:59.371Z",
-      "manual": true
+      "manual": true,
+      "ins": {
+        "at": "2026-12-12T18:43:04.139Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 17932698789438579/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
+      }
     },
     {
       "day": "2026-12-11",
@@ -7789,7 +7796,14 @@
       "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/anlatim/hyrox-roncevic-anlatim-kapak.jpg",
       "title": "Anlatım: HYROX 52 dakika duvarı (Rončević)",
       "approved": "r3a58f097",
-      "at": "2026-12-11T04:44:07.983Z"
+      "at": "2026-12-11T04:44:07.983Z",
+      "ins": {
+        "at": "2026-12-12T18:43:05.910Z",
+        "likes": 3,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18102278111119136/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
+      }
     },
     {
       "day": "2026-12-11",
@@ -7871,6 +7885,13 @@
         "eventName": "Uluslararası Trabzon Yarı Maratonu",
         "country": "Türkiye",
         "place": "Trabzon"
+      },
+      "ins": {
+        "at": "2026-12-12T18:43:06.662Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18159478720536637/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
       }
     },
     {
@@ -8273,7 +8294,8 @@
       "approved": 2,
       "rejected": 6,
       "aiCalls": 25,
-      "usd": 0.616
+      "usd": 0.616,
+      "summarySent": true
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -8305,7 +8327,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-12T17:42:52.321Z",
+  "lastRunAt": "2026-12-12T18:43:04.137Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -8364,7 +8386,7 @@
     "rdd751651",
     "r3a58f097"
   ],
-  "insDay": "2026-12-11",
+  "insDay": "2026-12-12",
   "shortReels": [
     {
       "ev": "wolfhaven2event",

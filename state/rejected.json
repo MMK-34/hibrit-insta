@@ -1,23 +1,5 @@
 [
   {
-    "at": "2026-11-18T05:34:13.441Z",
-    "title": "2027 WFP Series Events: Dates Qualifying Spots",
-    "url": "https://thebarbellspin.com/competition/2027-wfp-series-events-dates-qualifying-spots/",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "claude-haiku-5-5",
-        "item": "kategori",
-        "note": "Postta 'Pro Individual' kategorisi belirtilmiştir, kural gereği kategori adı geçmemelidir."
-      },
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "kategori",
-        "note": "Postta 'Pro Individual' kategorisi geçiyor, kural gereği kategori adı geçmemeli."
-      }
-    ]
-  },
-  {
     "at": "2026-11-19T04:46:41.654Z",
     "title": "Yaklaşan yarış: Olympos Games (Antalya, Türkiye) 2026-12-19 – 2026-12-20",
     "url": "https://circle21.events/event?competitionId=adb01a7c-b8bd-4d38-a053-124b329fa2ab",
@@ -4226,6 +4208,19 @@
         "model": "foto",
         "item": "gorsel",
         "note": "foto yok"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-13T18:44:37.226Z",
+    "title": "@xchallenge.tr Instagram paylaşımı: Choose your division. Set your goal. Start preparing! 🔥",
+    "url": "https://www.instagram.com/p/Dg5UBIFIiKc/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
       }
     ]
   }

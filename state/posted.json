@@ -7532,7 +7532,7 @@
         "place": "Milano"
       },
       "ins": {
-        "at": "2026-12-12T18:43:07.377Z",
+        "at": "2026-12-13T18:42:36.504Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -7617,7 +7617,7 @@
         "place": "Anaheim"
       },
       "ins": {
-        "at": "2026-12-12T18:43:08.832Z",
+        "at": "2026-12-13T18:42:37.153Z",
         "likes": 1,
         "comments": 0,
         "basic": true,
@@ -7645,7 +7645,7 @@
       "at": "2026-12-09T08:34:08.136Z",
       "manual": true,
       "ins": {
-        "at": "2026-12-12T18:43:09.405Z",
+        "at": "2026-12-13T18:42:37.953Z",
         "likes": 65,
         "comments": 1,
         "basic": true,
@@ -7704,7 +7704,7 @@
         "place": "Antalya/Konyaaltı"
       },
       "ins": {
-        "at": "2026-12-12T18:43:11.056Z",
+        "at": "2026-12-13T18:42:38.688Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -7777,7 +7777,7 @@
       "at": "2026-12-11T04:42:59.371Z",
       "manual": true,
       "ins": {
-        "at": "2026-12-12T18:43:04.139Z",
+        "at": "2026-12-13T18:42:39.271Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -7798,8 +7798,8 @@
       "approved": "r3a58f097",
       "at": "2026-12-11T04:44:07.983Z",
       "ins": {
-        "at": "2026-12-12T18:43:05.910Z",
-        "likes": 3,
+        "at": "2026-12-13T18:42:39.929Z",
+        "likes": 4,
         "comments": 0,
         "basic": true,
         "why": "IG 18102278111119136/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
@@ -7887,7 +7887,7 @@
         "place": "Trabzon"
       },
       "ins": {
-        "at": "2026-12-12T18:43:06.662Z",
+        "at": "2026-12-13T18:42:40.501Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -7941,6 +7941,13 @@
         "eventName": "Kapadokya Ultra-Trail",
         "country": "Türkiye",
         "place": "Nevşehir/Ürgüp"
+      },
+      "ins": {
+        "at": "2026-12-13T18:42:34.254Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 17965496817268290/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
       }
     },
     {
@@ -8020,6 +8027,13 @@
         "eventName": "Original Source HYROX London Olympia 2027",
         "country": "Birleşik Krallık",
         "place": "Londra"
+      },
+      "ins": {
+        "at": "2026-12-13T18:42:35.870Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18134565955844810/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
       }
     },
     {
@@ -8131,6 +8145,13 @@
         "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNT1hYMzZNN0VmcEphLTJia0FKT2lMajZXRHlBb0NDTjdCcWEyLU5ScnNKT0phM1RwZUIzUHRuSFNaRW0xSDhLQnZORE5aY25rSjdURjFzRFVyeWtUbHNxLUU1X0syczFucm9sNUpCZjlvcElaeFN1Q0VIb2dkaE9TQURsQXFZWFgyV1JoTTZKVDVhckRWZVBZZnhrSlNnMlA3X25XYzlkZDk"
       ],
       "skipped": "tekrar"
+    },
+    {
+      "day": "2026-12-13",
+      "ids": [
+        "ig:18003509310100364"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -8370,11 +8391,12 @@
       "summarySent": true
     },
     "2026-12-13": {
-      "drafts": 5,
+      "drafts": 6,
       "approved": 1,
-      "rejected": 4,
-      "aiCalls": 28,
-      "usd": 0.633
+      "rejected": 5,
+      "aiCalls": 30,
+      "usd": 0.674,
+      "summarySent": true
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -8406,7 +8428,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-13T17:42:42.400Z",
+  "lastRunAt": "2026-12-13T18:42:34.250Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -8465,7 +8487,7 @@
     "rdd751651",
     "r3a58f097"
   ],
-  "insDay": "2026-12-12",
+  "insDay": "2026-12-13",
   "shortReels": [
     {
       "ev": "wolfhaven2event",

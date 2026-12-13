@@ -8108,6 +8108,14 @@
         "https://thebarbellspin.com/crossfit-games/copa-sur-far-east-throwdown-announce-dates-for-2027/"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-13",
+      "ids": [
+        "ig:18138459976840005",
+        "ig:17917926852592742"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -8347,11 +8355,11 @@
       "summarySent": true
     },
     "2026-12-13": {
-      "drafts": 3,
+      "drafts": 4,
       "approved": 1,
-      "rejected": 2,
-      "aiCalls": 12,
-      "usd": 0.248
+      "rejected": 3,
+      "aiCalls": 16,
+      "usd": 0.507
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -8383,7 +8391,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-13T05:42:38.750Z",
+  "lastRunAt": "2026-12-13T06:42:33.534Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

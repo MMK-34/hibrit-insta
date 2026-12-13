@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-18T05:33:35.843Z",
-    "title": "Colleen Quigley Runs 1:08:03 to Win Hyrox Denver Open",
-    "url": "https://marathonhandbook.com/colleen-quigley-hyrox-denver/",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-18T05:34:04.982Z",
     "title": "Texas DPS sends first-ever team to compete in HYROX Dallas",
     "url": "https://www.kcentv.com/article/sports/local-sports/texas-dps-sends-first-ever-team-to-compete-in-hyrox-dallas/500-90842f32-e625-43cf-9c1b-06b437b98b7a",
@@ -4211,6 +4198,34 @@
         "model": "foto",
         "item": "gorsel",
         "note": "foto yok"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-13T06:44:24.034Z",
+    "title": "@athensthrowdown Instagram paylaşımı: Team Elite of 4 registration opens TOMORROW at 12:00 (Local Greek Time)! 🚨",
+    "url": "https://www.instagram.com/p/Dg3BXUviqMZ/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "kaynak",
+        "note": "Orijinal kaynak açılamadı (paywall/403)"
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "tarih",
+        "note": "Kaynak metinlerinde kesin tarih yok; yalnızca 'TOMORROW' ve 'in 2 days' ifadeleri var. 13 Aralık 2026 tarihi kaynaklarda doğrulanamadı. Saat dönüşümü ise doğru: 12:00 Yunanistan saati (EET, UTC+2) = 13:00 Türkiye saati (UTC+3), 'Türkiye saatiyle' yazılmış. Araç sınırı: Instagram URL'si web_fetch ile açılamadı (url_not_allowed), athensthrowdown.com/en/teams/ sayfası ise araç kullanım hakkı bittiği için okunamadı."
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "baslik",
+        "note": "Başlık ve kapaktaki '13 Aralık' tarihine dayanıyor; bu tarih kaynaklarda doğrulanamadığı için başlık da doğrulanmamış bilgi içeriyor. Ton olarak abartılı ya da yargılı değil."
+      },
+      {
+        "model": "claude-sonnet-5-5",
+        "item": "tarih",
+        "note": "Kaynak metinleri yalnızca göreli zaman veriyor: 'yarın 12:00 (Yunanistan saati)' ve '2 gün sonra'. '13 Aralık 2026' tarihi kaynak metinlerinde geçmiyor ve doğrulanamadı. Saat çevirisi doğru: Yunanistan 12.00 = Türkiye 13.00."
       }
     ]
   }

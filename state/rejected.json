@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-18T05:34:04.982Z",
-    "title": "Texas DPS sends first-ever team to compete in HYROX Dallas",
-    "url": "https://www.kcentv.com/article/sports/local-sports/texas-dps-sends-first-ever-team-to-compete-in-hyrox-dallas/500-90842f32-e625-43cf-9c1b-06b437b98b7a",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-18T05:34:13.441Z",
     "title": "2027 WFP Series Events: Dates Qualifying Spots",
     "url": "https://thebarbellspin.com/competition/2027-wfp-series-events-dates-qualifying-spots/",
@@ -4226,6 +4213,19 @@
         "model": "claude-sonnet-5-5",
         "item": "tarih",
         "note": "Kaynak metinleri yalnızca göreli zaman veriyor: 'yarın 12:00 (Yunanistan saati)' ve '2 gün sonra'. '13 Aralık 2026' tarihi kaynak metinlerinde geçmiyor ve doğrulanamadı. Saat çevirisi doğru: Yunanistan 12.00 = Türkiye 13.00."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-13T12:45:42.913Z",
+    "title": "@athensthrowdown Instagram paylaşımı: TEAM ELITE OF 4 REGISTRATION IS LIVE! 🔥",
+    "url": "https://www.instagram.com/p/Dg4nTiiD0D0/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "foto",
+        "item": "gorsel",
+        "note": "foto yok"
       }
     ]
   }

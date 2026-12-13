@@ -8094,6 +8094,20 @@
         "country": "Avustralya",
         "place": "Melbourne"
       }
+    },
+    {
+      "day": "2026-12-13",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMipgFBVV95cUxQcFpQRTAtb2JHb2g2Y29EbUhsOEE0eGFMcmJIVUZJcWZoS2lyR1dyOG1BU0dfTE1mUzF3eVRhNGVWNEdWT0dnTzBmMVNFSE1jOE1kc2NCMXp3RTItOWJJVUltc1VsS29yLXRrOV9VVlR4SUw5Vm5yV3hMWXkxTElMQnN0VnZOWnhtRi1vWlpjaEJVMllnc0dNdFVjckFoWWVnU2p3Tzh30gGrAUFVX3lxTE1yUWp5VWRFZ3R2WF8xLUg2REdfWjhwSXlhemd2SDhRYzM0ZUU5STZjQ29kd09EX180ckRiS0RYMk5CYkJXOUd3V25aMnliNUVTNm9BVWVXOHlqXzE0aGdSQ2d5Zi05RnItOHVqOXhrS3NtMl8wNkY2VjRoVS1kaXB1OUhqeklsbF81enBma2dnZmdjSl9pQnRSQmJ3cWhwMWhZeTBIYVhoSUFpVQ"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-13",
+      "ids": [
+        "https://thebarbellspin.com/crossfit-games/copa-sur-far-east-throwdown-announce-dates-for-2027/"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -8333,11 +8347,11 @@
       "summarySent": true
     },
     "2026-12-13": {
-      "drafts": 1,
+      "drafts": 3,
       "approved": 1,
-      "rejected": 0,
-      "aiCalls": 6,
-      "usd": 0.102
+      "rejected": 2,
+      "aiCalls": 12,
+      "usd": 0.248
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -8369,7 +8383,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-13T04:42:33.652Z",
+  "lastRunAt": "2026-12-13T05:42:38.750Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

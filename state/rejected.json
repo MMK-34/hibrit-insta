@@ -1,31 +1,5 @@
 [
   {
-    "at": "2026-11-18T04:47:16.458Z",
-    "title": "How Affiliate Owners Can Monetize the 2027 CrossFit Open Bulk Purchase Program",
-    "url": "https://thebarbellspin.com/crossfit-games/how-affiliate-owners-can-monetize-the-2027-crossfit-open-bulk-program/",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
-    "at": "2026-11-18T04:47:19.088Z",
-    "title": "Kars Triatlon Takımı Türkiye Finali’nde",
-    "url": "https://www.karsmanset.com/haber/kars-triatlon-takimi-turkiye-finalinde-1828607.htm",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-18T05:33:35.843Z",
     "title": "Colleen Quigley Runs 1:08:03 to Win Hyrox Denver Open",
     "url": "https://marathonhandbook.com/colleen-quigley-hyrox-denver/",
@@ -4211,6 +4185,32 @@
         "model": "claude-haiku-5-5",
         "item": "baslik",
         "note": "Caption'daki 'Tiran, Türkiye'den kolay ulaşılabilen bölge yarışlarından biri' iddiası kaynakta yok ve doğrulanamıyor. Bu cümle çıkarılmalı. Kapak başlığı ('erken kayıt bitti, normal kayıt açıldı') kaynakla uyumlu."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-13T05:43:14.322Z",
+    "title": "Siirtli Atlet Göbeklitepe Yarı Maratonu'nda Kategorisinde Birinci Oldu",
+    "url": "https://www.artisiirt.com/siirtli-atlet-gobeklitepe-yari-maratonu-nda-kategorisinde-birinci-oldu/54389/",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-13T05:43:48.357Z",
+    "title": "Copa Sur Far East Throwdown Announce Dates for 2027",
+    "url": "https://thebarbellspin.com/crossfit-games/copa-sur-far-east-throwdown-announce-dates-for-2027/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "foto",
+        "item": "gorsel",
+        "note": "foto yok"
       }
     ]
   }

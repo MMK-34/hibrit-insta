@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-12T20:15:57.628Z",
+  "updated": "2026-12-13T04:42:33.283Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 105,
-      "fetchedAt": "2026-12-12T20:14:20.875Z"
+      "count": 104,
+      "fetchedAt": "2026-12-13T04:40:54.165Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-12T20:15:57.619Z"
+      "fetchedAt": "2026-12-13T04:42:33.274Z"
     }
   },
   "items": [
@@ -2045,28 +2045,6 @@
         "to": "2026-12-31",
         "fee": "135.00 EUR"
       }
-    },
-    {
-      "id": "circle21-c12918d7-5ae9-4b56-afc7-cda1ec193013",
-      "name": "The Aquila Games 2027",
-      "eventSlug": null,
-      "type": "crossfit",
-      "city": "Sint-Niklaas",
-      "country": "Belçika",
-      "startDate": "2027-02-20",
-      "endDate": "2027-02-21",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=c12918d7-5ae9-4b56-afc7-cda1ec193013",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/369157/conversions/Coverphoto-circle21-(2)-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/178010/conversions/logo-aquila-(1)-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2026-12-13",
-        "fee": "0.00 EUR"
-      },
-      "instagram": "https://instagram.com/theaquilagames",
-      "website": "www.theaquilagames.be"
     },
     {
       "id": "hyrox-2027-phoenix",

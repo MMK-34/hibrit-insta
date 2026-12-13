@@ -8059,6 +8059,41 @@
         "ig:17980020501170592"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-13",
+      "ids": [
+        "https://roxlyfe.com/hyrox-melbourne-december-2026/"
+      ],
+      "kind": "haber",
+      "photos": [
+        "event:f8f85aa86a171bf0"
+      ],
+      "media": "18492118060119991",
+      "permalink": "https://www.instagram.com/p/Dg4DKg5jbBC/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-12-13/mxlczvg6/01.jpg",
+      "title": "Nikora-Baker Claims Double Victory as Buchanan Wins at HYROX Melbourne",
+      "headline": "HYROX Melbourne'da tek kişilik yarışlar 59:48 ve 55:08 ile bitti",
+      "eventName": "HYROX Melbourne",
+      "at": "2026-12-13T04:44:35.115Z",
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "HYROX MELBOURNE",
+            "title": "HYROX Melbourne'da tek kişilik yarışlar 59:48 ve 55:08 ile bitti",
+            "subtitle": "Kadınlarda 59:48 ile Yeni Zelandalı sporcu, erkeklerde 55:08 ile Yeni Zelandalı sporcu kazandı; podyum 19 saniyede kapandı.",
+            "hl": "59:48"
+          }
+        ],
+        "caption": "HYROX Melbourne'da kadınlarda kazanan 59:48 ile bitirdi\n\nYarış 9-13 Aralık 2026 tarihlerinde Melbourne Convention and Exhibition Centre'da yapıldı.\n\nKadınlarda Yeni Zelandalı Gabrielle Nikora-Baker 59:48 ile birinci oldu, ikinciden 57 saniye önde bitirdi ve kategoride 60 dakikanın altına inen tek sporcu oldu. Erkeklerde Yeni Zelandalı Dexter Buchanan 55:08 ile kazandı. İkinci James Kelly 55:26, üçüncü Tanguy Cruz 55:27 yaptı; ilk 3 arasındaki fark 19 saniye.\n\nÇiftlerde Nikora-Baker, Anna Bramley ile 55:16'lık derece yaptı. Erkek çiftlerde Matt Slee ve James Kelly 50:54 ile kazandı.\n\nSiz HYROX'ta hangi süreyi hedefliyorsunuz?\n\nReklam / Tanıtım\n\nKaynak: Rox Lyfe\nGörsel: Roxlyfe\n\n#hyrox #hyroxturkiye #crossfit #fonksiyonelantrenman #hyroxmelbourne #hibritportal",
+        "srcUrls": [
+          "https://roxlyfe.com/hyrox-melbourne-december-2026/"
+        ],
+        "eventName": "HYROX Melbourne",
+        "country": "Avustralya",
+        "place": "Melbourne"
+      }
     }
   ],
   "daily": {
@@ -8296,6 +8331,13 @@
       "aiCalls": 25,
       "usd": 0.616,
       "summarySent": true
+    },
+    "2026-12-13": {
+      "drafts": 1,
+      "approved": 1,
+      "rejected": 0,
+      "aiCalls": 6,
+      "usd": 0.102
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -8327,7 +8369,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-12T18:43:04.137Z",
+  "lastRunAt": "2026-12-13T04:42:33.652Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

@@ -8225,6 +8225,41 @@
         "ig:17970536187210014"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-14",
+      "ids": [
+        "https://roxlyfe.com/hyrox-kuala-lumpur-december-2026/"
+      ],
+      "kind": "haber",
+      "photos": [
+        "event:317d63ea27c0b178"
+      ],
+      "media": "17950778448364522",
+      "permalink": "https://www.instagram.com/p/Dg76TZqHadB/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-12-14/mxni55k0/01.jpg",
+      "title": "Ploj and McElheny Win Pro Singles at Malaysia’s First HYROX in Kuala Lumpur",
+      "headline": "HYROX Kuala Lumpur'da kazananlar belli oldu",
+      "eventName": "HYROX Kuala Lumpur",
+      "at": "2026-12-14T16:44:06.610Z",
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "HYROX KUALA LUMPUR",
+            "title": "HYROX Kuala Lumpur'da kazananlar belli oldu",
+            "subtitle": "Malezya'nın ilk HYROX'unda tek kategorisinde erkeklerde 55:46, kadınlarda 58:35 ile birinci geldi.",
+            "hl": "BELLİ OLDU"
+          }
+        ],
+        "caption": "HYROX Kuala Lumpur'da tekler 55:46 ve 58:35 ile kazanıldı\n\nMalezya'nın ilk HYROX etkinliği olan AirAsia HYROX Kuala Lumpur, 10-13 Aralık 2026 tarihlerinde Malaysia International Trade and Exhibition Centre'da (MITEC) yapıldı.\n\nErkeklerde Slovenyalı Alen Ploj 55:46 ile birinci oldu, ABD'li Gabriel Heck 57:11 ile ikinci, İspanyol Alberto Pareja 57:34 ile üçüncü sırada bitirdi. Kadınlarda ABD'li Alyssa McElheny 58:35 ile kazandı; İngiliz Rachel Hodgkinson 1:01:08 ile ikinci, Hong Kong'lu Claire Nesbitt 1:02:14 ile üçüncü oldu.\n\nMalezyalı Lee Tuck erkeklerde 59:39 ile beşinci oldu ve 1 saatin altına inen 5. ve son erkek sporcu oldu.\n\nHYROX'ta hangi şehirde yarışmayı düşünüyorsunuz?\n\nReklam / Tanıtım\n\nKaynak: Rox Lyfe\nGörsel: Roxlyfe\n\n#hyrox #hyroxturkiye #crossfit #fonksiyonelantrenman #kualalumpur #hibritportal",
+        "srcUrls": [
+          "https://roxlyfe.com/hyrox-kuala-lumpur-december-2026/"
+        ],
+        "eventName": "HYROX Kuala Lumpur",
+        "country": "Malezya",
+        "place": "Kuala Lumpur"
+      }
     }
   ],
   "daily": {
@@ -8472,11 +8507,11 @@
       "summarySent": true
     },
     "2026-12-14": {
-      "drafts": 7,
-      "approved": 0,
+      "drafts": 8,
+      "approved": 1,
       "rejected": 7,
-      "aiCalls": 18,
-      "usd": 0.489
+      "aiCalls": 23,
+      "usd": 0.542
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -8508,7 +8543,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-14T15:43:16.752Z",
+  "lastRunAt": "2026-12-14T16:42:39.786Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

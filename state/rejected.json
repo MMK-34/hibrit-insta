@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-19T05:50:33.932Z",
-    "title": "Maltepeli öğrencilere ara tatilde telafi dersleri",
-    "url": "https://www.haberizlenim.com/maltepeli-ogrencilere-ara-tatilde-telafi-dersleri/200292",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-19T05:50:50.369Z",
     "title": "Türk mühendis Nazife İdil Özkol, 2026 WOWSA Awards’a aday",
     "url": "https://heyhaber.com/turk-muhendis-nazife-idil-ozkol-2026-wowsa-awards-a-aday",
@@ -4201,6 +4188,19 @@
     "title": "26 Bengaluru railway staff complete Ironman triathlon in Goa",
     "url": "https://www.deccanherald.com/india/karnataka/bengaluru/26-bengaluru-railway-staff-complete-ironman-triathlon-in-goa-4252023",
     "kind": "hikaye",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-14T12:44:22.296Z",
+    "title": "@wolfhavencf Instagram paylaşımı: WOLVES THROWDOWN 2026 ✅",
+    "url": "https://www.instagram.com/reel/Dg5TcdHNBK6/",
+    "kind": "haber",
     "fails": [
       {
         "model": "yazar",

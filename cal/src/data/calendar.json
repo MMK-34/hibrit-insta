@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-14T11:42:49.936Z",
+  "updated": "2026-12-14T12:42:35.797Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 104,
-      "fetchedAt": "2026-12-14T11:41:04.991Z"
+      "fetchedAt": "2026-12-14T12:40:56.948Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-14T11:42:49.925Z"
+      "fetchedAt": "2026-12-14T12:42:35.786Z"
     }
   },
   "items": [
@@ -2465,7 +2465,9 @@
       "registration": {
         "to": "2027-03-01",
         "fee": "0.00 EUR"
-      }
+      },
+      "instagram": "https://www.instagram.com/fitness_gymdanmark/",
+      "website": "www.gymdanmark.dk"
     },
     {
       "id": "hyrox-2027-buenos-aires",

@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-14T10:42:56.075Z",
+  "updated": "2026-12-14T11:42:49.936Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 105,
-      "fetchedAt": "2026-12-14T10:40:58.084Z"
+      "count": 104,
+      "fetchedAt": "2026-12-14T11:41:04.991Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-14T10:42:56.065Z"
+      "fetchedAt": "2026-12-14T11:42:49.925Z"
     }
   },
   "items": [
@@ -4399,22 +4399,6 @@
       "url": "https://www.roguefitness.com/invitational",
       "source": "https://www.roguefitness.com/invitational",
       "note": "Tahmini (Ekim–Kasım 2027; 2024–2026 Aberdeen). Site yalnızca 2026'yı listeliyor."
-    },
-    {
-      "id": "circle21-c8b444b8-9779-4d53-9e0f-b9e7c546f08b",
-      "name": "THE EIGHT QUALIFERS - SOUTHWEST REGIONALS",
-      "eventSlug": null,
-      "type": "crossfit",
-      "country": "Birleşik Krallık",
-      "startDate": "2027-11-27",
-      "endDate": "2027-11-28",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=c8b444b8-9779-4d53-9e0f-b9e7c546f08b",
-      "source": "circle21",
-      "registration": {
-        "to": "2027-06-01",
-        "fee": "0.00 EUR"
-      }
     }
   ]
 }

@@ -1,41 +1,5 @@
 [
   {
-    "at": "2026-11-19T05:50:50.369Z",
-    "title": "Türk mühendis Nazife İdil Özkol, 2026 WOWSA Awards’a aday",
-    "url": "https://heyhaber.com/turk-muhendis-nazife-idil-ozkol-2026-wowsa-awards-a-aday",
-    "kind": "hikaye",
-    "fails": [
-      {
-        "model": "claude-haiku-5-5",
-        "item": "sayilar",
-        "note": "Kaynak metin 'Moskova’daki X-WA' şeklinde kesilmiş, 'genel klasman üçüncülüğü' bilgisi kaynak metinde tamamlanmıyor."
-      },
-      {
-        "model": "claude-haiku-5-5",
-        "item": "kategori",
-        "note": "Postta 'Community Impact Award' kategorisi geçmektedir, yasak kontrolü fail."
-      },
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "kategori",
-        "note": "Postta 'Community Impact Award' ifadesi geçmektedir; kategori adı içerdiği için kural gereği faildir."
-      }
-    ]
-  },
-  {
-    "at": "2026-11-19T06:49:13.338Z",
-    "title": "Denizli’den Triatlonda iki Türkiye şampiyonu, Burak Eymen ve Nilüfer Feyza zirveye çıktı",
-    "url": "https://gazetesehir.com/haber/29185901/denizliden-triatlonda-iki-turkiye-sampiyonu-burak-eymen-ve-nilufer-feyza-zirveye-cikti",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "süzgeç",
-        "item": "süzgeç",
-        "note": "yarış kategorisi adları yazılmış (Beginner, Scaled, Advanced vb.): kategori adlarını tamamen çıkar"
-      }
-    ]
-  },
-  {
     "at": "2026-11-19T07:32:15.191Z",
     "title": "Denizli’den Triatlonda iki Türkiye şampiyonu, Burak Eymen ve Nilüfer Feyza zirveye çıktı",
     "url": "https://gazetesehir.com/amp/haber/29185901/denizliden-triatlonda-iki-turkiye-sampiyonu-burak-eymen-ve-nilufer-feyza-zirveye-cikti",
@@ -4206,6 +4170,32 @@
         "model": "yazar",
         "item": "kaynak",
         "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-14T15:44:23.794Z",
+    "title": "@varnathrowdown Instagram paylaşımı: ⏰ Last chance to register at the Early Bird price!",
+    "url": "https://www.instagram.com/p/Dg7OLijuFMP/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-14T15:45:09.307Z",
+    "title": "@xchallenge.tr Instagram paylaşımı: 109 days to April. Is your partner ready? 🔥",
+    "url": "https://www.instagram.com/p/Dg7x5a3o7Is/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "foto",
+        "item": "gorsel",
+        "note": "foto yok"
       }
     ]
   }

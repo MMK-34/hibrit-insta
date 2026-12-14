@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-14T12:42:35.797Z",
+  "updated": "2026-12-14T13:42:43.354Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 104,
-      "fetchedAt": "2026-12-14T12:40:56.948Z"
+      "count": 105,
+      "fetchedAt": "2026-12-14T13:41:01.970Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-14T12:42:35.786Z"
+      "fetchedAt": "2026-12-14T13:42:43.343Z"
     }
   },
   "items": [
@@ -3153,6 +3153,26 @@
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
       "sourceUrl": "https://www.hyresult.com/event/s9-2027-london"
+    },
+    {
+      "id": "circle21-e1d270b1-cb01-4f38-a51b-49379634edb2",
+      "name": "Kettlebells for Kayleigh '27",
+      "eventSlug": null,
+      "type": "crossfit",
+      "city": "Kaiserslautern",
+      "country": "Almanya",
+      "startDate": "2027-04-24",
+      "endDate": "2027-04-24",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=e1d270b1-cb01-4f38-a51b-49379634edb2",
+      "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/503386/conversions/FAST-(1440-x-600-px)-2-l_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/503384/conversions/E0405B20-5C84-4D4F-A92A-5B8DD5510951-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
+      "registration": {
+        "to": "2027-04-19",
+        "fee": "0.00 EUR"
+      }
     },
     {
       "id": "circle21-e09987bc-860c-440b-9143-e91cf5a64764",

@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-14T06:42:43.750Z",
+  "updated": "2026-12-14T07:42:37.900Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 104,
-      "fetchedAt": "2026-12-14T06:41:07.275Z"
+      "fetchedAt": "2026-12-14T07:40:59.835Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-14T06:42:43.742Z"
+      "fetchedAt": "2026-12-14T07:42:37.892Z"
     }
   },
   "items": [
@@ -4337,7 +4337,7 @@
       "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/436141/conversions/3-s_thumb.jpg",
       "imageCredit": "circle21 / organizatör",
       "registration": {
-        "to": "2027-07-31",
+        "to": "2027-08-31",
         "fee": "0.00 EUR"
       },
       "website": "www.coburg-crossfit.com"

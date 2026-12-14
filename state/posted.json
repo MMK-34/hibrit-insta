@@ -8187,6 +8187,14 @@
         "https://news.google.com/rss/articles/CBMiwAFBVV95cUxORDVvWHNIQjVVUnFoaERac1Y4WXE0TnhkWVR3Zmdaa1RMQzVpbVY3a3lqOVoxaEY5dmxocGFKZ191VTJETXZTaGFMSHZBd2pZalpDV0NKWEJkVl9XWURrd1hCdUNLU3dnQmY5T3d3WUlSLVZNWGlwYXg2WE0yOXZfRi1fMEVobGxILTViS1VRM0VNODNramtfU2hfM09rbTg4YWhFTWNTZm5DUFc0TXI3ZjRLbXc1SGlWM1dSWHRVMjE"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-14",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMiekFVX3lxTE5LZU9NZVJuOEFxcldOV1VtZDNhWkVVc2YtVjZ4SVhxNFUzYmI2cUoweFgzNFFMNE81NjZWc3VyT2ludXNma0VKczhxWWxvUnZMZVRNaGxHWVFCYWtySWhQSzNzSzY1MUt5Ym85QWV1Qko2OE9WTTVyOEN3",
+        "https://news.google.com/rss/articles/CBMidkFVX3lxTE1qRTFyQjlxdXJuSVVjcUhuek43cDltcHZLdkFMcjVRTWdkVk1xc0tJSDBGQjFRaW8yZk1Qem9tcl9ZTm9SSUV3VzRMMDBRWXhaN0ZIaE1CbFB6VUZBajV6TUNsNDRNUlg2UlBmMWlvR1VWb09FM2c"
+      ],
+      "skipped": "tekrar"
     }
   ],
   "daily": {
@@ -8437,8 +8445,8 @@
       "drafts": 4,
       "approved": 0,
       "rejected": 4,
-      "aiCalls": 6,
-      "usd": 0.172
+      "aiCalls": 7,
+      "usd": 0.177
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -8470,7 +8478,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-14T09:42:40.435Z",
+  "lastRunAt": "2026-12-14T10:42:56.442Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

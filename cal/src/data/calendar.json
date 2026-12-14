@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-14T09:42:39.933Z",
+  "updated": "2026-12-14T10:42:56.075Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 104,
-      "fetchedAt": "2026-12-14T09:40:56.574Z"
+      "count": 105,
+      "fetchedAt": "2026-12-14T10:40:58.084Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-14T09:42:39.922Z"
+      "fetchedAt": "2026-12-14T10:42:56.065Z"
     }
   },
   "items": [
@@ -3936,7 +3936,7 @@
       "status": "confirmed",
       "url": "https://circle21.events/event?competitionId=78eafdbe-9090-4a57-b29f-51be9317f3e8",
       "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/502402/conversions/Foundry-Summer-Throwdown-logo-s_thumb.jpg",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/503327/conversions/b00a4457-345c-430f-86a4-8121d6fb8b2d-l_thumb.jpg",
       "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/502402/conversions/Foundry-Summer-Throwdown-logo-s_thumb.jpg",
       "imageCredit": "circle21 / organizatör",
       "registration": {
@@ -4399,6 +4399,22 @@
       "url": "https://www.roguefitness.com/invitational",
       "source": "https://www.roguefitness.com/invitational",
       "note": "Tahmini (Ekim–Kasım 2027; 2024–2026 Aberdeen). Site yalnızca 2026'yı listeliyor."
+    },
+    {
+      "id": "circle21-c8b444b8-9779-4d53-9e0f-b9e7c546f08b",
+      "name": "THE EIGHT QUALIFERS - SOUTHWEST REGIONALS",
+      "eventSlug": null,
+      "type": "crossfit",
+      "country": "Birleşik Krallık",
+      "startDate": "2027-11-27",
+      "endDate": "2027-11-28",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=c8b444b8-9779-4d53-9e0f-b9e7c546f08b",
+      "source": "circle21",
+      "registration": {
+        "to": "2027-06-01",
+        "fee": "0.00 EUR"
+      }
     }
   ]
 }

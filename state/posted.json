@@ -7532,7 +7532,7 @@
         "place": "Milano"
       },
       "ins": {
-        "at": "2026-12-13T18:42:36.504Z",
+        "at": "2026-12-14T18:43:05.142Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -7617,8 +7617,8 @@
         "place": "Anaheim"
       },
       "ins": {
-        "at": "2026-12-13T18:42:37.153Z",
-        "likes": 1,
+        "at": "2026-12-14T18:43:05.880Z",
+        "likes": 0,
         "comments": 0,
         "basic": true,
         "why": "IG 18062689202563966/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
@@ -7645,8 +7645,8 @@
       "at": "2026-12-09T08:34:08.136Z",
       "manual": true,
       "ins": {
-        "at": "2026-12-13T18:42:37.953Z",
-        "likes": 65,
+        "at": "2026-12-14T18:43:06.560Z",
+        "likes": 64,
         "comments": 1,
         "basic": true,
         "why": "IG 18113652454919738/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
@@ -7704,7 +7704,7 @@
         "place": "Antalya/Konyaaltı"
       },
       "ins": {
-        "at": "2026-12-13T18:42:38.688Z",
+        "at": "2026-12-14T18:43:07.095Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -7777,7 +7777,7 @@
       "at": "2026-12-11T04:42:59.371Z",
       "manual": true,
       "ins": {
-        "at": "2026-12-13T18:42:39.271Z",
+        "at": "2026-12-14T18:43:07.796Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -7798,7 +7798,7 @@
       "approved": "r3a58f097",
       "at": "2026-12-11T04:44:07.983Z",
       "ins": {
-        "at": "2026-12-13T18:42:39.929Z",
+        "at": "2026-12-14T18:43:08.560Z",
         "likes": 4,
         "comments": 0,
         "basic": true,
@@ -7887,7 +7887,7 @@
         "place": "Trabzon"
       },
       "ins": {
-        "at": "2026-12-13T18:42:40.501Z",
+        "at": "2026-12-14T18:43:09.249Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -7943,7 +7943,7 @@
         "place": "Nevşehir/Ürgüp"
       },
       "ins": {
-        "at": "2026-12-13T18:42:34.254Z",
+        "at": "2026-12-14T18:43:09.803Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -8029,7 +8029,7 @@
         "place": "Londra"
       },
       "ins": {
-        "at": "2026-12-13T18:42:35.870Z",
+        "at": "2026-12-14T18:43:10.426Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -8107,6 +8107,13 @@
         "eventName": "HYROX Melbourne",
         "country": "Avustralya",
         "place": "Melbourne"
+      },
+      "ins": {
+        "at": "2026-12-14T18:43:02.813Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18492118060119991/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
       }
     },
     {
@@ -8511,7 +8518,8 @@
       "approved": 1,
       "rejected": 7,
       "aiCalls": 23,
-      "usd": 0.542
+      "usd": 0.542,
+      "summarySent": true
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -8543,7 +8551,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-14T17:44:41.417Z",
+  "lastRunAt": "2026-12-14T18:43:02.810Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -8602,7 +8610,7 @@
     "rdd751651",
     "r3a58f097"
   ],
-  "insDay": "2026-12-13",
+  "insDay": "2026-12-14",
   "shortReels": [
     {
       "ev": "wolfhaven2event",

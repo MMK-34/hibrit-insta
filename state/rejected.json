@@ -1,36 +1,5 @@
 [
   {
-    "at": "2026-11-19T05:46:39.322Z",
-    "title": "The Last Dance: Hunter McIntyre to Retire After 2026-2027 HYROX Season",
-    "url": "https://thebarbellspin.com/fitness/the-last-dance-hunter-mcintyre-to-retire-after-2026-2027-hyrox-season/",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "claude-haiku-5-5",
-        "item": "kategori",
-        "note": "Kaynakta 'Pro division' ifadesi geçiyor, postta kategori geçmemesi kuralı ihlal edilmiş."
-      },
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "kategori",
-        "note": "Postun caption kısmında 'Pro division' ifadesi geçmektedir, yasaklı kategori bilgisi içerdiği için fail."
-      }
-    ]
-  },
-  {
-    "at": "2026-11-19T05:47:14.325Z",
-    "title": "90-year-old athlete competes in HYROX competition",
-    "url": "https://www.wfaa.com/video/life/people/90-year-old-athlete-competes-in-hyrox-competition/287-8b86e4ac-f17e-495d-8e25-80bd546882f2",
-    "kind": "hikaye",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-19T05:50:33.932Z",
     "title": "Maltepeli öğrencilere ara tatilde telafi dersleri",
     "url": "https://www.haberizlenim.com/maltepeli-ogrencilere-ara-tatilde-telafi-dersleri/200292",
@@ -4206,6 +4175,32 @@
     "title": "Part race, part party, Malaysia’s first Hyrox in KL is contagious",
     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOWjFPdk8wQkhGVXMzeXFEWUU4TFMzRFdtQW44cGw5b0pKMjZEVWNPYW51bFFCWmx6SHozMURlRUZBdzI1eEZTVjlYblRlNWF1bDNGNjdDY25LNWM2dzB0Y2d2aXljaTI1VDduXzd3WkpQZnB5eGVWeHBHODh1ZEFTVTlB?oc=5",
     "kind": "haber",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-14T05:43:48.222Z",
+    "title": "French ultrarunner breaks record in bizarre 271-lap stair race",
+    "url": "https://runningmagazine.ca/sections/runs-races/french-ultrarunner-breaks-record-in-bizarre-271-lap-stair-race/",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-14T05:43:50.335Z",
+    "title": "26 Bengaluru railway staff complete Ironman triathlon in Goa",
+    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/26-bengaluru-railway-staff-complete-ironman-triathlon-in-goa-4252023",
+    "kind": "hikaye",
     "fails": [
       {
         "model": "yazar",

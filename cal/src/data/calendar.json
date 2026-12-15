@@ -1,60 +1,18 @@
 {
-  "updated": "2026-12-14T19:42:40.033Z",
+  "updated": "2026-12-15T04:42:44.264Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 105,
-      "fetchedAt": "2026-12-14T19:41:00.040Z"
+      "fetchedAt": "2026-12-15T04:40:58.907Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-14T19:42:40.023Z"
+      "fetchedAt": "2026-12-15T04:42:44.256Z"
     }
   },
   "items": [
-    {
-      "id": "hyrox-2026-bangkok",
-      "name": "HYROX Bangkok 2026",
-      "eventSlug": null,
-      "type": "hyrox",
-      "city": "Bangkok",
-      "country": "Thailand",
-      "startDate": "2026-08-12",
-      "endDate": "2026-08-16",
-      "status": "confirmed",
-      "url": "https://hyrox.com/find-my-race/",
-      "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-bangkok"
-    },
-    {
-      "id": "hyrox-2026-cape-town",
-      "name": "HYROX Cape Town 2026",
-      "eventSlug": null,
-      "type": "hyrox",
-      "city": "Cape Town",
-      "country": "South Africa",
-      "startDate": "2026-08-13",
-      "endDate": "2026-08-16",
-      "status": "confirmed",
-      "url": "https://hyrox.com/find-my-race/",
-      "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-cape-town"
-    },
-    {
-      "id": "hyrox-2026-shenzhen",
-      "name": "HYROX Shenzhen 2026",
-      "eventSlug": null,
-      "type": "hyrox",
-      "city": "Shenzhen",
-      "country": "China",
-      "startDate": "2026-08-14",
-      "endDate": "2026-08-16",
-      "status": "confirmed",
-      "url": "https://hyrox.com/find-my-race/",
-      "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-shenzhen"
-    },
     {
       "id": "hyrox-2026-perth",
       "name": "HYROX Perth 2026",

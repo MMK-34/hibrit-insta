@@ -8267,6 +8267,41 @@
         "country": "Malezya",
         "place": "Kuala Lumpur"
       }
+    },
+    {
+      "day": "2026-12-15",
+      "ids": [
+        "https://thebarbellspin.com/crossfit-games/2027-individual-in-person-crossfit-semifinals-to-feature-multiple-standardized-workouts/"
+      ],
+      "kind": "haber",
+      "photos": [
+        "event:542d0c825b3a9635"
+      ],
+      "media": "17922155787535412",
+      "permalink": "https://www.instagram.com/p/Dg9MwWDjRk5/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-12-15/mxo7vf2l/01.jpg",
+      "title": "2027 Individual In-Person CrossFit Semifinals to Feature Multiple Standardized Workouts",
+      "headline": "2027 Semifinals'ta bazı workout'lar ortak olacak",
+      "eventName": "CrossFit Semifinals 2027",
+      "at": "2026-12-15T04:44:34.726Z",
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "CROSSFIT SEMIFINALS",
+            "title": "2027 Semifinals'ta bazı workout'lar ortak olacak",
+            "subtitle": "Bireysel yüz yüze Semifinals yarışlarında bazı eventler tüm yarışlarda aynı olacak, ortak workout sayısı açıklanmadı.",
+            "hl": "ORTAK OLACAK"
+          }
+        ],
+        "caption": "2027 CrossFit Semifinals'ta bazı workout'lar ortak olacak\n\nBireysel yüz yüze Semifinals yarışlarında bazı eventlerin tüm yarışlarda aynı olacağı bildirildi.\n\nBilgi, MAD Fitness Festival organizatöründen geldi ve CrossFit'in resmi bir duyurusu henüz yok. Kaç workout'un ortak olacağı açıklanmadı.\n\nCrossFit'in Takım ön elemeleri için standart programlama duyurduğu, takımların küresel sıralamada yer aldığı belirtiliyor. Bireysel yüz yüze Semifinals için kısmen standart programlama ilk kez gündeme geliyor.\n\nSemifinals'a hazırlanıyorsanız hangi workout formatını daha çok bekliyorsunuz?\n\nReklam / Tanıtım\n\nKaynak: The Barbell Spin\nGörsel: Thebarbellspin\n\n#crossfit #crossfitsemifinals #fonksiyonelantrenman #crossfitgames #hibritportal",
+        "srcUrls": [
+          "https://thebarbellspin.com/crossfit-games/2027-individual-in-person-crossfit-semifinals-to-feature-multiple-standardized-workouts/"
+        ],
+        "eventName": "CrossFit Semifinals 2027",
+        "country": "",
+        "place": ""
+      }
     }
   ],
   "daily": {
@@ -8520,6 +8555,13 @@
       "aiCalls": 23,
       "usd": 0.542,
       "summarySent": true
+    },
+    "2026-12-15": {
+      "drafts": 1,
+      "approved": 1,
+      "rejected": 0,
+      "aiCalls": 6,
+      "usd": 0.097
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -8551,7 +8593,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-14T18:43:02.810Z",
+  "lastRunAt": "2026-12-15T04:42:44.632Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-19T07:46:42.515Z",
-    "title": "Ataşehir'de Hyrox antrenman dönemi başladı",
-    "url": "https://www.sonsaat.com.tr/haber/29179200/atasehirde-hyrox-antrenman-donemi-basladi",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-19T09:47:52.565Z",
     "title": "Antalya’daki Triatlon Türkiye Şampiyonası’na Denizli Damgası",
     "url": "https://www.haberdenizli.com/antalyadaki-triatlon-turkiye-sampiyonasina-denizli-damgasi",
@@ -4196,6 +4183,44 @@
         "model": "yazar",
         "item": "kaynak",
         "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-15T10:44:32.289Z",
+    "title": "Kayserili Ramazan Baştuğ'dan Sevilla'da tarihi başarı!",
+    "url": "https://www.kayserianadoluhaber.com.tr/kayserili-ramazan-bastug-dan-sevilla-da-tarihi-basari/205713/",
+    "kind": "hikaye",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "kaynak",
+        "note": "Orijinal kaynak açılamadı (paywall/403)"
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "yer",
+        "note": "Araç sınırı: kaynak sayfası iki denemede de açılamadı, bu yüzden Sevilla (İspanya) yer bilgisi doğrulanamadı. Sayfanın yanlış olduğu anlamına gelmez."
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "resmi_ad",
+        "note": "Araç sınırı: 'Sevilla Yarı Maratonu' resmî adı kaynakla doğrulanamadı. Organizatörün resmî yazımı kontrol edilmeli."
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "sayilar",
+        "note": "Araç sınırı: 60:29 derecesi, 5. sıra ve 'Türk atletizm tarihinin en iyi yarı maraton derecesi' iddiası okunabilen bir kaynakta doğrulanamadı."
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "sporcu",
+        "note": "Araç sınırı: Ramazan Baştuğ'un adı ve Türkiye adına yarışması kaynakla doğrulanamadı. Kayserili olimpik milli atlet bilgisi de doğrulanmadı."
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "baslik",
+        "note": "Başlıktaki '60:29 koştu' ve kapaktaki 'Türk atletizm tarihinin yarı maraton en iyi derecesi' iddiaları kaynakla doğrulanamadığı için abartı riski taşıyor. Kaynak okunmadan yayınlanmamalı."
       }
     ]
   }

@@ -8324,6 +8324,22 @@
         "ig:18125307740083455"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-15",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMiogFBVV95cUxNdUtPQk11aHVtZGI3WV9md21XT2NXaC02WG5CUmpjakttSnktTGxnQ3doTzQwUHFJT3gzZk9PVmtKWXZxdDJ5U1FZczI3NDc4RW81OEZsWmhmX2Z3eDlvc0ZrWVloNURiQXpXMmVubkFzNHQzN0xKTlZ1OTJydWdQSFZxcWR2V3NpdWotZTlqSWtmUm9xOXFaUC0tNWZGUm9ORGc",
+        "https://news.google.com/rss/articles/CBMizgFBVV95cUxQcjNmdy14ajFNdm4tR2dCUmVDYzZTQXZFVHVVeUQtTWV2RUNWeTh5WUFXaG5TQmJ4d01BR1M5V19NN2hvMkhxWGZrdmwxblJmMGwtN1ZtR0V1QllJX1lCQlBUN2h3TlNpX29oSTBEd2lMS3o2WWNFc2c1ZERob0duQXR1TGk1bmxNdzc5Q1BHbzRmVDJmX1Z3d3Vvd0l0ZGFWN2N1QVBUUVJtME4xNmpqa1ZuSXozNC1vc3NqZ3VPUGZTSUFERFMzZjg0a0dydw"
+      ],
+      "skipped": "tekrar"
+    },
+    {
+      "day": "2026-12-15",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMiogFBVV95cUxQWHU4WVcxN3gxNDMwOThBNnAzcjdST3pLbVpfQlgyWF81b29sQWFTbEwtWEw2ZktqQnpFc20yRGFnYlNINlgxcUVBNy0wVWVOU2lSWGxwTUFNeUxrQ2psOGpjM09OcTJEQkl2YXFtb2xPdzBkTWY4WC1wZEZjcG51TW1BeGlnOXJzNHVidFN2QXhZU0JWT1RGRUNaZk00M054OXc",
+        "https://news.google.com/rss/articles/CBMikwFBVV95cUxQb05OVGZtQmFlanlEMThGUnJDbUJjSmZwU2hWWUU2M3lkWWxFd0ZhMTRlS241NjhIUUNvbXZ1TjlGZDZ0ZjllTW5fZ2NrWUplSmtfR1ZkRXV0VHUxajJNLXpLcjJSdEZFLXdpRVFiclRHNHNIalRqdmx5ZmpMYVQyUXd3YUJFdUttekg5UzMzc2dwZGs"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -8579,11 +8595,11 @@
       "summarySent": true
     },
     "2026-12-15": {
-      "drafts": 5,
+      "drafts": 6,
       "approved": 1,
-      "rejected": 4,
-      "aiCalls": 14,
-      "usd": 0.272
+      "rejected": 5,
+      "aiCalls": 18,
+      "usd": 0.462
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -8615,7 +8631,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-15T09:42:38.461Z",
+  "lastRunAt": "2026-12-15T10:43:14.823Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

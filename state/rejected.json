@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-19T07:32:24.215Z",
-    "title": "Athens Throwdown: geçmiş yıllarda çıkan antrenmanlar",
-    "url": "https://www.athensthrowdown.com",
-    "kind": "bilgi",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-19T07:46:39.641Z",
     "title": "Sınırsız Dostluk Yarı Maratonu",
     "url": "https://m.haber7.com/guncel/haber/2347710-sinirsiz-dostluk-yari-maratonu",
@@ -4196,6 +4183,19 @@
         "model": "yazar",
         "item": "kaynak",
         "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-15T06:44:06.883Z",
+    "title": "@uludagultratrail Instagram paylaşımı: Her parkur kendi mücadelesini yazar.👏",
+    "url": "https://www.instagram.com/p/Dg9V-r9gG0G/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "tekrar",
+        "item": "tekrar",
+        "note": "aynı etkinlik: Uludağ Ultra Trail"
       }
     ]
   }

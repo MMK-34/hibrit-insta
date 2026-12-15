@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-19T09:47:52.565Z",
-    "title": "Antalya’daki Triatlon Türkiye Şampiyonası’na Denizli Damgası",
-    "url": "https://www.haberdenizli.com/antalyadaki-triatlon-turkiye-sampiyonasina-denizli-damgasi",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "kategori",
-        "note": "Postta 'kendi kategorilerinde' ifadesi geçmektedir ancak kaynakta M1, M2, M3 gibi kategoriler açıkça belirtilmiştir. Postta kategori adı geçmemesi kural olsa da, 'kendi kategorilerinde' ibaresi genel bir kategori atıfı içerdiği için kontrol edilmiştir."
-      }
-    ]
-  },
-  {
     "at": "2026-11-20T04:48:08.956Z",
     "title": "She was spreading mulch and mowing her lawn 5 months ago. Now, she's the 1st 90-year-old to complete a HYROX competition.",
     "url": "https://www.cbs19.tv/article/life/heartwarming/dallas-hyrox-90-year-old-margie-hennessy-becky-hennesy/287-a3d2e342-4d15-4539-90ae-dca8344e7cb1",
@@ -4221,6 +4208,19 @@
         "model": "claude-haiku-5-5",
         "item": "baslik",
         "note": "Başlıktaki '60:29 koştu' ve kapaktaki 'Türk atletizm tarihinin yarı maraton en iyi derecesi' iddiaları kaynakla doğrulanamadığı için abartı riski taşıyor. Kaynak okunmadan yayınlanmamalı."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-15T15:43:37.882Z",
+    "title": "Three New Competitions in 2027? Masters Semifinal, National Championship Team Qualifier?",
+    "url": "https://thebarbellspin.com/crossfit-games/three-new-competitions-in-2027-masters-semifinal-national-championship-team-qualifier/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
       }
     ]
   }

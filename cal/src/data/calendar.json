@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-15T17:42:37.745Z",
+  "updated": "2026-12-15T18:42:40.077Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 104,
-      "fetchedAt": "2026-12-15T17:40:56.993Z"
+      "fetchedAt": "2026-12-15T18:41:00.622Z"
     },
     "hyrox": {
       "ok": true,
       "count": 119,
-      "fetchedAt": "2026-12-15T17:42:37.733Z"
+      "fetchedAt": "2026-12-15T18:42:40.066Z"
     }
   },
   "items": [
@@ -3718,7 +3718,7 @@
       "status": "confirmed",
       "url": "https://circle21.events/event?competitionId=5eddfc5a-2dad-4387-a746-23bb967941ea",
       "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/489838/conversions/Bergwerk-Games-Logo-l_thumb.jpg",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/503788/conversions/Bergwerk_games-l_thumb.jpg",
       "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/489837/conversions/Bergwerk-Games-Logo-s_thumb.jpg",
       "imageCredit": "circle21 / organizatör",
       "registration": {

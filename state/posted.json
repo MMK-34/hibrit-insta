@@ -8347,6 +8347,42 @@
         "https://thebarbellspin.com/crossfit-games/three-new-competitions-in-2027-masters-semifinal-national-championship-team-qualifier/"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-15",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMipAFBVV95cUxQM1JYZTZ6VkNRWWpiYUNSUnZHUkFWODBNSm9kYVBrVEtJNU1iYVlTUVBPOEpRRlBicm5wemROWlFBVVoxWnBFa2Jkb09WZUh2encwcl9RQ21KMlFSNFFJTmR1RHZod1JPUXg3b2JZd1FkalBUTzRieEY0M0k2c0JlQm9fYzZFdTJZb3FTX01mano1d2dJeHhDSU8zbmVuWHlFQ2J2Vw",
+        "https://news.google.com/rss/articles/CBMioAFBVV95cUxQUzJ2WXFWX3Y5QWJiUUpCXy00XzNYZWZCOEhJTkk0WDdEbzJiUnk2UlVvM2pJQUo1ZVVxczFJVV8zWE5oZlY0UkE0WksxcWtsSkxEY3hNNU02R1JCazgydHVqSy1VRm5qM2pBYlVORlpReV83SWFXOHlTdTdGTEFpRFJYRVVhUnRWUnE4cWpld2Zzc0tHWE5wbmpmY004NTJl"
+      ],
+      "kind": "duyuru",
+      "photos": [
+        "event:73a991c953171e7c"
+      ],
+      "media": "18134825606626694",
+      "permalink": "https://www.instagram.com/p/Dg-fgo2lwrv/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-12-15/mxoxo5jl/01.jpg",
+      "title": "Salomon Cappadocia Magic Trails, 14-17 Eklm 2027'de düzenlenecek",
+      "headline": "Salomon Cappadocia Magic Trails 14-17 Ekim 2027'de",
+      "eventName": "Salomon Cappadocia Magic Trails",
+      "at": "2026-12-15T16:47:41.013Z",
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "SALOMON CAPPADOCIA MAGIC TRAILS",
+            "title": "Salomon Cappadocia Magic Trails 14-17 Ekim 2027'de",
+            "subtitle": "Ürgüp'te koşulacak. Kayıtlar 15 Aralık 2026 saat 12.00'de açılacak, kayıt organizasyonun internet sitesinden yapılacak.",
+            "hl": "14-17 EKİM 2027"
+          }
+        ],
+        "caption": "Salomon Cappadocia Magic Trails 14-17 Ekim 2027'de koşulacak\nSalomon Cappadocia Ultra Trail, yeni marka kimliğiyle bu adla düzenlenecek.\n\nYarış Kapadokya'nın Ürgüp ilçesinde yapılacak. Organizatör Argeus Travel & Events.\n\n- Mesafeler 14 ile 119 km arasında, takım yarışları da var.\n- 14 km yarışı 15 Ekim 2027'de koşulacak.\n- Diğer yarışların startı 16 Ekim 2027'de verilecek.\n- 17 Ekim 2027'de çocuk koşusu ve ödül töreni yapılacak.\n- Kayıtlar 15 Aralık 2026 Salı günü saat 12.00'de organizasyonun internet sitesinden açılacak.\n\nKapadokya'daki hangi mesafede koşmayı düşünüyorsunuz?\n\nReklam / Tanıtım\n\nKaynak: Habertürk\nGörsel: Haberturk\n\n#cappadociamagictrails #trailrunning #patikakoşusu #ultratrail #kapadokya #hibritportal",
+        "srcUrls": [
+          "https://www.haberturk.com/spor/salomon-cappadocia-magic-trails-14-17-eklm-2027-de-duzenlenecek-3935160"
+        ],
+        "eventName": "Salomon Cappadocia Magic Trails",
+        "country": "Türkiye",
+        "place": "Nevşehir/Ürgüp"
+      }
     }
   ],
   "daily": {
@@ -8602,11 +8638,11 @@
       "summarySent": true
     },
     "2026-12-15": {
-      "drafts": 7,
-      "approved": 1,
+      "drafts": 8,
+      "approved": 2,
       "rejected": 6,
-      "aiCalls": 20,
-      "usd": 0.503
+      "aiCalls": 26,
+      "usd": 0.57
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -8638,7 +8674,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-15T15:42:37.009Z",
+  "lastRunAt": "2026-12-15T16:44:42.076Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

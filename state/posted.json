@@ -8302,6 +8302,21 @@
         "country": "",
         "place": ""
       }
+    },
+    {
+      "day": "2026-12-15",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMirAFBVV95cUxOWGw3cXlXMW0zVzNIQU5mSE1QMnVabVdyckZrc1hKTF9sVWVtdHp3dzV4djZSa3B1aG1Na0phNW0wVDBlaTdvQkxWb1BfLTRydzNWYnBYdS1tcHE5a1k5NDNDNGhGQ1VpVVFqMFlUZzVYeldpdzBOV3pOUDQzeUZ3R1M2dm1LLUhwcWdwQ0c2cTExenFvT1pwRnVTdXZmbGd6QlR4SUhWQ2N6NUNk",
+        "https://news.google.com/rss/articles/CBMimwFBVV95cUxON0VaZGttUjFvaHBfZ3VKNjBjVEt6UFVqcmJsYW5yVXdKR29Yd3RhOTdwSk5oZEFFVGdmQ2lsV2VOYkZmaFRRVVY4cFU4Y0hva3FPRlhOQlF6U3BaWmQ3NXdDRkFGdGFEY1BYeWtOZkJXbno0R0p3SkZoSm4xakV4NS02WVpkWkhQVnRlWmF4Yzg3N2wxd2FMWTVlaw"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-15",
+      "ids": [
+        "https://www.boxrox.com/hyrox-weekly-results-roundup-melbourne-kuala-lumpur-frankfurt-paris-and-nashville/"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -8557,11 +8572,11 @@
       "summarySent": true
     },
     "2026-12-15": {
-      "drafts": 1,
+      "drafts": 3,
       "approved": 1,
-      "rejected": 0,
-      "aiCalls": 6,
-      "usd": 0.097
+      "rejected": 2,
+      "aiCalls": 11,
+      "usd": 0.188
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -8593,7 +8608,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-15T04:42:44.632Z",
+  "lastRunAt": "2026-12-15T05:42:35.409Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

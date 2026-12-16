@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-16T05:42:36.247Z",
+  "updated": "2026-12-16T06:42:34.408Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 104,
-      "fetchedAt": "2026-12-16T05:40:54.735Z"
+      "fetchedAt": "2026-12-16T06:41:00.687Z"
     },
     "hyrox": {
       "ok": true,
-      "count": 119,
-      "fetchedAt": "2026-12-16T05:42:36.237Z"
+      "count": 120,
+      "fetchedAt": "2026-12-16T06:42:34.396Z"
     }
   },
   "items": [
@@ -2017,6 +2017,20 @@
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
       "sourceUrl": "https://www.hyresult.com/event/s9-2027-phoenix"
+    },
+    {
+      "id": "hyrox-2027-shanghai",
+      "name": "HYROX Shanghai 2027",
+      "eventSlug": null,
+      "type": "hyrox",
+      "city": "Shanghai",
+      "country": "China",
+      "startDate": "2027-02-25",
+      "endDate": "2027-02-28",
+      "status": "confirmed",
+      "url": "https://hyrox.com/find-my-race/",
+      "source": "hyrox",
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-shanghai"
     },
     {
       "id": "circle21-31452821-e792-433d-86c1-32d753392aa3",

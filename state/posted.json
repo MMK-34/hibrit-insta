@@ -8470,6 +8470,41 @@
         "country": "Türkiye",
         "place": "Bodrum"
       }
+    },
+    {
+      "day": "2026-12-16",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMixgFBVV95cUxQd2YzU1hWYTM5YVZkZDh0QnZNVUxtYmZENVpoSDN4ZlFPbGNGQ2czemJDZEI0eFBxU1hvbGlrck9uZ3RKREQ4ck5pU284Q1ZlMlJoSHpBNC1vNk1qQnBFSnBVZ0RHR0U4SXlNNUdlZGVNTWcxdElHaEJmc1ZqcHBDWGFvRTFVOEZpbGN2ekRJa2c0MEVaZWs2NmItRVlsc2FLS2tVSkJ1RUpzNGI0b2Z6YWt2YWNaUUFIbFdEazQ0b0lVYzlLYlE"
+      ],
+      "kind": "duyuru",
+      "photos": [
+        "event:4b43f7e672404786"
+      ],
+      "media": "17971908096212624",
+      "permalink": "https://www.instagram.com/p/DhBD80HD8Tg/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-12-16/mxqd1iac/01.jpg",
+      "title": "Türkiye Kürek Şampiyonası Fethiye’de Düzenlenecek: Hazırlıklar Başladı",
+      "headline": "Türkiye Kürek Şampiyonası 8 Mayıs'ta Fethiye'de yapılacak",
+      "eventName": "Türkiye Kürek Şampiyonası",
+      "at": "2026-12-16T16:44:41.973Z",
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "TÜRKİYE KÜREK ŞAMPİYONASI",
+            "title": "Türkiye Kürek Şampiyonası 8 Mayıs'ta Fethiye'de yapılacak",
+            "subtitle": "Muğla'nın Fethiye ilçesi şampiyonaya ev sahipliği yapacak, hazırlıklar başladı.",
+            "hl": "8 MAYIS"
+          }
+        ],
+        "caption": "Türkiye Kürek Şampiyonası 8 Mayıs'ta Fethiye'de yapılacak\n\nMuğla'nın Fethiye ilçesi, şampiyonaya ev sahipliği yapacak. Fethiye Belediyesi ile Türkiye Kürek Federasyonu organizasyonun hazırlıklarına başladı.\n\nTarih: 8 Mayıs\nYer: Fethiye, Muğla\n\nKaynakta kayıt tarihleri, katılım koşulları ve program ayrıntıları henüz yer almıyor. Güncel bilgi için Türkiye Kürek Federasyonunun resmi duyurularına bakabilirsiniz.\n\nKürekte hangi mesafede yarışıyorsunuz?\n\nKaynak: Muğla Gazetesi\nGörsel: Muglagazetesi\n\n#türkiyekürekşampiyonası #kürek #rowing #indoorrowing #fethiye #amatörspor #hibritportal",
+        "srcUrls": [
+          "https://www.muglagazetesi.com.tr/fethiye-haberleri/turkiye-kurek-sampiyonasi-fethiyede-duzenlenecek-hazirliklar-basladi-225112h"
+        ],
+        "eventName": "Türkiye Kürek Şampiyonası",
+        "country": "Türkiye",
+        "place": "Muğla/Fethiye"
+      }
     }
   ],
   "daily": {
@@ -8733,11 +8768,11 @@
       "summarySent": true
     },
     "2026-12-16": {
-      "drafts": 7,
-      "approved": 1,
+      "drafts": 8,
+      "approved": 2,
       "rejected": 6,
-      "aiCalls": 17,
-      "usd": 0.623
+      "aiCalls": 22,
+      "usd": 0.677
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -8769,7 +8804,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-16T15:33:51.565Z",
+  "lastRunAt": "2026-12-16T16:42:48.836Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

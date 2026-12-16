@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-16T12:42:45.582Z",
+  "updated": "2026-12-16T13:42:44.762Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 105,
-      "fetchedAt": "2026-12-16T12:41:04.813Z"
+      "count": 108,
+      "fetchedAt": "2026-12-16T13:41:02.741Z"
     },
     "hyrox": {
       "ok": true,
       "count": 120,
-      "fetchedAt": "2026-12-16T12:42:45.575Z"
+      "fetchedAt": "2026-12-16T13:42:44.751Z"
     }
   },
   "items": [
@@ -4128,6 +4128,25 @@
       "note": "7 Kasım 2026 itibarıyla AÇIKLANMADI. 2026 örüntüsüne (Ağustos) göre tahmini; kaynaksız."
     },
     {
+      "id": "circle21-7393a87d-dd79-484d-9a07-4edd89b02e92",
+      "name": "Battle the Beach 2027 - Finals",
+      "eventSlug": null,
+      "type": "crossfit",
+      "city": "Rostock-Ortsamt 1",
+      "country": "Almanya",
+      "startDate": "2027-08-20",
+      "endDate": "2027-08-22",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=7393a87d-dd79-484d-9a07-4edd89b02e92",
+      "source": "circle21",
+      "registration": {
+        "to": "2027-05-31",
+        "fee": "0.00 EUR"
+      },
+      "instagram": "https://www.instagram.com/battlethebeach/",
+      "website": "https://www.battlethebeach.com/"
+    },
+    {
       "id": "circle21-9fb6c31d-a3eb-4d1b-ba6b-f19ac1bc7e10",
       "name": "The Ranch",
       "eventSlug": null,
@@ -4373,6 +4392,25 @@
       "note": "Tahmini (Ekim–Kasım 2027; 2024–2026 Aberdeen). Site yalnızca 2026'yı listeliyor."
     },
     {
+      "id": "circle21-44faedeb-c6c1-402f-b1bf-bf26da76f74e",
+      "name": "German Throwdown 2027 - Finals",
+      "eventSlug": null,
+      "type": "crossfit",
+      "city": "Berlin-Bezirk Tempelhof-Schöneberg",
+      "country": "Almanya",
+      "startDate": "2027-10-23",
+      "endDate": "2027-10-24",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=44faedeb-c6c1-402f-b1bf-bf26da76f74e",
+      "source": "circle21",
+      "registration": {
+        "to": "2027-08-02",
+        "fee": "0.00 EUR"
+      },
+      "instagram": "https://www.instagram.com/germanthrowdown/",
+      "website": "germanthrowdown.de"
+    },
+    {
       "id": "circle21-2de780c4-4b87-4877-a3ad-174b3410f1c9",
       "name": "Slam the bar  Weightlifting Cup 2027",
       "eventSlug": null,
@@ -4389,10 +4427,29 @@
       "imageCredit": "circle21 / organizatör",
       "registration": {
         "to": "2027-10-01",
-        "fee": "45.00 EUR"
+        "fee": "90.00 EUR"
       },
       "instagram": "https://www.instagram.com/slamthatbar",
       "website": "www.fitfest.nl"
+    },
+    {
+      "id": "circle21-d697ce66-711f-4e4f-a546-3ced8c14470c",
+      "name": "Austrian Throwdown 2027 - Finals",
+      "eventSlug": null,
+      "type": "crossfit",
+      "city": "Wiener Neustadt",
+      "country": "Avusturya",
+      "startDate": "2027-11-13",
+      "endDate": "2027-11-14",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=d697ce66-711f-4e4f-a546-3ced8c14470c",
+      "source": "circle21",
+      "registration": {
+        "to": "2027-08-23",
+        "fee": "0.00 EUR"
+      },
+      "instagram": "https://instagram.com/AustrianThrowdown",
+      "website": "austrianthrowdown.at"
     }
   ]
 }

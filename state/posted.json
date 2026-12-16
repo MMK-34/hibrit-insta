@@ -8420,6 +8420,20 @@
         "https://roxlyfe.com/hyrox-stockhom-december-2026/"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-16",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMihgFBVV95cUxPMWk0bjEzN2JOdDB3WVUxdWl5UFo1eFhsbF9lZ0tlbmdxUkxyVzMwM1Fod1hCcHB2a0cwMXBZZGhJbGtCaElnV1JSMHdsRHNncDhScUtVM3N1cmpjTllIZ0Z3Vmg0UnVVdllNQmdkY2FEaV9GVTZpbk1BMHVXc2ktcGJfSndzZw"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-16",
+      "ids": [
+        "https://taf.org.tr/antrenor-vize-ve-gelisim-semineri-basvuru-ve-odemeleri-icin-son-gun/"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -8683,11 +8697,11 @@
       "summarySent": true
     },
     "2026-12-16": {
-      "drafts": 4,
+      "drafts": 6,
       "approved": 0,
-      "rejected": 4,
-      "aiCalls": 9,
-      "usd": 0.491
+      "rejected": 6,
+      "aiCalls": 12,
+      "usd": 0.571
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -8719,7 +8733,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-16T09:42:32.771Z",
+  "lastRunAt": "2026-12-16T10:42:29.235Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

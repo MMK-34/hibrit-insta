@@ -1,46 +1,5 @@
 [
   {
-    "at": "2026-11-20T04:53:52.078Z",
-    "title": "Strava signs two-year Hyrox community deal",
-    "url": "https://www.sgieurope.com/brands/strava-signs-two-year-hyrox-community-deal/124316.article",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "claude-haiku-5-5",
-        "item": "kaynak_satiri",
-        "note": "Postta kaynak olarak gösterilen SGIE, bu yerel etkinliğin kaynağı değildir; ilgili sayfada bu etkinliğe dair bir haber bulunmamaktadır."
-      },
-      {
-        "model": "claude-haiku-5-5",
-        "item": "kategori",
-        "note": "Postta 'bireysel' ifadesi geçmektedir, ancak kaynakta 'PRO' ve 'OPEN' gibi kategoriler tanımlanmıştır. Kategori adı geçmemesi kuralına uyulmamıştır."
-      },
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "kaynak_satiri",
-        "note": "Postta kaynak olarak gösterilen 'Sporting Goods Intelligence Europe' sitesindeki haberin bu yarışmayla hiçbir ilgisi yoktur; haber Strava ve Hyrox iş birliği hakkındadır."
-      },
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "kategori",
-        "note": "Kaynakta PRO ve OPEN kategorileri belirtilmiş olmasına rağmen postta bu kategoriler geçmemektedir."
-      }
-    ]
-  },
-  {
-    "at": "2026-11-20T06:49:02.072Z",
-    "title": "@olympos.games Instagram paylaşımı: Sponsorumuz: SSN Sports Style Nutrition.",
-    "url": "https://www.instagram.com/p/Df6-FR5gtAO/",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "süzgeç",
-        "item": "süzgeç",
-        "note": "link benzeri ifade: \"olympos.games\" (alan adı/link yazma; nokta sonrası boşluk bırak)"
-      }
-    ]
-  },
-  {
     "at": "2026-11-20T06:51:00.657Z",
     "title": "Gaziantep'te 8. Gazi Yarı Maratonu 22 Kasım'da koşulacak",
     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNeV9YcUlhbnBVOXI0UzhILU5mVExZd0xSZE1MZHg3LVd3dXZ0LXZJdWFNWmlucTFfQXRVUURkTE95R05ScWE0OHQwVlhOSHFXdlFPdTk4bVpUWk96c0xtc2RkSTNBelVaSUc2MXJ2SGtNamhENFNSVkNjWjVVMVE1ZW5ESk5vNm1rZVpyRW5TazhJWlBTSTQ4X3E1S1FyUnRRX2JJNG5Zd0x3QkpPTmhjaXpxMXRqb3BzVUlBSA?oc=5",
@@ -4221,6 +4180,32 @@
     "title": "Original Source HYROX London Olympia 2027: geçmiş edisyonlarda neler oldu?",
     "url": "https://hyrox.com",
     "kind": "bilgi",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-16T10:43:24.054Z",
+    "title": "THY’den Erdemir Bodrum Yarı Maratonu’nda birinci oldu",
+    "url": "https://herdemaviation.com/thyden-erdemir-bodrum-yari-maratonunda-birinci-oldu/",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-16T10:43:28.190Z",
+    "title": "Antrenör Vize ve Gelişim Semineri Başvuru ve Ödemeleri İçin Son Gün",
+    "url": "https://taf.org.tr/antrenor-vize-ve-gelisim-semineri-basvuru-ve-odemeleri-icin-son-gun/",
+    "kind": "duyuru",
     "fails": [
       {
         "model": "yazar",

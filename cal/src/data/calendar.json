@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-16T17:42:45.444Z",
+  "updated": "2026-12-16T18:42:46.455Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 108,
-      "fetchedAt": "2026-12-16T17:40:56.293Z"
+      "count": 109,
+      "fetchedAt": "2026-12-16T18:41:16.976Z"
     },
     "hyrox": {
       "ok": true,
       "count": 120,
-      "fetchedAt": "2026-12-16T17:42:45.437Z"
+      "fetchedAt": "2026-12-16T18:42:46.447Z"
     }
   },
   "items": [
@@ -1133,6 +1133,28 @@
       "source": "https://games.crossfit.com/open/overview"
     },
     {
+      "id": "circle21-97d3e03d-8fbd-4dad-850c-554e53c5cdd6",
+      "name": "ROX Queens x UNITY Teen Throwdown",
+      "eventSlug": null,
+      "type": "crossfit",
+      "city": "Skipton",
+      "country": "Birleşik Krallık",
+      "startDate": "2027-01-08",
+      "endDate": "2027-01-08",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=97d3e03d-8fbd-4dad-850c-554e53c5cdd6",
+      "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/504114/conversions/Unity-Gradient-Black-(1)-l_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/504113/conversions/Unity-Gradient-Black-(1)-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
+      "registration": {
+        "to": "2027-01-04",
+        "fee": "0.00 EUR"
+      },
+      "instagram": "https://instagram.com/unityembsay",
+      "website": "www.unityembsay.co.uk"
+    },
+    {
       "id": "circle21-9f490c02-4092-4a3c-b0a8-6746652bdfa4",
       "name": "Individual Qualifier Continental Classic 2027",
       "eventSlug": null,
@@ -1197,7 +1219,7 @@
       "source": "circle21",
       "registration": {
         "to": "2027-01-07",
-        "fee": "0.00 EUR"
+        "fee": "0.00 GBP"
       }
     },
     {

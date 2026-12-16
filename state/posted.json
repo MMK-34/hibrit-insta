@@ -8390,6 +8390,36 @@
         "country": "Türkiye",
         "place": "Nevşehir/Ürgüp"
       }
+    },
+    {
+      "day": "2026-12-16",
+      "ids": [
+        "cfcourse:rf1103476"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-16",
+      "ids": [
+        "https://thebarbellspin.com/crossfit-games/masters-fitness-championship-will-host-both-masters-semifinal-and-team-qualifier-in-2027/"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-16",
+      "ids": [
+        "https://www.trailrunnermag.com/people/news/utmb-and-chamonix-mayor-announce-more-changes-to-utmb-mont-blanc/",
+        "CBMiaEFVX3lxTE41cndoUWdVZFFTa1l4NHNmMF85WnpUakJMSDlRZS02T05GUUprNkY1X2p1OEl5QmNEMm5TS0hhcWh6ZENvZDAwd045NG1GanFVZmctQXpWTmtGMzZwWGhDY3BLdTZ4eGRS",
+        "CBMi1AFBVV95cUxQU1BreFFwMDNtRGItUS1YUThLbGtJSFJXVDQ5SktCajgzSERxLXdQOExfZnpsZHdqdWsySnZkQ0VyNGhsWUt6b3E0MlAxWjQ3cEFxNC1hTzRiTEMwYWJrUVVYRldlWlNJeTA2MnE0UkVLMy1odXhDeVZ0ZmJMSU5HR1FPdVdGREQ1NEZ1R2xwWkttRFcyOV9NUjNITVhLOFd6WU9nbVo4bjdOcGVHcXRTbzhQaG8wVmFIUk9BMXBPdXR2a2ROTDNyUG1RbzJmMHZjZEswVA"
+      ],
+      "skipped": "tekrar"
+    },
+    {
+      "day": "2026-12-16",
+      "ids": [
+        "https://roxlyfe.com/hyrox-stockhom-december-2026/"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -8653,9 +8683,11 @@
       "summarySent": true
     },
     "2026-12-16": {
-      "drafts": 0,
+      "drafts": 4,
       "approved": 0,
-      "rejected": 0
+      "rejected": 4,
+      "aiCalls": 9,
+      "usd": 0.491
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -8687,7 +8719,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-15T18:42:40.529Z",
+  "lastRunAt": "2026-12-16T04:42:32.632Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

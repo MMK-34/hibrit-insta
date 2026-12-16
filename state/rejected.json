@@ -1,62 +1,5 @@
 [
   {
-    "at": "2026-11-20T04:48:08.956Z",
-    "title": "She was spreading mulch and mowing her lawn 5 months ago. Now, she's the 1st 90-year-old to complete a HYROX competition.",
-    "url": "https://www.cbs19.tv/article/life/heartwarming/dallas-hyrox-90-year-old-margie-hennessy-becky-hennesy/287-a3d2e342-4d15-4539-90ae-dca8344e7cb1",
-    "kind": "hikaye",
-    "fails": [
-      {
-        "model": "süzgeç",
-        "item": "süzgeç",
-        "note": "link benzeri ifade: \"cbs19.tv\" (alan adı/link yazma; nokta sonrası boşluk bırak)"
-      }
-    ]
-  },
-  {
-    "at": "2026-11-20T04:48:14.187Z",
-    "title": "Altıeylül’den Türkiye çapında gururlandıran dereceler",
-    "url": "https://futbolsayfasi.net/haber/20261119AW835538/altieylulden-turkiye-capinda-gururlandiran-dereceler",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
-    "at": "2026-11-20T04:50:33.143Z",
-    "title": "KIXX’te HYROX Dönemi Başladı",
-    "url": "https://turksporajansi.com/2026/11/19/kixxte-hyrox-donemi-basladi/",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "claude-haiku-5-5",
-        "item": "kaynak_satiri",
-        "note": "Posttaki 'Kaynak: türk spor ajansı' satırı hatalı; Türk Spor Ajansı kaynağında bu haber hiç yer almamakta olup haberin tüm detayları Circle21 platformundan alınmıştır. Kaynak Circle21 olmalıdır."
-      },
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "kaynak_satiri",
-        "note": "Postun kaynak satırında 'Kaynak: türk spor ajansı' yazmaktadır; ancak Türk Spor Ajansı'nın ilgili haberinde VU BOX veya Samsun simülasyonuna dair hiçbir bilgi geçmemekte, haber İstanbul'daki KIXX Sports Club ile ilgilidir. Bilgiler bu kaynakta hiç geçmediği için Circle21 kaynak gösterilmelidir."
-      }
-    ]
-  },
-  {
-    "at": "2026-11-20T04:50:41.341Z",
-    "title": "2027 Yılı Faaliyet Takvimi",
-    "url": "https://taf.org.tr/2027-yili-faaliyet-takvimi/",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-20T04:53:52.078Z",
     "title": "Strava signs two-year Hyrox community deal",
     "url": "https://www.sgieurope.com/brands/strava-signs-two-year-hyrox-community-deal/124316.article",
@@ -4216,6 +4159,68 @@
     "title": "Three New Competitions in 2027? Masters Semifinal, National Championship Team Qualifier?",
     "url": "https://thebarbellspin.com/crossfit-games/three-new-competitions-in-2027-masters-semifinal-national-championship-team-qualifier/",
     "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-16T04:43:48.800Z",
+    "title": "CrossFit Level 1 Certificate Course: İstanbul (Türkiye), 2027-03-27 - 2027-03-28, ev sahibi CrossFit 34",
+    "url": "https://registrations.crossfit.com/istanbulmarch2027",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "baslik",
+        "note": "Ana başlık doğru, ancak alt başlık ve açıklamada sayfada olmayan iddialar var: 'CrossFit 34 ev sahipliğinde' ve 'eğitim dili İngilizce' sayfada geçmiyor; 'Resmi CrossFit kurs takvimine eklenen' ifadesi de doğrulanamadı. Ayrıca açıklamadaki 'Kayıt: ... ()' satırında bağlantı boş. Doğrusu: sadece tarih, yer ve resmi adı yaz; ev sahibi ve dil bilgisini kaldır, bağlantıyı ekle."
+      },
+      {
+        "model": "claude-sonnet-5-5",
+        "item": "resmi_ad",
+        "note": "Kurs adı \"CrossFit Level 1 Certificate Course\" doğru. Ancak sayfada geçmeyen \"CrossFit 34\" salon adı doğrulanamadı. Caption'daki \"()\" boş bir parantez olarak kalmış, kayıt bağlantısı eksik."
+      },
+      {
+        "model": "claude-sonnet-5-5",
+        "item": "baslik",
+        "note": "Kapak alt başlığı \"CrossFit 34 ev sahipliği\" ve \"eğitim dili İngilizce\" diyor. Bu iki bilgi kaynak sayfada yok, doğrulanamadı."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-16T04:44:10.178Z",
+    "title": "Masters Fitness Championship Will Host Both Masters Semifinal and Team Qualifier in 2027",
+    "url": "https://thebarbellspin.com/crossfit-games/masters-fitness-championship-will-host-both-masters-semifinal-and-team-qualifier-in-2027/",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "süzgeç",
+        "item": "süzgeç",
+        "note": "yarış kategorisi adları yazılmış (Beginner, Scaled, Advanced vb.): kategori adlarını tamamen çıkar"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-16T04:44:25.354Z",
+    "title": "Keram and Toral Win as Norway Sweeps Pro Doubles at HYROX Stockholm",
+    "url": "https://roxlyfe.com/hyrox-stockhom-december-2026/",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "süzgeç",
+        "item": "süzgeç",
+        "note": "sayı yazıyla yazılmış (\"iki\"): tüm sayıları rakamla yaz (2, 3, 10)"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-16T04:44:34.569Z",
+    "title": "Original Source HYROX London Olympia 2027: geçmiş edisyonlarda neler oldu?",
+    "url": "https://hyrox.com",
+    "kind": "bilgi",
     "fails": [
       {
         "model": "yazar",

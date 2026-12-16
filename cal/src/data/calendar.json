@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-16T16:42:48.526Z",
+  "updated": "2026-12-16T17:42:45.444Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 108,
-      "fetchedAt": "2026-12-16T16:41:13.404Z"
+      "fetchedAt": "2026-12-16T17:40:56.293Z"
     },
     "hyrox": {
       "ok": true,
       "count": 120,
-      "fetchedAt": "2026-12-16T16:42:48.518Z"
+      "fetchedAt": "2026-12-16T17:42:45.437Z"
     }
   },
   "items": [
@@ -4422,7 +4422,7 @@
       "status": "confirmed",
       "url": "https://circle21.events/event?competitionId=2de780c4-4b87-4877-a3ad-174b3410f1c9",
       "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/504093/conversions/IMG_4233-l_thumb-l_thumb.jpg",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/504096/conversions/IMG_4233-l_thumb-l_thumb.jpg",
       "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/504034/conversions/IMG_4234-s_thumb.jpg",
       "imageCredit": "circle21 / organizatör",
       "registration": {

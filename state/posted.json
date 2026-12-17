@@ -8533,6 +8533,21 @@
         "https://thebarbellspin.com/competition/how-to-watch-the-2026-world-fitness-finals/"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-17",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMitAFBVV95cUxPZktsMDNxbkh6c3BUUXR6aGlQNnRiaFRwLW5Edy1qeXNGY1o2Si1LaW5ubmhobTB1MDVDWW8wSzl4Wk8tc0JDcE9iM3ZGTEJzVnZ3TVk3U1dZVDdFeGxWd1VGWFhlSnIzWXBnXy0xaDlhWTE4UVFKY01LUnRIcEl4dkhGR1NReE9LYVROLTU2X2pIRUZNd0VqcjIwUDZzVHFjSERBWHNWUkVucDc3elNpa3ZlbDA"
+      ],
+      "skipped": "tekrar"
+    },
+    {
+      "day": "2026-12-17",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMilAFBVV95cUxPT21rV3F3Z1JJa3RYYWlrUDNlVGhxUExfOG9CTG9yQlMwMGhnM0hySWFTR1lnZ29QQ1M4NXRzWjZPd19PMUVYbmlhaTBMTEdRUjdRcWxmSzVZS0Q3cWtSZXlVd0R6TmVFMGtYbVpFSGlTRkZ0VFM3OTVRSEh0cTRJa3hINXQ3djhuMjJTeVFsck9QcU00",
+        "https://news.google.com/rss/articles/CBMiaEFVX3lxTE41cndoUWdVZFFTa1l4NHNmMF85WnpUakJMSDlRZS02T05GUUprNkY1X2p1OEl5QmNEMm5TS0hhcWh6ZENvZDAwd045NG1GanFVZmctQXpWTmtGMzZwWGhDY3BLdTZ4eGRS"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -8804,11 +8819,11 @@
       "summarySent": true
     },
     "2026-12-17": {
-      "drafts": 2,
-      "approved": 0,
-      "rejected": 2,
-      "aiCalls": 3,
-      "usd": 0.083
+      "drafts": 4,
+      "approved": 1,
+      "rejected": 3,
+      "aiCalls": 9,
+      "usd": 0.184
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -8840,7 +8855,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-17T04:42:46.109Z",
+  "lastRunAt": "2026-12-17T05:42:33.092Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

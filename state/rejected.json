@@ -1,31 +1,5 @@
 [
   {
-    "at": "2026-11-20T06:51:00.657Z",
-    "title": "Gaziantep'te 8. Gazi Yarı Maratonu 22 Kasım'da koşulacak",
-    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNeV9YcUlhbnBVOXI0UzhILU5mVExZd0xSZE1MZHg3LVd3dXZ0LXZJdWFNWmlucTFfQXRVUURkTE95R05ScWE0OHQwVlhOSHFXdlFPdTk4bVpUWk96c0xtc2RkSTNBelVaSUc2MXJ2SGtNamhENFNSVkNjWjVVMVE1ZW5ESk5vNm1rZVpyRW5TazhJWlBTSTQ4X3E1S1FyUnRRX2JJNG5Zd0x3QkpPTmhjaXpxMXRqb3BzVUlBSA?oc=5",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
-    "at": "2026-11-20T06:51:04.341Z",
-    "title": "The Hyrox fitness race will take place today through Sunday",
-    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPaGlodmIwY1JVUW41VkhTLWJXYWVFLVpReE1RN2FYVEZVbURFSWlpVlFyWmstQVhQQkVXcjZqR2xDUV9pdkotaklnRzVveHVSV01TcmZmTFI4cFdBS1BYSkxJbmVCWmg4UFdfLW1SRHhqYzY1WVloOUJNX0JUWHNkNVFic1hJZVZwN1FxS0NpRG1UY1RDLWhZVVVvOWo4aTZqektoSmY4VVBKVFREVnZ3TEJHVUFkUUZXX1RkTFdUOEFibkNtT2x3TzQtczlKcnVjZzlNaw?oc=5",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-20T06:51:14.119Z",
     "title": "Stephanie Case Just Ran 100 Miles in Antarctica. She Doesn’t Even Like the Cold.",
     "url": "https://www.trailrunnermag.com/people/stephanie-case-ran-100-miles-in-antarctica/",
@@ -4205,6 +4179,32 @@
     "at": "2026-12-16T10:43:28.190Z",
     "title": "Antrenör Vize ve Gelişim Semineri Başvuru ve Ödemeleri İçin Son Gün",
     "url": "https://taf.org.tr/antrenor-vize-ve-gelisim-semineri-basvuru-ve-odemeleri-icin-son-gun/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-17T04:43:47.702Z",
+    "title": "Did We Just Find Another 2027 CrossFit Team Qualifier? CrossFit Canvas Teases New Event",
+    "url": "https://thebarbellspin.com/crossfit-games/did-we-just-find-another-2027-crossfit-team-qualifier-crossfit-canvas-teases-new-event/",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-17T04:43:52.452Z",
+    "title": "How to Watch the 2026 World Fitness Finals",
+    "url": "https://thebarbellspin.com/competition/how-to-watch-the-2026-world-fitness-finals/",
     "kind": "duyuru",
     "fails": [
       {

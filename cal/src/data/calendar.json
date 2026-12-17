@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-17T08:42:27.264Z",
+  "updated": "2026-12-17T09:42:40.270Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 109,
-      "fetchedAt": "2026-12-17T08:40:57.854Z"
+      "fetchedAt": "2026-12-17T09:41:06.248Z"
     },
     "hyrox": {
       "ok": true,
-      "count": 120,
-      "fetchedAt": "2026-12-17T08:42:27.253Z"
+      "count": 121,
+      "fetchedAt": "2026-12-17T09:42:40.262Z"
     }
   },
   "items": [
@@ -3716,6 +3716,20 @@
       "maxParticipants": 10
     },
     {
+      "id": "hyrox-2027-leon",
+      "name": "HYROX León 2027",
+      "eventSlug": null,
+      "type": "hyrox",
+      "city": "León",
+      "country": "Mexico",
+      "startDate": "2027-05-22",
+      "endDate": "2027-05-24",
+      "status": "confirmed",
+      "url": "https://hyrox.com/find-my-race/",
+      "source": "hyrox",
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-leon"
+    },
+    {
       "id": "hyrox-2027-rimini",
       "name": "HYROX Rimini 2027",
       "eventSlug": null,
@@ -4162,6 +4176,9 @@
       "status": "confirmed",
       "url": "https://circle21.events/event?competitionId=7393a87d-dd79-484d-9a07-4edd89b02e92",
       "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/504316/conversions/BTB27_1440x600px-l_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/504315/conversions/BTB27_400x400px-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
       "registration": {
         "to": "2027-05-31",
         "fee": "0.00 EUR"
@@ -4426,6 +4443,9 @@
       "status": "confirmed",
       "url": "https://circle21.events/event?competitionId=44faedeb-c6c1-402f-b1bf-bf26da76f74e",
       "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/504309/conversions/GTD27_1440x600px-l_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/504307/conversions/GTD27_400x400px-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
       "registration": {
         "to": "2027-08-02",
         "fee": "0.00 EUR"
@@ -4467,6 +4487,9 @@
       "status": "confirmed",
       "url": "https://circle21.events/event?competitionId=d697ce66-711f-4e4f-a546-3ced8c14470c",
       "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/504305/conversions/ATD27_1440x600px-l_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/504304/conversions/ATD27_400x400px-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
       "registration": {
         "to": "2027-08-23",
         "fee": "0.00 EUR"

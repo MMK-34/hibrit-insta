@@ -8563,6 +8563,13 @@
         "https://news.google.com/rss/articles/CBMivwFBVV95cUxQZ0NibFBIakM1WUVpZHlVeVhFRC11R0MyYUFLZXpUaXJKck5QWFNfMkpLdDNjTWdBXy1EaUllUW1oendENmNLVFNGRS1LeEhYc0t2TmRibzd3QWZVZ0FKcUZsSE92WVBiY0JXWXhBSHFTbTg3Y21rMjBrUFotb1JuVndlV05lRUZPcWpTMGxWdlJVZmRBc2lRVV80Z05jbWRXY3prcWJhYUIxLWJzbnZ6dlR1NEduampCYVpzQ3JNbw"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-17",
+      "ids": [
+        "https://roxlyfe.com/david-millard/"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -8834,11 +8841,11 @@
       "summarySent": true
     },
     "2026-12-17": {
-      "drafts": 6,
+      "drafts": 7,
       "approved": 1,
-      "rejected": 5,
-      "aiCalls": 15,
-      "usd": 0.287
+      "rejected": 6,
+      "aiCalls": 17,
+      "usd": 0.331
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -8870,7 +8877,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-17T16:42:56.856Z",
+  "lastRunAt": "2026-12-17T17:42:37.978Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

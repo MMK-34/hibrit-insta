@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-20T07:50:02.200Z",
-    "title": "EDİRNE HAKEM KURSU SONUÇLARI / 12-15 KASIM 2026",
-    "url": "https://taf.org.tr/edirne-hakem-kursu-sonuclari-12-15-kasim-2026/",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-20T07:50:05.284Z",
     "title": "Hyrox to test elite athletes out of competition",
     "url": "https://www.sgieurope.com/sporting-events/hyrox-to-test-elite-athletes-out-of-competition/124280.article",
@@ -4211,6 +4198,19 @@
     "title": "Thomas Evans giving it everything on the Conan’s Wheel at the 2026 Rogue Invitational 😳",
     "url": "https://www.newsbreak.com/katie-charles-351144773/5071393300363-thomas-evans-giving-it-everything-on-the-conan-s-wheel-at-the-2026-rogue-invitational",
     "kind": "haber",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-17T17:43:19.939Z",
+    "title": "How David Millard Coaches His Daughter Saskia for HYROX",
+    "url": "https://roxlyfe.com/david-millard/",
+    "kind": "hikaye",
     "fails": [
       {
         "model": "yazar",

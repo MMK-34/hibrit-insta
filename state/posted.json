@@ -7777,7 +7777,7 @@
       "at": "2026-12-11T04:42:59.371Z",
       "manual": true,
       "ins": {
-        "at": "2026-12-16T18:42:50.012Z",
+        "at": "2026-12-17T18:43:15.984Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -7798,7 +7798,7 @@
       "approved": "r3a58f097",
       "at": "2026-12-11T04:44:07.983Z",
       "ins": {
-        "at": "2026-12-16T18:42:50.365Z",
+        "at": "2026-12-17T18:43:16.622Z",
         "likes": 4,
         "comments": 0,
         "basic": true,
@@ -7887,7 +7887,7 @@
         "place": "Trabzon"
       },
       "ins": {
-        "at": "2026-12-16T18:42:50.860Z",
+        "at": "2026-12-17T18:43:17.985Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -7943,7 +7943,7 @@
         "place": "Nevşehir/Ürgüp"
       },
       "ins": {
-        "at": "2026-12-16T18:42:51.190Z",
+        "at": "2026-12-17T18:43:19.880Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -8029,7 +8029,7 @@
         "place": "Londra"
       },
       "ins": {
-        "at": "2026-12-16T18:42:51.575Z",
+        "at": "2026-12-17T18:43:21.867Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -8109,7 +8109,7 @@
         "place": "Melbourne"
       },
       "ins": {
-        "at": "2026-12-16T18:42:51.933Z",
+        "at": "2026-12-17T18:43:22.527Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -8268,7 +8268,7 @@
         "place": "Kuala Lumpur"
       },
       "ins": {
-        "at": "2026-12-16T18:42:52.363Z",
+        "at": "2026-12-17T18:43:23.223Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -8310,7 +8310,7 @@
         "place": ""
       },
       "ins": {
-        "at": "2026-12-16T18:42:46.775Z",
+        "at": "2026-12-17T18:43:24.461Z",
         "likes": 1,
         "comments": 0,
         "basic": true,
@@ -8398,7 +8398,7 @@
         "place": "Nevşehir/Ürgüp"
       },
       "ins": {
-        "at": "2026-12-16T18:42:47.888Z",
+        "at": "2026-12-17T18:43:25.567Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -8483,6 +8483,13 @@
         "eventName": "Bodrum Yarı Maratonu",
         "country": "Türkiye",
         "place": "Bodrum"
+      },
+      "ins": {
+        "at": "2026-12-17T18:43:13.921Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18140206432659239/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
       }
     },
     {
@@ -8518,6 +8525,13 @@
         "eventName": "Türkiye Kürek Şampiyonası",
         "country": "Türkiye",
         "place": "Muğla/Fethiye"
+      },
+      "ins": {
+        "at": "2026-12-17T18:43:15.388Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 17971908096212624/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
       }
     },
     {
@@ -8568,6 +8582,13 @@
       "day": "2026-12-17",
       "ids": [
         "https://roxlyfe.com/david-millard/"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-17",
+      "ids": [
+        "ig:18079887704783101"
       ],
       "skipped": "doğrulama"
     }
@@ -8841,11 +8862,12 @@
       "summarySent": true
     },
     "2026-12-17": {
-      "drafts": 7,
+      "drafts": 8,
       "approved": 1,
-      "rejected": 6,
-      "aiCalls": 17,
-      "usd": 0.331
+      "rejected": 7,
+      "aiCalls": 19,
+      "usd": 0.376,
+      "summarySent": true
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -8877,7 +8899,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-17T17:42:37.978Z",
+  "lastRunAt": "2026-12-17T18:43:13.917Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -8937,7 +8959,7 @@
     "rdd751651",
     "r3a58f097"
   ],
-  "insDay": "2026-12-16",
+  "insDay": "2026-12-17",
   "shortReels": [
     {
       "ev": "wolfhaven2event",

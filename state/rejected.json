@@ -1,31 +1,5 @@
 [
   {
-    "at": "2026-11-20T07:49:46.782Z",
-    "title": "Four Guwahati athletes in their 50s complete Ironman 70.3 in Vietnam, bring laurels to Assam",
-    "url": "https://www.indiatodayne.in/assam/story/four-guwahati-athletes-in-their-50s-complete-ironman-703-in-vietnam-bring-laurels-to-assam-1477476-2026-11-19",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "süzgeç",
-        "item": "süzgeç",
-        "note": "metin çok uzun, kısalt (yarım cümle olmasın): slayt 1 body 251>240"
-      }
-    ]
-  },
-  {
-    "at": "2026-11-20T07:49:57.952Z",
-    "title": "Strava Partners with HYROX as Global Community Platform, Launches Hybrid Racing as Newest Sport Type",
-    "url": "https://press.strava.com/articles/strava-partners-with-hyrox-as-global-community-platform-launches-hybrid-racing-as-newest-sport-type",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "claude-haiku-5-5",
-        "item": "alinti_yok",
-        "note": "Metinde Michael Martin'e ait bir alıntı yer almaktadır."
-      }
-    ]
-  },
-  {
     "at": "2026-11-20T07:50:02.200Z",
     "title": "EDİRNE HAKEM KURSU SONUÇLARI / 12-15 KASIM 2026",
     "url": "https://taf.org.tr/edirne-hakem-kursu-sonuclari-12-15-kasim-2026/",
@@ -4205,6 +4179,37 @@
     "at": "2026-12-17T05:46:12.124Z",
     "title": "UTMB announces significant changes to 2027 races",
     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPT21rV3F3Z1JJa3RYYWlrUDNlVGhxUExfOG9CTG9yQlMwMGhnM0hySWFTR1lnZ29QQ1M4NXRzWjZPd19PMUVYbmlhaTBMTEdRUjdRcWxmSzVZS0Q3cWtSZXlVd0R6TmVFMGtYbVpFSGlTRkZ0VFM3OTVRSEh0cTRJa3hINXQ3djhuMjJTeVFsck9QcU00?oc=5",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-17T10:43:40.457Z",
+    "title": "HYROX Launches New Collegiate Series for University Students",
+    "url": "https://roxlyfe.com/hyrox-collegiate-series/",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "resmi_ad",
+        "note": "Seri adı kaynakta 'HYROX Collegiate Series'. Kapaktaki hl alanında 'COLLEGİATE SERİES' yazılmış; 'SERİES' yazımı yanlış, resmî yazım 'SERIES' olmalı. Ayrıca caption'daki 'bilet satışından ayrı bir kayıt sayfası' ifadesi resmî ad değil, bu madde için yazılmadı."
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "baslik",
+        "note": "Caption'daki 'Başvuru, normal HYROX bilet satışından ayrı bir kayıt sayfasından yapılıyor' iddiası kaynak metninde yok; kaynakta yalnızca çevrim içi kayıt ve 'registration information' geçiyor. Bu ifade kaldırılmalı veya kaynakla desteklenmeli."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-17T10:43:46.401Z",
+    "title": "Thomas Evans giving it everything on the Conan’s Wheel at the 2026 Rogue Invitational 😳",
+    "url": "https://www.newsbreak.com/katie-charles-351144773/5071393300363-thomas-evans-giving-it-everything-on-the-conan-s-wheel-at-the-2026-rogue-invitational",
     "kind": "haber",
     "fails": [
       {

@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-18T11:43:05.666Z",
+  "updated": "2026-12-18T12:42:50.016Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 108,
-      "fetchedAt": "2026-12-18T11:41:26.818Z"
+      "count": 109,
+      "fetchedAt": "2026-12-18T12:41:12.404Z"
     },
     "hyrox": {
       "ok": true,
       "count": 123,
-      "fetchedAt": "2026-12-18T11:43:05.659Z"
+      "fetchedAt": "2026-12-18T12:42:50.008Z"
     }
   },
   "items": [
@@ -1285,6 +1285,27 @@
       "instagram": "https://www.instagram.com/theclash16.9/"
     },
     {
+      "id": "circle21-14ed88f8-5cfe-4c96-87a5-864511b20f21",
+      "name": "UNIT 54 HYROX SIM - HALF",
+      "eventSlug": null,
+      "type": "hyrox",
+      "country": "Birleşik Krallık",
+      "startDate": "2027-01-10",
+      "endDate": "2027-01-10",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=14ed88f8-5cfe-4c96-87a5-864511b20f21",
+      "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/504670/conversions/image0-l_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/504672/conversions/Logo-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
+      "registration": {
+        "to": "2027-01-03",
+        "fee": "30.00 GBP"
+      },
+      "instagram": "https://instagram.com/unit54grft",
+      "website": "www.unit54grft.com"
+    },
+    {
       "id": "adana-kurtulus-yari-maratonu-2027-01",
       "name": "17. Uluslararası Adana Kurtuluş Yarı Maratonu",
       "type": "kosu",
@@ -1785,6 +1806,26 @@
       "source": "manual",
       "sourceUrl": "https://www.stpaultrailrun.com/",
       "eventSlug": null
+    },
+    {
+      "id": "circle21-2e7e6f02-48cc-44d6-b016-f563c725ff51",
+      "name": "UNIT 54 HYROX SIM #2",
+      "eventSlug": null,
+      "type": "hyrox",
+      "country": "Birleşik Krallık",
+      "startDate": "2027-02-07",
+      "endDate": "2027-02-07",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=2e7e6f02-48cc-44d6-b016-f563c725ff51",
+      "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/499851/conversions/Screenshot-2026-12-07-at-10.32.15-l_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
+      "registration": {
+        "to": "2027-01-31",
+        "fee": "0.00 GBP"
+      },
+      "instagram": "https://instagram.com/unit54grft",
+      "website": "www.unit54grft.com"
     },
     {
       "id": "winter-run-istanbul-v-2027-02",
@@ -2455,27 +2496,6 @@
       },
       "instagram": "https://www.instagram.com/fitness_gymdanmark/",
       "website": "www.gymdanmark.dk"
-    },
-    {
-      "id": "circle21-2e7e6f02-48cc-44d6-b016-f563c725ff51",
-      "name": "UNIT 54 HYROX SIM #2",
-      "eventSlug": null,
-      "type": "hyrox",
-      "city": "Bristol BS39 7NX",
-      "country": "Birleşik Krallık",
-      "startDate": "2027-03-21",
-      "endDate": "2027-03-21",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=2e7e6f02-48cc-44d6-b016-f563c725ff51",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/499851/conversions/Screenshot-2026-12-07-at-10.32.15-l_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2027-03-07",
-        "fee": "0.00 GBP"
-      },
-      "instagram": "https://instagram.com/unit54grft",
-      "website": "www.unit54grft.com"
     },
     {
       "id": "circle21-255e3c81-7dab-4649-bc11-5e0596bfcf44",
@@ -4054,7 +4074,7 @@
       "imageCredit": "circle21 / organizatör",
       "registration": {
         "to": "2027-06-06",
-        "fee": "180.00 EUR"
+        "fee": "185.00 EUR"
       },
       "instagram": "https://instagram.com/theteamclash",
       "website": "theteamclash.at"

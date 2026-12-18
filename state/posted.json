@@ -8634,6 +8634,44 @@
         "https://news.google.com/rss/articles/CBMiigFBVV95cUxNczdMRGpVRndDVE1tWXVTdjU4MXM0bGtya3NPa0FvZHgyWEdvNVlUMUp6UFhteWg1MEN3bWV5ZFgxSmxQQ040MTVYeGRpZmZiYW4zY2JuUXd6dVpJWmJNSldLa25nR21vb1d3dTlCT25YU25fcGY4MjlNcXFZT0l1dGlEc2htWFNEMWc"
       ],
       "skipped": "tekrar"
+    },
+    {
+      "day": "2026-12-18",
+      "ids": [
+        "ig:18119813684168824",
+        "ig:18034013111874684"
+      ],
+      "kind": "duyuru",
+      "photos": [
+        "event:d97578bd3f90a9c3"
+      ],
+      "media": "17917972785664976",
+      "permalink": "https://www.instagram.com/p/DhFyJHdnj6v/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-12-18/mxszd9gx/01.jpg",
+      "title": "@italianshowdown Instagram paylaşımı: PREPARATI ALL’ISCRIZIONE",
+      "headline": "Italian Showdown 2027 kayıtları 28 Aralık 2026'da açılıyor",
+      "eventName": "Italian Showdown",
+      "at": "2026-12-18T12:45:15.231Z",
+      "ig": "italianshowdown",
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "ITALIAN SHOWDOWN",
+            "title": "Italian Showdown 2027 kayıtları 28 Aralık 2026'da açılıyor",
+            "subtitle": "Yarış 28-30 Mayıs 2027'de Rimini'de, bireysel ya da çift olarak katılınıyor; çevrim içi ön eleme yok, kontenjan sınırlı.",
+            "hl": "28 ARALIK"
+          }
+        ],
+        "caption": "Italian Showdown 2027 için kayıtlar 28 Aralık 2026'da açılıyor\nYarış, 28-30 Mayıs 2027'de İtalya'nın Rimini kentinde RiminiWellness kapsamında yapılacak.\n\nİtalyan CrossFit topluluğunu bir araya getiren Italian Showdown, 12 yıldır düzenleniyor ve CrossFit lisanslı bir etkinlik.\n\n- Tarih: 28-30 Mayıs 2027\n- Yer: RiminiWellness, Rimini, İtalya\n- Katılım: bireysel ya da çift\n- Kayıt: 28 Aralık 2026'dan itibaren üzerinden\n- Çevrim içi ön eleme yok, kontenjan sınırlı\n\nOrganizatör, kayıt günü hızlı olmak gerektiğini belirtiyor. Ücret ve ayrıntılar için resmi siteye bakabilirsiniz.\n\nItalian Showdown'da bireysel mi, çift mi yarışmayı düşünüyorsunuz?\n\nKaynak: italianshowdown Instagram\nGörsel: @italianshowdown\n\n#italianshowdown #crossfit #fonksiyonelantrenman #rimini #riminiwellness #hibritportal",
+        "srcUrls": [
+          "https://www.instagram.com/reel/DhFXCYIIYyA/",
+          "https://www.instagram.com/p/DhA1B2oCHVl/"
+        ],
+        "eventName": "Italian Showdown",
+        "country": "İtalya",
+        "place": "Rimini"
+      }
     }
   ],
   "daily": {
@@ -8913,11 +8951,11 @@
       "summarySent": true
     },
     "2026-12-18": {
-      "drafts": 5,
-      "approved": 0,
+      "drafts": 6,
+      "approved": 1,
       "rejected": 5,
-      "aiCalls": 13,
-      "usd": 0.274
+      "aiCalls": 18,
+      "usd": 0.327
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -8949,7 +8987,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-18T11:43:05.992Z",
+  "lastRunAt": "2026-12-18T12:42:50.320Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

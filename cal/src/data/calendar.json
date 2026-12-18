@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-18T05:43:00.455Z",
+  "updated": "2026-12-18T06:43:01.082Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 108,
-      "fetchedAt": "2026-12-18T05:41:03.059Z"
+      "fetchedAt": "2026-12-18T06:41:21.062Z"
     },
     "hyrox": {
       "ok": true,
-      "count": 121,
-      "fetchedAt": "2026-12-18T05:43:00.448Z"
+      "count": 123,
+      "fetchedAt": "2026-12-18T06:43:01.074Z"
     }
   },
   "items": [
@@ -2206,7 +2206,7 @@
       "city": "Santiago",
       "country": "Chile",
       "startDate": "2027-03-06",
-      "endDate": "2027-03-07",
+      "endDate": "2027-03-08",
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
@@ -2389,6 +2389,20 @@
       "website": "www.crossfit-tbb.com"
     },
     {
+      "id": "hyrox-2027-buenos-aires",
+      "name": "HYROX Buenos Aires 2027",
+      "eventSlug": null,
+      "type": "hyrox",
+      "city": "Buenos Aires",
+      "country": "Argentina",
+      "startDate": "2027-03-19",
+      "endDate": "2027-03-22",
+      "status": "confirmed",
+      "url": "https://hyrox.com/find-my-race/",
+      "source": "hyrox",
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-buenos-aires"
+    },
+    {
       "id": "hyrox-2027-guadalajara",
       "name": "HYROX Guadalajara 2027",
       "eventSlug": null,
@@ -2441,20 +2455,6 @@
       },
       "instagram": "https://www.instagram.com/fitness_gymdanmark/",
       "website": "www.gymdanmark.dk"
-    },
-    {
-      "id": "hyrox-2027-buenos-aires",
-      "name": "HYROX Buenos Aires 2027",
-      "eventSlug": null,
-      "type": "hyrox",
-      "city": "Buenos Aires",
-      "country": "Argentina",
-      "startDate": "2027-03-20",
-      "endDate": "2027-03-22",
-      "status": "confirmed",
-      "url": "https://hyrox.com/find-my-race/",
-      "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-buenos-aires"
     },
     {
       "id": "circle21-2e7e6f02-48cc-44d6-b016-f563c725ff51",
@@ -3445,6 +3445,20 @@
       "sourceUrl": "https://www.hyresult.com/event/s9-2027-san-diego"
     },
     {
+      "id": "hyrox-2027-singapore",
+      "name": "HYROX Singapore 2027",
+      "eventSlug": null,
+      "type": "hyrox",
+      "city": "Singapore",
+      "country": "Singapore",
+      "startDate": "2027-05-13",
+      "endDate": "2027-05-16",
+      "status": "confirmed",
+      "url": "https://hyrox.com/find-my-race/",
+      "source": "hyrox",
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-singapore"
+    },
+    {
       "id": "circle21-264da0f4-4f81-471e-a3d1-5ebfe8820e49",
       "name": "Battle of the Lion 2027 - Final",
       "eventSlug": null,
@@ -3590,6 +3604,20 @@
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
       "sourceUrl": "https://www.hyresult.com/event/s9-2027-cardiff"
+    },
+    {
+      "id": "hyrox-2027-berlin",
+      "name": "HYROX Berlin 2027",
+      "eventSlug": null,
+      "type": "hyrox",
+      "city": "Berlin",
+      "country": "Germany",
+      "startDate": "2027-05-20",
+      "endDate": "2027-05-30",
+      "status": "confirmed",
+      "url": "https://hyrox.com/find-my-race/",
+      "source": "hyrox",
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-berlin"
     },
     {
       "id": "hyrox-2027-portland",

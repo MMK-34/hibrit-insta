@@ -1,82 +1,5 @@
 [
   {
-    "at": "2026-11-20T07:50:39.188Z",
-    "title": "Leapmotor HYROX Barcelona: geçmiş yıllarda çıkan antrenmanlar",
-    "url": "https://hyrox.com",
-    "kind": "bilgi",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
-    "at": "2026-11-20T08:47:13.623Z",
-    "title": "Hyrox Shoes & Sportswear Trends: What Racers Really Wear",
-    "url": "https://heuritech.com/articles/hyrox-shoes-sportswear-trends/",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "claude-haiku-5-5",
-        "item": "resmi_ad",
-        "note": "Resmî ad 'VU BOX Hybrid (HYROX-style) simulation' iken postta 'VU BOX Hybrid' olarak geçmektedir."
-      },
-      {
-        "model": "claude-haiku-5-5",
-        "item": "sayilar",
-        "note": "Postta 'altı koşu turu ve beş istasyon' denmiş, ancak kaynakta her koşu turunun 300 metre olduğu ve toplamda 6 koşu ile 5 istasyon olduğu belirtilmiştir; posttaki sayısal ifade eksiktir."
-      },
-      {
-        "model": "claude-haiku-5-5",
-        "item": "kaynak_satiri",
-        "note": "Kaynak satırında belirtilen 'Heuritech', yarışmanın organizatörü veya resmî kayıt platformu değildir; genel bir sektör haber sitesidir."
-      },
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "resmi_ad",
-        "note": "Postta 'VU BOX Hybrid' denilmiş, resmî ad 'VU BOX Hybrid (HYROX-style) simulation'dır."
-      },
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "sayilar",
-        "note": "Postta 'altı koşu turu ve beş istasyon' denilmiş, ancak her koşu turunun 300 metre olduğu bilgisi eksik; ayrıca istasyon detayları kaynakla çelişiyor (kaynakta 300m koşu + 5 istasyon belirtilmiş)."
-      },
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "kaynak_satiri",
-        "note": "Kaynak olarak Heuritech gösterilmiş ancak Heuritech bir haber/analiz sitesidir; etkinlik organizatörü veya resmî platform değildir."
-      }
-    ]
-  },
-  {
-    "at": "2026-11-20T08:47:19.969Z",
-    "title": "Athletics UTMB World Series 2026 - 100 km - Day 2 - Part 2",
-    "url": "https://www.tod.tv/en/sports/endurance/athletics-utmb-world-series/mont-blanc/athletics-utmb-world-series-2026-100-km-day-2-part-2-5061685",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
-    "at": "2026-11-21T04:47:00.063Z",
-    "title": "71. ÖMER BESİM KOŞALAY KROS MÜSABAKASI KROS TÜRKİYE ŞAMPİYONASI",
-    "url": "https://taf.org.tr/71-omer-besim-kosalay-kros-musabakasi-kros-turkiye-sampiyonasi/",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-21T06:45:57.210Z",
     "title": "The sweet spot for how much strength training you really need to live longer",
     "url": "https://www.theaustralian.com.au/health/fitness/strength-training-extends-your-life-but-more-isnt-necessarily-better/news-story/12a5efd7f5cc1f567640f11fc978d67c",
@@ -4211,6 +4134,58 @@
     "title": "@kackarbyutmb Instagram paylaşımı: New year, new trails, new challenges. 🏔️",
     "url": "https://www.instagram.com/p/DhDxaZcOef_/",
     "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T06:44:33.710Z",
+    "title": "@hyroxuk Instagram paylaşımı: THE ROAD BACK IS NEVER EASY. THE FINISH LINE MAKES IT WORTH IT. ",
+    "url": "https://www.instagram.com/reel/DhCfCtpsjyw/",
+    "kind": "hikaye",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T06:44:43.306Z",
+    "title": "@tiranathrowdown Instagram paylaşımı: You had the cheaper option.",
+    "url": "https://www.instagram.com/p/DhDInhNiDgX/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T06:45:18.732Z",
+    "title": "@athensthrowdown Instagram paylaşımı: Mark your calendar! ",
+    "url": "https://www.instagram.com/p/DhDc1NCEZE5/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "foto",
+        "item": "gorsel",
+        "note": "foto yok"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T06:45:21.521Z",
+    "title": "@wolfhavencf Instagram paylaşımı: 🔥 WE ARE THE CHAMPIONS 🔥",
+    "url": "https://www.instagram.com/p/Dg9xCIrjSep/",
+    "kind": "haber",
     "fails": [
       {
         "model": "yazar",

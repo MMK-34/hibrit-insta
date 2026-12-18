@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-17T21:33:59.144Z",
+  "updated": "2026-12-18T04:42:54.897Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 109,
-      "fetchedAt": "2026-12-17T21:32:27.623Z"
+      "count": 108,
+      "fetchedAt": "2026-12-18T04:41:05.473Z"
     },
     "hyrox": {
       "ok": true,
       "count": 121,
-      "fetchedAt": "2026-12-17T21:33:59.137Z"
+      "fetchedAt": "2026-12-18T04:42:54.886Z"
     }
   },
   "items": [
@@ -961,28 +961,6 @@
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
       "sourceUrl": "https://www.hyresult.com/event/s9-2026-helsinki"
-    },
-    {
-      "id": "circle21-3c8a793c-c983-40c9-9df1-c1e365c268bf",
-      "name": "VU BOX HYROX-style 50%",
-      "eventSlug": null,
-      "type": "hyrox",
-      "city": "Samsun",
-      "country": "Türkiye",
-      "startDate": "2026-12-19",
-      "endDate": "2026-12-19",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=3c8a793c-c983-40c9-9df1-c1e365c268bf",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/456289/conversions/WhatsApp-Image-2026-10-21-at-09.13.01-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/456285/conversions/WhatsApp-Image-2026-09-28-at-19.50.30-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2026-12-18",
-        "fee": "0.00 EUR"
-      },
-      "instagram": "https://www.instagram.com/vu.box/",
-      "website": "www.vubox.com"
     },
     {
       "id": "runnight-aydos-2026-12",

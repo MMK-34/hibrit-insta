@@ -8620,6 +8620,13 @@
         "ig:17947605933391256"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-18",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPNE9WaER6dGhfbmlwSVZOYll3NGNJSnRYOUpXXzF2NzRYSS1GeHBlZnVQQ1d5LWZMaUVVQzA0c3lPWXpYc1dWdHBUVk45ZTFCZGZ6NTdsRVBVVW9nRV9nQXBkdGNpVXpTaUNyOXVZRkw5eXBleHJBNkI1SjRtZElyRXhKTVhnZFpGT0pQSzBtZjVtOGdaNFRnWGhiZFN1NjRIOVozanNJX2UxcGVPRHQwTzZIT18tUGprcjQzbm5EV3l5bllHRmY3RGY0OVhad2Z5Mkw0Vll5NU9nODMtTTNDSmRwSGlDU2dmRGRDQkJqT1B4a0U"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -8899,11 +8906,11 @@
       "summarySent": true
     },
     "2026-12-18": {
-      "drafts": 4,
+      "drafts": 5,
       "approved": 0,
-      "rejected": 4,
-      "aiCalls": 9,
-      "usd": 0.209
+      "rejected": 5,
+      "aiCalls": 12,
+      "usd": 0.267
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -8935,7 +8942,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-18T09:42:42.020Z",
+  "lastRunAt": "2026-12-18T10:43:06.379Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -8977,7 +8984,8 @@
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzEzMzI1NTEzNzE0MjU3NTAyNjg4MDc0ODc1MTY4MzU4NAZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE0NTE3NzIwNjkwMTM5ODM2NzY4OTg2OTY0MDA3MzIxNgZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE0NzcwOTE2NzQyOTE5MDcwODE5MTY3ODcxNDM0NzUyMAZDZD",
-    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE0NzYwNjY1Nzc4MDczMTY4MzQxOTM2NDc1NjgxNTg3MgZDZD"
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE0NzYwNjY1Nzc4MDczMTY4MzQxOTM2NDc1NjgxNTg3MgZDZD",
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE1OTU0NTczNTA0MDQ2OTQ3ODAxNjI1NjM3MDAxNjI1NgZDZD"
   ],
   "dmPins": {
     "1mehmetkuyucu": "1647030993575389"

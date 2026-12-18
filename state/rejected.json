@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-21T06:45:57.210Z",
-    "title": "The sweet spot for how much strength training you really need to live longer",
-    "url": "https://www.theaustralian.com.au/health/fitness/strength-training-extends-your-life-but-more-isnt-necessarily-better/news-story/12a5efd7f5cc1f567640f11fc978d67c",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-21T08:46:49.465Z",
     "title": "Alman devi Bursa'ya geliyor! Bursaspor ile kritik zirve sonrası maç izleyecekler...",
     "url": "https://www.bursadabugun.com/haber/alman-devi-bursa-ya-geliyor-bursaspor-ile-kritik-zirve-sonrasi-mac-izleyecekler-1965009.html",
@@ -4191,6 +4178,19 @@
         "model": "yazar",
         "item": "kaynak",
         "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T10:44:23.560Z",
+    "title": "Grand Palais’de Hyrox: Paris’teki bu büyük spor mücadelesinin 2027 edisyonunun tarihleri",
+    "url": "https://www.sortiraparis.com/tr/hobiler/spor-ve-refah/articles/334997-grand-palais-de-hyrox-paris-teki-bu-buyuk-spor-mucadelesinin-2027-edisyonu-hangi-tarihlerde",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "sayilar",
+        "note": "Caption'daki 'Yarış 5 gün sürecek' ifadesi kaynakta yok; kaynak etkinliğin 'dört gün sürecek' olduğunu söylüyor. Tarih aralığı 8-12 Nisan 5 takvim günü kapsasa da kaynağın kendi ifadesiyle çelişiyor. Kaynağa uygun olarak 'dört gün' ya da süreyi hiç yazmamak gerekir. 8 egzersiz ve 1 km koşu bilgisi doğru."
       }
     ]
   }

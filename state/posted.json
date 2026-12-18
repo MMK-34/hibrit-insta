@@ -8672,6 +8672,14 @@
         "country": "İtalya",
         "place": "Rimini"
       }
+    },
+    {
+      "day": "2026-12-18",
+      "ids": [
+        "https://www.triathlete.com/culture/people/learning-to-swim-for-first-half-ironman/",
+        "https://news.google.com/rss/articles/CBMiigFBVV95cUxPellPbVdDcUV1TWtGc3V3VEhVTUViMURlbkpISnV1dy1sU0xSWTlkQUp1Y21MN2oyeTc4Wm15T1BFT0dPQ25WeW1DOEN0ZGVCYXhFbkFpRGc5aUdIRG5KTUV6QlhrWmZBZFlpRDllTnpPTTd6NEhtWkxyazBGYTU5T0hRQnRJdlBtcVE"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -8951,11 +8959,11 @@
       "summarySent": true
     },
     "2026-12-18": {
-      "drafts": 6,
+      "drafts": 7,
       "approved": 1,
-      "rejected": 5,
-      "aiCalls": 20,
-      "usd": 0.339
+      "rejected": 6,
+      "aiCalls": 22,
+      "usd": 0.389
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -8987,7 +8995,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-18T16:43:05.681Z",
+  "lastRunAt": "2026-12-18T17:42:58.146Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

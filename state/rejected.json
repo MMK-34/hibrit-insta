@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-21T08:46:49.465Z",
-    "title": "Alman devi Bursa'ya geliyor! Bursaspor ile kritik zirve sonrası maç izleyecekler...",
-    "url": "https://www.bursadabugun.com/haber/alman-devi-bursa-ya-geliyor-bursaspor-ile-kritik-zirve-sonrasi-mac-izleyecekler-1965009.html",
-    "kind": "hikaye",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-21T08:48:38.549Z",
     "title": "Watch Track & Field",
     "url": "https://www.flotrack.org/watch",
@@ -4191,6 +4178,19 @@
         "model": "claude-haiku-5-5",
         "item": "sayilar",
         "note": "Caption'daki 'Yarış 5 gün sürecek' ifadesi kaynakta yok; kaynak etkinliğin 'dört gün sürecek' olduğunu söylüyor. Tarih aralığı 8-12 Nisan 5 takvim günü kapsasa da kaynağın kendi ifadesiyle çelişiyor. Kaynağa uygun olarak 'dört gün' ya da süreyi hiç yazmamak gerekir. 8 egzersiz ve 1 km koşu bilgisi doğru."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T17:43:57.528Z",
+    "title": "I Learned to Swim at 47 to Finish My First Ironman 70.3",
+    "url": "https://www.triathlete.com/culture/people/learning-to-swim-for-first-half-ironman/",
+    "kind": "hikaye",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
       }
     ]
   }

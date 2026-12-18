@@ -8627,6 +8627,13 @@
         "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPNE9WaER6dGhfbmlwSVZOYll3NGNJSnRYOUpXXzF2NzRYSS1GeHBlZnVQQ1d5LWZMaUVVQzA0c3lPWXpYc1dWdHBUVk45ZTFCZGZ6NTdsRVBVVW9nRV9nQXBkdGNpVXpTaUNyOXVZRkw5eXBleHJBNkI1SjRtZElyRXhKTVhnZFpGT0pQSzBtZjVtOGdaNFRnWGhiZFN1NjRIOVozanNJX2UxcGVPRHQwTzZIT18tUGprcjQzbm5EV3l5bllHRmY3RGY0OVhad2Z5Mkw0Vll5NU9nODMtTTNDSmRwSGlDU2dmRGRDQkJqT1B4a0U"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-18",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMiigFBVV95cUxNczdMRGpVRndDVE1tWXVTdjU4MXM0bGtya3NPa0FvZHgyWEdvNVlUMUp6UFhteWg1MEN3bWV5ZFgxSmxQQ040MTVYeGRpZmZiYW4zY2JuUXd6dVpJWmJNSldLa25nR21vb1d3dTlCT25YU25fcGY4MjlNcXFZT0l1dGlEc2htWFNEMWc"
+      ],
+      "skipped": "tekrar"
     }
   ],
   "daily": {
@@ -8909,8 +8916,8 @@
       "drafts": 5,
       "approved": 0,
       "rejected": 5,
-      "aiCalls": 12,
-      "usd": 0.267
+      "aiCalls": 13,
+      "usd": 0.274
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -8942,7 +8949,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-18T10:43:06.379Z",
+  "lastRunAt": "2026-12-18T11:43:05.992Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-21T10:47:58.531Z",
-    "title": "9. Aroma Akseki Dağ Koşusu",
-    "url": "https://m.haber7.com/spor/haber/1981208-9-aroma-akseki-dag-kosusu",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-22T04:48:08.163Z",
     "title": "Denver just hosted its first Hyrox, the world’s fastest-growing fitness race",
     "url": "https://www.westword.com/arts-culture/denver-just-hosted-its-first-hyrox-the-worlds-fastest-growing-fitness-race-40964824/",
@@ -4180,6 +4167,19 @@
     "at": "2026-12-19T04:44:22.226Z",
     "title": "Dexter Buchanan: From Rugby League to the HYROX Elite 15",
     "url": "https://roxlyfe.com/dexter-buchanan/",
+    "kind": "hikaye",
+    "fails": [
+      {
+        "model": "kitle",
+        "item": "kitle",
+        "note": "yurt dışı hikâye, Türk sporcu yok"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-19T05:43:36.573Z",
+    "title": "Worcestershire rower wins two national medals in her 70s",
+    "url": "https://www.bbc.com/news/articles/crz9ddjvy92qo",
     "kind": "hikaye",
     "fails": [
       {

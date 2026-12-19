@@ -8702,6 +8702,13 @@
         "https://roxlyfe.com/dexter-buchanan/"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-19",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9NekRZZ2Nub0JUeWV0eWtweUpISVg2RlMzaE9MZ01majk1ZTNhc3FnbGVPRnFuelZJWlJhcFBsZUV2Q1R1RkFwZWx0M2s4c2F6T2FoRXAtT3lPZVU"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -8989,11 +8996,11 @@
       "summarySent": true
     },
     "2026-12-19": {
-      "drafts": 3,
+      "drafts": 4,
       "approved": 0,
-      "rejected": 3,
-      "aiCalls": 5,
-      "usd": 0.224
+      "rejected": 4,
+      "aiCalls": 7,
+      "usd": 0.278
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -9025,7 +9032,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-19T04:42:45.061Z",
+  "lastRunAt": "2026-12-19T05:42:40.955Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

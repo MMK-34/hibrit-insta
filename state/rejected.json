@@ -1,28 +1,5 @@
 [
   {
-    "at": "2026-11-22T04:48:08.163Z",
-    "title": "Denver just hosted its first Hyrox, the world’s fastest-growing fitness race",
-    "url": "https://www.westword.com/arts-culture/denver-just-hosted-its-first-hyrox-the-worlds-fastest-growing-fitness-race-40964824/",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "claude-haiku-5-5",
-        "item": "tarih",
-        "note": "Kaynak metinde yarışın 12-15 Kasım 2026 tarihlerinde yapıldığı belirtiliyor, postta tarih bilgisi yok."
-      },
-      {
-        "model": "claude-haiku-5-5",
-        "item": "alinti_yok",
-        "note": "Kaynak metinde Allison Muscart'ın alıntıları yer alıyor, postta bu kişi yok ancak haberin kendisi olmayan kişi adı geçmemesi kuralı ihlal edilmiş."
-      },
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "tarih",
-        "note": "Kaynak metne göre etkinlik 12-15 Kasım tarihleri arasında gerçekleşmiştir, ancak postta tarihe yer verilmemiştir (ya da sistem verisindeki farklı etkinlik tarihleriyle çelişmektedir)."
-      }
-    ]
-  },
-  {
     "at": "2026-11-22T07:50:09.722Z",
     "title": "St. Nicholas Yarı Maratonu: geçmiş yıllarda çıkan antrenmanlar",
     "url": "https://stnicholashalfmarathon.com",
@@ -4186,6 +4163,19 @@
         "model": "kitle",
         "item": "kitle",
         "note": "yurt dışı hikâye, Türk sporcu yok"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-19T10:43:17.620Z",
+    "title": "https://www.instagram.com/reel/DhHxxA7oWq_/?knvt=MWR0NWFjemY4enZ2ZA==",
+    "url": "",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
       }
     ]
   }

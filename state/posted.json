@@ -8709,6 +8709,41 @@
         "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9NekRZZ2Nub0JUeWV0eWtweUpISVg2RlMzaE9MZ01majk1ZTNhc3FnbGVPRnFuelZJWlJhcFBsZUV2Q1R1RkFwZWx0M2s4c2F6T2FoRXAtT3lPZVU"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-19",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMiggFBVV95cUxQeWk5Qm5MMi1SR2IxOHBFRjBRWTh0RTlYU3RnREJKTnlsSVd5ZDBlTTExWnNLY3E5M1lBaVNRV3phLTFlX21xYnlpdnVlbmlqTW5fdzNjT0pmVTM5YXhpTFVtZXBuYXBmY2ZhZExzTTd1eDl2QmFyM2VTR2I1RnE0N3pR"
+      ],
+      "kind": "haber",
+      "photos": [
+        "event:18ddd5d2570a58fa"
+      ],
+      "media": "18122499701461539",
+      "permalink": "https://www.instagram.com/p/DhIJObZDJEg/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-12-19/mxuaj0u6/01.jpg",
+      "title": "Deka Draws Record Turnout for World Championships",
+      "headline": "DEKA Dünya Şampiyonası'nı 3.500'den fazla sporcu bitirdi",
+      "eventName": "DEKA World Championships",
+      "at": "2026-12-19T10:45:23.439Z",
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "DEKA DÜNYA ŞAMPİYONASI",
+            "title": "DEKA Dünya Şampiyonası'nı 3.500'den fazla sporcu bitirdi",
+            "subtitle": "Fort Worth'te 10-13 Aralık'ta yapılan şampiyonada 21 ülkeden sporcu yarıştı, yarışanların %52'si kadındı.",
+            "hl": "3.500"
+          }
+        ],
+        "caption": "DEKA Dünya Şampiyonası'nı 3.500'den fazla sporcu bitirdi\nSpartan'ın kurduğu fitness yarışı markası DEKA, 5. dünya şampiyonasında bugüne kadarki en kalabalık ve en uluslararası katılımı gördü.\n\nŞampiyona 10-13 Aralık'ta Texas'taki Fort Worth Convention Center'da 4 gün sürdü. Sporcular bireysel ve takım olarak yarıştı.\n\n21 ülkeden sporcu katıldı, katılımcıların %80'inden fazlası Texas dışından geldi. Yarışanların %52'si kadındı.\n\nDEKA, 10 fonksiyonel istasyon üzerine kurulu 3 standart formatla yapılıyor: koşusuz DEKA Strong, yaklaşık 1 mil koşulu DEKA Mile ve istasyonları 5K koşuyla birleştiren DEKA Fit.\n\nDEKA Strong, DEKA Mile ya da DEKA Fit, hangisinde yarışmak istersiniz?\n\nReklam / Tanıtım\n\nKaynak: Athletech News\nGörsel: Athletechnews\n\n#deka #dekafit #fonksiyonelantrenman #hibritfitness #fitnessracing #hibritportal",
+        "srcUrls": [
+          "https://athletechnews.com/deka-draws-record-turnout-for-world-championships/"
+        ],
+        "eventName": "DEKA World Championships",
+        "country": "ABD",
+        "place": "Fort Worth"
+      }
     }
   ],
   "daily": {
@@ -8996,11 +9031,11 @@
       "summarySent": true
     },
     "2026-12-19": {
-      "drafts": 4,
-      "approved": 0,
-      "rejected": 4,
-      "aiCalls": 7,
-      "usd": 0.278
+      "drafts": 6,
+      "approved": 1,
+      "rejected": 5,
+      "aiCalls": 14,
+      "usd": 0.592
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -9032,7 +9067,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-19T09:42:40.885Z",
+  "lastRunAt": "2026-12-19T10:42:56.491Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -9075,7 +9110,8 @@
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE0NTE3NzIwNjkwMTM5ODM2NzY4OTg2OTY0MDA3MzIxNgZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE0NzcwOTE2NzQyOTE5MDcwODE5MTY3ODcxNDM0NzUyMAZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE0NzYwNjY1Nzc4MDczMTY4MzQxOTM2NDc1NjgxNTg3MgZDZD",
-    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE1OTU0NTczNTA0MDQ2OTQ3ODAxNjI1NjM3MDAxNjI1NgZDZD"
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE1OTU0NTczNTA0MDQ2OTQ3ODAxNjI1NjM3MDAxNjI1NgZDZD",
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE2MTIxNzQ0MDMyMDI1NTk2NzU3MzU4NDA1MDY1MTEzNgZDZD"
   ],
   "dmPins": {
     "1mehmetkuyucu": "1647030993575389"

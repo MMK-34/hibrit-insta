@@ -42,8 +42,9 @@ export const POSTING = {
 
 // Seçim (çok aday, kısa çıktı) Sonnet; yazım ve editör kontrolü en iyi Türkçe için Opus.
 // Maliyet kararı (2026-11-10): Opus kullanılmaz. Seçim ve ikinci doğrulayıcı Haiku (çok ucuz), yazım ve ana doğrulama Sonnet.
+// Kullanıcı kararı (2026-12-19): yazım, editör kontrolü ve ana doğrulama Opus 5.5'e geçti (kredi yeterli). Seçim Haiku'da kalır.
 export const MODEL = "claude-haiku-5-5";
-export const MODEL_WRITE = "claude-sonnet-5-5";
+export const MODEL_WRITE = "claude-opus-5-5";
 // Fiyatlar (USD / milyon token; giriş, çıkış) ve web araması (USD / arama)
 export const PRICES = { "claude-haiku-5-5": [0.1, 0.5], "claude-sonnet-5-5": [2, 10], "claude-opus-5-5": [4, 20] };
 export const WEB_SEARCH_USD = 0.01;

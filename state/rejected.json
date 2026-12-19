@@ -1,49 +1,5 @@
 [
   {
-    "at": "2026-11-21T08:48:38.549Z",
-    "title": "Watch Track & Field",
-    "url": "https://www.flotrack.org/watch",
-    "kind": "hikaye",
-    "fails": [
-      {
-        "model": "claude-haiku-5-5",
-        "item": "kaynak_satiri",
-        "note": "Postta kaynak olarak FloTrack gösterilmiş ancak haberin asıl kaynağı Daily Sabah (Associated Press) içeriğidir."
-      },
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "kaynak_satiri",
-        "note": "Postta kaynak olarak FloTrack gösterilmiş ancak verilen FloTrack linkinde bu haber yer almıyor; haber Daily Sabah'ta mevcut."
-      }
-    ]
-  },
-  {
-    "at": "2026-11-21T09:48:28.078Z",
-    "title": "8. Gazi Yarı Maratonu Yarın Başlıyor",
-    "url": "https://www.gaziantepdogus.com/8-gazi-yari-maratonu-yarin-basliyor",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
-    "at": "2026-11-21T10:47:34.146Z",
-    "title": "Gazi Yarı Maratonu İçin Geri Sayım Başladı",
-    "url": "https://www.gaziantepdogus.com/gazi-yari-maratonu-icin-geri-sayim-basladi",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-21T10:47:58.531Z",
     "title": "9. Aroma Akseki Dağ Koşusu",
     "url": "https://m.haber7.com/spor/haber/1981208-9-aroma-akseki-dag-kosusu",
@@ -4191,6 +4147,45 @@
         "model": "yazar",
         "item": "kaynak",
         "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-19T04:44:03.494Z",
+    "title": "KDMC Felicitates Kalyan Marathon Runner Dilip Ghadge With Fitness Icon Title For Completing 25 Full",
+    "url": "https://www.freepressjournal.in/sports/kdmc-felicitates-kalyan-marathon-runner-dilip-ghadge-with-fitness-icon-title-for-completing-25-full-marathons",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "süzgeç",
+        "item": "süzgeç",
+        "note": "sayı yazıyla yazılmış (\"Dört\"): tüm sayıları rakamla yaz (2, 3, 10)"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-19T04:44:07.301Z",
+    "title": "91.BÜYÜK ATATÜRK KOŞUSU STATÜSÜ",
+    "url": "https://taf.org.tr/91-buyuk-ataturk-kosusu-statusu/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-19T04:44:22.226Z",
+    "title": "Dexter Buchanan: From Rugby League to the HYROX Elite 15",
+    "url": "https://roxlyfe.com/dexter-buchanan/",
+    "kind": "hikaye",
+    "fails": [
+      {
+        "model": "kitle",
+        "item": "kitle",
+        "note": "yurt dışı hikâye, Türk sporcu yok"
       }
     ]
   }

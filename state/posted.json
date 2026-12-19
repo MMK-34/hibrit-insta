@@ -8680,6 +8680,28 @@
         "https://news.google.com/rss/articles/CBMiigFBVV95cUxPellPbVdDcUV1TWtGc3V3VEhVTUViMURlbkpISnV1dy1sU0xSWTlkQUp1Y21MN2oyeTc4Wm15T1BFT0dPQ25WeW1DOEN0ZGVCYXhFbkFpRGc5aUdIRG5KTUV6QlhrWmZBZFlpRDllTnpPTTd6NEhtWkxyazBGYTU5T0hRQnRJdlBtcVE"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-19",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQQkFVYmVLeWFwT3paYjByRGRsbzBPLThaMnZ1dkxGVFhNRzZFei11MXZKZVU1RDdoM1lITDlRVFVKbE5lZFRsUHpIWll0TXNkN2JZWXdLcUxfYVF4UHc1MEpJclZmZFJBdzlFVU5Jbm9NVDNmSjAzRlAxUWFhRnZXaEJsbnhObk5KR205TzRxbndQeWdRaFp1ZzNyR2t5TzE2Y1hxZ0I2SzFqbWNSdHRjSlFhNjJrWm5fRDNnTzJkbUpFT1lXSnVFQjNsUUV2VTRXS1M1Y1hOWmNaMGZhbkM5bWxR0gHnAUFVX3lxTFBfM0ZpMnFTTUI5YW1KN05EUk1KZmhmV3Izc0lxVEhIRGhuWkx2aEhIanVqQmp2ejdEWmFCTllaX1ZIaGViMHc4aUs0QW1pMzFRYlB4RjRQWERhMV96bFRQSU80VDUwSVhYVlQzOXMybUhJYklMNnEtU21odmhhNGJPRzg1ekpaWFhjdnBxWmJGUlAyMzVXZGxRd0ZPOHZZMGJPbmdCd0pGamhZa1BWRUJJbU9LRWd2d2syYmcxTmFMR0pzekg1SFA0clJrU0hPZnVMM3ZGeW9xc0hLMHd4QXl6U0E2QktzOA",
+        "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOQW1SaDhYZFN1bWxndDNab3M4ZkhNQXUxaVVYSXNZUDlyVm5kRmdQTVA1d2o5amUtRWxBQkF0UXAtU0dqTlFteUREVG1mOTBjN0drR291RHBFa3dVNVRhRHVOZGxWeWZEX3FYWUpHcXRQd2ZzYVEtYWpxZTM0ME43LVV0c05XaGp3TmVYRVo5RTgzVzJWMGJFd3hiRWpJdUc2NmpPYU9JZ3VDUlFoSTRRRGw2X1JheEtTNDQxREdaZm5STlhzQmFGdmNYWjVCamlFMkhYRVd1QlZqZw"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-19",
+      "ids": [
+        "https://taf.org.tr/91-buyuk-ataturk-kosusu-statusu/"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-19",
+      "ids": [
+        "https://roxlyfe.com/dexter-buchanan/"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -8967,9 +8989,11 @@
       "summarySent": true
     },
     "2026-12-19": {
-      "drafts": 0,
+      "drafts": 3,
       "approved": 0,
-      "rejected": 0
+      "rejected": 3,
+      "aiCalls": 5,
+      "usd": 0.224
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -9001,7 +9025,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-18T18:42:40.332Z",
+  "lastRunAt": "2026-12-19T04:42:45.061Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

@@ -340,7 +340,7 @@ export async function selectNews(items, { limit, postedIds, recentTitles = [] })
   const closed = (POSTING.maxInfoPerDay ?? 1) === 0
     ? `\n\nBu dönem kapalı türler (kullanıcı kuralı 2026-11-30): "bilgi" ve "arastirma" türünde aday seçme; yalnızca haber, duyuru ve hikaye seç.`
     : "";
-  const rules = `${closed}\n"hikaye" türünü yalnızca Türk sporcu ya da Türkiye bağlantısı varsa seç; bağı olmayan yurt dışı hikâyeler kitle süzgecinde elenir.`;
+  const rules = `${closed}\n"hikaye" türünü yalnızca Türk sporcu ya da Türkiye bağlantısı varsa seç; bağı olmayan yurt dışı hikayeler kitle süzgecinde elenir.`;
   const res = await claude({
     system: EDITOR,
     user: `Aşağıdaki aday haberlerden en fazla ${limit} tanesini seç. Haber değeri düşükse daha azını seç ya da hiç seçme.${rules}${recentBlock}\n\n${list}`,

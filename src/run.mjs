@@ -1206,6 +1206,14 @@ async function publishDmTip() {
       if (text) items.push({ id: `dm-link:${url}`, url, title: text.slice(0, 120), source: new URL(url).hostname.replace(/^www\./, ""), text });
     } catch {}
   }
+  // Yalnızca bağlantı atılmış ve bağlantı okunamamışsa (Instagram reel'leri çoğu zaman sunucudan okunmaz) yazara gidilmez:
+  // elde konu yok, yazım boşa harcanır. Kullanıcıdan konuyu birkaç kelimeyle yazması istenir.
+  const ownWords = tip.text.replace(/https:\/\/[^\s<>"']+/g, "").replace(/\s+/g, " ").trim();
+  if (ownWords.length < 15 && items.length === 1) {
+    log("DM ihbarı: yalnızca bağlantı var ve okunamadı, yazıma gidilmedi.");
+    await push(`DM'deki bağlantının içeriği okunamadı (Instagram reel'lerini dışarıya göstermiyor). Aynı mesaja konuyu da yaz, örneğin: "Sporcu adı, 186 kg clean & jerk yaptı" + bağlantı.`, { title: "DM ihbarı", level: "warn" });
+    return false;
+  }
   const pick = { ids: items.map((i) => i.id), score: 10, category, kind, format: "carousel", why: "DM konu önerisi" };
   lastDup = null;
   const ready = await prepareVerified(pick, items, items[1]?.source ?? "Organizatörün resmî sitesi");

@@ -119,7 +119,11 @@ const isTransientAi = (e) => e instanceof BudgetError || /Gemini yanıt vermedi|
 
 const budgetLeft = () => Date.now() - START < BUDGET_MS;
 // Taslak hakkı güne yayılır (G11: 20 hak öğlen bitiyor, akşam haberleri kaçıyordu): 13:00'e kadar %40, 18:00'e kadar %70, sonra tamamı
-const draftCapReached = () => (state.daily[today]?.drafts ?? 0) >= Math.ceil(MAX_DRAFTS_PER_DAY * (hour < 13 ? 0.4 : hour < 18 ? 0.7 : 1));
+const draftCapNow = () => Math.ceil(MAX_DRAFTS_PER_DAY * (hour < 13 ? 0.4 : hour < 18 ? 0.7 : 1));
+const draftCapReached = () => (state.daily[today]?.drafts ?? 0) >= draftCapNow();
+// Hesap sahibinin DM ihbarı saat dilimine takılmaz (kullanıcı kararı 2026-12-19: sabah dilimi dolunca DM öğleden sonraya kalıyordu);
+// günün toplam taslak hakkı yine geçerli
+const draftCapDayReached = () => (state.daily[today]?.drafts ?? 0) >= MAX_DRAFTS_PER_DAY;
 
 /** JSON kuyruk dosyalarını kesinti/SIGTERM bozulmasına karşı atomik (.tmp + rename) yazar (G18). */
 function writeJsonAtomic(filePath, data) {
@@ -382,7 +386,7 @@ async function main() {
       if (dup) log("Takvim adayı zaten işlendi, atlandı:", i.eventName);
       return !dup;
     });
-    if (draftCapReached()) log(`Günlük taslak tavanı dolu (${MAX_DRAFTS_PER_DAY}), yeni taslak yok.`);
+    if (draftCapReached()) log(`Taslak hakkı şimdilik dolu (${state.daily[today]?.drafts ?? 0}/${draftCapNow()}, gün toplamı ${MAX_DRAFTS_PER_DAY}), yeni taslak yok.`);
     else picks = await selectNews(items, { limit: 6, postedIds, recentTitles });
     log("Seçim:", picks.map((p) => `${p.score}/${p.kind}/${p.format}/${p.category}`).join(" "));
     if (picks.length) {
@@ -413,7 +417,7 @@ async function main() {
     // Uzun süren çalışmada 22:30 TR penceresi kapandıysa yeni haber işleme (G18)
     if (!DRY && !FORCE && !inPublishWindow()) { log("Yayın penceresi kapandı (07:00-22:30 TR), yeni haber işlenmiyor."); break; }
     if (!budgetLeft()) { log("Zaman bütçesi doldu, yeni haber işlenmiyor."); break; }
-    if (draftCapReached()) { log(`Günlük taslak tavanı dolu (${MAX_DRAFTS_PER_DAY}).`); break; }
+    if (draftCapReached()) { log(`Taslak hakkı şimdilik dolu (${state.daily[today]?.drafts ?? 0}/${draftCapNow()}, gün toplamı ${MAX_DRAFTS_PER_DAY}).`); break; }
     // Bir haber en az ~5 çağrı ister (yazım, 2 doğrulama, foto, tasarım); yetmiyorsa yarım iş yapma
     if (callsLeft() < 5) { log(`Yapay zekâ çağrı tavanına yaklaşıldı (${calls.n}/${calls.limit}), kalan haberler sonraki çalışmaya.`); break; }
     try {
@@ -1160,7 +1164,7 @@ async function processApprovals() {
 async function publishDmTip() {
   if (DRY || todayCount >= MAX_PER_DAY) return false;
   // Taslak tavanı doluysa DM'yi tüketmeden sonraki çalışmaya bırak (G18)
-  if (draftCapReached()) { log(`Günlük taslak tavanı dolu (${MAX_DRAFTS_PER_DAY}), DM ihbarı beklemede.`); return false; }
+  if (draftCapDayReached()) { log(`Günlük taslak tavanı dolu (${MAX_DRAFTS_PER_DAY}), DM ihbarı beklemede.`); return false; }
   state.dmSeen ??= [];
   state.dmPins ??= {};
   const { tips, error } = await dmTips(new Set(state.dmSeen), state.dmPins);
@@ -1266,7 +1270,7 @@ async function draftStatForApproval() {
 async function publishFollowup() {
   if (!budgetLeft()) { log("Zaman bütçesi doldu, takip postu denenmiyor."); return false; }
   if (!DRY && !FORCE && !inPublishWindow()) { log("Yayın penceresi kapandı (07:00-22:30 TR), takip postu denenmiyor."); return false; } // taze saat (G18)
-  if (draftCapReached()) { log(`Günlük taslak tavanı dolu (${MAX_DRAFTS_PER_DAY}), takip postu yok.`); return false; }
+  if (draftCapReached()) { log(`Taslak hakkı şimdilik dolu (${state.daily[today]?.drafts ?? 0}/${draftCapNow()}), takip postu yok.`); return false; }
   // Takip postu bilgi içeriğidir: günlük bilgi postu kotası doluysa paylaşma (G18)
   if (takipToday >= (POSTING.maxTakipPerDay ?? 1)) { log(`Bugünkü takip postu kotası dolu (${takipToday}), takip postu yarına kaldı.`); return false; }
   let fu = null;

@@ -35,7 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
       - name: Mod
@@ -48,7 +48,7 @@ jobs:
           SKIP=false
           if [ "$MODE" = short ] && [ "$(node -e 'try{console.log(JSON.parse(require("fs").readFileSync("state/short-queue.json","utf8")).length)}catch{console.log(0)}')" = "0" ]; then SKIP=true; echo "kısa Reels sırası boş"; fi
           echo "skip=$SKIP" >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         if: ${{ steps.mod.outputs.skip != 'true' }}
         with: { node-version: 22, cache: npm }
       - if: ${{ steps.mod.outputs.skip != 'true' }}

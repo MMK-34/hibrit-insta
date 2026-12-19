@@ -31,7 +31,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: media dalını al
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: media
           fetch-depth: 1
@@ -39,7 +39,7 @@ jobs:
 
       # Betik main'de; media ağacının içine değil yanına alınır (yoksa "git add -A" onu da ekler)
       - name: Betiği main'den al
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: main
           fetch-depth: 1

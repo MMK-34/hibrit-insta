@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-19T14:42:41.881Z",
+  "updated": "2026-12-19T15:34:30.665Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 109,
-      "fetchedAt": "2026-12-19T14:41:04.932Z"
+      "fetchedAt": "2026-12-19T15:32:54.971Z"
     },
     "hyrox": {
       "ok": true,
       "count": 123,
-      "fetchedAt": "2026-12-19T14:42:41.869Z"
+      "fetchedAt": "2026-12-19T15:34:30.653Z"
     }
   },
   "items": [
@@ -4433,7 +4433,7 @@
       "status": "confirmed",
       "url": "https://circle21.events/event?competitionId=35468b2c-d79e-4252-91d8-5cca609db220",
       "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/435773/conversions/MC27-C21-05-l_thumb.jpg",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/505044/conversions/MC27-WFP-l_thumb.jpg",
       "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/436100/conversions/marbellachampionship-logo-RGB-5-s_thumb.jpg",
       "imageCredit": "circle21 / organizatör",
       "registration": {

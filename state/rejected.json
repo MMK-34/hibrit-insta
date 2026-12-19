@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-22T07:50:09.722Z",
-    "title": "St. Nicholas Yarı Maratonu: geçmiş yıllarda çıkan antrenmanlar",
-    "url": "https://stnicholashalfmarathon.com",
-    "kind": "bilgi",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-22T09:48:34.498Z",
     "title": "Ironman 70.3 Mossel Bay officially kicks off across the Garden Route",
     "url": "https://www.sabcnews.com/sabcnews/ironman-70-3-mossel-bay-officially-kicks-off-across-the-garden-route/",
@@ -4171,6 +4158,19 @@
     "title": "https://www.instagram.com/reel/DhHxxA7oWq_/?knvt=MWR0NWFjemY4enZ2ZA==",
     "url": "",
     "kind": "haber",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-19T15:36:21.091Z",
+    "title": "@xchallenge.tr Instagram paylaşımı: Geçen yıl 180’den fazla sporcu buradaydı. Bu yıl sen de ol. 🧡",
+    "url": "https://www.instagram.com/p/DhIp42yo7be/",
+    "kind": "duyuru",
     "fails": [
       {
         "model": "yazar",

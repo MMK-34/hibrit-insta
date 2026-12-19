@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-22T09:48:34.498Z",
-    "title": "Ironman 70.3 Mossel Bay officially kicks off across the Garden Route",
-    "url": "https://www.sabcnews.com/sabcnews/ironman-70-3-mossel-bay-officially-kicks-off-across-the-garden-route/",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-22T09:52:00.164Z",
     "title": "Hareketin Ritmini Yakalamak: Noyan Dülek ile Farklı Bir Pazar",
     "url": "https://www.sokgazetesi.com.tr/kose-yazilari/hareketin-ritmini-yakalamak-noyan-dulek-ile-farkli-bir-pazar-211193",
@@ -4170,6 +4157,19 @@
     "at": "2026-12-19T15:36:21.091Z",
     "title": "@xchallenge.tr Instagram paylaşımı: Geçen yıl 180’den fazla sporcu buradaydı. Bu yıl sen de ol. 🧡",
     "url": "https://www.instagram.com/p/DhIp42yo7be/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-19T18:44:17.611Z",
+    "title": "@kackarbyutmb Instagram paylaşımı: Wild trails, breathtaking views, tired legs and the kind of memories that stay with you long after crossing the finish line. 🏔️",
+    "url": "https://www.instagram.com/reel/DhI-btkpyyQ/",
     "kind": "duyuru",
     "fails": [
       {

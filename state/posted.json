@@ -8109,7 +8109,7 @@
         "place": "Melbourne"
       },
       "ins": {
-        "at": "2026-12-19T18:42:38.177Z",
+        "at": "2026-12-20T18:43:38.455Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -8268,7 +8268,7 @@
         "place": "Kuala Lumpur"
       },
       "ins": {
-        "at": "2026-12-19T18:42:38.620Z",
+        "at": "2026-12-20T18:43:39.070Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -8310,7 +8310,7 @@
         "place": ""
       },
       "ins": {
-        "at": "2026-12-19T18:42:39.225Z",
+        "at": "2026-12-20T18:43:40.072Z",
         "likes": 1,
         "comments": 0,
         "basic": true,
@@ -8398,7 +8398,7 @@
         "place": "Nevşehir/Ürgüp"
       },
       "ins": {
-        "at": "2026-12-19T18:42:39.688Z",
+        "at": "2026-12-20T18:43:40.705Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -8485,7 +8485,7 @@
         "place": "Bodrum"
       },
       "ins": {
-        "at": "2026-12-19T18:42:40.048Z",
+        "at": "2026-12-20T18:43:41.960Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -8527,7 +8527,7 @@
         "place": "Muğla/Fethiye"
       },
       "ins": {
-        "at": "2026-12-19T18:42:40.420Z",
+        "at": "2026-12-20T18:43:42.810Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -8673,7 +8673,7 @@
         "place": "Rimini"
       },
       "ins": {
-        "at": "2026-12-19T18:42:36.237Z",
+        "at": "2026-12-20T18:43:45.110Z",
         "likes": 2,
         "comments": 0,
         "basic": true,
@@ -8750,6 +8750,13 @@
         "eventName": "DEKA World Championships",
         "country": "ABD",
         "place": "Fort Worth"
+      },
+      "ins": {
+        "at": "2026-12-20T18:43:36.677Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18122499701461539/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
       }
     },
     {
@@ -9113,7 +9120,8 @@
       "approved": 0,
       "rejected": 8,
       "aiCalls": 21,
-      "usd": 1.989
+      "usd": 1.989,
+      "summarySent": true
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -9145,7 +9153,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-20T17:43:08.308Z",
+  "lastRunAt": "2026-12-20T18:43:36.674Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -9209,7 +9217,7 @@
     "rdd751651",
     "r3a58f097"
   ],
-  "insDay": "2026-12-19",
+  "insDay": "2026-12-20",
   "shortReels": [
     {
       "ev": "wolfhaven2event",

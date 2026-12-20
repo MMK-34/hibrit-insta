@@ -1,43 +1,5 @@
 [
   {
-    "at": "2026-11-22T11:48:09.730Z",
-    "title": "Yaklaşan yarış: HYROX Utrecht (Utrecht, Hollanda) 2026-11-26 – 2026-11-29",
-    "url": "https://hyrox.com/find-your-race/",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "claude-haiku-5-5",
-        "item": "kaynak",
-        "note": "Orijinal kaynak açılamadı (paywall/403)"
-      },
-      {
-        "model": "claude-haiku-5-5",
-        "item": "tarih",
-        "note": "Kaynak sayfası (araç sınırı) nedeniyle doğrulanamadı."
-      },
-      {
-        "model": "claude-haiku-5-5",
-        "item": "yer",
-        "note": "Kaynak sayfası (araç sınırı) nedeniyle doğrulanamadı."
-      },
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "kaynak",
-        "note": "Orijinal kaynak açılamadı (paywall/403)"
-      },
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "tarih",
-        "note": "Araç sınırı nedeniyle kaynak doğrulanamadı."
-      },
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "yer",
-        "note": "Araç sınırı nedeniyle kaynak doğrulanamadı."
-      }
-    ]
-  },
-  {
     "at": "2026-11-22T11:48:58.051Z",
     "title": "HYROX Dublin: geçmiş yıllarda çıkan antrenmanlar",
     "url": "https://hyrox.com/event/hyrox-dublin/",
@@ -4181,6 +4143,74 @@
         "model": "yazar",
         "item": "kaynak",
         "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-20T12:46:28.033Z",
+    "title": "@athensthrowdown Instagram paylaşımı: Only 3 weeks left until registration closes. Secure your spot now! 🔥",
+    "url": "https://www.instagram.com/reel/DhKiEp0MMYG/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "kaynak",
+        "note": "Orijinal kaynak açılamadı (paywall/403)"
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "tarih",
+        "note": "Kaynak metni yalnızca 'Only 3 weeks left until registration closes' diyor; 10 Ocak kapanış tarihi, 23.59 saat bilgisi, Türkiye saatine çevrim (11 Ocak 00.59), 11-26 Ocak ön eleme ve 16-18 Nisan final tarihleri hiçbir okunabilen kaynakta doğrulanamadı. araç sınırı: register sayfası zaman aşımına uğradı (detection_timeout), rulebook sayfası ise araç kullanım sınırı nedeniyle açılamadı; Instagram bağlantısı url_not_allowed döndü. Doğrulanamayan tarihler fail."
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "yer",
+        "note": "Final'in Atina'da yapılacağı kaynak metninde ve okunabilen sayfalarda doğrulanamadı. araç sınırı: rulebook sayfası açılamadığı için bu madde doğrulanamadı."
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "resmi_ad",
+        "note": "'Athens Throwdown' adı doğru görünüyor, ancak 'Athens Throwdown 2027' edisyon adı ve 'Athens Throwdown, 2027 World Fitness Project ön eleme etkinlikleri arasında yer alıyor' iddiası kaynakta geçmiyor ve doğrulanamadı. araç sınırı: rulebook ve register sayfaları okunamadı."
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "sayilar",
+        "note": "'2 ön eleme workout'u' sayısı ile '3 hafta' ifadesi kaynak metninde yalnızca '3 weeks' olarak geçiyor; 2 workout sayısı doğrulanamadı. araç sınırı: rulebook sayfası açılamadı."
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "baslik",
+        "note": "Başlık 'kayıtları 10 Ocak'ta kapanıyor' iddiasına dayanıyor; bu tarih doğrulanamadığı için başlık doğrulanmamış bir olguyu kesin olarak sunuyor. Tarih doğrulanana kadar fail."
+      },
+      {
+        "model": "claude-opus-5-5",
+        "item": "kaynak",
+        "note": "Orijinal kaynak açılamadı (paywall/403)"
+      },
+      {
+        "model": "claude-opus-5-5",
+        "item": "tarih",
+        "note": "Araç sınırı: kural kitabı ve kayıt sayfası açılamadı. Kaynak metinde yalnızca kayıtların kapanmasına 3 hafta kaldığı yazıyor. 10 Ocak 2027 23.59 kapanış, 11 Ocak'ta workout açıklaması, 26 Ocak son skor tarihi ve 16-18 Nisan 2027 final tarihleri hiçbir kaynakta doğrulanamadı. Türkiye saati çevirisi (+1 saat) Yunanistan ile Türkiye arasındaki kış saati farkına uyuyor, ancak çıkış saati doğrulanamadı."
+      },
+      {
+        "model": "claude-opus-5-5",
+        "item": "yer",
+        "note": "Araç sınırı: Finalin Atina'da yapılacağı ve ön elemenin çevrim içi olacağı kaynak metinde geçmiyor, doğrulanamadı. Etkinlik adı Atina'yı akla getiriyor ama mekân teyit edilmedi."
+      },
+      {
+        "model": "claude-opus-5-5",
+        "item": "resmi_ad",
+        "note": "'Athens Throwdown' adı organizatör hesabıyla uyumlu. Ancak 2027 edisyon yılı tarihle doğrulanamadı. 'World Fitness Project ön eleme etkinlikleri arasında' bilgisi de kaynakta geçmiyor (araç sınırı)."
+      },
+      {
+        "model": "claude-opus-5-5",
+        "item": "sayilar",
+        "note": "'3 hafta kaldı' bilgisi kaynakla uyumlu. '2 ön eleme workout'u' sayısı ve organizasyonun süreyi uzatabileceği ifadesi kaynakta geçmiyor, doğrulanamadı (araç sınırı)."
+      },
+      {
+        "model": "claude-opus-5-5",
+        "item": "baslik",
+        "note": "Başlığın üslubu tarafsız. Ancak başlıktaki '10 Ocak' kapanış tarihi ve '2027' kaynak metinde geçmiyor, doğrulanamadı (araç sınırı)."
       }
     ]
   }

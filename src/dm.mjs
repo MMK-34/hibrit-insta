@@ -35,7 +35,7 @@ export async function dmTips(seen = new Set(), pins = {}) {
         const text = String(m.message ?? "").trim();
         // Başka hesabın gönderisini "paylaş" ile atınca API içeriği vermez (is_unsupported): kullanıcıya bağlantı göndermesi söylenir
         if (!text && m.is_unsupported) { tips.push({ id: m.id, ids: [m.id], unsupported: true, text: "", links: [], at: m.created_time }); continue; }
-        if (text) texts.push({ id: m.id, text, at: m.created_time });
+        if (text) texts.push({ id: m.id, from: fid, text, at: m.created_time });
       }
     }
     // Ardışık mesajlar tek ihbar (kullanıcı kararı 2026-12-20; Codex + Antigravity önerisi): bağlantı bir mesajda, "186 kg clean & jerk"
@@ -44,9 +44,9 @@ export async function dmTips(seen = new Set(), pins = {}) {
     texts.sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
     const groups = [];
     for (const m of texts) {
-      const g = groups.at(-1);
+      const g = groups.findLast((x) => x.from === m.from);
       if (g && Date.parse(m.at) - Date.parse(g.at) <= 10 * 6e4) { g.ids.push(m.id); g.parts.push(m.text); g.at = m.at; }
-      else groups.push({ id: m.id, ids: [m.id], parts: [m.text], at: m.at });
+      else groups.push({ id: m.id, from: m.from, ids: [m.id], parts: [m.text], at: m.at });
     }
     for (const g of groups) {
       if (Date.now() - Date.parse(g.at) < 3 * 6e4) continue;

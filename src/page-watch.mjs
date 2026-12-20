@@ -12,8 +12,8 @@ export const PAGE_WATCH = [
   { source: "Türkiye Triatlon Federasyonu", url: "https://www.triatlon.org.tr/haberler.html", base: "https://www.triatlon.org.tr", path: /href="(\/[a-z0-9-]+-\d{3,6}\.html)"/gi, cat: "kosu" },
   { source: "Türkiye Triatlon Federasyonu", url: "https://www.triatlon.org.tr/duyurular.html", base: "https://www.triatlon.org.tr", path: /href="(\/[a-z0-9-]+-\d{3,6}\.html)"/gi, cat: "kosu" },
   // Türkiye Kürek Federasyonu: şampiyona, beach sprint, ergometre yarışları
-  { source: "Türkiye Kürek Federasyonu", url: "https://tkf.gov.tr/tr/haberler", base: "https://tkf.gov.tr", path: /href="(\/tr\/haberler\/detay\/[a-z0-9-]{8,120})"/gi, cat: "su" },
-  { source: "Türkiye Kürek Federasyonu", url: "https://tkf.gov.tr/tr/duyurular", base: "https://tkf.gov.tr", path: /href="(\/tr\/duyurular\/detay\/[a-z0-9-]{8,120})"/gi, cat: "su" },
+  { source: "Türkiye Kürek Federasyonu", url: "https://tkf.gov.tr/tr/haberler", base: "https://tkf.gov.tr", path: /href="(\/tr\/haberler\/detay\/[a-z0-9-]{4,250})"/gi, cat: "su" },
+  { source: "Türkiye Kürek Federasyonu", url: "https://tkf.gov.tr/tr/duyurular", base: "https://tkf.gov.tr", path: /href="(\/tr\/duyurular\/detay\/[a-z0-9-]{4,250})"/gi, cat: "su" },
 ];
 
 const decode = (s) => String(s ?? "").replace(/&amp;/g, "&").replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
@@ -41,10 +41,12 @@ export async function pageWatchCandidates(seen = {}) {
     const first = !seen[pg.url];
     const known = (seen[pg.url] ??= {});
     for (const p of paths) if (!(p in known)) known[p] = first ? 0 : now; // 0: ilk tarama, aday olmaz
-    // Liste şişmesin: en yeni 200 kayıt tutulur
-    const keys = Object.keys(known);
-    if (keys.length > 200) for (const k of keys.sort((a, b) => known[a] - known[b]).slice(0, keys.length - 200)) delete known[k];
-    const fresh = paths.filter((p) => known[p] && now - known[p] < (POSTING.maxAgeHours ?? 48) * 36e5).slice(0, 4);
+    // Liste şişmesin: en yeni 200 kayıt tutulur; sayfada hala duran bağlantılar silinmez (silinirse "yeni" sanılırdı, Antigravity incelemesi)
+    const onPage = new Set(paths);
+    const keys = Object.keys(known).filter((k) => !onPage.has(k));
+    const extra = Object.keys(known).length - 200;
+    if (extra > 0) for (const k of keys.sort((a, b) => known[a] - known[b]).slice(0, extra)) delete known[k];
+    const fresh = paths.filter((p) => known[p] && now - known[p] < (POSTING.maxAgeHours ?? 48) * 36e5).slice(0, 8);
     for (const p of fresh) {
       const url = pg.base + p;
       // Başlık: duyuru sayfasının og:title / <title> etiketi; okunamazsa bağlantı adından

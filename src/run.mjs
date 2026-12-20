@@ -369,7 +369,7 @@ async function main() {
     const { items: news, report } = await collect();
     items = [...news, ...(await upcomingEvents()), ...(await courseCandidates()), ...(await circle21Candidates().catch(() => []))];
     // RSS'i olmayan federasyon sayfaları (Triatlon, Kürek): yalnızca yeni çıkan duyurular (2026-12-20)
-    try { const pw = await pageWatchCandidates(state.pageSeen ??= {}); if (pw.length) log(`Federasyon sayfaları: ${pw.length} yeni duyuru`); items.push(...pw); }
+    try { const pw = await pageWatchCandidates(state.pageSeen ??= {}); if (pw.length) log(`Federasyon sayfaları: ${pw.length} yeni duyuru`); items.push(...pw); saveState(); }
     catch (e) { log("Federasyon sayfası izleme hatası:", String(e?.message ?? e).slice(0, 160)); }
     // Organizatör Instagram hesapları (yalnızca Instagram'da duyurulan yarışlar); circle21'deki Türkiye organizatörleri de izlenir
     try {
@@ -398,6 +398,7 @@ async function main() {
       return !dup;
     });
     if (draftCapReached()) log(`Taslak hakkı şimdilik dolu (${state.daily[today]?.drafts ?? 0}/${draftCapNow()}, gün toplamı ${MAX_DRAFTS_PER_DAY}), yeni taslak yok.`);
+    else if (!newsBudgetLeft()) log(`Günlük bütçenin son ${DM_RESERVE_USD} USD'si DM ihbarlarına ayrıldı, haber seçimi yapılmadı.`);
     else picks = await selectNews(items, { limit: 4, postedIds, recentTitles }); // 6 -> 4: zayıf 5.-6. adaylara pahalı yazım gitmesin (2026-12-20)
     log("Seçim:", picks.map((p) => `${p.score}/${p.kind}/${p.format}/${p.category}`).join(" "));
     if (picks.length) {

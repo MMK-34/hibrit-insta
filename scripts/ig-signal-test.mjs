@@ -16,6 +16,13 @@ const cases = [
   ["Etkinlik 12.04.2027 tarihinde İzmir'de yapılacak, detaylar yakında", true],
   ["HYROX LONDON OLYMPIA 2027 | PUBLIC LAUNCH IS LIVE. Tickets available now", true],
   ["Geçen yıl 180’den fazla sporcu buradaydı. 7 Mart'ta yine Ankara'dayız!", true],
+  ["Event date: 2027-04-12, venue to be announced soon", true],
+  ["Sporcumuz 2:08:15 ile birinci oldu, tebrikler!", true],
+  ["Hava koşulları nedeniyle yarışımız ertelendi.", true],
+  ["Bu akşam 19:00'da ortak antrenman var, herkesi bekliyoruz 💪", false],
+  ["We know you love this place. Deliver your best every day!", false],
+  ["Yeni yarışımız Kasım 2027'de Antalya'da!", true],
+  ["Takımımız kürsüye çıktı, 3 madalya ile döndük", true],
 ];
 let bad = 0;
 for (const [c, want] of cases) { const got = igNewsSignal(c); if (got !== want) { bad++; console.log(`YANLIŞ (beklenen ${want}):`, c); } }

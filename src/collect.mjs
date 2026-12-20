@@ -17,6 +17,7 @@ async function get(url, timeout = 15000) {
   return r?.ok ? r.buf.toString("utf8") : null;
 }
 
+const FOREIGN_KEEP = /turk|türk|istanbul|antalya|cappadocia|kapadokya|world record|world champion|marathon majors?|(berlin|london|boston|chicago|new york|tokyo|sydney) marathon|utmb mont|western states|ironman world|kona|olympi/i;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const isGNews = (u) => /^https?:\/\/news\.google\.com\//i.test(String(u ?? ""));
 
@@ -48,6 +49,7 @@ export async function collect() {
         title: t, url: link, source: src, feedCat: f.cat,
         date: date.toISOString(), ageH: Math.round(ageH),
         snippet: clean(txt(it.description) || txt(it.summary)).slice(0, 400),
+        ...(f.foreign ? { foreign: true } : {}),
       });
       n++;
     }
@@ -72,6 +74,9 @@ export async function collect() {
     const k = x.title.toLowerCase().replace(/[^a-z0-9ğüşıöç]/g, "").slice(0, 60);
     if (seen.has(k) || seen.has(x.id)) return false;
     seen.add(k); seen.add(x.id);
+    // Yabancı koşu/triatlon dergileri (foreign: true): Türk bağı ya da dünya çapında büyük etkinlik yoksa aday olmaz.
+    // Bu akışlar günde onlarca ABD/İngiltere kişisel hikâyesi getiriyor, seçim listesini dolduruyor ve sonra eleniyordu (Antigravity önerisi, 2026-12-20).
+    if (x.foreign && !FOREIGN_KEEP.test(`${x.title} ${x.snippet}`)) return false;
     // Kullanıcı kuralı: yurt dışı ATHX haberleri aday bile olmaz (API harcanmasın)
     return !isForeignAthx(`${x.title} ${x.snippet}`);
   }).sort((a, b) => b.date.localeCompare(a.date));

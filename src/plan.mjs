@@ -374,6 +374,8 @@ Görevin: seçilmiş bir adayın pahalı yazım aşamasına gönderilip gönderi
 Ele (ok=false):
 - Somut bir haber bilgisi yok: kişisel deneme/anı yazısı, görüş yazısı, "nasıl izlenir" rehberi, genel antrenman tavsiyesi, ürün ya da indirim tanıtımı, yalnızca reklam/kayıt çağrısı olan ve tarih/yer bilgisi vermeyen paylaşım.
 - Metin okunamamış ve başlık da somut bir olay söylemiyor.
+- Organizatör ya da sporcu Instagram paylaşımı yalnızca atmosfer, motivasyon, teşekkür, hatıra/fotoğraf karesi, geri sayım ya da tarihsiz "hazır olun / yakında" duyurusu; okura yeni bir bilgi (tarih, yer, kayıt durumu, sonuç, derece, workout, kural) vermiyor.
+- Sıradan kurum haberi: kurum ziyareti, protokol, toplantı, genel kurul, tören haberi (yarış duyurusu, kayıt ya da sonuç içermiyorsa).
 - Koşu, patika, yüzme, bisiklet, triatlon haberi Türkiye dışında, Türk sporcu ya da Türkiye bağı yok ve dünya maraton majorlarından (Berlin, Londra, Boston, Chicago, New York, Tokyo, Sidney) değil.
 - "hikaye" türü ve Türk sporcu ya da Türkiye bağı yok.
 - Konu kapsam dışı (futbol, basketbol, genel sağlık magazini vb.).

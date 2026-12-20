@@ -72,10 +72,10 @@ export const FEEDS = [
   { source: "BOXROX", url: "https://www.boxrox.com/feed/", cat: "crossfit" },
   { source: "The Barbell Spin", url: "https://thebarbellspin.com/feed/", cat: "crossfit" },
   { source: "Rox Lyfe", url: "https://roxlyfe.com/feed/", cat: "hyrox" },
-  { source: "Runner's World", url: "https://www.runnersworld.com/rss/all.xml/", cat: "kosu" },
-  { source: "iRunFar", url: "https://www.irunfar.com/feed", cat: "kosu" },
-  { source: "Triathlete", url: "https://www.triathlete.com/feed/", cat: "kosu" },
-  { source: "Trail Runner", url: "https://trailrunnermag.com/feed/", cat: "kosu" },
+  { source: "Runner's World", url: "https://www.runnersworld.com/rss/all.xml/", cat: "kosu" , foreign: true },
+  { source: "iRunFar", url: "https://www.irunfar.com/feed", cat: "kosu" , foreign: true },
+  { source: "Triathlete", url: "https://www.triathlete.com/feed/", cat: "kosu" , foreign: true },
+  { source: "Trail Runner", url: "https://trailrunnermag.com/feed/", cat: "kosu" , foreign: true },
   // { source: "ScienceDaily", url: "https://www.sciencedaily.com/rss/health_medicine/fitness.xml", cat: "fonksiyonel" }, // bilgi postu kapalı (kullanıcı kuralı 2026-11-30)
   // Dünya: HYROX, CrossFit, fonksiyonel yarışlar
   { source: "Google News", url: "https://news.google.com/rss/search?q=HYROX+when%3A7d&hl=en-US&gl=US&ceid=US:en", cat: "hyrox" },
@@ -84,8 +84,8 @@ export const FEEDS = [
   { source: "Google News", url: "https://news.google.com/rss/search?q=%22Spartan+Race%22+OR+%22OCR+World+Championships%22+OR+%22DEKA%22+fitness+when%3A14d&hl=en-US&gl=US&ceid=US:en", cat: "fonksiyonel" },
   // Dünya: koşu, ultra, triatlon (World Athletics ve World Triathlon'un RSS'i yok/eski; site: sorgusu kullanılıyor)
   { source: "Google News", url: "https://news.google.com/rss/search?q=%22marathon+world+record%22+OR+%22World+Marathon+Majors%22+when%3A7d&hl=en-US&gl=US&ceid=US:en", cat: "kosu" },
-  { source: "Google News", url: "https://news.google.com/rss/search?q=UTMB+OR+%22ultra-trail%22+OR+ultramarathon+OR+%22Western+States+100%22+when%3A7d&hl=en-US&gl=US&ceid=US:en", cat: "kosu" },
-  { source: "Google News", url: "https://news.google.com/rss/search?q=IRONMAN+triathlon+OR+%22IRONMAN+70.3%22+when%3A7d&hl=en-US&gl=US&ceid=US:en", cat: "kosu" },
+  { source: "Google News", url: "https://news.google.com/rss/search?q=UTMB+OR+%22ultra-trail%22+OR+ultramarathon+OR+%22Western+States+100%22+when%3A7d&hl=en-US&gl=US&ceid=US:en", cat: "kosu" , foreign: true },
+  { source: "Google News", url: "https://news.google.com/rss/search?q=IRONMAN+triathlon+OR+%22IRONMAN+70.3%22+when%3A7d&hl=en-US&gl=US&ceid=US:en", cat: "kosu" , foreign: true },
   // Kürek, triatlon, spor bilimi (RSS olarak doğrulandı)
   // { source: "mysportscience", url: "https://www.mysportscience.com/blog-feed.xml", cat: "genel" }, // bilgi postu kapalı (kullanıcı kuralı 2026-11-30)
   // { source: "ScienceDaily", url: "https://www.sciencedaily.com/rss/health_medicine/sports_medicine.xml", cat: "genel" }, // bilgi postu kapalı (kullanıcı kuralı 2026-11-30)
@@ -99,6 +99,9 @@ export const FEEDS = [
   // Hibrit fitness yarışları (ATHX, DEKA, HYROX benzeri) ve OCR
   { source: "Google News", url: "https://news.google.com/rss/search?q=ATHX%20OR%20%22hibrit%20fitness%22%20OR%20%22hybrid%20fitness%20yar%C4%B1%C5%9F%C4%B1%22%20OR%20%22Spartan%20Race%22%20OR%20%22fonksiyonel%20antrenman%22%20OR%20%22hibrit%20antrenman%22%20when%3A14d&hl=tr&gl=TR&ceid=TR:tr", cat: "fonksiyonel" },
   { source: "Google News", url: "https://news.google.com/rss/search?q=ATHX%20OR%20%22hybrid%20fitness%20race%22%20OR%20%22hybrid%20racing%22%20OR%20%22DEKA%20FIT%22%20OR%20%22fitness%20racing%22%20when%3A14d&hl=en-US&gl=US&ceid=US:en", cat: "fonksiyonel" },
+  // Federasyon ve yakın bölge yarışları (2026-12-20 beyin fırtınası: Codex + Antigravity)
+  { source: "Google News", url: "https://news.google.com/rss/search?q=%22Triatlon%20Federasyonu%22%20OR%20%22K%C3%BCrek%20Federasyonu%22%20OR%20%22T%C3%BCrkiye%20K%C3%BCrek%20%C5%9Eampiyonas%C4%B1%22%20OR%20%22T%C3%BCrkiye%20Triatlon%20%C5%9Eampiyonas%C4%B1%22%20OR%20%22Ergo%20Fest%22%20OR%20ergometre%20when%3A14d&hl=tr&gl=TR&ceid=TR:tr", cat: "su" },
+  { source: "Google News", url: "https://news.google.com/rss/search?q=%22Athens%20Throwdown%22%20OR%20%22Tirana%20Throwdown%22%20OR%20%22Belgrade%20Games%22%20OR%20%22Varna%20Throwdown%22%20OR%20%22Bulgaria%20Throwdown%22%20OR%20%22Black%20Sea%20Games%22%20OR%20%22HYROX%20Istanbul%22%20OR%20%22HYROX%20Athens%22%20when%3A30d&hl=en-US&gl=US&ceid=US:en", cat: "crossfit" },
   { source: "Google News", url: "https://news.google.com/rss/search?q=%22indoor%20rowing%22%20OR%20%22Concept2%22%20OR%20%22World%20Rowing%20Indoor%22%20OR%20%22ergometer%22%20rowing%20when%3A30d&hl=en-US&gl=US&ceid=US:en", cat: "su" },
   // Antrenörlük / hakemlik kursları (CrossFit L1-L2, HYROX antrenör eğitimleri)
   { source: "Google News", url: "https://news.google.com/rss/search?q=%22CrossFit%20Level%201%22%20OR%20%22CrossFit%20L1%22%20OR%20%22CrossFit%20Level%202%22%20OR%20%22HYROX%20Coach%22%20OR%20%22HYROX%20antren%C3%B6r%22%20OR%20%22antren%C3%B6rl%C3%BCk%20kursu%22%20CrossFit%20OR%20HYROX%20when%3A30d&hl=tr&gl=TR&ceid=TR:tr", cat: "crossfit" },

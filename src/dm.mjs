@@ -7,7 +7,7 @@
 const PAGE_ID = process.env.FB_PAGE_ID || "1341037402435449";
 export const DM_TRUSTED = []; // hesap sahibinin kişisel Instagram kullanıcı adı(ları); DM_TRUSTED ortam değişkeniyle eklenebilir
 
-/** seen: işlenmiş mesaj id'leri. Döner: { tips: [{ id, text, links, at }], error } (eskiden yeniye). */
+/** seen: işlenmiş mesaj id'leri. Döner: { tips: [{ id, ids, text, links, at }], error } (eskiden yeniye; ids: birleşen mesajların hepsi). */
 // Kimlik: kullanıcı adı değiştirilebilir/başkasına geçebilir. Güvenilen kullanıcı adıyla ilk eşleşmede gönderenin değişmeyen
 // Instagram kimliği (from.id) pins'e kaydedilir; o kullanıcı adı için bundan sonra YALNIZCA bu kimlik kabul edilir.
 // DM_TRUSTED_IDS ortam değişkeniyle kimlik doğrudan da verilebilir.
@@ -23,7 +23,7 @@ export async function dmTips(seen = new Set(), pins = {}) {
     const j = await fetch(`https://graph.facebook.com/v23.0/${PAGE_ID}/conversations?platform=instagram&fields=${encodeURIComponent(f)}&limit=20&access_token=${t}`, { signal: AbortSignal.timeout(20000) }).then((r) => r.json());
     if (j.error) return { tips: [], error: String(j.error.message ?? "API hatası").slice(0, 160) };
     const cutoff = Date.now() - 7 * 864e5;
-    const tips = [];
+    const tips = [], texts = [];
     for (const conv of j.data ?? []) {
       for (const m of conv.messages?.data ?? []) {
         const from = String(m.from?.username ?? "").toLowerCase(), fid = String(m.from?.id ?? "");
@@ -34,11 +34,26 @@ export async function dmTips(seen = new Set(), pins = {}) {
         if (Date.parse(m.created_time ?? 0) < cutoff) continue;
         const text = String(m.message ?? "").trim();
         // Başka hesabın gönderisini "paylaş" ile atınca API içeriği vermez (is_unsupported): kullanıcıya bağlantı göndermesi söylenir
-        if (!text && m.is_unsupported) { tips.push({ id: m.id, unsupported: true, text: "", links: [], at: m.created_time }); continue; }
-        if (text.length < 15) continue; // "tamam", "teşekkürler" gibi kısa mesajlar ihbar değil
-        const links = [...text.matchAll(/https:\/\/[^\s<>"']+/g)].map((x) => x[0]).slice(0, 3);
-        tips.push({ id: m.id, text: text.slice(0, 2000), links, at: m.created_time });
+        if (!text && m.is_unsupported) { tips.push({ id: m.id, ids: [m.id], unsupported: true, text: "", links: [], at: m.created_time }); continue; }
+        if (text) texts.push({ id: m.id, text, at: m.created_time });
       }
+    }
+    // Ardışık mesajlar tek ihbar (kullanıcı kararı 2026-12-20; Codex + Antigravity önerisi): bağlantı bir mesajda, "186 kg clean & jerk"
+    // notu bir sonrakinde gelince ikisi birlikte okunur. Aralarında en çok 10 dakika olan mesajlar birleşir.
+    // Son mesaj 3 dakikadan yeniyse kullanıcı hâlâ yazıyor olabilir: grup bu çalışmada beklemeye alınır.
+    texts.sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+    const groups = [];
+    for (const m of texts) {
+      const g = groups.at(-1);
+      if (g && Date.parse(m.at) - Date.parse(g.at) <= 10 * 6e4) { g.ids.push(m.id); g.parts.push(m.text); g.at = m.at; }
+      else groups.push({ id: m.id, ids: [m.id], parts: [m.text], at: m.at });
+    }
+    for (const g of groups) {
+      if (Date.now() - Date.parse(g.at) < 3 * 6e4) continue;
+      const text = g.parts.join("\n").trim();
+      if (text.length < 15) continue; // "tamam", "teşekkürler" gibi kısa mesajlar ihbar değil
+      const links = [...text.matchAll(/https:\/\/[^\s<>"']+/g)].map((x) => x[0]).slice(0, 3);
+      tips.push({ id: g.id, ids: g.ids, text: text.slice(0, 2000), links, at: g.at });
     }
     return { tips: tips.sort((a, b) => Date.parse(a.at) - Date.parse(b.at)), error: "" };
   } catch (e) {

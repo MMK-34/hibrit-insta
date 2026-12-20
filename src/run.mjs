@@ -10,6 +10,7 @@ import { collect, articleText, upcomingEvents, resolveNewsUrl, courseCandidates 
 import { safeGet } from "./safe-net.mjs";
 import { findImages } from "./images.mjs";
 import { eventPhotos, screenPhotos, personPhotos } from "./event-photos.mjs";
+import { pageWatchCandidates } from "./page-watch.mjs";
 import { circle21Candidates, circle21Reference, circle21Events, circle21ById, c21Handle, c21Text, c21Facts } from "./circle21.mjs";
 import { igWatchCandidates, verifiedEventHandle, IG_WATCH_TR } from "./ig-watch.mjs";
 import { selectNews, precheckPost, writePost, reviewPost, creditProbe, isCreditError, spend, useGemini, calls, callsLeft, BudgetError, usingGemini, monthUsd, readReelSpend } from "./plan.mjs";
@@ -124,6 +125,11 @@ const draftCapReached = () => (state.daily[today]?.drafts ?? 0) >= draftCapNow()
 // Hesap sahibinin DM ihbarı saat dilimine takılmaz (kullanıcı kararı 2026-12-19: sabah dilimi dolunca DM öğleden sonraya kalıyordu);
 // günün toplam taslak hakkı yine geçerli
 const draftCapDayReached = () => (state.daily[today]?.drafts ?? 0) >= MAX_DRAFTS_PER_DAY;
+// DM önceliği (kullanıcı kararı 2026-12-20: "DM'den attıklarımı özellikle haberleştirsin"; Codex + Antigravity önerisi):
+// otomatik haber ve seriler günlük bütçenin son DM_RESERVE_USD kısmına dokunmaz, o pay hesap sahibinin DM ihbarına kalır.
+// DM ayrıca günlük taslak tavanını 2 taslak aşabilir. Harcama tavanı (dailyUsd, monthlyUsd) DM için de geçerlidir.
+const DM_RESERVE_USD = 0.4, DM_EXTRA_DRAFTS = 2;
+const newsBudgetLeft = () => !Number.isFinite(spend.limit) || spend.usd < spend.limit - DM_RESERVE_USD;
 
 /** JSON kuyruk dosyalarını kesinti/SIGTERM bozulmasına karşı atomik (.tmp + rename) yazar (G18). */
 function writeJsonAtomic(filePath, data) {
@@ -338,7 +344,7 @@ async function main() {
   // Gemini modunda web araması yok: istatistik taslağı, web serisi ve takip postu kaynak bulamayıp taslak yakıyordu (G11)
   if (!usingGemini()) try { await draftStatForApproval(); } catch (e) { if (isCreditError(e)) throw e; log("İstatistik taslağı hatası:", String(e.message).slice(0, 200)); }
   // Tekrarlayan seriler (hafta sonu yarışları, Türk sporcuların haftası, aylık takvim): günde bir kez, sabah 9'dan sonra
-  if (SERIES_FORCE || (budgetLeft() && !draftCapReached() && todayCount < MAX_PER_DAY)) {
+  if (SERIES_FORCE || (budgetLeft() && !draftCapReached() && newsBudgetLeft() && todayCount < MAX_PER_DAY)) {
     try {
       const due = SERIES_FORCE ? (() => { const s = SERIES.find((x) => x.id === SERIES_FORCE); return s ? { s, key: `${s.id}:test`, ctx: s.ctx(now) } : null; })() : dueSeries(state, now);
       // Gemini modunda web araması isteyen seriler atlanır; statik seri (haftanın sorusu) çalışır (G11)
@@ -352,14 +358,19 @@ async function main() {
   if (process.argv.includes("--followup")) return publishFollowup(); // test: vadesi gelen takip postu
   const isMorning = hour <= POSTING.morningHour + 1;
   const isLast = hour >= 20;
-  // Gün boşsa sabah/akşam eşiği düşer; aksi hâlde yalnızca güçlü haber paylaşılır.
-  const threshold = FORCE ? 1 : (todayCount === 0 && (isMorning || isLast)) ? 4 : POSTING.minScore;
+  // Gün boşsa sabah/akşam eşiği biraz düşer (6); aksi hâlde yalnızca güçlü haber paylaşılır.
+  // Kullanıcı kararı (2026-12-20): "içi dolu, takibe değer haber"; sayı önemli değil. Eski 4 eşiği sakin günlerde
+  // içi boş Instagram paylaşımlarını post yapıyordu (Bodrum/Trabzon "keyifli anlar"). Codex ve Antigravity ortak önerisi.
+  const threshold = FORCE ? 1 : (todayCount === 0 && (isMorning || isLast)) ? Math.min(6, POSTING.minScore) : POSTING.minScore;
 
   // Haber seçimi hata verirse de takip/stok yedekleri çalışsın
   let items = [], picks = [];
   try {
     const { items: news, report } = await collect();
     items = [...news, ...(await upcomingEvents()), ...(await courseCandidates()), ...(await circle21Candidates().catch(() => []))];
+    // RSS'i olmayan federasyon sayfaları (Triatlon, Kürek): yalnızca yeni çıkan duyurular (2026-12-20)
+    try { const pw = await pageWatchCandidates(state.pageSeen ??= {}); if (pw.length) log(`Federasyon sayfaları: ${pw.length} yeni duyuru`); items.push(...pw); }
+    catch (e) { log("Federasyon sayfası izleme hatası:", String(e?.message ?? e).slice(0, 160)); }
     // Organizatör Instagram hesapları (yalnızca Instagram'da duyurulan yarışlar); circle21'deki Türkiye organizatörleri de izlenir
     try {
       const c21Handles = (await circle21Events().catch(() => [])).map(c21Handle).filter(Boolean);
@@ -387,7 +398,7 @@ async function main() {
       return !dup;
     });
     if (draftCapReached()) log(`Taslak hakkı şimdilik dolu (${state.daily[today]?.drafts ?? 0}/${draftCapNow()}, gün toplamı ${MAX_DRAFTS_PER_DAY}), yeni taslak yok.`);
-    else picks = await selectNews(items, { limit: 6, postedIds, recentTitles });
+    else picks = await selectNews(items, { limit: 4, postedIds, recentTitles }); // 6 -> 4: zayıf 5.-6. adaylara pahalı yazım gitmesin (2026-12-20)
     log("Seçim:", picks.map((p) => `${p.score}/${p.kind}/${p.format}/${p.category}`).join(" "));
     if (picks.length) {
       const names = picks.slice(0, 6).map((p) => { const it = items.find((i) => i.id === p.ids?.[0]); return `• (${p.score}/10) ${String(it?.title ?? "?").slice(0, 90)}`; }).join("\n");
@@ -418,6 +429,7 @@ async function main() {
     if (!DRY && !FORCE && !inPublishWindow()) { log("Yayın penceresi kapandı (07:00-22:30 TR), yeni haber işlenmiyor."); break; }
     if (!budgetLeft()) { log("Zaman bütçesi doldu, yeni haber işlenmiyor."); break; }
     if (draftCapReached()) { log(`Taslak hakkı şimdilik dolu (${state.daily[today]?.drafts ?? 0}/${draftCapNow()}, gün toplamı ${MAX_DRAFTS_PER_DAY}).`); break; }
+    if (!newsBudgetLeft()) { log(`Günlük bütçenin son ${DM_RESERVE_USD} USD'si DM ihbarlarına ayrıldı, yeni haber taslağı yok.`); break; }
     // Bir haber en az ~5 çağrı ister (yazım, 2 doğrulama, foto, tasarım); yetmiyorsa yarım iş yapma
     if (callsLeft() < 5) { log(`Yapay zekâ çağrı tavanına yaklaşıldı (${calls.n}/${calls.limit}), kalan haberler sonraki çalışmaya.`); break; }
     try {
@@ -1176,7 +1188,8 @@ async function processApprovals() {
 async function publishDmTip() {
   if (DRY || todayCount >= MAX_PER_DAY) return false;
   // Taslak tavanı doluysa DM'yi tüketmeden sonraki çalışmaya bırak (G18)
-  if (draftCapDayReached()) { log(`Günlük taslak tavanı dolu (${MAX_DRAFTS_PER_DAY}), DM ihbarı beklemede.`); return false; }
+  if ((state.daily[today]?.drafts ?? 0) >= MAX_DRAFTS_PER_DAY + DM_EXTRA_DRAFTS) { log(`Günlük taslak tavanı dolu (${MAX_DRAFTS_PER_DAY}+${DM_EXTRA_DRAFTS}), DM ihbarı beklemede.`); return false; }
+  if (spend.usd >= spend.limit) { log("Günlük API bütçesi dolu, DM ihbarı beklemede."); return false; }
   state.dmSeen ??= [];
   state.dmPins ??= {};
   const { tips, error } = await dmTips(new Set(state.dmSeen), state.dmPins);
@@ -1184,7 +1197,7 @@ async function publishDmTip() {
   // Okunamayan paylaşımlar (başka hesabın gönderisi "paylaş" ile): hepsi tek bildirimle kapatılır, sonra asıl ihbara geçilir
   const unsup = tips.filter((t) => t.unsupported);
   if (unsup.length) {
-    state.dmSeen = [...state.dmSeen, ...unsup.map((t) => t.id)].slice(-300);
+    state.dmSeen = [...state.dmSeen, ...unsup.flatMap((t) => t.ids ?? [t.id])].slice(-300);
     saveState();
     await push(`DM'deki ${unsup.length} paylaşım okunamadı: Instagram, başka hesabın gönderisini API'de göstermiyor. Gönderide ⋯ > Bağlantıyı kopyala deyip bağlantıyı DM'ye yapıştır.`, { title: "DM ihbarı", level: "warn" });
   }
@@ -1194,7 +1207,7 @@ async function publishDmTip() {
   const kind = /yarış|yaris|kayıt|kayit|throwdown|maraton|marathon|hyrox|series|games|koşu|kosu|trail|ultra|turnuva|şampiyona/i.test(tip.text) && !/birinci|kazandı|rekor|sonuç|derece|araştırma|çalışma/i.test(tip.text) ? "duyuru" : "haber";
   // Bilgi/araştırma türündeyse günlük bilgi postu kotası doluyken DM'yi tüketmeden beklet (G18)
   if (["bilgi", "arastirma"].includes(kind) && infoToday >= (POSTING.maxInfoPerDay ?? 1)) { log(`DM ihbarı: bugünkü bilgi postu kotası dolu (${infoToday}), beklemede.`); return false; }
-  state.dmSeen = [...state.dmSeen, tip.id].slice(-300);
+  state.dmSeen = [...state.dmSeen, ...(tip.ids ?? [tip.id])].slice(-300);
   saveState();
   log("DM ihbarı:", tip.text.slice(0, 120));
   await push(`DM'den konu önerisi alındı; doğrulanıp post hazırlanıyor: ${tip.text.slice(0, 140)}`, { title: "DM ihbarı" });
@@ -1228,7 +1241,13 @@ async function publishDmTip() {
   }
   const pick = { ids: items.map((i) => i.id), score: 10, category, kind, format: "carousel", why: "DM konu önerisi" };
   lastDup = null;
-  const ready = await prepareVerified(pick, items, items[1]?.source ?? "Organizatörün resmî sitesi");
+  let ready;
+  try { ready = await prepareVerified(pick, items, items[1]?.source ?? "Organizatörün resmî sitesi"); }
+  catch (e) {
+    // Bütçe/çağrı tavanı ya da geçici yapay zekâ kesintisi: ihbar kaybolmasın, sonraki çalışmada yeniden denensin
+    if (isTransientAi(e)) { const ids = new Set(tip.ids ?? [tip.id]); state.dmSeen = state.dmSeen.filter((x) => !ids.has(x)); saveState(); log("DM ihbarı geçici engel nedeniyle bekletildi:", String(e.message).slice(0, 120)); return false; }
+    throw e;
+  }
   if (!ready && lastDup) { await push(`DM'deki konu yakın zamanda zaten paylaşıldı, tekrar yapılmadı: ${String(lastDup.headline ?? lastDup.title ?? "").slice(0, 120)}`, { title: "DM ihbarı", level: "ok", click: lastDup.permalink ?? "" }); return false; }
   if (!ready) { await push(`DM'deki konu doğrulanamadı, paylaşılmadı: ${tip.text.slice(0, 140)}`, { title: "DM ihbarı", level: "warn" }); return false; }
   const res = await renderAndPublish(ready, { category, sourceName: ready.sourceName, ids: pick.ids, kind, title: ready.post.slides[0]?.title, srcUrls: items.map((i) => i.url).filter(Boolean) });

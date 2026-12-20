@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-20T08:42:51.481Z",
+  "updated": "2026-12-20T09:42:45.937Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 111,
-      "fetchedAt": "2026-12-20T08:41:02.168Z"
+      "count": 110,
+      "fetchedAt": "2026-12-20T09:41:01.415Z"
     },
     "hyrox": {
       "ok": true,
       "count": 123,
-      "fetchedAt": "2026-12-20T08:42:51.470Z"
+      "fetchedAt": "2026-12-20T09:42:45.926Z"
     }
   },
   "items": [
@@ -2445,23 +2445,6 @@
       },
       "instagram": "https://instagram.com/crosfit_tbb",
       "website": "www.crossfit-tbb.com"
-    },
-    {
-      "id": "circle21-f17370e1-eddb-4549-b509-902a7fb492be",
-      "name": "Gallus NYC Games",
-      "eventSlug": null,
-      "type": "crossfit",
-      "city": "Ortona",
-      "country": "İtalya",
-      "startDate": "2027-03-19",
-      "endDate": "2027-03-21",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=f17370e1-eddb-4549-b509-902a7fb492be",
-      "source": "circle21",
-      "registration": {
-        "to": "2027-03-07",
-        "fee": "150.00 EUR"
-      }
     },
     {
       "id": "hyrox-2027-buenos-aires",

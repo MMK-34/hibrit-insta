@@ -12,7 +12,7 @@ import { findImages } from "./images.mjs";
 import { eventPhotos, screenPhotos, personPhotos } from "./event-photos.mjs";
 import { circle21Candidates, circle21Reference, circle21Events, circle21ById, c21Handle, c21Text, c21Facts } from "./circle21.mjs";
 import { igWatchCandidates, verifiedEventHandle, IG_WATCH_TR } from "./ig-watch.mjs";
-import { selectNews, writePost, reviewPost, creditProbe, isCreditError, spend, useGemini, calls, callsLeft, BudgetError, usingGemini, monthUsd, readReelSpend } from "./plan.mjs";
+import { selectNews, precheckPost, writePost, reviewPost, creditProbe, isCreditError, spend, useGemini, calls, callsLeft, BudgetError, usingGemini, monthUsd, readReelSpend } from "./plan.mjs";
 import { renderPost, renderStory, renderCountdown, renderSpecial } from "./render.mjs";
 import { upcomingSpecial, specialContent } from "./special-days.mjs";
 import { dmTips, dmCategory } from "./dm.mjs";
@@ -442,6 +442,18 @@ async function main() {
         : "Organizatörün resmî sitesi";
       const sourceName = srcItems[0].id.startsWith("ig:") ? `@${srcItems[0].handle} Instagram` : srcItems[0].id.startsWith("c21") ? "circle21 resmî kayıt sayfası" : srcItems[0].id.startsWith("cfcourse:") ? "CrossFit resmî kurs takvimi" : srcItems[0].id.startsWith("cal:") ? calSourceName(srcItems[0]) : srcItems[0].source;
 
+      // Ön eleme: Haiku açıkça yazılamayacak adayı eler; taslak hakkı ve pahalı yazım harcanmaz (kullanıcı kararı 2026-12-20).
+      // Yapılandırılmış takvim/kayıt kaynakları (cal, c21, cfcourse) ve dry çalışma muaf. Hata olursa aday geçer.
+      if (!DRY && !srcItems.every((s) => /^(cal:|c21|cfcourse:)/.test(s.id))) {
+        const pre = await precheckPost(pick, srcItems).catch((e) => { if (isCreditError(e)) throw e; log("Ön eleme hatası (aday geçti):", String(e?.message ?? e).slice(0, 160)); return { ok: true }; });
+        if (!pre.ok) {
+          log(`Ön elemede kaldı (${pre.reason || "neden yok"}):`, String(srcItems[0].title ?? "").slice(0, 80));
+          state.daily[today].prechecked = (state.daily[today].prechecked ?? 0) + 1;
+          logRejected({ title: srcItems[0].title, url: srcItems[0].url, kind: pick.kind, fails: [{ model: "ön eleme", item: "ön eleme", note: pre.reason || "yazılamaz" }] });
+          postedIds.add(srcItems[0].id); state.posts.push({ day: today, ids: pick.ids, skipped: "ön eleme" }); saveState();
+          continue;
+        }
+      }
       const ready = await prepareVerified(pick, srcItems, sourceName);
       processed++;
       if (!ready) {

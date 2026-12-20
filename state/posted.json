@@ -8765,6 +8765,34 @@
         "ig:17982040524174136"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-20",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQMTBndUV6cHAwalFpdXc3S2F1bFVwLVVxYW5YTU55UnFvZnFVSWhNM3dWclJ6UVc0Z25INURidEhpdkxWcDk0NWpwZVlrcnNpMGRvbUE3M0hpZzlra1lKOTRsWTJtMFBSS3hDNzVSNU54T054OHc0MWktc3U2UldnQjZSSGhZOHhLUFFmTm5YTDUzX1JkX3pHblRBZzRCa29KeWwzeFJ0ZEhKZw"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-20",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMikAFBVV95cUxOcHdkT1JOcWJLWG0xMHNvR0EzeFlqMzAtVnBBaExTVXhvMWd3U0pEYjJWZThSMTljQWJScEFTRkIzenEyVlpaNE11N1RQSi03WEFkSlBkVTF6U0s5NEFPWldqWFIzellrTUhaT0xGbTA1RW1wamlUNE50dm94andIUGRzVWo2Z1ktMTJ6SzFzMlc"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-20",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPUUtGVjktcjBDTFJybEJocWZIbWxQVnRDamJVcG92TWtZR0UtbUc2Uk5mNnZmX0ZPd0ZOM25nMng4Qm9uZ1J0S2htTlhuZk9xMjk1VWZXRVFDWmFSMVl0MzNsXzlLd3JYR3RQdWpJNElJNlF1WlhnT1RnYXVvdGRiNEFFaG8yWG5zRmdXMERpUUl3YUpUeS1yTVRNSG81SGZmTXVEWGl0WFhGYk0"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-20",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMikwFBVV95cUxPM05jLWFrRFBpLW5NRUJCci1VSThYN2JWMFAtcm92ZTk4ZGswOGg3a0RVVlI5aTA4QzNxNGxtZURvMEMxUDhYd09xX0hUT1V4V0JRcHZoRHFCNUlqMXItTlFGQkxYTndYSlVVb2s0WldYbWIwWUtIdGdBTUlPaFNpUHhhNVJDdHdNd2YwRzlwaXduc0U"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -9060,9 +9088,11 @@
       "summarySent": true
     },
     "2026-12-20": {
-      "drafts": 0,
+      "drafts": 4,
       "approved": 0,
-      "rejected": 0
+      "rejected": 4,
+      "aiCalls": 7,
+      "usd": 0.535
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -9094,7 +9124,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-19T18:42:36.234Z",
+  "lastRunAt": "2026-12-20T04:42:57.820Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

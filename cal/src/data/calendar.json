@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-21T19:42:40.848Z",
+  "updated": "2026-12-21T21:15:22.958Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 110,
-      "fetchedAt": "2026-12-21T19:41:00.877Z"
+      "count": 109,
+      "fetchedAt": "2026-12-21T21:13:32.258Z"
     },
     "hyrox": {
       "ok": true,
       "count": 123,
-      "fetchedAt": "2026-12-21T19:42:40.841Z"
+      "fetchedAt": "2026-12-21T21:15:22.950Z"
     }
   },
   "items": [
@@ -1222,27 +1222,6 @@
       "instagram": "https://instagram.com/clsc.comp"
     },
     {
-      "id": "circle21-1ed30838-e73d-4374-82c9-e33f8edb7db8",
-      "name": "Winter Throwdown 27",
-      "eventSlug": null,
-      "type": "crossfit",
-      "city": "Dübendorf",
-      "country": "İsviçre",
-      "startDate": "2027-01-09",
-      "endDate": "2027-01-09",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=1ed30838-e73d-4374-82c9-e33f8edb7db8",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/425078/conversions/G10-Throwdowns-Logo-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/425069/conversions/New-Gleis-10-bigger-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2026-12-24",
-        "fee": "70.00 CHF"
-      },
-      "website": "Www.crossfitgleis10.ch"
-    },
-    {
       "id": "circle21-8df30ec7-7668-4217-a8e9-166a159ba52f",
       "name": "3rd HYROX Simulation @ CrossFit Zug",
       "eventSlug": null,
@@ -2095,6 +2074,7 @@
       "name": "UBL | The Italian Championship - Live Turin 2027",
       "eventSlug": null,
       "type": "crossfit",
+      "city": "Torino",
       "country": "İtalya",
       "startDate": "2027-02-27",
       "endDate": "2027-02-28",

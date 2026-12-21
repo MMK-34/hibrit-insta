@@ -12,12 +12,13 @@ export const POSTING = {
   maxPerDay: 10, // kullanıcı kararı (2026-11-14): günde en çok 10 post; haber hızlı yayınlanır (maliyet dailyUsd ile sınırlı)
   perRun: 1, // bir çalışmada en fazla 1
   // Ücretli taslak (yazım + doğrulama) için günlük emniyet
-  maxDraftsPerDay: 8,
+  // Kullanıcı kararı (2026-12-21): bütçe artırıldı ("dolu dolu harcasın ama boşa harcamasın"); israfı run.mjs'deki ret freni keser
+  maxDraftsPerDay: 12,
   maxDraftsPerDayGemini: 20, // Gemini (ücretsiz) modunda; aiCallsPerDay tavanı yine geçerli
   // Günlük API harcama tavanı (USD): aşılınca o gün yeni ücretli çağrı yapılmaz
-  dailyUsd: 2,
+  dailyUsd: 4,
   // Aylık API harcama tavanı (USD, kullanıcı kararı 2026-12-06): bot + video işi birlikte. Dolunca ay sonuna kadar Claude çağrısı yok (yalnızca ücretsiz Gemini).
-  monthlyUsd: 60,
+  monthlyUsd: 120,
   // Yapay zekâ çağrı tavanı (Claude ya da Gemini; kullanıcı kuralı 2026-11-17: gereksiz çağrı yok, döngü yok)
   aiCallsPerRun: 25,
   aiCallsPerDay: 120,

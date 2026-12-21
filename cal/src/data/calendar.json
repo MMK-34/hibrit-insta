@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-21T10:42:47.611Z",
+  "updated": "2026-12-21T11:42:45.070Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 110,
-      "fetchedAt": "2026-12-21T10:41:09.296Z"
+      "fetchedAt": "2026-12-21T11:41:06.774Z"
     },
     "hyrox": {
       "ok": true,
       "count": 123,
-      "fetchedAt": "2026-12-21T10:42:47.602Z"
+      "fetchedAt": "2026-12-21T11:42:45.059Z"
     }
   },
   "items": [
@@ -1298,7 +1298,7 @@
       "source": "circle21",
       "registration": {
         "to": "2027-01-07",
-        "fee": "0.00 EUR"
+        "fee": "175.00 AED"
       }
     },
     {

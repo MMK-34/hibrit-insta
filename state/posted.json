@@ -8268,7 +8268,7 @@
         "place": "Kuala Lumpur"
       },
       "ins": {
-        "at": "2026-12-20T18:43:39.070Z",
+        "at": "2026-12-21T18:43:07.847Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -8310,7 +8310,7 @@
         "place": ""
       },
       "ins": {
-        "at": "2026-12-20T18:43:40.072Z",
+        "at": "2026-12-21T18:43:08.877Z",
         "likes": 1,
         "comments": 0,
         "basic": true,
@@ -8398,7 +8398,7 @@
         "place": "Nevşehir/Ürgüp"
       },
       "ins": {
-        "at": "2026-12-20T18:43:40.705Z",
+        "at": "2026-12-21T18:43:09.260Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -8485,7 +8485,7 @@
         "place": "Bodrum"
       },
       "ins": {
-        "at": "2026-12-20T18:43:41.960Z",
+        "at": "2026-12-21T18:43:09.891Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -8527,7 +8527,7 @@
         "place": "Muğla/Fethiye"
       },
       "ins": {
-        "at": "2026-12-20T18:43:42.810Z",
+        "at": "2026-12-21T18:43:10.401Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -8673,7 +8673,7 @@
         "place": "Rimini"
       },
       "ins": {
-        "at": "2026-12-20T18:43:45.110Z",
+        "at": "2026-12-21T18:43:11.140Z",
         "likes": 2,
         "comments": 0,
         "basic": true,
@@ -8752,7 +8752,7 @@
         "place": "Fort Worth"
       },
       "ins": {
-        "at": "2026-12-20T18:43:36.677Z",
+        "at": "2026-12-21T18:43:11.657Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -8963,6 +8963,81 @@
         "eventName": "Far East Throwdown",
         "country": "Güney Kore",
         "place": "Busan"
+      }
+    },
+    {
+      "day": "2026-12-21",
+      "ids": [
+        "https://thebarbellspin.com/crossfit-games/2027-crossfit-games-rulebook-released-fixed-prize-purse-pairs-division-and-key-dates/",
+        "ig:18168113632499664"
+      ],
+      "kind": "haber",
+      "photos": [
+        "event:94b945aafae9cb0c"
+      ],
+      "media": "18103807265403423",
+      "permalink": "https://www.instagram.com/p/DhOJ-nlmjh0/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-12-21/mxxmlxe2/01.jpg",
+      "title": "2027 CrossFit Games Rulebook Released: Fixed Prize Purse, Pairs Division, and Key Dates",
+      "headline": "2027 CrossFit Games kural kitabı yayımlandı",
+      "eventName": "CrossFit Games",
+      "at": "2026-12-21T18:47:25.129Z",
+      "ig": "crossfitgames",
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "CROSSFIT GAMES",
+            "title": "2027 CrossFit Games kural kitabı yayımlandı",
+            "subtitle": "Open'a çiftler formatı eklendi, 2027 Open kayıtları 7 Ocak'ta açılacak.",
+            "hl": "2027"
+          },
+          {
+            "type": "text",
+            "title": "Open'da çiftler formatı",
+            "bullets": [
+              "Sporcular bireysel, çift ya da her ikisi olarak yarışabilecek.",
+              "Çiftler bireysellerle aynı workout'ları yapacak, işi istedikleri gibi bölüşecek.",
+              "Çiftlerin sıralaması ayrı olacak, bir üst aşamaya geçiş yok.",
+              "Yalnızca çift olarak yarışan sporcu bireysel sıralamada yer almayacak."
+            ]
+          },
+          {
+            "type": "text",
+            "title": "Takımlarda yeni dönem",
+            "bullets": [
+              "Aynı affiliate'ten birden fazla takım Team CrossFit Games'e katılabilecek.",
+              "27.1 skor penceresi 22 Şubat 2027'de kapandıktan sonra takım değiştirilemeyecek.",
+              "Takımlar yalnızca CrossFit onaylı, yüz yüze Team Qualifier yarışlarıyla katılım hakkı kazanacak.",
+              "Team Qualifier yarışları mart ortasından haziran ortasına kadar sürecek."
+            ]
+          },
+          {
+            "type": "text",
+            "title": "2027 takvimi",
+            "label": "Ödül havuzu",
+            "value": "Sabit",
+            "bullets": [
+              "7 Ocak: 2027 Open kayıtları açılıyor.",
+              "1 Şubat 2027: affiliate'e 321 km'den uzak sporcular için muafiyet başvurusu son gün.",
+              "15-22 Mart 2027: çeyrek final, sıralama en geç 5 Nisan'da kesinleşecek.",
+              "17-21 Haziran 2027: bireysel çevrim içi yarı final, sıralama en geç 6 Temmuz'da."
+            ]
+          },
+          {
+            "type": "end",
+            "title": "Open'da bireysel mi, çift mi yarışacaksınız?",
+            "body": "Yorumlara yazın."
+          }
+        ],
+        "caption": "2027 CrossFit Games kural kitabı yayımlandı, Open'a çiftler geliyor\nKural kitabı, 2027 sezonunun Open'dan Games'e kadar tüm aşamalarını belirliyor ve 2027 Open kayıtları 7 Ocak'ta açılıyor.\n\nOpen'a yeni bir çiftler formatı eklendi. Sporcular bireysel, çift ya da her ikisi olarak yarışabilecek. Çiftler bireysellerle aynı workout'ları yapacak ve işi istedikleri gibi bölüşecek. Çiftlerin sıralaması ayrı tutulacak, bu formatta bir üst aşamaya geçiş yok.\n\nTakım tarafında aynı affiliate'ten birden fazla takım Team CrossFit Games'e katılabilecek. 27.1 skor penceresi 22 Şubat 2027'de kapandıktan sonra takım değişikliği yapılamayacak. Takımlar katılım hakkını yalnızca CrossFit onaylı, yüz yüze Team Qualifier yarışlarında kazanacak. Bu yarışlar mart ortasından haziran ortasına kadar sürecek, Games'e toplam 20 takım katılacak.\n\nTakvim şöyle: çeyrek final 15-22 Mart 2027'de, sıralama en geç 5 Nisan'da kesinleşecek. Affiliate'e 321 km'den uzakta yaşayan sporcular için muafiyet başvurusunun son günü 1 Şubat 2027. Bireysel çevrim içi yarı final 17-21 Haziran 2027'de yapılacak. Ödül havuzu da artık Open kayıt sayısına bağlı değil, sabit belirlendi.\n\n2027 Open'da bireysel mi, çift olarak mı yarışacaksınız?\n\nYarışın Instagram hesabı: @crossfitgames\n\nKaynak: The Barbell Spin\nGörsel: Thebarbellspin\n\n#crossfitgames #crossfitopen #crossfit #fonksiyonelantrenman #hibritportal",
+        "srcUrls": [
+          "https://thebarbellspin.com/crossfit-games/2027-crossfit-games-rulebook-released-fixed-prize-purse-pairs-division-and-key-dates/",
+          "https://www.instagram.com/p/DhN9zvxlUBy/"
+        ],
+        "eventName": "CrossFit Games",
+        "country": "",
+        "place": ""
       }
     }
   ],
@@ -9267,12 +9342,13 @@
       "summarySent": true
     },
     "2026-12-21": {
-      "drafts": 8,
-      "approved": 2,
+      "drafts": 9,
+      "approved": 3,
       "rejected": 6,
-      "aiCalls": 34,
-      "usd": 2.8,
-      "rejStreak": 0
+      "aiCalls": 41,
+      "usd": 3.115,
+      "rejStreak": 0,
+      "summarySent": true
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -9304,7 +9380,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-21T17:42:41.451Z",
+  "lastRunAt": "2026-12-21T18:43:07.844Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -9316,7 +9392,24 @@
       "at": "2026-11-09T17:42:33.300Z"
     }
   },
-  "pendingApprovals": {},
+  "pendingApprovals": {
+    "r75cb0199": {
+      "video": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/2026-12-21-kisa/r75cb0199/kisa-2026-12-21.mp4",
+      "caption": "Ravera üst üste 5. kez kazandı\n\nAyrıntılar profilde.\n\nGörüntüler: @elo_ravera\n\n#hibritportal #hyrox",
+      "kind": "reel",
+      "title": "Kısa duyuru: Ravera üst üste 5. kez kazandı",
+      "ids": [
+        "reel:r75cb0199"
+      ],
+      "photos": [],
+      "urls": [
+        "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/2026-12-21-kisa/r75cb0199/kisa-2026-12-21.mp4"
+      ],
+      "srcUrls": [],
+      "at": "2026-12-21T18:23:44.864Z",
+      "label": "REELS"
+    }
+  },
   "dmSeen": [
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzA5NzI2NDYyODY3ODM3ODMyNDg2NzA4NjE3MzYwMTc5MgZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzA5ODE3MDc1NzY4OTY1NjU1NTY4MzI4NjQxMDU5MjI1NgZDZD",
@@ -9370,7 +9463,7 @@
     "rdd751651",
     "r3a58f097"
   ],
-  "insDay": "2026-12-20",
+  "insDay": "2026-12-21",
   "shortReels": [
     {
       "ev": "wolfhaven2event",

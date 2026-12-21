@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-23T04:48:08.351Z",
-    "title": "Mayhem Madness: geçmiş edisyonlarda neler oldu?",
-    "url": "",
-    "kind": "bilgi",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-23T05:29:41.381Z",
     "title": "How a dairy shed on a Jamberoo hillside forged an unlikely world champion",
     "url": "https://www.illawarramercury.com.au/story/9234567/nardia-guillaumier-four-time-world-champ-in-indoor-rowing/",
@@ -4216,6 +4203,19 @@
         "model": "yazar",
         "item": "kaynak",
         "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-21T17:45:30.695Z",
+    "title": "https://www.instagram.com/p/DhN9zvxlUBy/?img_index=4&lqvp=MXQweGdoc3pxM3hudw==",
+    "url": "",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "foto",
+        "item": "gorsel",
+        "note": "foto yok"
       }
     ]
   }

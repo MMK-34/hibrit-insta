@@ -8894,6 +8894,76 @@
         "c21:a4361be2-4297-4313-909b-c7586c2812fd"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-21",
+      "ids": [
+        "https://thebarbellspin.com/crossfit-games/how-to-qualify-for-the-2027-far-east-throwdown-new-3-stage-path-for-individuals/"
+      ],
+      "kind": "haber",
+      "photos": [
+        "event:a6516ef071e995b9"
+      ],
+      "media": "18105327587668992",
+      "permalink": "https://www.instagram.com/p/DhODIcqmr-A/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-12-21/mxxkh4xs/01.jpg",
+      "title": "How to Qualify for the 2027 Far East Throwdown: New 3-Stage Path for Individuals",
+      "headline": "Far East Throwdown 2027 için 3 aşamalı eleme açıklandı",
+      "eventName": "Far East Throwdown",
+      "at": "2026-12-21T17:47:40.393Z",
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "FAR EAST THROWDOWN",
+            "title": "Far East Throwdown 2027 için 3 aşamalı eleme açıklandı",
+            "subtitle": "Bireysel sporcular yarı finale çevrim içi ön eleme, CrossFit Open ve Quarterfinals sonuçlarının birleşimiyle çıkacak.",
+            "hl": "3 AŞAMALI"
+          },
+          {
+            "type": "text",
+            "title": "Bireysel yol",
+            "bullets": [
+              "1. aşama: FET Online Qualifier, 20-26 Ocak 2027",
+              "2. ve 3. aşama: CrossFit Open ve CrossFit Quarterfinals",
+              "3 yarışmanın tüm workout skorları etap etap tek sıralamada birleşecek",
+              "İlk 30 erkek ve ilk 30 kadın yarı finale çıkacak"
+            ]
+          },
+          {
+            "type": "text",
+            "title": "Takımlar için kural farklı",
+            "bullets": [
+              "Yarı finale 20 takım katılacak",
+              "Takımlar yalnızca FET Online Qualifier sonucuyla seçilecek: 8-17 Mart 2027",
+              "Takımların CrossFit Open'a da kaydolup yarışması gerekiyor",
+              "Open ile çevrim içi ön eleme arasında kadro değiştirilemeyecek"
+            ]
+          },
+          {
+            "type": "text",
+            "title": "Yarı final Busan'da",
+            "bullets": [
+              "Tarih: 7-9 Mayıs 2027",
+              "Yer: Busan, Güney Kore",
+              "İlk 3 erkek ve ilk 3 kadın 2027 CrossFit Games'e gidecek",
+              "Kazanan takım Games'e otomatik davet alacak, diğer takımlar küresel takım sıralamasında değerlendirilecek"
+            ]
+          },
+          {
+            "type": "end",
+            "title": "Open'a hangi hedefle hazırlanıyorsunuz?",
+            "body": "3 aşamalı eleme sizce sporcunun işini zorlaştırır mı? Yorumlara yazın."
+          }
+        ],
+        "caption": "Far East Throwdown 2027'ye 3 aşamalı eleme yolu açıklandı\nCrossFit Games'e bilet veren yüz yüze yarı finallerden Far East Throwdown, 7-9 Mayıs 2027'de Güney Kore'nin Busan kentinde yapılacak.\n\nBireysel sporcular için yeni yapı 3 aşamadan oluşuyor. İlk aşama FET Online Qualifier, 20-26 Ocak 2027'de yapılacak. Ardından CrossFit Open ve CrossFit Quarterfinals geliyor. 3 yarışmanın tüm workout skorları etap etap tek bir birleşik sıralamada toplanacak ve ilk 30 erkek ile ilk 30 kadın Busan'a gidecek.\n\nTakımlarda yalnızca çevrim içi ön eleme belirleyici olacak. 8-17 Mart 2027'deki FET Online Qualifier sonucuna göre 20 takım yarı finale çıkacak. Takımların CrossFit Open'a da kaydolup yarışması gerekiyor ve Open ile ön eleme arasında kadro değiştirilemeyecek.\n\nBusan'da ilk 3 erkek ve ilk 3 kadın 2027 CrossFit Games'e katılma hakkı kazanacak. Kazanan takım Games'e otomatik davet alacak, diğer takımlar dünya genelindeki takımlarla küresel takım sıralamasında değerlendirilecek.\n\nOpen'da hangi hedefle yarışacaksınız?\n\nKaynak: The Barbell Spin\nGörsel: Thebarbellspin\n\n#fareastthrowdown #crossfit #crossfitgames #crossfitopen #fonksiyonelantrenman #busan #hibritportal",
+        "srcUrls": [
+          "https://thebarbellspin.com/crossfit-games/how-to-qualify-for-the-2027-far-east-throwdown-new-3-stage-path-for-individuals/"
+        ],
+        "eventName": "Far East Throwdown",
+        "country": "Güney Kore",
+        "place": "Busan"
+      }
     }
   ],
   "daily": {
@@ -9197,11 +9267,12 @@
       "summarySent": true
     },
     "2026-12-21": {
-      "drafts": 6,
-      "approved": 1,
-      "rejected": 5,
-      "aiCalls": 23,
-      "usd": 2.065
+      "drafts": 8,
+      "approved": 2,
+      "rejected": 6,
+      "aiCalls": 34,
+      "usd": 2.8,
+      "rejStreak": 0
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -9233,7 +9304,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-21T16:42:33.127Z",
+  "lastRunAt": "2026-12-21T17:42:41.451Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -9279,7 +9350,9 @@
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE1OTU0NTczNTA0MDQ2OTQ3ODAxNjI1NjM3MDAxNjI1NgZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE2MTIxNzQ0MDMyMDI1NTk2NzU3MzU4NDA1MDY1MTEzNgZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE2MzAyMTY1MDEzOTkwMjA4NDM5ODI2MjQxMjkwMjQwMAZDZD",
-    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE2MzAyMTY2NzYzMDUzMjk2NjAyMzM3NDI1OTA5MzUwNAZDZD"
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE2MzAyMTY2NzYzMDUzMjk2NjAyMzM3NDI1OTA5MzUwNAZDZD",
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE2NDg5NTE5NzUyNzQxODY0ODQ1NDc2NTM2MjU0NDY0MAZDZD",
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE2NDg5NTIwODM3NzI5NTQ1MDUyMDczMzQ2NTE4MjIwOAZDZD"
   ],
   "dmPins": {
     "1mehmetkuyucu": "1647030993575389"
@@ -9352,7 +9425,8 @@
       "/2027-oral-b-bogazici-triatlonu-icin-kayitlar-basladi-1583.html": 0,
       "/konya-da-1-kademe-yardimci-antrenor-kursu-1579.html": 0,
       "/2026-bolgesel-lig-finali-fotograf-arsivi-1576.html": 0,
-      "/sporcu-egi-ti-m-merkezleri-ve-turki-ye-oli-mpi-k-hazirlik-merkezleri-sporcu-alimi-duyurusu-1575.html": 0
+      "/sporcu-egi-ti-m-merkezleri-ve-turki-ye-oli-mpi-k-hazirlik-merkezleri-sporcu-alimi-duyurusu-1575.html": 0,
+      "/2027-yili-antrenor-ve-hakem-vize-seminerleri-otel-rezervasyon-duyurusu-1584.html": 1797875138575
     },
     "https://tkf.gov.tr/tr/haberler": {
       "/tr/haberler/detay/sakarya-mollakoy-kurek-parkuru-icin-tarihi-adim-atildi": 0,

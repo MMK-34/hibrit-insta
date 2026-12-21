@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-21T16:42:32.821Z",
+  "updated": "2026-12-21T17:42:41.087Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 110,
-      "fetchedAt": "2026-12-21T16:40:56.329Z"
+      "fetchedAt": "2026-12-21T17:41:06.677Z"
     },
     "hyrox": {
       "ok": true,
       "count": 123,
-      "fetchedAt": "2026-12-21T16:42:32.809Z"
+      "fetchedAt": "2026-12-21T17:42:41.077Z"
     }
   },
   "items": [
@@ -2095,7 +2095,6 @@
       "name": "UBL | The Italian Championship - Live Turin 2027",
       "eventSlug": null,
       "type": "crossfit",
-      "city": "Italy",
       "country": "İtalya",
       "startDate": "2027-02-27",
       "endDate": "2027-02-28",

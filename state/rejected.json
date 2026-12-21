@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-23T04:44:28.054Z",
-    "title": "Çatalkaya Ultra Trail’de Free Runners grubuna ödül yağdı",
-    "url": "https://ilkses.com.tr/gundem/catalkaya-ultra-trail-de-free-runners-grubuna-odul-yagdi-468534",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "süzgeç",
-        "item": "süzgeç",
-        "note": "kategori/seviye adı yazılmış (\"yaş gruplarında\"): kategori ve seviye adlarını tamamen çıkar"
-      }
-    ]
-  },
-  {
     "at": "2026-11-23T04:46:40.329Z",
     "title": "Pelkofer and Eybergen Deliver Standout Pro Victories at HYROX Dallas",
     "url": "https://roxlyfe.com/hyrox-dallas-november-2026/",
@@ -4231,6 +4218,39 @@
         "model": "süzgeç",
         "item": "süzgeç",
         "note": "metin çok uzun, kısalt (yarım cümle olmasın): slayt 1 value 26>10"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-21T05:44:45.776Z",
+    "title": "2027 World Fitness Championship Headed to ESPN Wide World of Sports in Orlando",
+    "url": "https://thebarbellspin.com/competition/2027-world-fitness-championship-headed-to-espn-wide-world-of-sports-in-orlando/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "kaynak",
+        "note": "Orijinal kaynak açılamadı (paywall/403)"
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "tarih",
+        "note": "araç sınırı: Kaynak metni verilmedi ve orijinal URL'nin içeriğini okuyamadım (web_fetch kullanım hakkı bitti). Postun 2-5 Aralık 2027 tarihi doğrulanamadı; kaynakla karşılaştırılmalı."
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "yer",
+        "note": "araç sınırı: Sayfa okunamadığı için ESPN Wide World of Sports Complex, Kissimmee (Orlando) bilgisi doğrulanamadı. URL slug'ında ESPN Wide World of Sports ve Orlando geçiyor, ancak bu sayfa içeriğiyle teyit edilmeli."
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "resmi_ad",
+        "note": "araç sınırı: '2027 World Fitness Championship' adı yalnızca URL slug'ında görüldü; sayfa içeriğinde resmî yazım doğrulanamadı."
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "sayilar",
+        "note": "araç sınırı: 18 WFP Series etkinliği, 4 gün, 2026 sıralamasında ilk 20 ve son 2 yıl Kopenhag bilgileri kaynakta doğrulanamadı."
       }
     ]
   }

@@ -8872,6 +8872,21 @@
         "country": "Fransa",
         "place": "Paris"
       }
+    },
+    {
+      "day": "2026-12-21",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMirAFBVV95cUxOcDlYRWRGUHlZcW1xWnpEMWpoWWllOThRUUczdVQ4RnU4Vno1akJLNmRqcGwtM0N6LU5MbkpjUm5Qc2tSQTlXRHZUYVgyTnRSdDF4Sk5LNml2QjVHckFCRVVDNlk3MnJPNFlSeEVib3owdlpSTVRhVFp4ZE4zekZhRHowQVBOOThhNW5lb3l4Z2x4c3VkX0dWTFRWdVNVUnVEQzJ4enhlY0s1QXlpNFp1bw",
+        "https://news.google.com/rss/articles/CBMirAFBVV95cUxOd2JTOE5XbUwwdGNhdm0tRzNsS3NTa2NYY3FGdFRiSUtPa3drRFA3TjdOeUNOQ19lWkd4YVNZR2h6R0J3N2podG1SS0JqRzYtV0hKYW1wMWZxLUx6dDZ2bmdVV1EydzdvSnZUTWllM1dsUHQ3Zi1UQV9TQnZPdmRncFR4YTZvS2pma1NuQ2t0R3J0eGF1NktCZzFhQVdTMzFoVkoyc2xwQml4R1BH"
+      ],
+      "skipped": "tekrar"
+    },
+    {
+      "day": "2026-12-21",
+      "ids": [
+        "https://thebarbellspin.com/competition/2027-world-fitness-championship-headed-to-espn-wide-world-of-sports-in-orlando/"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -9175,11 +9190,11 @@
       "summarySent": true
     },
     "2026-12-21": {
-      "drafts": 3,
+      "drafts": 4,
       "approved": 1,
-      "rejected": 2,
-      "aiCalls": 13,
-      "usd": 0.627
+      "rejected": 3,
+      "aiCalls": 19,
+      "usd": 1.345
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -9211,7 +9226,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-21T04:42:49.059Z",
+  "lastRunAt": "2026-12-21T05:42:56.061Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

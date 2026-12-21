@@ -1,31 +1,5 @@
 [
   {
-    "at": "2026-11-22T12:52:08.445Z",
-    "title": "@hyroxuk Instagram paylaşımı: AMAZON HYROX LONDON 5K SHAKEOUT RUN.⚡️🇬🇧",
-    "url": "https://www.instagram.com/p/Df_iY5zDQkY/",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "süzgeç",
-        "item": "süzgeç",
-        "note": "yarış kategorisi adları yazılmış (Beginner, Scaled, Advanced vb.): kategori adlarını tamamen çıkar"
-      }
-    ]
-  },
-  {
-    "at": "2026-11-22T13:02:05.987Z",
-    "title": "Pelkofer and Eybergen Deliver Standout Pro Victories at HYROX Dallas",
-    "url": "https://roxlyfe.com/hyrox-dallas-november-2026/",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "claude-haiku-5-5",
-        "item": "kategori",
-        "note": "Postta 'profesyonel' ifadesi geçmektedir, kural gereği kategori adı geçmemelidir."
-      }
-    ]
-  },
-  {
     "at": "2026-11-23T04:44:28.054Z",
     "title": "Çatalkaya Ultra Trail’de Free Runners grubuna ödül yağdı",
     "url": "https://ilkses.com.tr/gundem/catalkaya-ultra-trail-de-free-runners-grubuna-odul-yagdi-468534",
@@ -4231,6 +4205,32 @@
         "model": "foto",
         "item": "gorsel",
         "note": "foto yok"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-21T04:44:42.593Z",
+    "title": "İzmir’de 67 yaşından sonra maratoncu oldu",
+    "url": "https://www.yeniasir.com.tr/izmir/2026/12/21/izmirde-67-yasindan-sonra-maratoncu-oldu",
+    "kind": "hikaye",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "sayilar",
+        "note": "Kapak değeri '10:17' kaynak metninde hiçbir yerde geçmiyor; bir süre ya da tempo iddiası doğrulanamıyor. Kaynakta sadece 73 yaş, 67 yaş, 13 derece, 50'den fazla madalya, 1 dakika koşu ve 5 dakika yürüyüş var. Bu değer kaldırılmalı ya da kaynaktan doğrulanmalı."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-21T04:45:27.573Z",
+    "title": "İzmirli Kibare Şakar, gençlerle koşmayı sürdürürken 50'den fazla madalya kazandı",
+    "url": "https://www.sondakika.com/guncel/haber-izmirli-kibare-sakar-genclerle-kosmayi-surdururken-20543225/",
+    "kind": "hikaye",
+    "fails": [
+      {
+        "model": "süzgeç",
+        "item": "süzgeç",
+        "note": "metin çok uzun, kısalt (yarım cümle olmasın): slayt 1 value 26>10"
       }
     ]
   }

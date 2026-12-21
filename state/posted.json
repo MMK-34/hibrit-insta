@@ -8821,6 +8821,57 @@
         "https://news.google.com/rss/articles/CBMinwFBVV95cUxQNkRhX1hjY1RmdTZsZWRldGxiTkkwMHFLV0puYTlRaS13U0Vrc0ZaT2w4V18xSUEzMjhaVGkyWXJTNi1WY05FWVM0ekxyLURNU2tvVWx6ckVsb2FnZDlnV2x6cFBrLVlveVZCLXQxd2dfSW8wOVBWRVI2dmlMRVBJY1JlSTFkVm1lbWtISkdkWm9vOUp2c2V0X250Yndzamc"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-21",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMijgFBVV95cUxQS2RpWmViSmhndGdfZG1CbWoyWGJ4N3k3V3BQdGdXRzJ5cmhVOHltRnpBMTNKUlFtVmFUSnRadGJTTmFaTkZINHFjeXNoZnhnMFc4dmlmalViWk9weDRMYkIySjN4alBZdktjVldxbmdGZGI5WWRHRE1CRXhWSWJtRi1mODd6Y1B3NExIa1Zn"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-21",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMioAFBVV95cUxOVzZ3SnNKS0VrTXJBbjV1MXI4ZjlVVkVZcVJLUlRNcDhxaEZmcEdjVHhuc19qSElLYmJUUUFxa0RseU5vMEJFUDl1MkRZN1VJOUttRzRBT183U2JnQ285clA1Sl81WXJfMkpTbmZSQjJVd0FlMVV6aUx3Q1UzWVdRcG5EdHNMZGdIZVFFN0hvZUV0TjAtQXlSaFQ5ZDhNWXdT0gGcAUFVX3lxTE5MaG11RTdvenJIYzh1THpXbFRFNnZoZDA5UUpnOFRtSng1LUtNWG1oZ1czbE1GekFvRDJ0SW85elAzY0s5V1BYV29ld09kaWJnVzk1eHZuRFAzaHJMQWpTRUJzT2NxZG5JYm51MDR4VTNwdVVEUkVIR3BXWnZnV2ZnNVBXa3VOeGRVWDA4dWRIMXdseGU3RXZ0S3ppbA"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-21",
+      "ids": [
+        "https://roxlyfe.com/hyrox-paris-december-2026/"
+      ],
+      "kind": "haber",
+      "photos": [
+        "event:41b41f4b91ff53c1"
+      ],
+      "media": "17922375669552210",
+      "permalink": "https://www.instagram.com/p/DhMpyMaFv8M/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-12-21/mxwslh2t/01.jpg",
+      "title": "Ravera Makes It Five Straight at HYROX Paris and Wins Mixed Doubles",
+      "headline": "HYROX Paris'te kadınlarda üst üste 5. galibiyet",
+      "eventName": "Fitness Park HYROX Paris",
+      "at": "2026-12-21T04:46:49.828Z",
+      "athlete": "Élodie Ravera",
+      "athleteIg": "elo_ravera",
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "HYROX PARIS",
+            "title": "HYROX Paris'te kadınlarda üst üste 5. galibiyet",
+            "subtitle": "Fransız olimpik kürekçi Élodie Ravera 58:00 ile kazandı, karma çiftlerde de birinci oldu.",
+            "hl": "5. GALİBİYET"
+          }
+        ],
+        "caption": "HYROX Paris'te kadınlarda üst üste 5. galibiyet geldi\nFitness Park HYROX Paris, 12-13 ve 16-20 Aralık 2026'da Paris Expo Porte de Versailles'ta yapıldı.\n\nFransız olimpik kürekçi Élodie Ravera kadınlar bireyselde 58:00 ile kazandı ve Apolline Cardon'un 3 dakika 52 saniye önünde bitirdi. Anne Bonnin 3. oldu. Ravera, Nisan'da Grand Palais'teki yarışta 4. olmuştu. Bordeaux, Nice, Barcelona ve Milano'dan sonra seriyi 5'e çıkardı. Alan Cao ile karma çiftlerde de birinci oldu.\n\nErkekler bireyselde Xavier Dufour 55:43 ile kazandı. Grégory Pereira 56:03 ile 2., Titouan Lis 3. sırada yer aldı.\n\nÇiftlerde kadınlarda Ambre Keram ve Anne Bonnin 55:53, erkeklerde Gabe Piepergerdes ve Hunter McIntyre 48:37 ile birinci oldu. Karma çiftlerde Dufour ve Keram, kazananların 20 saniye gerisinde 50:32 ile bitirdi.\n\nSiz HYROX'ta bireysel mi çift mi yarışıyorsunuz?\n\nKaynak: Rox Lyfe\nGörsel: @elo_ravera\n\n#hyroxparis #hyrox #hyroxturkiye #fonksiyonelantrenman #crossfit #paris #hibritportal",
+        "srcUrls": [
+          "https://roxlyfe.com/hyrox-paris-december-2026/"
+        ],
+        "eventName": "Fitness Park HYROX Paris",
+        "country": "Fransa",
+        "place": "Paris"
+      }
     }
   ],
   "daily": {
@@ -9122,6 +9173,13 @@
       "aiCalls": 21,
       "usd": 1.989,
       "summarySent": true
+    },
+    "2026-12-21": {
+      "drafts": 3,
+      "approved": 1,
+      "rejected": 2,
+      "aiCalls": 13,
+      "usd": 0.627
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -9153,7 +9211,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-20T18:43:36.674Z",
+  "lastRunAt": "2026-12-21T04:42:49.059Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -9254,6 +9312,10 @@
     {
       "ev": "originalsourcehyroxlondonolympia2027",
       "at": "2026-12-12T06:47:05.142Z"
+    },
+    {
+      "ev": "fitnessparkhyroxparis",
+      "at": "2026-12-21T04:46:49.830Z"
     }
   ]
 }

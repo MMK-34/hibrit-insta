@@ -9226,7 +9226,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-21T06:42:31.081Z",
+  "lastRunAt": "2026-12-21T07:42:46.068Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -9332,5 +9332,48 @@
       "ev": "fitnessparkhyroxparis",
       "at": "2026-12-21T04:46:49.830Z"
     }
-  ]
+  ],
+  "pageSeen": {
+    "https://www.triatlon.org.tr/haberler.html": {
+      "/avrupa-triatlonuna-yon-verenler-belcika-da-bulustu-1577.html": 0,
+      "/hybrid-racing-hyathlon-ve-benzeri-hi-bri-t-spor-yarismalarinin-turki-ye-deki-yetki-ve-sorumluluklari-hakkinda-1574.html": 0,
+      "/ttf-5-olagan-mali-genel-kurulu-gerceklestirildi-1571.html": 0,
+      "/triatlon-okulu-projesi-nde-egitmen-egitimi-gerceklestiriliyor-1563.html": 0,
+      "/2026-alanya-triatlonu-koordinasyon-toplantisi-yapildi-1560.html": 0
+    },
+    "https://www.triatlon.org.tr/duyurular.html": {
+      "/2027-oral-b-bogazici-triatlonu-icin-kayitlar-basladi-1583.html": 0,
+      "/konya-da-1-kademe-yardimci-antrenor-kursu-1579.html": 0,
+      "/2026-bolgesel-lig-finali-fotograf-arsivi-1576.html": 0,
+      "/sporcu-egi-ti-m-merkezleri-ve-turki-ye-oli-mpi-k-hazirlik-merkezleri-sporcu-alimi-duyurusu-1575.html": 0
+    },
+    "https://tkf.gov.tr/tr/haberler": {
+      "/tr/haberler/detay/sakarya-mollakoy-kurek-parkuru-icin-tarihi-adim-atildi": 0,
+      "/tr/haberler/detay/baskanimiz-erhan-erturkten-sakarya-genclik-ve-spor-il-muduru-cemil-boza-ziyaret": 0,
+      "/tr/haberler/detay/olimpik-egitimde-yeni-donem": 0,
+      "/tr/haberler/detay/federasyon-baskanimiz-sayin-erhan-erturkten-adana-valisi-sayin-mustafa-yavuza-z": 0,
+      "/tr/haberler/detay/los-angeles-2028-olimpiyatlarinda-kurek-dalinda-1500-metrelik-yarisma-mesafesi": 0,
+      "/tr/haberler/detay/yuksek-rekabet-kurek-sporunda-psikolojik-performans-yonetimi-makale-sn-recep-se": 0,
+      "/tr/haberler/detay/halil-kaan-koroglu-dunya-sampiyonasinda-turkiyeyi-temsil-edecek": 0,
+      "/tr/haberler/detay/federasyon-baskanimiz-erhan-erturkten-pendik-belediye-baskani-ahmet-cine-ziyaret": 0,
+      "/tr/haberler/detay/turkiye-avrupada-zirveye-kilitlendi": 0,
+      "/tr/haberler/detay/para-tirmanis-turkiye-sampiyonasi-nevsehirde-duzenlenecek": 0,
+      "/tr/haberler/detay/genc-kurekciler-dunya-sahnesinde": 0,
+      "/tr/haberler/detay/comu-rektorunden-turkiye-kurek-federasyonuna-ziyaret-kurek-sporunda-guclu-is-bi": 0
+    },
+    "https://tkf.gov.tr/tr/duyurular": {
+      "/tr/duyurular/detay/turkiye-rowing-federation-statement-on-beach-sprint-and-the-brisbane-2032-olymp": 0,
+      "/tr/duyurular/detay/2027-beach-sprint-milli-takim-secme-yarislari-ve-2-milli-takim-kampi-duyurusu": 0,
+      "/tr/duyurular/detay/klasik-kurek-2027-milli-takim-hazirlik-kampi-kamp-kadrosu-14-27-aralik-2026": 0,
+      "/tr/duyurular/detay/beach-sprint-2027-yeni-yeteneklerin-belirlenmesi-ve-izlenmesi-2": 0,
+      "/tr/duyurular/detay/1-kademe-yardimci-antrenor-uygulama-egitimi-kursu-adiyaman": 0,
+      "/tr/duyurular/detay/beach-sprint-2027yeni-yeteneklerin-belirlenmesi-ve-izlenmesi-1": 0,
+      "/tr/duyurular/detay/beach-sprint-2027-yeni-yeteneklerin-belirlenmesi-ve-izlenmesi-milli-takim-aday": 0,
+      "/tr/duyurular/detay/2027-hakem-vize-ve-gelisim-semineri": 0,
+      "/tr/duyurular/detay/klasik-kurek-milli-takim-secme-testi-aralik-2026": 0,
+      "/tr/duyurular/detay/4-kademe-basantrenor-uygulama-egitimi-kursu": 0,
+      "/tr/duyurular/detay/2027-yili-taslak-faaliyet-takvimi": 0,
+      "/tr/duyurular/detay/marmaris-1-beach-sprint-milli-takim-hazirlik-kampi": 0
+    }
+  }
 }

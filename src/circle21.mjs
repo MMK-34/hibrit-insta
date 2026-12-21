@@ -8,6 +8,9 @@ import { safeGet } from "./safe-net.mjs";
 
 const API = "https://api.circle21.events/api/competition";
 const COUNTRIES = new Set(["TR", "CY"]);
+// Yakın ülkeler (kullanıcı kararı 2026-12-20: Türk sporcuların gittiği Balkan yarışları; Codex + Antigravity önerisi).
+// Yalnızca haber adayı olur (yeni duyuru ve son kayıt alarmı); geri sayım, referans eşleştirme ve Instagram izleme Türkiye listesinde kalır.
+export const NEAR_COUNTRIES = { GR: "Yunanistan", BG: "Bulgaristan", AL: "Arnavutluk", RS: "Sırbistan", RO: "Romanya", MK: "Kuzey Makedonya", ME: "Karadağ", GE: "Gürcistan" };
 const UA = "Mozilla/5.0 (compatible; hibrit-portal-news/1.0)";
 
 const strip = (h) => String(h ?? "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
@@ -21,14 +24,21 @@ async function page(params) {
   } catch { return []; }
 }
 
-let cache = null;
+let cache = null, raw = null;
+const rawLists = () => (raw ??= Promise.all([page("upcoming=1&page=1&per_page=200"), page("live=1&page=1&per_page=100"), page("finished=1&page=1&per_page=100")]));
 /** Türkiye (ve KKTC) yarışları: yaklaşan + canlı + son bitenler. Tek çalışmada bir kez çekilir. */
 export async function circle21Events() {
   if (cache) return cache;
-  const lists = await Promise.all([page("upcoming=1&page=1&per_page=200"), page("live=1&page=1&per_page=100"), page("finished=1&page=1&per_page=100")]);
+  const lists = await rawLists();
   const seen = new Set();
   cache = lists.flat().filter((d) => d && COUNTRIES.has(d.country) && !seen.has(d.id) && seen.add(d.id)).map(toEvent);
   return cache;
+}
+/** Yakın ülke (Balkanlar, Gürcistan) yarışları; aynı istekten süzülür, ek istek yok. */
+export async function circle21NearEvents() {
+  const lists = await rawLists();
+  const seen = new Set();
+  return lists.flat().filter((d) => d && NEAR_COUNTRIES[d.country] && !seen.has(d.id) && seen.add(d.id)).map(toEvent);
 }
 
 /** Tek bir circle21 yarışı (kimliğiyle). Listelerde görünmeyen (kaydı henüz açılmamış) yarışlar için. */
@@ -163,6 +173,19 @@ export async function circle21Candidates() {
     if (now - pub < 10 * 864e5) out.push({ ...base, id: `c21:${e.id}`, title: `Yeni yarış duyurusu (resmî kayıt platformu): ${e.name}, ${day(e.start)}` });
     // Son kayıt alarmı: kayıt 72 saat içinde kapanıyorsa (aciliyet, arkadaşa gönderme)
     else if (regTo > now && regTo - now < 3 * 864e5) out.push({ ...base, id: `c21son:${e.id}`, title: `SON KAYIT ALARMI: ${e.name} kayıtları ${day(e.regTo)} tarihinde kapanıyor (yarış ${day(e.start)})` });
+  }
+  // Yakın ülkeler: yalnızca yarışın kendisi ve ön elemesi (seyirci bileti, salon içi yarış yok)
+  for (const e of await circle21NearEvents().catch(() => [])) {
+    const start = Date.parse(e.start ?? 0);
+    if (!(start > now) || inHouse(e) || /spectator|seyirci|ticket|bilet|volunteer|gönüllü|judge|hakem/i.test(e.name)) continue;
+    const pub = Date.parse(e.published ?? 0), regTo = Date.parse(e.regTo ?? 0), ulke = NEAR_COUNTRIES[e.country];
+    const text = `${c21Text(e)}\nÜlke: ${ulke}`;
+    const base = {
+      eventName: e.name, url: e.url, logo: e.logo, images: e.images, source: "circle21 resmî kayıt sayfası", feedCat: "crossfit", date: new Date().toISOString(), ageH: 0,
+      snippet: text.slice(0, 1500), text, facts: `${c21Facts(e)}\nÜlke: ${ulke}`, handle: c21Handle(e),
+    };
+    if (now - pub < 10 * 864e5) out.push({ ...base, id: `c21:${e.id}`, title: `Yakın ülkede yeni yarış duyurusu (resmî kayıt platformu, ${ulke}): ${e.name}, ${day(e.start)}` });
+    else if (regTo > now && regTo - now < 3 * 864e5) out.push({ ...base, id: `c21son:${e.id}`, title: `SON KAYIT ALARMI (${ulke}): ${e.name} kayıtları ${day(e.regTo)} tarihinde kapanıyor (yarış ${day(e.start)})` });
   }
   return out;
 }

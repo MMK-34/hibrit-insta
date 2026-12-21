@@ -30,6 +30,21 @@ export const IG_WATCH_BOX = ["wolfhavencf"]; // yalnızca açık katılımlı ya
 export const IG_WATCH = [...IG_WATCH_TR, ...IG_WATCH_GLOBAL, ...IG_WATCH_BOX];
 const COMP_RE = /yar[ıi][sş]ma|yar[ıi][sş]|competition|throwdown|games|challenge|championship|şampiyona|in-house|inhouse|kay[ıi]t|registration|qualifier|ön eleme|leaderboard/i;
 
+// Haber sinyali (kullanıcı kararı 2026-12-20, "içi dolu, takibe değer haber"; Codex + Antigravity ortak önerisi):
+// izlenen hesapların paylaşımı yalnızca somut bir gelişme taşıyorsa aday olur: tarih, sonuç/derece, açıklanan workout,
+// ya da açılan/kapanan kayıt. Motivasyon, hatıra, teşekkür ve tarihsiz "hazır olun" paylaşımları seçim ve ön elemeye bile gitmez
+// (12 günde "@bodrumyarimaratonu: keyifli anlar", "@trabzonyarimaratonu: küçük koşucular" post oldu; birçoğu yazımda boşa para yaktı).
+const MONTHS = "ocak|şubat|subat|mart|nisan|mayıs|mayis|haziran|temmuz|ağustos|agustos|eylül|eylul|ekim|kasım|kasim|aralık|aralik|january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec|gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre";
+const DATE_RE = new RegExp(`(^|[^\\p{L}\\d])(\\d{1,2}(st|nd|rd|th)?\\s*([-–]|to|ve)?\\s*(\\d{1,2}\\s*)?(${MONTHS})(?![\\p{L}])|(${MONTHS})\\.?\\s+\\d{1,2}(?!\\d)|(0?[1-9]|[12]\\d|3[01])[./](0?[1-9]|1[0-2])[./](20)?\\d{2}(?!\\d)|20\\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])|(${MONTHS})\\s+20\\d{2}(?!\\d))`, "u");
+const STRONG_RE = /sonu[çc]lar|sonucu|results?\b|winners?\b|kazanan|kazandı|birinci|ikinci|üçüncü|\d\.\s?oldu|kürsü|madalya|medal|ertelendi|erteleme|iptal|postponed|cancel+ed|şampiyon|champion|podium|podyum|leaderboard|sıralama|rekor|record|\bwon\b|\bwins\b|workouts?\s*[\d.]*\s+(is\s+|are\s+)?(released|announced|revealed|live)|workout\w*\s+açıkland|açıklanan\s+workout|ön\s+eleme|qualif\w*\s+(open|results|workouts?)|duyuruldu|announced|açıklandı|yeni\s+(şehir|yarış|etkinlik)|new\s+(city|venue|event|race)/iu;
+const REG_RE = /kay[ıi]t|registration|register|sign\s?-?ups?|tickets?|bilet|iscrizion|inscri/iu;
+const REG_OPEN_RE = /açıld|açık|başlad|doldu|kontenjan|\bopen|\blive\b|\bnow\b|available|aperte|kapan|clos(e|es|ed|ing)\b|son\s+gün|deadline|last\s+(chance|call|day|spots?)|sold\s+out|tükendi/iu;
+export function igNewsSignal(caption) {
+  // İki küçük harf biçimi: "tr" yerelinde "CHAMPIONS" -> "champıons" olur; İngilizce paylaşımlar için düz küçük harf de denenir
+  const raw = String(caption ?? "");
+  return [raw.toLocaleLowerCase("tr"), raw.toLowerCase()].some((c) => DATE_RE.test(c) || STRONG_RE.test(c) || (REG_RE.test(c) && REG_OPEN_RE.test(c)));
+}
+
 const HANDLE = /^[A-Za-z0-9_.]{2,30}$/;
 let warned = false;
 
@@ -82,6 +97,7 @@ export async function igWatchCandidates(extra = []) {
       const cap = String(m.caption ?? "").trim();
       if (ts < (global ? Date.now() - 2 * 864e5 : cutoff) || cap.length < 40) continue;
       if (box && !COMP_RE.test(cap)) continue;
+      if (!igNewsSignal(cap)) continue; // somut gelişme yok (motivasyon, hatıra, teaser): ücretsiz eleme
       if (isForeignAthx(cap)) continue; // kullanıcı kuralı: yurt dışı ATHX yarışları aday olmaz
       if (/flash sale|indirim|discount|\d+\s?% off|sponsorumuz|kampanya kodu|promo code|promosyon/i.test(cap)) continue; // reklam/indirim haber değil (G10)
       const images = [m.media_type === "IMAGE" ? m.media_url : null, ...(m.children?.data ?? []).filter((c) => c.media_type === "IMAGE").map((c) => c.media_url)].filter(Boolean).slice(0, 6);

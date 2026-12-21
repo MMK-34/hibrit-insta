@@ -365,7 +365,8 @@
     "category": "hyrox",
     "createdDay": "2026-12-12",
     "due": "2026-12-21",
-    "status": "bekliyor"
+    "status": "reddedildi",
+    "doneAt": "2026-12-21T10:44:15.454Z"
   },
   {
     "key": "italianshowdown",

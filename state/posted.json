@@ -8887,6 +8887,13 @@
         "https://thebarbellspin.com/competition/2027-world-fitness-championship-headed-to-espn-wide-world-of-sports-in-orlando/"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-21",
+      "ids": [
+        "c21:a4361be2-4297-4313-909b-c7586c2812fd"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -9190,11 +9197,11 @@
       "summarySent": true
     },
     "2026-12-21": {
-      "drafts": 4,
+      "drafts": 6,
       "approved": 1,
-      "rejected": 3,
-      "aiCalls": 19,
-      "usd": 1.345
+      "rejected": 5,
+      "aiCalls": 23,
+      "usd": 2.065
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -9226,7 +9233,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-21T09:42:35.559Z",
+  "lastRunAt": "2026-12-21T10:42:47.996Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-22T08:42:41.562Z",
+  "updated": "2026-12-22T09:42:40.965Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 110,
-      "fetchedAt": "2026-12-22T08:41:03.851Z"
+      "fetchedAt": "2026-12-22T09:41:06.846Z"
     },
     "hyrox": {
       "ok": true,
       "count": 123,
-      "fetchedAt": "2026-12-22T08:42:41.551Z"
+      "fetchedAt": "2026-12-22T09:42:40.955Z"
     }
   },
   "items": [
@@ -2071,7 +2071,7 @@
       "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/504152/conversions/logo_squared_UBLITC2025_DARK_BACKGROUND-2---Copia-s_thumb.jpg",
       "imageCredit": "circle21 / organizatör",
       "registration": {
-        "to": "2027-01-31",
+        "to": "2026-12-26",
         "fee": "169.00 EUR"
       },
       "instagram": "https://www.instagram.com/ubl_italianchampionship/",

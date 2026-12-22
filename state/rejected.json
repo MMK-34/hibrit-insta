@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-23T05:33:25.230Z",
-    "title": "Wolf Haven Competition: geçmiş edisyonlarda neler oldu?",
-    "url": "",
-    "kind": "bilgi",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-23T06:45:35.400Z",
     "title": "@tiranathrowdown Instagram paylaşımı: ⏳ Last chance! The Flash Sale ends TODAY.",
     "url": "https://www.instagram.com/p/DgDaMIBsbBW/",
@@ -4176,6 +4163,19 @@
         "model": "claude-haiku-5-5",
         "item": "resmi_ad",
         "note": "Etkinlik adı Italian Showdown doğru. Ancak sayfanın alt bilgisine göre etkinliği organize eden taraf Just Better di Strati Carlo; Italian Exhibition Group ve RiminiWellness ise iş birliği yapan taraflar. Post bu ikisini organizatör gibi sunuyor ve organizatörü (Just Better di Strati Carlo) hiç yazmıyor. Doğrusu: \"Just Better di Strati Carlo tarafından, Italian Exhibition Group ve RiminiWellness iş birliğiyle düzenleniyor\"."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-22T09:42:58.781Z",
+    "title": "HYROX Ghent: katılım istatistikleri",
+    "url": "",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
       }
     ]
   }

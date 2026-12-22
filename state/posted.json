@@ -9404,12 +9404,12 @@
       "summarySent": true
     },
     "2026-12-22": {
-      "drafts": 5,
+      "drafts": 6,
       "approved": 1,
-      "rejected": 3,
-      "aiCalls": 19,
-      "usd": 1.74,
-      "rejStreak": 1
+      "rejected": 4,
+      "aiCalls": 20,
+      "usd": 1.816,
+      "rejStreak": 2
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -9441,7 +9441,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-22T08:42:42.034Z",
+  "lastRunAt": "2026-12-22T09:42:41.381Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -9516,9 +9516,10 @@
   "statEvents": [
     "CrossFit Games",
     "HYROX Milan",
-    "CrossFit Semifinals 2027"
+    "CrossFit Semifinals 2027",
+    "HYROX Ghent"
   ],
-  "statWeek": "2026-50",
+  "statWeek": "2026-51",
   "reelsDone": [
     "r2f20b103",
     "rb4c0e99c",

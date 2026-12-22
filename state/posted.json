@@ -9092,6 +9092,13 @@
         "country": "Belçika",
         "place": "Gent"
       }
+    },
+    {
+      "day": "2026-12-22",
+      "ids": [
+        "page:https://www.triatlon.org.tr/2027-yili-antrenor-ve-hakem-vize-seminerleri-otel-rezervasyon-duyurusu-1584.html"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -9404,12 +9411,12 @@
       "summarySent": true
     },
     "2026-12-22": {
-      "drafts": 6,
+      "drafts": 7,
       "approved": 1,
-      "rejected": 4,
-      "aiCalls": 21,
-      "usd": 1.821,
-      "rejStreak": 2
+      "rejected": 5,
+      "aiCalls": 24,
+      "usd": 1.908,
+      "rejStreak": 3
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -9441,7 +9448,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-22T10:42:37.284Z",
+  "lastRunAt": "2026-12-22T11:42:36.540Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

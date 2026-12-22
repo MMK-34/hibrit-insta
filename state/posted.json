@@ -9112,6 +9112,13 @@
         "ig:18094078301705341"
       ],
       "skipped": "ön eleme"
+    },
+    {
+      "day": "2026-12-22",
+      "ids": [
+        "cal:circle21-fcfcde3e-2168-4770-b17c-6a42a27b0f40"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -9424,12 +9431,12 @@
       "summarySent": true
     },
     "2026-12-22": {
-      "drafts": 7,
-      "approved": 1,
-      "rejected": 5,
-      "aiCalls": 27,
-      "usd": 1.919,
-      "rejStreak": 3,
+      "drafts": 9,
+      "approved": 2,
+      "rejected": 6,
+      "aiCalls": 37,
+      "usd": 2.943,
+      "rejStreak": 0,
       "prechecked": 1
     }
   },
@@ -9462,7 +9469,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-22T13:42:39.589Z",
+  "lastRunAt": "2026-12-22T14:42:35.388Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

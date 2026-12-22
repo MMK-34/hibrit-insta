@@ -1294,6 +1294,19 @@ async function publishDmTip() {
   catch (e) {
     // Bütçe/çağrı tavanı ya da geçici yapay zekâ kesintisi: ihbar kaybolmasın, sonraki çalışmada yeniden denensin
     if (isTransientAi(e)) { const ids = new Set(tip.ids ?? [tip.id]); state.dmSeen = state.dmSeen.filter((x) => !ids.has(x)); saveState(); log("DM ihbarı geçici engel nedeniyle bekletildi:", String(e.message).slice(0, 120)); return false; }
+    // Güvenlik filtresi reddi çoğu zaman yanlış alarm: DM'yi bir kez sonraki çalışmaya bırak, ikinci retde kullanıcıya bildir
+    if (/Claude reddetti/.test(String(e?.message ?? ""))) {
+      const ids = tip.ids ?? [tip.id];
+      state.dmRefused ??= [];
+      if (!ids.some((x) => state.dmRefused.includes(x))) {
+        state.dmRefused = [...state.dmRefused, ...ids].slice(-50);
+        const idSet = new Set(ids); state.dmSeen = state.dmSeen.filter((x) => !idSet.has(x));
+        saveState(); log("DM ihbarı güvenlik filtresine takıldı, sonraki çalışmada bir kez daha denenecek:", String(e.message).slice(0, 120));
+        return false;
+      }
+      await push(`DM'deki konu 2 denemede de yazılamadı (yapay zeka güvenlik filtresi): ${String(tip.text ?? "").slice(0, 120)}`, { title: "DM ihbarı", level: "warn" });
+      return false;
+    }
     throw e;
   }
   if (!ready && lastDup) { await push(`DM'deki konu yakın zamanda zaten paylaşıldı, tekrar yapılmadı: ${String(lastDup.headline ?? lastDup.title ?? "").slice(0, 120)}`, { title: "DM ihbarı", level: "ok", click: lastDup.permalink ?? "" }); return false; }

@@ -9099,6 +9099,19 @@
         "page:https://www.triatlon.org.tr/2027-yili-antrenor-ve-hakem-vize-seminerleri-otel-rezervasyon-duyurusu-1584.html"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-22",
+      "ids": [
+        "ig:17997696882080679",
+        "ig:18097775444295550",
+        "ig:18134283814965194",
+        "ig:18038207747884918",
+        "ig:18121215836040961",
+        "ig:18125296553062828",
+        "ig:18094078301705341"
+      ],
+      "skipped": "ön eleme"
     }
   ],
   "daily": {
@@ -9414,9 +9427,10 @@
       "drafts": 7,
       "approved": 1,
       "rejected": 5,
-      "aiCalls": 24,
-      "usd": 1.908,
-      "rejStreak": 3
+      "aiCalls": 26,
+      "usd": 1.914,
+      "rejStreak": 3,
+      "prechecked": 1
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -9448,7 +9462,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-22T11:42:36.540Z",
+  "lastRunAt": "2026-12-22T12:42:44.937Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

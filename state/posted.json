@@ -8310,7 +8310,7 @@
         "place": ""
       },
       "ins": {
-        "at": "2026-12-21T18:43:08.877Z",
+        "at": "2026-12-22T18:42:41.631Z",
         "likes": 1,
         "comments": 0,
         "basic": true,
@@ -8398,7 +8398,7 @@
         "place": "Nevşehir/Ürgüp"
       },
       "ins": {
-        "at": "2026-12-21T18:43:09.260Z",
+        "at": "2026-12-22T18:42:42.415Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -8485,7 +8485,7 @@
         "place": "Bodrum"
       },
       "ins": {
-        "at": "2026-12-21T18:43:09.891Z",
+        "at": "2026-12-22T18:42:43.095Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -8527,7 +8527,7 @@
         "place": "Muğla/Fethiye"
       },
       "ins": {
-        "at": "2026-12-21T18:43:10.401Z",
+        "at": "2026-12-22T18:42:43.517Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -8673,7 +8673,7 @@
         "place": "Rimini"
       },
       "ins": {
-        "at": "2026-12-21T18:43:11.140Z",
+        "at": "2026-12-22T18:42:44.322Z",
         "likes": 2,
         "comments": 0,
         "basic": true,
@@ -8752,7 +8752,7 @@
         "place": "Fort Worth"
       },
       "ins": {
-        "at": "2026-12-21T18:43:11.657Z",
+        "at": "2026-12-22T18:42:44.867Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -8871,6 +8871,13 @@
         "eventName": "Fitness Park HYROX Paris",
         "country": "Fransa",
         "place": "Paris"
+      },
+      "ins": {
+        "at": "2026-12-22T18:42:39.331Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 17922375669552210/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
       }
     },
     {
@@ -8963,6 +8970,13 @@
         "eventName": "Far East Throwdown",
         "country": "Güney Kore",
         "place": "Busan"
+      },
+      "ins": {
+        "at": "2026-12-22T18:42:40.186Z",
+        "likes": 4,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18105327587668992/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
       }
     },
     {
@@ -9038,6 +9052,13 @@
         "eventName": "CrossFit Games",
         "country": "",
         "place": ""
+      },
+      "ins": {
+        "at": "2026-12-22T18:42:40.906Z",
+        "likes": 7,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18103807265403423/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
       }
     },
     {
@@ -9491,13 +9512,14 @@
       "summarySent": true
     },
     "2026-12-22": {
-      "drafts": 10,
+      "drafts": 11,
       "approved": 3,
-      "rejected": 6,
-      "aiCalls": 45,
-      "usd": 3.097,
-      "rejStreak": 0,
-      "prechecked": 1
+      "rejected": 7,
+      "aiCalls": 47,
+      "usd": 3.275,
+      "rejStreak": 1,
+      "prechecked": 1,
+      "summarySent": true
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -9529,7 +9551,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-22T17:42:41.833Z",
+  "lastRunAt": "2026-12-22T18:42:39.327Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -9595,7 +9617,9 @@
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE2MzAyMTY2NzYzMDUzMjk2NjAyMzM3NDI1OTA5MzUwNAZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE2NDg5NTE5NzUyNzQxODY0ODQ1NDc2NTM2MjU0NDY0MAZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE2NDg5NTIwODM3NzI5NTQ1MDUyMDczMzQ2NTE4MjIwOAZDZD",
-    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE2NTAyOTY2MDA2ODM3MjQxOTc5NjM2OTkzODU3OTQ1NgZDZD"
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE2NTAyOTY2MDA2ODM3MjQxOTc5NjM2OTkzODU3OTQ1NgZDZD",
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE2NjU4MjgwODgxNjg1Njg4NTQ3Mzk5MjM0NTkxMTI5NgZDZD",
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE2NjU4MjgyMzE1NTMwODEzOTc4MzYxNjAxMTk2MDMyMAZDZD"
   ],
   "dmPins": {
     "1mehmetkuyucu": "1647030993575389"
@@ -9614,7 +9638,7 @@
     "rdd751651",
     "r3a58f097"
   ],
-  "insDay": "2026-12-21",
+  "insDay": "2026-12-22",
   "shortReels": [
     {
       "ev": "wolfhaven2event",

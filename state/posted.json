@@ -9039,6 +9039,59 @@
         "country": "",
         "place": ""
       }
+    },
+    {
+      "day": "2026-12-22",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMingFBVV95cUxQbHZSaFQzbGN0U1hmQU5Bai1xWFExbmhuRk9rR0xVVl9BeDdGQUFINzZSWmRpaUNWWkZYMEZnTjRQWWFVdFdobVNXQjZNVExIMXdWNnVDdm05RVRfUkZkWEVMSTdjZ2RsWXRtcTQzTmstSnJTdF95ejVONllXaVVGYlhlSmF1aXltTU15UlZqZURnTGMyck54a213dkFDUQ",
+        "https://news.google.com/rss/articles/CBMihwFBVV95cUxQQ1drSFUyTDN2WFZPVXI1d25IN29sM2o2OGh0ZGdPNWdHWXlQQXlWalo2SjEtR1VQMEpMZEQ1cndYdklnT3hQRXQtLWw0U3pINFJpQWlTOEVwTTVWdl81aXFobjV1Ymw3RXBUZWh2T0Y5NDJHS2ZZRVhYeEpNbmpfbkNGNTB0cmc"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-22",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMikgFBVV95cUxQZnQ2MGNySk1iTmFEczdTcGVPZVE2cnFfRFFFN3FKUUczWHUySG5DYzBQSk5ZVnFPb1A1MWNOdVlJdmhyT3hpY29yODkzc0xJOWgtS2xIOUdEVThDWEpUUGdfd1B3OWJjbi1LcnYtRG5QSUNHVUxja1lrRlZzR2xiTTVjQ2NKU01BcjhfNzdNN1Zwdw",
+        "https://thebarbellspin.com/competition/2026-world-fitness-project-season-results/"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-22",
+      "ids": [
+        "https://www.boxrox.com/katie-taylor-hyrox-ghent-2026/"
+      ],
+      "kind": "haber",
+      "photos": [
+        "event:8a3642e88890d38e"
+      ],
+      "media": "17985130086140125",
+      "permalink": "https://www.instagram.com/p/DhPOioSj8kz/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-12-22/mxy80z11/01.jpg",
+      "title": "Katie Taylor Finishes Her First HYROX With “Zero Preparation”",
+      "headline": "Ünlü boksör ilk HYROX'unu 1:18:15'te bitirdi",
+      "eventName": "HYROX Ghent",
+      "at": "2026-12-22T04:46:32.291Z",
+      "ig": "hyroxworld",
+      "athlete": "Katie Taylor",
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "HYROX GHENT",
+            "title": "Ünlü boksör ilk HYROX'unu 1:18:15'te bitirdi",
+            "subtitle": "Katie Taylor, Gent'te çift yarışında parkuru tamamladı; BOXROX'a göre yarışa 'sıfır hazırlıkla' girdi.",
+            "hl": "1:18:15"
+          }
+        ],
+        "caption": "Ünlü boksör ilk HYROX'unu 1:18:15'te tamamladı\nBelçika'daki HYROX Ghent'te çift yarışına katılan isim Katie Taylor.\n\nBOXROX'un aktardığına göre Taylor, bir partnerle birlikte yarıştığı HYROX'a 'sıfır hazırlıkla' girdi ve parkuru 1 saat 18 dakika 15 saniyede bitirdi.\n\nHYROX'ta koşu ile fonksiyonel istasyonlar art arda geliyor; çift yarışında iş yükü 2 sporcu arasında paylaşılıyor.\n\nSiz ilk HYROX'unuzu kaç dakikada bitirdiniz?\n\nYarışın Instagram hesabı: @hyroxworld\n\nKaynak: BOXROX\nGörsel: Boxrox\n\n#hyroxghent #hyrox #hyroxturkiye #fonksiyonelantrenman #boks #gent #hibritportal",
+        "srcUrls": [
+          "https://www.boxrox.com/katie-taylor-hyrox-ghent-2026/"
+        ],
+        "eventName": "HYROX Ghent",
+        "country": "Belçika",
+        "place": "Gent"
+      }
     }
   ],
   "daily": {
@@ -9351,9 +9404,12 @@
       "summarySent": true
     },
     "2026-12-22": {
-      "drafts": 0,
-      "approved": 0,
-      "rejected": 0
+      "drafts": 4,
+      "approved": 1,
+      "rejected": 2,
+      "aiCalls": 14,
+      "usd": 0.658,
+      "rejStreak": 0
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -9385,7 +9441,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-21T18:43:07.844Z",
+  "lastRunAt": "2026-12-22T04:42:38.382Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -9450,7 +9506,8 @@
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE2MzAyMTY1MDEzOTkwMjA4NDM5ODI2MjQxMjkwMjQwMAZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE2MzAyMTY2NzYzMDUzMjk2NjAyMzM3NDI1OTA5MzUwNAZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE2NDg5NTE5NzUyNzQxODY0ODQ1NDc2NTM2MjU0NDY0MAZDZD",
-    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE2NDg5NTIwODM3NzI5NTQ1MDUyMDczMzQ2NTE4MjIwOAZDZD"
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE2NDg5NTIwODM3NzI5NTQ1MDUyMDczMzQ2NTE4MjIwOAZDZD",
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE2NTAyOTY2MDA2ODM3MjQxOTc5NjM2OTkzODU3OTQ1NgZDZD"
   ],
   "dmPins": {
     "1mehmetkuyucu": "1647030993575389"
@@ -9509,6 +9566,10 @@
     {
       "ev": "fitnessparkhyroxparis",
       "at": "2026-12-21T04:46:49.830Z"
+    },
+    {
+      "ev": "hyroxghent",
+      "at": "2026-12-22T04:46:32.292Z"
     }
   ],
   "pageSeen": {
@@ -9538,7 +9599,8 @@
       "/tr/haberler/detay/turkiye-avrupada-zirveye-kilitlendi": 0,
       "/tr/haberler/detay/para-tirmanis-turkiye-sampiyonasi-nevsehirde-duzenlenecek": 0,
       "/tr/haberler/detay/genc-kurekciler-dunya-sahnesinde": 0,
-      "/tr/haberler/detay/comu-rektorunden-turkiye-kurek-federasyonuna-ziyaret-kurek-sporunda-guclu-is-bi": 0
+      "/tr/haberler/detay/comu-rektorunden-turkiye-kurek-federasyonuna-ziyaret-kurek-sporunda-guclu-is-bi": 0,
+      "/tr/haberler/detay/team-turkiye-olimpik-sporcular-zirvesindeyiz": 1797914588418
     },
     "https://tkf.gov.tr/tr/duyurular": {
       "/tr/duyurular/detay/turkiye-rowing-federation-statement-on-beach-sprint-and-the-brisbane-2032-olymp": 0,

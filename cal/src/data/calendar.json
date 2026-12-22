@@ -1,32 +1,18 @@
 {
-  "updated": "2026-12-21T21:21:33.581Z",
+  "updated": "2026-12-22T04:42:37.861Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 109,
-      "fetchedAt": "2026-12-21T21:19:58.487Z"
+      "count": 110,
+      "fetchedAt": "2026-12-22T04:41:02.964Z"
     },
     "hyrox": {
       "ok": true,
       "count": 123,
-      "fetchedAt": "2026-12-21T21:21:33.572Z"
+      "fetchedAt": "2026-12-22T04:42:37.850Z"
     }
   },
   "items": [
-    {
-      "id": "hyrox-2026-perth",
-      "name": "HYROX Perth 2026",
-      "eventSlug": null,
-      "type": "hyrox",
-      "city": "Perth",
-      "country": "Australia",
-      "startDate": "2026-08-20",
-      "endDate": "2026-08-23",
-      "status": "confirmed",
-      "url": "https://hyrox.com/find-my-race/",
-      "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-perth"
-    },
     {
       "id": "hyrox-2026-washington-d-c",
       "name": "HYROX Washington D.C. 2026",
@@ -3918,6 +3904,22 @@
         "fee": "0.00 CHF"
       },
       "website": "www.swissfunctionalfitness.ch"
+    },
+    {
+      "id": "circle21-da9fb34e-0c6f-407f-b425-9178826e888b",
+      "name": "BAM BURN CHALLENGE 2027",
+      "eventSlug": null,
+      "type": "crossfit",
+      "country": "Hollanda",
+      "startDate": "2027-06-06",
+      "endDate": "2027-06-06",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=da9fb34e-0c6f-407f-b425-9178826e888b",
+      "source": "circle21",
+      "registration": {
+        "to": "2027-06-04",
+        "fee": "0.00 EUR"
+      }
     },
     {
       "id": "hyrox-2027-hong-kong-world-championships",

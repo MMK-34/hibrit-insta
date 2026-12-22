@@ -1,28 +1,5 @@
 [
   {
-    "at": "2026-11-23T05:33:00.088Z",
-    "title": "Yaklaşan yarış: Dubai Fitness Championship 2026 (Dubai, BAE) 2026-12-01 – 2026-12-31",
-    "url": "https://www.instagram.com/dxbfitnesschamp/",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "claude-haiku-5-5",
-        "item": "tarih",
-        "note": "Kaynak metin veya sağlanan bağlantıda verilen 1-31 Aralık 2026 tarihleri doğrulanmamaktadır."
-      },
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "kaynak",
-        "note": "Orijinal kaynak açılamadı (paywall/403)"
-      },
-      {
-        "model": "claude-sonnet-5-5",
-        "item": "tarih",
-        "note": "Kaynak doğrulanamadı. 1-31 Aralık tarihleri arasında bir yarışma düzenlendiğine dair kanıt bulunamadı."
-      }
-    ]
-  },
-  {
     "at": "2026-11-23T05:33:25.230Z",
     "title": "Wolf Haven Competition: geçmiş edisyonlarda neler oldu?",
     "url": "",
@@ -4186,6 +4163,19 @@
         "model": "foto",
         "item": "gorsel",
         "note": "foto yok"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-22T05:44:48.682Z",
+    "title": "Italian Showdown: geçmiş edisyonlarda neler oldu?",
+    "url": "https://italianshowdown.com",
+    "kind": "bilgi",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "resmi_ad",
+        "note": "Etkinlik adı Italian Showdown doğru. Ancak sayfanın alt bilgisine göre etkinliği organize eden taraf Just Better di Strati Carlo; Italian Exhibition Group ve RiminiWellness ise iş birliği yapan taraflar. Post bu ikisini organizatör gibi sunuyor ve organizatörü (Just Better di Strati Carlo) hiç yazmıyor. Doğrusu: \"Just Better di Strati Carlo tarafından, Italian Exhibition Group ve RiminiWellness iş birliğiyle düzenleniyor\"."
       }
     ]
   }

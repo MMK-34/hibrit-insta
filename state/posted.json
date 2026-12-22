@@ -9126,6 +9126,59 @@
         "ig:18077555381610935"
       ],
       "skipped": "tekrar"
+    },
+    {
+      "day": "2026-12-22",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMisgFBVV95cUxQTmxFNUVQVkdmcHNuNmVORWRBaUFDQ0swZGI0WWVzS1p4Ui1fdnJjLWpDNU82LWhFa2JRSWRBZktIeklaQV9QM2VJQWM5Y09CX3ZCd1JpUEpldFktLWdHaDJnS1BUV09ka3VYUW1XWWFteEFjU0JWeVBnLTRLZXo4YTkxc0RBbEY5ZG1wa0wwRW1PcjhrUklmU29VVm5nS3VFZFNSQ2VualpvU0ZTclZ0bmdR",
+        "https://news.google.com/rss/articles/CBMinAFBVV95cUxPSGZKSEJXN1VFMTVlUlpZVVFvX1Y0cGJYWVNoZF96SGxFaDdCWWFVZmo0VHJMbVJ3TFhDZnF1VWNmdlVvZDNlaTVORXN1MU51OFpkQkNjeGpMVzNEcDNaTW9VYjZiWlNaUjdrbWtQSnJOb2FITlVkeTJXR0NXTHFHVlZQdzJXeTBPWGpRSUYwU0xrOFBPVzljdlhwMDc"
+      ],
+      "kind": "duyuru",
+      "photos": [
+        "event:2c729639210ac460",
+        "event:7c78ab6081b40fd8"
+      ],
+      "media": "18138250837681061",
+      "permalink": "https://www.instagram.com/p/DhQhP8vlpNq/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-12-22/mxyxos0h/01.jpg",
+      "title": "Amanos Ultra Trail 2027 için kayıtlar başladı",
+      "headline": "Amanos Ultra Trail 2027 kayıtları açıldı",
+      "eventName": "Amanos Ultra Trail 2027",
+      "at": "2026-12-22T16:49:17.689Z",
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "AMANOS ULTRA TRAIL",
+            "title": "Amanos Ultra Trail 2027 kayıtları açıldı",
+            "subtitle": "Osmaniye'deki yarış 26 Haziran 2027'de 7K, 17K, 27K ve 50K parkurlarında koşulacak.",
+            "hl": "AÇILDI"
+          },
+          {
+            "type": "text",
+            "title": "Yarışın künyesi",
+            "bullets": [
+              "Tarih: 26 Haziran 2027",
+              "Yer: Osmaniye, Zorkun Yaylası ve Amanos Dağları",
+              "Parkurlar: 7K, 17K, 27K ve 50K",
+              "Organizasyon 2027'de 2. kez yapılacak"
+            ]
+          },
+          {
+            "type": "end",
+            "title": "Amanos'ta hangi mesafeyi koşacaksınız?",
+            "body": "7K, 17K, 27K ya da 50K. Tercihinizi yorumlara yazın."
+          }
+        ],
+        "caption": "Amanos Ultra Trail 2027 kayıtları açıldı, yarış 26 Haziran'da\nOsmaniye'deki trail yarışı 2027'de 2. kez koşulacak.\n\nYarış 26 Haziran 2027'de Zorkun Yaylası ve Amanos Dağları'nda yapılacak. Sporcular 7K, 17K, 27K ve 50K olmak üzere 4 parkurdan birini seçebiliyor.\n\nParkurlar 1650 ile 2200 m arasındaki rakımlarda, kayın, meşe ve çam ormanları içinden geçiyor. Organizasyon Osmaniye Belediyesi ve Atletizm Federasyonu iş birliğiyle düzenleniyor.\n\nKayıt işlemleri ve yarışla ilgili ayrıntılar Amanos Ultra Trail'in resmi internet sitesi ve sosyal medya hesaplarından takip edilebiliyor.\n\nAmanos'ta 7K, 17K, 27K ve 50K'dan hangisini koşacaksınız?\n\nReklam / Tanıtım\n\nKaynak: Milliyet\nGörsel: Milliyet, Medyagazete\n\n#amanosultratrail #patikakoşusu #trailrunning #ultratrail #osmaniye #hibritportal",
+        "srcUrls": [
+          "https://www.milliyet.com.tr/yerel-haberler/osmaniye/merkez/amanos-ultra-trail-2027-icin-kayitlar-basladi-7727090",
+          "https://athletechnews.com/these-5-fitness-trends-shaped-2026-and-they-should-have-staying-power/"
+        ],
+        "eventName": "Amanos Ultra Trail 2027",
+        "country": "Türkiye",
+        "place": "Osmaniye"
+      }
     }
   ],
   "daily": {
@@ -9438,11 +9491,11 @@
       "summarySent": true
     },
     "2026-12-22": {
-      "drafts": 9,
-      "approved": 2,
+      "drafts": 10,
+      "approved": 3,
       "rejected": 6,
-      "aiCalls": 38,
-      "usd": 2.948,
+      "aiCalls": 44,
+      "usd": 3.092,
       "rejStreak": 0,
       "prechecked": 1
     }
@@ -9476,7 +9529,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-22T15:43:42.728Z",
+  "lastRunAt": "2026-12-22T16:42:46.368Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

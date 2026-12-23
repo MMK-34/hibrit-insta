@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-23T10:42:47.233Z",
+  "updated": "2026-12-23T11:42:38.145Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 111,
-      "fetchedAt": "2026-12-23T10:41:10.086Z"
+      "fetchedAt": "2026-12-23T11:41:02.228Z"
     },
     "hyrox": {
       "ok": true,
       "count": 123,
-      "fetchedAt": "2026-12-23T10:42:47.222Z"
+      "fetchedAt": "2026-12-23T11:42:38.134Z"
     }
   },
   "items": [
@@ -1261,10 +1261,15 @@
       "status": "confirmed",
       "url": "https://circle21.events/event?competitionId=323b17c7-1639-41cf-9e09-347afb2970e3",
       "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/506427/conversions/Copy-of-Your-paragraph-text-(300-x-300-px)-(1)-s_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/506427/conversions/Copy-of-Your-paragraph-text-(300-x-300-px)-(1)-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
       "registration": {
         "to": "2027-01-07",
         "fee": "175.00 AED"
-      }
+      },
+      "instagram": "https://www.instagram.com/crossfitalioth/",
+      "website": "https://www.crossfitalioth.com/"
     },
     {
       "id": "circle21-14ed88f8-5cfe-4c96-87a5-864511b20f21",

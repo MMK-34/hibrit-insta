@@ -9647,7 +9647,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-23T15:43:31.530Z",
+  "lastRunAt": "2026-12-23T16:43:00.593Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -9674,6 +9674,22 @@
       ],
       "srcUrls": [],
       "at": "2026-12-21T18:23:44.864Z",
+      "label": "REELS"
+    },
+    "rd4d56644": {
+      "video": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/2026-12-23-kisa/rd4d56644/kisa-2026-12-23.mp4",
+      "caption": "Helsinki'de kadınlarda 7 saniye\n\nAyrıntılar profilde.\n\nGörüntüler: @getfitgabby\n\n#hibritportal #hyrox",
+      "kind": "reel",
+      "title": "Kısa duyuru: Helsinki'de kadınlarda 7 saniye",
+      "ids": [
+        "reel:rd4d56644"
+      ],
+      "photos": [],
+      "urls": [
+        "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/2026-12-23-kisa/rd4d56644/kisa-2026-12-23.mp4"
+      ],
+      "srcUrls": [],
+      "at": "2026-12-23T16:07:44.170Z",
       "label": "REELS"
     }
   },

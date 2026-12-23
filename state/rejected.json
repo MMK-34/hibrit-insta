@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-24T04:47:07.935Z",
-    "title": "Mat Fraser Commits to the 2027 Leadville 100 Ultramarathon",
-    "url": "https://thebarbellspin.com/fitness/mat-fraser-commits-to-the-2027-leadville-100-ultramarathon/",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "claude-haiku-5-5",
-        "item": "sayilar",
-        "note": "Posttaki 3000 metre ve 3800 metre rakım bilgileri kaynakta 10.000 feet ve 12.500+ feet olarak geçmektedir; birim çevrimleri hatalıdır (10.000 feet yaklaşık 3048 metredir, 12.500 feet ise yaklaşık 3810 metredir ancak kaynakta feet cinsinden verilmiştir)."
-      }
-    ]
-  },
-  {
     "at": "2026-11-24T05:44:41.494Z",
     "title": "Yaklaşan yarış: Blitz Series | Tenerife 2026 (Santa Cruz de Tenerife, İspanya) 2026-12-04 – 2026-12-05",
     "url": "https://circle21.events/event?competitionId=0f01ce17-2259-4d10-a619-8d54cb6ab4ff",
@@ -4251,6 +4238,19 @@
         "model": "claude-opus-5-5",
         "item": "baslik",
         "note": "Başlığın dili tarafsız. Ancak başlıktaki '640 bireysel sporcu finale çağrılacak' iddiası araç sınırı nedeniyle hiçbir kaynakta doğrulanamadı."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-23T15:45:22.134Z",
+    "title": "@trabzonyarimaratonu Instagram paylaşımı: Parkur boyunca su uzatan gönüllüler, alkışlarıyla tempo veren seyirciler, her köşede destek olan ekipler… Bu yarış sadece koşanların değil, ",
+    "url": "https://www.instagram.com/p/DhSp5QgOBp9/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "tekrar",
+        "item": "tekrar",
+        "note": "aynı etkinlik: Uluslararası Trabzon Yarı Maratonu"
       }
     ]
   }

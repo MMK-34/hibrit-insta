@@ -84,13 +84,13 @@ const primaryTexts = (sourceTexts) => sourceTexts.filter((s) => !notPrimary(s));
 /**
  * Tek denetçi yeter mi? İkinci (pahalı) denetçi yalnızca birincil kaynak metni olmayan zayıf haberlerde (Instagram/DM ihbarı, kısa özet) çalışır
  * (kullanıcı kararı 2026-11-22). Yazar başka sayfalardan bilgi eklediyse (weak) birincil metin uzun da olsa, haberin kaynağı takvim kaydı da olsa ikinci denetçi bakar.
- * DM'den gelen Instagram gönderisi hangi hesabın olursa olsun gelebilir: uzun da olsa tek başına yetmez.
+ * DM ihbarı (dm) her durumda 2 denetçiden geçer: bağlantı herhangi bir hesaba ya da siteye gidebilir.
  * Habere sonradan eşleştirilen resmi kayıt (ref) adı, tarihi ve yeri doğrular; ihbardaki, doğrulanmamış hesaptaki ya da kısa özetteki derece ve sonucu
  * doğrulamaz: tek başına yetmez, ama birincil haber metninin yanında ikinci denetçiyi de gerektirmez.
  */
-export function strongSource(sourceTexts = [], { referenceData = "", referenceIsSource = false, unread = false } = {}) {
+export function strongSource(sourceTexts = [], { referenceData = "", referenceIsSource = false, unread = false, dm = false } = {}) {
   // Yazar bizim de açamadığımız bir sayfayı kanıt gösterdiyse ikinci denetçi her durumda bakar
-  if (unread) return false;
+  if (unread || dm) return false;
   if (sourceTexts.some((s) => s.weak)) return false;
   // Haberin kaynağı resmi kaydın kendisiyse ya da post yalnızca sistem verisinden yazıldıysa (istatistik) yeter
   if (referenceIsSource || (referenceData && !sourceTexts.length)) return true;
@@ -104,7 +104,7 @@ export function strongSource(sourceTexts = [], { referenceData = "", referenceIs
  * previousFails: düzeltme öncesi denetimin bulduğu sorunlar (ikinci denetim bunların gerçekten giderildiğine de bakar)
  * Döner: { ok, fails: [{model,item,note}], results }
  */
-export async function verifyGate(post, { sourceUrls, photos, sourceName, referenceData = "", skipItems = [], rowEvidence = [], budget = {}, sourceTexts = [], referenceIsSource = false, previousFails = [], unread = false }) {
+export async function verifyGate(post, { sourceUrls, photos, sourceName, referenceData = "", skipItems = [], rowEvidence = [], budget = {}, sourceTexts = [], referenceIsSource = false, previousFails = [], unread = false, dm = false }) {
   // Doğrulama kaynağı açmayı ister: Claude (web_fetch/web_search) ya da Gemini (url_context). İkisi de yoksa kapı kapalı.
   if (!aiAvailable()) return { ok: false, fails: [{ model: "-", item: "hata", note: "Yapay zekâ anahtarı yok: doğrulama yapılamaz, yayın yok" }], results: [] };
   const e = (t = "") => String(t).replace(/</g, "‹").replace(/>/g, "›");
@@ -137,7 +137,7 @@ ${rowEvidence.map((r) => `- ${e(r.claim)} → ${e(r.url)}`).join("\n")}` : ""}
 FOTOĞRAFLAR:
 ${(photos ?? []).map((p, i) => `${i + 1}. açıklama: ${e(p.alt || "?")} | lisans: ${e(p.license || "?")} | ${e(p.credit || "")}`).join("\n") || "(yok)"}`;
 
-  const models = strongSource(sourceTexts, { referenceData, referenceIsSource, unread }) ? [MODEL] : [MODEL, MODEL_WRITE];
+  const models = strongSource(sourceTexts, { referenceData, referenceIsSource, unread, dm }) ? [MODEL] : [MODEL, MODEL_WRITE];
   // Elimizde hiç metin yoksa denetçi sayfaları kendisi açar: 1 hak yetmiyor, 5 doğru haber "araç sınırı" diye düşmüştü (18-23 Aralık)
   const b = { ...budget, webFetch: budget.webFetch ?? (haveText ? 1 : 3) };
   // Sırayla: ucuz denetçi reddettiyse pahalı denetçiye gidilmez

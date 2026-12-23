@@ -95,8 +95,11 @@ export function applyEdits(post, edits, sourceText = "") {
       return { ok: false, reason: `"${find.trim()}" postta birden çok yerde farklı anlamda geçiyor` };
   }
   const hits = new Set();
-  // Tek bir günü düzelten satır ("17 Ekim" -> "16 Ekim"), o gün postta tek başına da geçiyorsa aralığın ("14-17 Ekim") sonuna dokunmaz: aralık doğru olabilir
-  const SPAN = /\p{N}[ \u00a0]?[-–][ \u00a0]?$/u, alone = list.map(({ find }) => /^\p{N}/u.test(find) && texts(post).some((t) => [...t.matchAll(finder(find))].some((m) => !SPAN.test(t.slice(0, m.index)))));
+  // Tek bir günü düzelten satır ("17 Ekim" -> "16 Ekim"), o gün postta tek başına da geçiyorsa kaynakta aynen yazan aralığın ("14-17 Ekim") sonuna dokunmaz;
+  // aralık kaynakta yoksa o da yanlıştır, aynı satırla düzelir ("14-17" -> "14-16")
+  const days = sourceText.replace(/(?<!\d)20\d\d-\d\d-(\d\d)(?!\d)/g, "$1").replace(/(?<!\d)(\d{1,2})[./]\d{1,2}[./]20\d\d(?!\d)/g, "$1");
+  const inSource = (x, y) => [...days.matchAll(new RegExp(`(?<!\\d)0?${x}(?!\\d)([^\\d\\n]{0,20}(?:20\\d\\d[^\\d\\n]{0,20})?)(?<!\\d)0?${y}(?!\\d)`, "g"))].some((m) => /[-–—]|(?<!\p{L})(?:to|through|thru|until|till|ile|bis|al|au)(?!\p{L})/iu.test(m[1]));
+  const SPAN = /(?<!\p{N})(\d{1,3})(?:[ \u00a0]\p{L}+)?[ \u00a0]?[-–][ \u00a0]?$/u, alone = list.map(({ find }) => /^\p{N}/u.test(find) && texts(post).some((t) => [...t.matchAll(finder(find))].some((m) => !SPAN.test(t.slice(0, m.index)))));
   /**
    * Bütün düzeltmeleri bir alana aynı anda uygular: her parça özgün metinde aranır, yalnızca değiştirdiği yer yazılır. Böylece bir düzeltmenin yazdığını
    * öteki bozmaz ([9 Ocak -> 8 Ocak, 10 Ocak -> 9 Ocak]). Aynı yeri başka türlü yazan iki düzeltmeden uzun parçalı olan geçerlidir.
@@ -111,8 +114,8 @@ export function applyEdits(post, edits, sourceText = "") {
       // Doğru hali metinde zaten yazan yer korunur: "Fitness Park Fitness Park HYROX Paris" olmasın
       const right = replace.includes(find) ? [...t.matchAll(finder(replace))].map((m) => [m.index, m.index + m[0].length]) : [];
       for (const m of t.matchAll(finder(find))) {
-        const a = m.index, b = a + m[0].length;
-        if (right.some(([x, y]) => a < y && b > x) || (alone[n] && SPAN.test(t.slice(0, a)))) continue;
+        const a = m.index, b = a + m[0].length, from = alone[n] ? t.slice(0, a).match(SPAN) : null;
+        if (right.some(([x, y]) => a < y && b > x) || (from && inSource(Number(from[1]), parseInt(find, 10)))) continue;
         // Kesmeli ek yeni ada uyar; ek ayrı bir değişikliktir, uzun düzeltme eki de yazdıysa onunki kalır
         const put = withSuffix(find, replace, m[1]), suf = m[1] && put.startsWith(`${replace}'`) ? put.slice(replace.length + 1) : null;
         const own = (suf === null ? changes(m[0], put, a) : changes(find, replace, a)).map((x) => ({ ...x, n, a, b })), tail = { s: a + find.length + 1, e: b, t: suf, n, a, b };

@@ -841,7 +841,7 @@ async function prepareVerified(pick, srcItems, sourceName, { cacheSystem = false
     const unread = evidenceUrls(draft.evidence, [...known, ...own]).some((u) => !evidence.some((x) => x.url === u));
     let gate, fixes = 0, prevFails = [];
     for (;;) {
-      gate = await verifyGate(g.post, { sourceUrls, photos: [], sourceName: srcName, referenceData, sourceTexts, referenceIsSource, skipItems: ["gorsel"], previousFails: prevFails, unread });
+      gate = await verifyGate(g.post, { sourceUrls, photos: [], sourceName: srcName, referenceData, sourceTexts, referenceIsSource, skipItems: ["gorsel"], previousFails: prevFails, unread, dm: srcItems.some((s) => s.id.startsWith("dm:")) });
       // Doğrulayıcı API hatası (Gemini yoğun vb.) haberi elemez: sonraki çalışmada yeniden denenir
       if (!gate.ok && gate.fails.length && gate.fails.every((f) => f.item === "hata")) throw new Error(`AI_GECICI: doğrulayıcı yanıt vermedi (${String(gate.fails[0]?.note ?? "").slice(0, 160)})`);
       // Denetçi birkaç ayrıntıda yanlış bulduysa haber çöpe gitmez: ayrıntı düzeltilir ya da çıkarılır, post baştan denetlenir (en çok 2 kez)

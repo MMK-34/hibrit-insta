@@ -231,5 +231,5 @@ export function pageDates(html) {
     for (const n of names) for (const re of attr("time|span", n)) { const d = iso(h.match(re)?.[1]); if (d) return d; }
     return "";
   };
-  return { published: pick(["article:published_time", "datePublished", "og:article:published_time", "pubdate"]), modified: pick(["article:modified_time", "dateModified", "og:updated_time"]) };
+  return { published: pick(["article:published_time", "datePublished", "og:article:published_time", "pubdate", "DC.date.issued"]), modified: pick(["article:modified_time", "dateModified", "og:updated_time"]) };
 }

@@ -108,16 +108,21 @@ export function coveredBy(item, posts, { ev = null, sim }, now = Date.now()) {
  * ikinci bir siteden gelen aynı haber yeniden yazılmaz, gerçekten yeni gelişme (WFP takvimine eklenen yarış; başlık benzerliği 0,67) kaybolmaz.
  */
 export function nearPosts(items, posts, { sim, same = () => false }, now = Date.now(), max = 2) {
-  return posts.filter((p) => p.media && now - Date.parse(p.at ?? 0) < 14 * 864e5)
+  // Son kayıt alarmı bir hatırlatmadır, yeni bilgi taşımaz: eski gönderi yüzünden "zaten paylaşıldı" diye elenmesin, yalnızca son 4 güne bakılır
+  const days = items.every((i) => String(i.id ?? "").startsWith("c21son:")) ? 4 : 14;
+  return posts.filter((p) => p.media && now - Date.parse(p.at ?? 0) < days * 864e5)
     .map((p) => ({ p, s: Math.max(...items.map((i) => Math.max(sim(i.title, p.title), sim(i.title, p.headline), same(p, i) ? 0.6 : 0))) }))
     .filter((x) => x.s >= 0.5).sort((a, b) => b.s - a.s || Date.parse(b.p.at) - Date.parse(a.p.at)).slice(0, max).map((x) => x.p);
 }
 
-/** Son `hours` saatte ön elemenin ya da yazarın "zaten paylaşıldı" dediği önemli haberler: karar yapay zekanın, özet bu yüzden ayrıca gösterir. */
-export const repeatedMust = (watch, now = Date.now(), hours = 24) => Object.values(watch).filter((w) => w.st === "tekrar" && /zaten paylaş/i.test(w.why ?? "") && now - Date.parse(w.at ?? 0) <= hours * 36e5).map((w) => w.t);
+/** Son `hours` saatte ön elemenin ya da yazarın "zaten paylaşıldı" dediği, yazımdan sonra da aynı haber çıkan önemli haberler: özet ayrıca gösterir. */
+export const repeatedMust = (watch, now = Date.now(), hours = 24) => Object.values(watch).filter((w) => w.st === "tekrar" && /zaten paylaş|^tekrar: aynı haber/i.test(w.why ?? "") && now - Date.parse(w.at ?? 0) <= hours * 36e5).map((w) => w.t);
 
-/** Son `hours` saatte ilk kez görülen ya da sonuçlanan (ertesi gün elenen), yayınlanmamış önemli haberler, gerekçesiyle (gün sonu özeti). */
+/**
+ * Son `hours` saatte ilk kez görülen ya da sonuçlanan (ertesi gün elenen), yayınlanmamış önemli haberler, gerekçesiyle (gün sonu özeti).
+ * Yazımdan sonra yalnızca aynı etkinliği anlattığı için düşen haber de buradadır: yeni bir gelişme (ör. o yarışta kırılan rekor) olabilir.
+ */
 export function missedMust(watch, now = Date.now(), hours = 24) {
-  return Object.values(watch).filter((w) => now - Date.parse(w.at ?? w.first ?? 0) <= hours * 36e5 && !["yayında", "tekrar"].includes(w.st))
+  return Object.values(watch).filter((w) => now - Date.parse(w.at ?? w.first ?? 0) <= hours * 36e5 && (!["yayında", "tekrar"].includes(w.st) || /^tekrar: aynı etkinlik/i.test(w.why ?? "")))
     .map((w) => ({ title: w.t, url: w.u, why: w.why || (w.st === "elendi" ? "elendi" : "seçilmedi (puanı düşük ya da sırada)") }));
 }

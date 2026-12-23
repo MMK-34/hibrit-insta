@@ -14,7 +14,20 @@ export const NEAR_COUNTRIES = { GR: "Yunanistan", BG: "Bulgaristan", AL: "Arnavu
 const UA = "Mozilla/5.0 (compatible; hibrit-portal-news/1.0)";
 
 const strip = (h) => String(h ?? "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
-const day = (iso) => (iso ? new Date(iso).toLocaleDateString("tr-TR", { timeZone: "Europe/Istanbul", day: "numeric", month: "long", year: "numeric" }) : "");
+// Tarih, yarışın kendi ülkesindeki gündür. Bitiş ve son kayıt gece yarısı verildiyse (20 Şubat 00.00) son gün bir öncekidir (19 Şubat).
+const ZONE = { CY: "Asia/Nicosia", GR: "Europe/Athens", BG: "Europe/Sofia", AL: "Europe/Tirane", RS: "Europe/Belgrade", RO: "Europe/Bucharest", MK: "Europe/Skopje", ME: "Europe/Podgorica", GE: "Asia/Tbilisi",
+  GB: "Europe/London", IE: "Europe/Dublin", PT: "Europe/Lisbon", AE: "Asia/Dubai" };
+// Kaydın kendi saat dilimi varsa o geçerlidir. Listede olmayan ülke (elle istenen yarış) Orta Avrupa saatindedir; Türkiye ve ülkesi yazılmayan kayıt İstanbul
+const okZone = (tz) => { try { return !!new Intl.DateTimeFormat("tr-TR", { timeZone: tz }); } catch { return false; } };
+const zoneOf = (e) => e?.tz ?? ZONE[e?.country] ?? (!e?.country || e.country === "TR" ? "Europe/Istanbul" : "Europe/Berlin");
+const local = (iso, e, last, loc, opt) => { const t = iso ? Date.parse(iso) : NaN; return Number.isNaN(t) ? "" : new Date(t - (last ? 60e3 : 0)).toLocaleDateString(loc, { timeZone: zoneOf(e), ...opt }); };
+const LONG = { day: "numeric", month: "long", year: "numeric" };
+const day = (iso, e) => local(iso, e, false, "tr-TR", LONG);
+/** Son gün. from: başlangıç; ikisi de aynı gece yarısı verilen tek günlük yarışta son gün başlangıçtan önceye düşmez. */
+const lastDay = (iso, e, from) => { const end = local(iso, e, true, "sv-SE"), start = local(from, e, false, "sv-SE"); return end && start && end < start ? day(from, e) : local(iso, e, true, "tr-TR", LONG); };
+const span = (from, to, e) => `${day(from, e)} - ${lastDay(to, e, from)}`;
+/** Geri sayım için yerel günler (YYYY-AA-GG): başlangıç ve son kayıt günü. */
+export const c21Days = (e) => ({ start: local(e?.start, e, false, "sv-SE"), regTo: local(e?.regTo, e, true, "sv-SE") });
 
 async function page(params) {
   try {
@@ -61,7 +74,7 @@ function toEvent(d) {
     fee: d.entry_fee_value ? `${Number(d.entry_fee_value)} ${d.entry_fee_currency ?? ""}`.trim() : "",
     address: strip(d.competition_address), instagram: d.instagram ?? "", website: d.website ?? "",
     organizer: strip(d.organized_by).slice(0, 400), info: strip(d.info).slice(0, 2500),
-    published: d.published_at ?? d.created_at, onsite: !!d.onsite, country: d.country,
+    published: d.published_at ?? d.created_at, onsite: !!d.onsite, country: d.country, tz: d.timezone && !/^(?:etc\/)?(?:utc|gmt)/i.test(d.timezone) && okZone(d.timezone) ? d.timezone : undefined, // UTC: seçilmemiş alan, ülkenin saati geçerli
     // Yarış logosu: önce özgün yükleme (media/logo), yoksa küçük önizleme
     logo: (d.media ?? []).find((m) => m.collection_name === "logo")?.original_url || d.logo || "",
     // Organizatörün yüklediği kapak/galeri görselleri (etkinlik fotoğrafı adayı; görsel denetimden geçer)
@@ -87,8 +100,8 @@ export function c21Facts(e) {
   const city = parts.length === 2 ? parts.join(", ") : "";
   return [
     `Resmî ad: ${name}`,
-    `Yarış tarihleri: ${day(e.start)} - ${day(e.end)}`,
-    e.regFrom || e.regTo ? `Kayıt dönemi: ${day(e.regFrom)} - ${day(e.regTo)}` : "",
+    `Yarış tarihleri: ${span(e.start, e.end, e)}`,
+    e.regFrom || e.regTo ? `Kayıt dönemi: ${span(e.regFrom, e.regTo, e)}` : "",
     city ? `Yer: ${city}` : "",
     `Biçim: ${e.onsite ? "yüz yüze" : "çevrim içi"}`,
   ].filter(Boolean).join("\n");
@@ -98,8 +111,8 @@ export function c21Facts(e) {
 export function c21Text(e) {
   return [
     `Resmî ad: ${e.name}`,
-    `Yarış tarihleri: ${day(e.start)} - ${day(e.end)}`,
-    e.regFrom || e.regTo ? `Kayıt dönemi: ${day(e.regFrom)} - ${day(e.regTo)}` : "",
+    `Yarış tarihleri: ${span(e.start, e.end, e)}`,
+    e.regFrom || e.regTo ? `Kayıt dönemi: ${span(e.regFrom, e.regTo, e)}` : "",
     e.address ? `Adres: ${e.address}` : "",
     e.onsite ? "Biçim: yüz yüze (on-site)" : "Biçim: çevrim içi",
     e.instagram ? `Resmî Instagram: ${e.instagram}` : "",
@@ -170,9 +183,9 @@ export async function circle21Candidates() {
       eventName: e.name, url: e.url, logo: e.logo, images: e.images, source: "circle21 resmî kayıt sayfası", feedCat: "crossfit", date: new Date().toISOString(), ageH: 0,
       snippet: c21Text(e).slice(0, 1500), text: c21Text(e), facts: c21Facts(e), handle: c21Handle(e),
     };
-    if (now - pub < 10 * 864e5) out.push({ ...base, id: `c21:${e.id}`, title: `Yeni yarış duyurusu (resmî kayıt platformu): ${e.name}, ${day(e.start)}` });
+    if (now - pub < 10 * 864e5) out.push({ ...base, id: `c21:${e.id}`, title: `Yeni yarış duyurusu (resmî kayıt platformu): ${e.name}, ${day(e.start, e)}` });
     // Son kayıt alarmı: kayıt 72 saat içinde kapanıyorsa (aciliyet, arkadaşa gönderme)
-    else if (regTo > now && regTo - now < 3 * 864e5) out.push({ ...base, id: `c21son:${e.id}`, title: `SON KAYIT ALARMI: ${e.name} kayıtları ${day(e.regTo)} tarihinde kapanıyor (yarış ${day(e.start)})` });
+    else if (regTo > now && regTo - now < 3 * 864e5) out.push({ ...base, id: `c21son:${e.id}`, title: `SON KAYIT ALARMI: ${e.name} kayıtları ${lastDay(e.regTo, e)} tarihinde kapanıyor (yarış ${day(e.start, e)})` });
   }
   // Yakın ülkeler: yalnızca yarışın kendisi ve ön elemesi (seyirci bileti, salon içi yarış yok)
   for (const e of await circle21NearEvents().catch(() => [])) {
@@ -184,8 +197,8 @@ export async function circle21Candidates() {
       eventName: e.name, url: e.url, logo: e.logo, images: e.images, source: "circle21 resmî kayıt sayfası", feedCat: "crossfit", date: new Date().toISOString(), ageH: 0,
       snippet: text.slice(0, 1500), text, facts: `${c21Facts(e)}\nÜlke: ${ulke}`, handle: c21Handle(e),
     };
-    if (now - pub < 10 * 864e5) out.push({ ...base, id: `c21:${e.id}`, title: `Yakın ülkede yeni yarış duyurusu (resmî kayıt platformu, ${ulke}): ${e.name}, ${day(e.start)}` });
-    else if (regTo > now && regTo - now < 3 * 864e5) out.push({ ...base, id: `c21son:${e.id}`, title: `SON KAYIT ALARMI (${ulke}): ${e.name} kayıtları ${day(e.regTo)} tarihinde kapanıyor (yarış ${day(e.start)})` });
+    if (now - pub < 10 * 864e5) out.push({ ...base, id: `c21:${e.id}`, title: `Yakın ülkede yeni yarış duyurusu (resmî kayıt platformu, ${ulke}): ${e.name}, ${day(e.start, e)}` });
+    else if (regTo > now && regTo - now < 3 * 864e5) out.push({ ...base, id: `c21son:${e.id}`, title: `SON KAYIT ALARMI (${ulke}): ${e.name} kayıtları ${lastDay(e.regTo, e)} tarihinde kapanıyor (yarış ${day(e.start, e)})` });
   }
   return out;
 }

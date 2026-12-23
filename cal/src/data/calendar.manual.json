@@ -220,6 +220,19 @@
       "url": "https://runawayzone.com/etkinlik-detay/87-winter-run-istanbul-v",
       "source": "manual",
       "sourceUrl": "https://runawayzone.com/etkinlik-detay/87-winter-run-istanbul-v"
+    },
+    {
+      "id": "crossfit-games-2027",
+      "name": "CrossFit Games 2027",
+      "type": "crossfit",
+      "city": "Pamplona",
+      "country": "İspanya",
+      "startDate": "2027-07-29",
+      "endDate": "2027-08-01",
+      "status": "confirmed",
+      "url": "https://games.crossfit.com/finals/overview",
+      "source": "manual",
+      "sourceUrl": "https://www.prnewswire.com/news-releases/2027-crossfit-games-to-take-place-in-pamplona-spain-302961217.html"
     }
   ]
 }

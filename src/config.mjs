@@ -21,16 +21,19 @@ export const POSTING = {
   monthlyUsd: 120,
   // Yapay zekâ çağrı tavanı (Claude ya da Gemini; kullanıcı kuralı 2026-11-17: gereksiz çağrı yok, döngü yok)
   aiCallsPerRun: 25,
-  aiCallsPerDay: 120,
+  // 120 -> 160 (2026-12-23): yazım artık tek pahalı çağrı yerine birkaç ucuz çağrıya bölünüyor (ön eleme, düzeltme); 10 postluk günde 120 yetmiyordu. Para tavanı dailyUsd'dir, değişmedi.
+  aiCallsPerDay: 160,
   // Bilgi + araştırma postları günde en fazla
   // Kullanıcı kuralı (2026-11-30, kesin): genel bilgi/stok postu YOK, stok fotoğraf YOK ("işe yaramaz bilgiler ve saçma sapan fotoğraflar").
   // 0 = bilgi/araştırma/stok postu hiç paylaşılmaz. stockPhotos false = Pexels/Pixabay/Openverse/yerel stok kütüphanesi hiç kullanılmaz.
   maxInfoPerDay: 0,
   stockPhotos: false,
-  maxTakipPerDay: 1,
+  maxTakipPerDay: 0, // takip postları kapalı (2026-12-23): 21 taslakta 2 yayın, ikisi de 0 beğeni; taslak parası habere kalsın
+  weeklyStat: false, // haftalık katılım istatistiği taslağı kapalı: hiç yayınlanmadı, her salı bir taslak yakıyordu
   minPerDay: 1,
   // Haber yaşı sınırı (saat): bundan eski haber paylaşılmaz
   maxAgeHours: 48,
+  coreMaxAgeHours: 72, // çekirdek kaynaklar (FEEDS'te core: true)
   // Bir haberin "şimdi paylaşılır" sayılması için gereken minimum önem puanı (1-10)
   minScore: 7,
   // Günün ilk çalışması (sabah) en az bir paylaşım garanti eder
@@ -55,7 +58,7 @@ export const FEEDS = [
   // Not: Google News sonuçları alaka sırasıyla gelir ve collect() yalnızca ilk 25 öğeye bakar;
   // bu yüzden sorgulara "when:7d" / "when:14d" eklendi (taze haber öne gelsin). 48 saat filtresi collect'te.
   // Türkiye: resmî kaynaklar (doğrudan RSS)
-  { source: "Türkiye Atletizm Federasyonu", url: "https://taf.org.tr/feed/", cat: "kosu" },
+  { source: "Türkiye Atletizm Federasyonu", url: "https://taf.org.tr/feed/", cat: "kosu", core: true },
   // Spor İstanbul akışı GitHub Actions (yurt dışı IP) üzerinden her çalışmada HATA veriyor; Türkiye dışına kapalı (G12, 2026-11-24)
   // { source: "Spor İstanbul", url: "https://spor.istanbul/feed/", cat: "kosu" },
   // Türkiye: maratonlar, kayıt duyuruları, şehir yarışları
@@ -70,9 +73,9 @@ export const FEEDS = [
   { source: "Google News", url: "https://news.google.com/rss/search?q=CrossFit+OR+Throwdown+when%3A7d&hl=tr&gl=TR&ceid=TR:tr", cat: "crossfit" },
   // Dünya: doğrudan RSS
   // Kaldırıldı: Morning Chalk Up (CloudFront 403), crossfit.com/feed (RSS değil, HTML döndürüyor).
-  { source: "BOXROX", url: "https://www.boxrox.com/feed/", cat: "crossfit" },
-  { source: "The Barbell Spin", url: "https://thebarbellspin.com/feed/", cat: "crossfit" },
-  { source: "Rox Lyfe", url: "https://roxlyfe.com/feed/", cat: "hyrox" },
+  { source: "BOXROX", url: "https://www.boxrox.com/feed/", cat: "crossfit", core: true },
+  { source: "The Barbell Spin", url: "https://thebarbellspin.com/feed/", cat: "crossfit", core: true },
+  { source: "Rox Lyfe", url: "https://roxlyfe.com/feed/", cat: "hyrox", core: true },
   { source: "Runner's World", url: "https://www.runnersworld.com/rss/all.xml/", cat: "kosu" , foreign: true },
   { source: "iRunFar", url: "https://www.irunfar.com/feed", cat: "kosu" , foreign: true },
   { source: "Triathlete", url: "https://www.triathlete.com/feed/", cat: "kosu" , foreign: true },

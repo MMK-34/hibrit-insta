@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-export const UA = "serbesttempo-sync/1.0 (+https://serbesttempo.com/hakkinda/; mailto:mmehmetkuyucu@gmail.com)";
+export const UA = "Mozilla/5.0 (compatible; hibrit-portal-news/1.0)"; // botun genel adı; kişisel e-posta dış sitelere gönderilmez
 
 export async function fetchJson(url, { timeout = 20000, retries = 2, headers = {} } = {}) {
   let lastErr;
@@ -72,4 +72,35 @@ export function isoDate(v) {
   if (m) return isNaN(Date.parse(m[1])) ? undefined : m[1];
   const d = new Date(v);
   return isNaN(d.getTime()) ? undefined : d.toISOString().slice(0, 10);
+}
+
+const STAMP = /^(\d{4}-\d{2}-\d{2})[T ](\d{2}):(\d{2})(?::\d{2}(?:\.\d+)?)?\s*(?:Z|\+00(?::?00)?)$/;
+/**
+ * HYROX takvimi: yarışın yerel ilk ve son günü [başlangıç, bitiş].
+ * hyresult yerel gece yarısını UTC damgasıyla veriyor: "2027-01-27 23:00:00+00" = Verona'da 28 Ocak 00.00. İlk 10 karakter alınınca tarih 1 gün
+ * erken çıkıyordu (HYROX Melbourne postu 9-13 Aralık yerine 8-13 Aralık yazdı). Bitiş damgası da son günün ertesi gece yarısıdır.
+ */
+export function localRange(start, end) {
+  const read = (v) => {
+    const m = STAMP.exec(String(v ?? "").trim()), t = m ? Date.parse(`${m[1]}T${m[2]}:${m[3]}:00Z`) : NaN;
+    return Number.isNaN(t) ? null : { t, min: Number(m[2]) * 60 + Number(m[3]) };
+  };
+  const a = read(start), b = read(end), ymd = (t) => new Date(t).toISOString().slice(0, 10);
+  // Yerel gece yarısının UTC saati saat farkını verir: 11.00-23.59 doğu (UTC+13'e kadar), 00.00-10.59 batı (UTC-10'a kadar)
+  const off = (x) => (x.min >= 660 ? 1440 - x.min : -x.min) * 60e3;
+  // Yaz saati geçişinde saat 1 oynar (Las Vegas 07.00 -> 06.00); bunun dışındaki saat gerçek bitiş saatidir, günü yerel saate göre bulunur
+  const gap = a && b ? Math.abs(b.min - a.min) : 0, midnight = !!a && !!b && b.min % 60 === a.min % 60 && Math.min(gap, 1440 - gap) <= 60;
+  // Buçuklu damga yalnızca doğuda ve bitişi de aynı saatteyse gece yarısıdır (Hindistan 18.30, Adelaide 14.30, Nepal 18.15); 08.30 gibi saat gerçek başlangıçtır
+  if (!a || (a.min % 60 && !([15, 30].includes(a.min % 60) && a.min >= 660 && (midnight || !b)))) return [isoDate(start), isoDate(end ?? start)];
+  const s = ymd(a.t + off(a));
+  if (!b) return [s, isoDate(end) ?? s];
+  const e = midnight ? ymd(b.t + off(b) - 864e5) : ymd(b.t + off(a));
+  return [s, e < s ? s : e];
+}
+
+/** UTC damgasının o saat dilimindeki günü. end: gece yarısı biten kayıt önceki gün sayılır (20 Şubat 00.00 = 19 Şubat sonu). */
+export function dayIn(v, timeZone, { end = false } = {}) {
+  if (!v || !/\d{2}:\d{2}/.test(String(v))) return isoDate(v);
+  const t = new Date(v).getTime();
+  return Number.isNaN(t) ? undefined : new Date(t - (end ? 60e3 : 0)).toLocaleDateString("sv-SE", { timeZone });
 }

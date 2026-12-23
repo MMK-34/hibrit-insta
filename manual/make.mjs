@@ -17,6 +17,8 @@ for (const s of specs) {
   // yayın saati gece ya da ertesi sabah sapıtır (2026-11-13 ATHX 23:30 hatası). Aralık dışı saat kabul edilmez.
   const hm = String(s.publishAt ?? "").slice(11, 16);
   if (!/^\d{2}:\d{2}$/.test(hm) || hm < "07:00" || hm > "22:30") { console.log("SAAT:", s.id, `publishAt ${hm || "yok"}: 07:00-22:30 arasında olmalı (bot 07:40-22:40 TR çalışır)`); continue; }
+  // Habersiz gün görseli sırada aylarca bekleyebilir: son paylaşım günü yazılmazsa tarihi geçmiş bilgi çıkar
+  if (s.quiet === true && !(/^\d{4}-\d{2}-\d{2}$/.test(s.until ?? "") && s.until >= String(s.publishAt).slice(0, 10))) { console.log("SÜRE:", s.id, `until ${s.until ?? "yok"}: habersiz gün görselinde son paylaşım günü zorunlu (YYYY-AA-GG, publishAt'ten önce olamaz)`); continue; }
   const g = guardPost({ ...s.post, imageQueries: ["sport"] }, { sourceName: s.sourceName });
   if (!g.ok) { console.log("SÜZGEÇ:", s.id, g.reason); continue; }
   // Kullanıcı kuralı (2026-11-30, kesin): bilgi/stok postu yok, stok fotoğraf yok (Pixabay/Pexels/Openverse/yerel kütüphane)
@@ -33,7 +35,7 @@ for (const s of specs) {
   if (s.post.style) post.style = s.post.style;
   post.slides = post.slides.map((sl, i) => ({ ...sl, ...["stat", "statLabel"].reduce((o, k) => (s.post.slides[i]?.[k] && sl.type === "cover" ? { ...o, [k]: s.post.slides[i][k] } : o), {}) }));
   let photos = [];
-  for (const p of s.photos) photos.push({ id: p.id ?? `event:${s.id}`, buf: await sharp(`manual/work/${p.file}`).rotate().jpeg({ quality: 92 }).toBuffer(), credit: p.credit, source: p.credit });
+  for (const p of s.photos) photos.push({ art: p.art === true, id: p.id ?? `event:${s.id}`, buf: await sharp(`manual/work/${p.file}`).rotate().jpeg({ quality: 92 }).toBuffer(), credit: p.credit, source: p.credit });
   // Kullanıcı kuralı (2026-11-11): karoselde her fotoğrafın en az %50'si diğerlerinden farklı.
   // Fotoğraf slayt sayısından azsa: son fotoğraflardan başlayarak bazıları iki yarıya bölünür (yatay: sol/sağ, dikey: üst/alt; örtüşme %10).
   // Bölünen fotoğrafın tamamı ayrıca kullanılmaz (yarısı tamamının içinde kalırdı). Yine yetmezse kalan slaytlar fotoğrafsız.
@@ -42,18 +44,19 @@ for (const s of specs) {
     const m = await sharp(ph.buf).metadata();
     const wide = m.width >= m.height;
     const part = (i) => wide
-      ? { left: Math.round(m.width * 0.45 * i), top: 0, width: Math.round(m.width * 0.55), height: m.height }
-      : { left: 0, top: Math.round(m.height * 0.45 * i), width: m.width, height: Math.round(m.height * 0.55) };
+      ? { left: Math.floor(m.width * 0.45 * i), top: 0, width: Math.floor(m.width * 0.55), height: m.height }
+      : { left: 0, top: Math.floor(m.height * 0.45 * i), width: m.width, height: Math.floor(m.height * 0.55) };
     return Promise.all([0, 1].map(async (i) => ({ ...ph, buf: await sharp(ph.buf).extract(part(i)).jpeg({ quality: 92 }).toBuffer() })));
   };
-  if (s.split !== false) for (let k = photos.length - 1; k >= 0 && photos.length < need; k--) photos.splice(k, 1, ...(await split(photos[k])));
+  // Kendi çizimimiz (art) bölünmez: yarım takvim ya da yarım grafik olmaz
+  if (s.split !== false) for (let k = photos.length - 1; k >= 0 && photos.length < need; k--) if (!photos[k].art) photos.splice(k, 1, ...(await split(photos[k])));
   const [y, m, d] = s.publishAt.slice(0, 10).split("-").map(Number);
   const outDir = path.join("out", "manual", s.id);
   fs.mkdirSync(outDir, { recursive: true });
-  const files = await renderPost({ ...post, photos, category: s.category, source: s.sourceName, dateLabel: `${d} ${AY[m - 1]} ${y}` }, outDir);
+  const files = await renderPost({ ...post, photos, category: s.category, source: s.sourceName, dateLabel: s.quiet === true ? "" : `${d} ${AY[m - 1]} ${y}` }, outDir); // habersiz gün görselinin çıkacağı gün belli değil: tarih yazılmaz
   const storyFile = path.join(outDir, "story.jpg");
   await renderStory(files[0], storyFile);
-  let caption = !s.photos.length ? post.caption : post.caption.replace(/(Kaynak:[^\n]*)/, `$1\nGörsel: ${[...new Set(s.photos.map((p) => String(p.credit ?? "").replace(/[âÂîÎûÛ]/g, (c) => ({ â: "a", Â: "A", î: "i", Î: "İ", û: "u", Û: "U" })[c])))].join(", ")}`);
+  let caption = !s.photos.some((p) => !p.art) ? post.caption : post.caption.replace(/(Kaynak:[^\n]*)/, `$1\nGörsel: ${[...new Set(s.photos.map((p) => String(p.credit ?? "").replace(/[âÂîÎûÛ]/g, (c) => ({ â: "a", Â: "A", î: "i", Î: "İ", û: "u", Û: "U" })[c])))].join(", ")}`);
   // Etkinliğin IG hesabı etiketlenir (botla aynı satır, run.mjs); kullanıcı adı guard'da doğrulanır
   if (post.officialInstagram && !caption.includes(`@${post.officialInstagram}`)) caption = /\nKaynak:/.test(caption) ? caption.replace(/\nKaynak:/, `\nYarışın Instagram hesabı: @${post.officialInstagram}\n\nKaynak:`) : `${caption}\n\nYarışın Instagram hesabı: @${post.officialInstagram}`;
   // Metinde, slaytlarda veya görsel kredisinde ticari marka geçiyorsa Reklam / Tanıtım eklenir (G18)
@@ -64,7 +67,7 @@ for (const s of specs) {
   if (q.some((x) => x.id === s.id)) { console.log("zaten sırada:", s.id); continue; }
   const urls = await uploadFiles(files, `manual/${s.id}`);
   const [story] = await uploadFiles([storyFile], `manual/${s.id}-story`);
-  q.push({ id: s.id, publishAt: s.publishAt, urls, story, caption, photos: s.photos.map((p) => p.id ?? `event:${s.id}`), title: post.slides[0].title, kind: s.kind, category: s.category, eventName: post.eventName, athlete: post.athleteName || undefined, srcUrl: s.srcUrl, storyOk: s.story === true, allowRepeat: s.allowRepeat === true || undefined });
+  q.push({ id: s.id, publishAt: s.publishAt, urls, story, caption, photos: s.photos.map((p) => p.id ?? `event:${s.id}`), title: post.slides[0].title, kind: s.kind, category: s.category, eventName: post.eventName, athlete: post.athleteName || undefined, srcUrl: s.srcUrl, storyOk: s.story === true, allowRepeat: s.allowRepeat === true || undefined, quiet: s.quiet === true || undefined, until: s.until || undefined });
   console.log("sıraya alındı:", s.id, s.publishAt);
 }
 // Yazmadan hemen önce sıra yeniden okunur ve yalnızca bu çalışmada eklenenler eklenir: aynı anda çalışan başka bir

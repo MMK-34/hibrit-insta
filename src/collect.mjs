@@ -4,17 +4,19 @@ import { safeGet, urlAllowed } from "./safe-net.mjs";
 import { XMLParser } from "fast-xml-parser";
 import { FEEDS, POSTING } from "./config.mjs";
 import { isBigRace } from "./countdown.mjs";
+import { decodeEntities, decodeHtml, feedText, pageDates, pageText } from "./article.mjs";
 
 const UA = "Mozilla/5.0 (compatible; hibrit-portal-news/1.0)";
 const MAX_BYTES = 2e6; // gövde üst sınırı ~2 MB
 const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "@" });
 const txt = (v) => (v == null ? "" : typeof v === "object" ? (v["#text"] ?? v["@href"] ?? "") : String(v));
-const clean = (s = "") => String(s).replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#8217;|&rsquo;/g, "'").replace(/&#8220;|&#8221;|&quot;/g, '"').replace(/&#\d+;/g, "").replace(/\s+/g, " ").trim();
+const clean = (s = "") => decodeEntities(String(s).replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
 
 // SSRF koruması: safe-net.mjs (bağlantı anında IP denetimi, her yönlendirme adımı denetlenir, gövde ~2 MB ile sınırlı)
 async function get(url, timeout = 15000) {
   const r = await safeGet(url, { timeout, maxBytes: MAX_BYTES, headers: { "user-agent": UA, accept: "*/*" } });
-  return r?.ok ? r.buf.toString("utf8") : null;
+  if (!r?.ok || r.buf.subarray(0, 5).toString("latin1") === "%PDF-") return null;
+  return decodeHtml(r.buf);
 }
 
 const FOREIGN_KEEP = /turk|türk|istanbul|antalya|cappadocia|kapadokya|world record|world champion|marathon majors?|(berlin|london|boston|chicago|new york( city)?|nyc|tokyo|sydney) marathon|utmb|western states|ironman world|kona|olympi/i;
@@ -40,16 +42,21 @@ export async function collect() {
       const date = new Date(txt(it.pubDate) || txt(it.published) || txt(it.updated) || now);
       if (!title || !link || isNaN(date)) continue;
       const ageH = (now - date.getTime()) / 36e5;
-      if (ageH > POSTING.maxAgeHours) continue;
+      // Çekirdek kaynak (CrossFit/HYROX yayınları, federasyon): kota dolan günde kaçan haber ertesi gün de alınabilsin
+      if (ageH > (f.core ? POSTING.coreMaxAgeHours : POSTING.maxAgeHours)) continue;
       // Google News başlıkları "Başlık - Yayın" biçiminde
       const src = it.source ? clean(txt(it.source)) : f.source;
       const t = f.source === "Google News" ? title.replace(/\s+-\s+[^-]+$/, "") : title;
+      // Doğrudan RSS tam makaleyi taşıyor: sayfa GitHub'dan açılmasa da (The Barbell Spin 403) kaynak metni elde olur
+      const full = isGNews(f.url) ? "" : feedText(txt(it["content:encoded"]) || txt(it.content));
       out.push({
         id: link.replace(/[?#].*$/, ""),
         title: t, url: link, source: src, feedCat: f.cat,
         date: date.toISOString(), ageH: Math.round(ageH),
         snippet: clean(txt(it.description) || txt(it.summary)).slice(0, 400),
         ...(f.foreign ? { foreign: true } : {}),
+        ...(f.core ? { core: true } : {}),
+        ...(full.length >= 400 ? { feedText: full } : {}),
       });
       n++;
     }
@@ -68,22 +75,29 @@ export async function collect() {
       }
     })(),
   ]);
-  // Aynı başlığı farklı kaynaklardan tekilleştir
-  const seen = new Set();
-  const uniq = out.filter((x) => {
+  return { items: uniqueNews(out), report };
+}
+
+/**
+ * Aynı başlığı farklı kaynaklardan tekilleştirir. Google News kopyası ağ sırasına göre önce gelebiliyor: temel kaynağın (core) ve tam metinli akışın
+ * kopyası öne alınır ki önemli haber işareti ve makale metni kaybolmasın.
+ */
+export function uniqueNews(list) {
+  const seen = new Map();
+  return [...list].sort((a, b) => Number(!!b.core) - Number(!!a.core) || Number(!!b.feedText) - Number(!!a.feedText)).filter((x) => {
     // Yabancı dergi süzgeci tekilleştirmeden önce: elenen aday başlığı "görüldü" sayılıp başka geçerli kaynağı engellemesin (Codex incelemesi)
     // Ham metin (/i: "Istanbul", "IRONMAN") ve tr küçük harf ("İstanbul" -> "istanbul") birlikte denenir (Antigravity incelemesi)
     const fk = `${x.title} ${x.snippet}`;
     if (x.foreign && !FOREIGN_KEEP.test(fk) && !FOREIGN_KEEP.test(fk.toLocaleLowerCase("tr"))) return false;
     const k = x.title.toLowerCase().replace(/[^a-z0-9ğüşıöç]/g, "").slice(0, 60);
-    if (seen.has(k) || seen.has(x.id)) return false;
-    seen.add(k); seen.add(x.id);
+    const kept = seen.get(k) ?? seen.get(x.id);
+    if (kept) { if (x.feedText && !kept.feedText) kept.feedText = x.feedText; return false; }
+    seen.set(k, x); seen.set(x.id, x);
     // Yabancı koşu/triatlon dergileri (foreign: true): Türk bağı ya da dünya çapında büyük etkinlik yoksa aday olmaz.
     // Bu akışlar günde onlarca ABD/İngiltere kişisel hikâyesi getiriyor, seçim listesini dolduruyor ve sonra eleniyordu (Antigravity önerisi, 2026-12-20).
     // Kullanıcı kuralı: yurt dışı ATHX haberleri aday bile olmaz (API harcanmasın)
     return !isForeignAthx(`${x.title} ${x.snippet}`);
   }).sort((a, b) => b.date.localeCompare(a.date));
-  return { items: uniq, report };
 }
 
 /** Seçilen haberin makale metni (özet doğruluğu için). Google News linkleri yönlendirmeli; olmazsa snippet kullanılır. */
@@ -117,13 +131,24 @@ export async function resolveNewsUrl(url) {
   return url;
 }
 
-export async function articleText(url) {
+/** Makale sayfası: { text, published, modified } (tarihler ISO, yoksa ""). Açılmazsa hepsi boş. */
+export async function articlePage(url) {
   const page = await get(url, 20000);
-  if (!page) return "";
-  const body = page.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<nav[\s\S]*?<\/nav>|<footer[\s\S]*?<\/footer>/gi, " ");
-  const paras = [...body.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)].map((m) => clean(m[1])).filter((p) => p.length > 60);
-  return paras.join("\n").slice(0, 6000);
+  const out = page ? { text: pageText(page), ...pageDates(page) } : { text: "", published: "", modified: "" };
+  if (out.text.length < 400) { const f = await feedTextFor(url).catch(() => ""); if (f.length > out.text.length) out.text = f; }
+  return out;
 }
+/** Sayfası sunucuya açılmayan yayının (The Barbell Spin 403) metni kendi haber akışından alınır; akışta yoksa "". */
+async function feedTextFor(url) {
+  const bare = (u) => { try { const x = new URL(u); return `${x.hostname.replace(/^www\./, "")}${x.pathname.replace(/\/+$/, "")}`; } catch { return ""; } };
+  const k = bare(url), host = k.split("/")[0];
+  const f = host ? FEEDS.find((x) => !isGNews(x.url) && bare(x.url).split("/")[0] === host) : null;
+  const xml = f ? await get(f.url) : "";
+  if (!xml) return "";
+  const it = [].concat(parser.parse(xml)?.rss?.channel?.item ?? []).find((x) => bare(txt(x.link)) === k);
+  return it ? feedText(txt(it["content:encoded"])) : "";
+}
+export const articleText = async (url) => (await articlePage(url)).text;
 
 /**
  * Yarış takvimi (portalın calendar.json'u): yaklaşan yarışlar duyuru adayı olur.
@@ -150,6 +175,7 @@ export async function upcomingEvents() {
     const tr = /t[uü]rk/i.test(e.country ?? "");
     // Yalnızca kesinleşmiş yarışlar (G9: "expected" kayıt yanlış ad/tarihle aday oluyordu)
     if (e.status !== "confirmed") return false;
+    if (e.stale && e.source === "hyrox" && !e.localDate) return false; // eski yöntemle yazılmış, 1 gün erken kayıt
     if (!e.city || !e.name) return false; // bozuk kayıt (G10: iF3 city undefined)
     if (/athx/i.test(e.name) && !tr) return false; // kullanıcı kuralı: yurt dışı ATHX aday olmaz
     // Kullanıcı kuralı: salon (box) içi yarışmalar ve simülasyonlar duyurulmaz (circle21.mjs:143 ile uyumlu; takvim üzerinden sızıntı engeli)

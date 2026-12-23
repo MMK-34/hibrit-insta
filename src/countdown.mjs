@@ -3,7 +3,7 @@
 // Tarihler yalnızca yapılandırılmış kaynaklardan: sitenin yarış takvimi (cal/src/data/calendar.json, durumu "confirmed")
 // ve circle21 resmî kayıtları. Model üretimi tarih yok.
 import fs from "node:fs";
-import { circle21Events } from "./circle21.mjs";
+import { c21Days, circle21Events } from "./circle21.mjs";
 
 // Büyük yarışlar (elle seçilmiş). Yalnızca bu adlarla eşleşen yarışlara geri sayım yapılır.
 export const BIG_RACES = [
@@ -29,7 +29,9 @@ export const isBigRace = (name) => {
   const title = toTrTitle(nm);
   return BIG_RACES.some((re) => re.test(nm) || re.test(title));
 };
-const isBig = isBigRace;
+// Tamamı büyük harfli Türkçe adda ("SEYİRCİ BİLETİ", "KAYIT AÇILIŞI") /i bayrağı İ ve I'yı eşleştirmez: küçük harfli haline de bakılır
+const inName = (re, name) => { const t = String(name ?? ""); return re.test(t) || re.test(t.toLocaleLowerCase("tr")); };
+const isBig = (name) => isBigRace(name) && !inName(/spectator|seyirci|ticket|bilet/i, name);
 
 // Yarış başlangıcına ve kayıt kapanışına kalan gün eşikleri
 const START_DAYS = [30, 14, 7, 3, 1];
@@ -68,8 +70,11 @@ export async function countdownsDue() {
   for (const e of await circle21Events().catch(() => [])) {
     if (!isBig(e.name) || !e.start) continue;
     const city = (e.address.match(/\d{5}\s+([^/,]+)\//) ?? [])[1]?.trim() ?? "";
-    races.push({ name: e.name, start: e.start.slice(0, 10), regTo: (e.regTo ?? "").slice(0, 10), place: city, logoUrl: e.logo || "" });
+    races.push({ name: e.name, ...c21Days(e), place: city, logoUrl: e.logo || "" });
   }
+  // Aynı gün başlayan iki kayıttan aşaması yazılı olan ("Ad — online qualifier") önce gelir: doğru yazılanı çıksın
+  const staged = (r) => /\s[—–-]\s/.test(r.name);
+  races.sort((a, b) => String(a.start).slice(0, 10).localeCompare(String(b.start).slice(0, 10)) || staged(b) - staged(a));
   // Aynı yarış iki kaynakta: yılsız ad + başlangıç tarihine göre tekilleştir (G18)
   const seen = new Set(), out = [];
   for (const r of races) {
@@ -82,8 +87,8 @@ export async function countdownsDue() {
     // Takvimde "Ad — kayıt açılışı / online qualifier / Final" biçiminde aşama kayıtları var: yazı aşamaya göre seçilir
     const [base, stage = ""] = String(r.name).split(/\s+[—–-]\s+/);
     const title = base.replace(/\s*\([^)]*\)\s*$/, "").trim();
-    const kicker = /kayıt açılış|registration open/i.test(stage) ? "Kayıtların açılmasına"
-      : /qualifier|eleme/i.test(stage) ? "Online elemeye"
+    const kicker = inName(/kayıt açılış|registration open/i, stage) ? "Kayıtların açılmasına"
+      : inName(/qualifier|eleme/i, r.name) ? "Online elemeye"
       : /CrossFit Open/i.test(title) ? "Open'ın başlamasına"
       : "Yarışa";
     if (START_DAYS.includes(ds)) out.push({ key: `cd:${id}:start:${ds}`, oldKey: `cd:${oldId}:start:${ds}`, kicker, number: ds, title, date: trDate(r.start), place: r.place, logoUrl: r.logoUrl });
@@ -92,5 +97,6 @@ export async function countdownsDue() {
       if (REG_DAYS.includes(dr)) out.push({ key: `cd:${id}:reg:${dr}`, oldKey: `cd:${oldId}:reg:${dr}`, kicker: "Kayıtların kapanmasına", number: dr, title, date: `Son kayıt: ${trDate(r.regTo)}`, place: r.place, logoUrl: r.logoUrl });
     }
   }
-  return out;
+  // Günde tek hikaye var: süresi en az kalan (kayıt kapanışı dahil) önce
+  return out.sort((a, b) => a.number - b.number);
 }

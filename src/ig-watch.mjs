@@ -39,10 +39,12 @@ const DATE_RE = new RegExp(`(^|[^\\p{L}\\d])(\\d{1,2}(st|nd|rd|th)?\\s*([-–]|t
 const STRONG_RE = /sonu[çc]lar|sonucu|results?\b|winners?\b|kazanan|kazandı|birinci|ikinci|üçüncü|\d\.\s?oldu|kürsü|madalya|medal|ertelendi|erteleme|iptal|postponed|cancel+ed|şampiyon|champion|podium|podyum|leaderboard|sıralama|rekor|record|\bwon\b|\bwins\b|workouts?\s*[\d.]*\s+(is\s+|are\s+)?(released|announced|revealed|live)|workout\w*\s+açıkland|açıklanan\s+workout|ön\s+eleme|qualif\w*\s+(open|results|workouts?)|duyuruldu|announced|açıklandı|yeni\s+(şehir|yarış|etkinlik)|new\s+(city|venue|event|race)/iu;
 const REG_RE = /kay[ıi]t|registration|register|sign\s?-?ups?|tickets?|bilet|iscrizion|inscri/iu;
 const REG_OPEN_RE = /açıld|açık|başlad|doldu|kontenjan|\bopen|\blive\b|\bnow\b|available|aperte|kapan|clos(e|es|ed|ing)\b|son\s+gün|deadline|last\s+(chance|call|day|spots?)|sold\s+out|tükendi/iu;
+// İki küçük harf biçimi: "tr" yerelinde "CHAMPIONS" -> "champıons" olur; İngilizce paylaşımlar için düz küçük harf de denenir
+const lowers = (caption) => { const raw = String(caption ?? ""); return [raw.toLocaleLowerCase("tr"), raw.toLowerCase()]; };
+/** Metinde gün ve ayıyla yazılmış bir tarih var mı? */
+export const igHasDate = (caption) => lowers(caption).some((c) => DATE_RE.test(c));
 export function igNewsSignal(caption) {
-  // İki küçük harf biçimi: "tr" yerelinde "CHAMPIONS" -> "champıons" olur; İngilizce paylaşımlar için düz küçük harf de denenir
-  const raw = String(caption ?? "");
-  return [raw.toLocaleLowerCase("tr"), raw.toLowerCase()].some((c) => DATE_RE.test(c) || STRONG_RE.test(c) || (REG_RE.test(c) && REG_OPEN_RE.test(c)));
+  return lowers(caption).some((c) => DATE_RE.test(c) || STRONG_RE.test(c) || (REG_RE.test(c) && REG_OPEN_RE.test(c)));
 }
 
 const HANDLE = /^[A-Za-z0-9_.]{2,30}$/;

@@ -2,20 +2,22 @@
  * Yarışma takvimi senkronu.
  * Kaynaklar (birbirinden bağımsız; biri bozulursa diğerleri yazılır):
  *  - circle21 public API  (TR + seçili Avrupa ülkeleri, functional fitness)
- *  - HYROX takvimi: hyranking.com JSON-LD birincil, hyresult.com yedek
+ *  - HYROX takvimi: hyresult.com JSON-LD birincil (tam liste), hyranking.com yedek (yalnızca yakın yarışlar)
  *  - Önceki dosyadaki araştırma/manuel kayıtlar (source alanı otomatik kaynak değilse) korunur
  *  - src/data/calendar.manual.json (elle girilen: Competition Corner, Instagram duyuruları)
  * Çıktı: src/data/calendar.json  { updated, sources, items[] }
  * Kural: hiçbir kaynak başarılı değilse dosyaya dokunulmaz (son sağlam veri korunur).
  */
 import fs from "node:fs";
-import { fetchJson, slugify, readJson, writeIfBetter, jsonLdFrom, isoDate, sleep } from "./lib.mjs";
+import { fetchJson, slugify, readJson, writeIfBetter, jsonLdFrom, localRange, dayIn, sleep } from "./lib.mjs";
 
 const OUT = "src/data/calendar.json";
 const MANUAL = "src/data/calendar.manual.json";
 const EVENT_DIR = "src/data/events";
 const COUNTRIES = (process.env.CIRCLE_COUNTRIES ?? "TR,DE,NL,GB,ES,IT,FR,GR,AT,CH,BE,PL,PT,SE,DK,CZ,HU,RO,BG,AE").split(",");
 const CC = { TR: "Türkiye", DE: "Almanya", NL: "Hollanda", GB: "Birleşik Krallık", ES: "İspanya", IT: "İtalya", FR: "Fransa", GR: "Yunanistan", AT: "Avusturya", CH: "İsviçre", BE: "Belçika", PL: "Polonya", PT: "Portekiz", SE: "İsveç", DK: "Danimarka", CZ: "Çekya", HU: "Macaristan", RO: "Romanya", BG: "Bulgaristan", AE: "BAE", US: "ABD", AL: "Arnavutluk" };
+// circle21 saatleri UTC verir: gün, yarışın kendi ülkesine göre hesaplanır
+const ZONE = { TR: "Europe/Istanbul", GB: "Europe/London", PT: "Europe/Lisbon", GR: "Europe/Athens", RO: "Europe/Bucharest", BG: "Europe/Sofia", AE: "Asia/Dubai" };
 const NOT_A_COMP = /workshop|master\s?class|seminar|kurs|clinic|webinar|certification|course|camp\b/i;
 const COUNTRY_RE = /t[üu]rkiye|turkey|germany|deutschland|united kingdom|spain|españa|italia|france|nederland|netherlands|schweiz|switzerland|österreich|austria|belgi|portugal|sverige|danmark|polska|česko|magyar|rom[aâ]nia|българия|united arab emirates/i;
 
@@ -65,8 +67,9 @@ async function circle21() {
       for (const e of r.body.data) {
         if (!e.public || !e.date_from) continue;
         if (NOT_A_COMP.test(e.name)) continue;
-        const start = isoDate(e.date_from), end = isoDate(e.date_to ?? e.date_from);
+        const zone = ZONE[c] ?? "Europe/Berlin", start = dayIn(e.date_from, zone);
         if (!start) continue;
+        const last = dayIn(e.date_to ?? e.date_from, zone, { end: true }), end = last && last > start ? last : start;
         if (end && daysBetween(start, end) > 16) continue; // yıl boyu süren seri / bozuk kayıt
         got.push({
           id: `circle21-${e.id}`,
@@ -83,7 +86,7 @@ async function circle21() {
           image: e.cover || e.logo || undefined,
           logo: e.logo || undefined,
           imageCredit: e.cover || e.logo ? "circle21 / organizatör" : undefined,
-          registration: e.registration_to ? { to: isoDate(e.registration_to), fee: e.entry_fee_value ? `${e.entry_fee_value} ${e.entry_fee_currency ?? ""}`.trim() : undefined } : undefined,
+          registration: e.registration_to ? { to: dayIn(e.registration_to, zone, { end: true }), fee: e.entry_fee_value ? `${e.entry_fee_value} ${e.entry_fee_currency ?? ""}`.trim() : undefined } : undefined,
           instagram: e.instagram || undefined,
           website: e.website || undefined,
           maxParticipants: e.max_participant || undefined,
@@ -96,12 +99,15 @@ async function circle21() {
   return got;
 }
 
-// ---- HYROX takvimi: hyranking.com birincil, hyresult.com yedek ----
+// ---- HYROX takvimi: hyresult.com birincil (100'den fazla yarış), hyranking.com yedek (2026-12-23'te yalnızca 16 yarış listeliyordu) ----
 async function hyroxCalendar() {
-  const got = [];
   const year = new Date().getFullYear();
-  for (const base of ["https://www.hyranking.com", "https://www.hyresult.com"]) {
-    const slugs = new Set();
+  // Eksik liste sağlam takvimi silmesin: gelecek yarış sayısı bir anda yarının altına indiyse sıradaki kaynağa geçilir, o da eksikse eski kayıtlar korunur
+  const today = new Date().toISOString().slice(0, 10), ahead = (l) => l.filter((x) => x.source === "hyrox" && x.startDate >= today).length;
+  const had = ahead(readJson(OUT, { items: [] }).items ?? []);
+  let best = [];
+  for (const base of ["https://www.hyresult.com", "https://www.hyranking.com"]) {
+    const slugs = new Set(), got = [];
     const listPages = await Promise.all(["/events", "/events/calendar", `/events/${year}`, `/events/${year + 1}`].map((p) => fetchJson(base + p, { timeout: 10000, retries: 1 })));
     for (const r of listPages) {
       if (r.ok && typeof r.body === "string") for (const m of r.body.matchAll(/\/event\/([a-z0-9-]+)/gi)) slugs.add(m[1]);
@@ -121,6 +127,8 @@ async function hyroxCalendar() {
         const city = ev.location?.address?.addressLocality;
         const country = ev.location?.address?.addressCountry;
         const name = cleanName(ev.name, city);
+        const [startDate, endDate] = localRange(ev.startDate, ev.endDate);
+        if (!startDate) continue;
         got.push({
           id: `hyrox-${slug.replace(/^s\d+-/, "")}`,
           name,
@@ -128,8 +136,9 @@ async function hyroxCalendar() {
           type: "hyrox",
           city,
           country: /turkey|t[üu]rkiye/i.test(country ?? "") ? "Türkiye" : country,
-          startDate: isoDate(ev.startDate),
-          endDate: isoDate(ev.endDate ?? ev.startDate),
+          startDate,
+          endDate,
+          localDate: true,
           status: ev.eventStatus?.includes("Cancelled") ? "cancelled" : "confirmed",
           url: "https://hyrox.com/find-my-race/",
           source: "hyrox",
@@ -138,10 +147,11 @@ async function hyroxCalendar() {
       }
       await sleep(150);
     }
-    if (got.length) break;
+    if (got.length && ahead(got) >= had / 2) return got;
+    if (got.length) console.warn(`${base}: eksik liste (${ahead(got)} gelecek yarış, önceki ${had})`);
+    if (ahead(got) >= ahead(best)) best = got;
   }
-  if (!got.length) throw new Error("hyrox takvimi: hiçbir kaynaktan veri yok");
-  return got;
+  throw new Error(best.length ? `hyrox takvimi: eksik liste (${ahead(best)}, önceki ${had})` : "hyrox takvimi: hiçbir kaynaktan veri yok");
 }
 
 const jobs = { circle21, hyrox: hyroxCalendar };

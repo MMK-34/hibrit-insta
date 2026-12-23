@@ -1,6 +1,7 @@
 // Yayın öncesi otomatik kontrol (insan onayı yerine). Tam otomatik modda modelin ürettiği metin
 // kaynaktaki olası talimat enjeksiyonuna karşı burada süzülür. Sorun varsa post paylaşılmaz.
-import { BRAND } from "./config.mjs";
+import { BRAND, POSTING } from "./config.mjs";
+import { brokenText, drawnFields, fixNumbers, elliIsName, neutralMentions, neutralUrls, prettySource, tenseIssue, futureDates } from "./text-fix.mjs";
 
 // Yalnızca gerçek adresleri yakalar: http(s)://..., www.... ya da beyaz listedeki KÜÇÜK HARFLİ bir TLD ile biten alan adı
 // ("ad.com", "ad[.]com", "ad(.)com", "ad。com", "alt.ad.com.tr/yol"). "açıldı.Ücret", "St.Louis", "Aralık'ta.Kayıt" gibi
@@ -29,7 +30,9 @@ const GENERIC_TAGS = new Set(["#spor", "#sport", "#motivasyon", "#motivation", "
 const FIELDS = ["kicker", "title", "subtitle", "body", "label", "value"];
 // Kullanıcı kuralı: şapkalı harf yok (hâlâ -> hala, resmî -> resmi)
 const HAT = { "â": "a", "Â": "A", "î": "i", "Î": "İ", "û": "u", "Û": "U" };
-const clean = (t = "") => String(t).normalize("NFKC").replace(/[âÂîÎûÛ]/g, (c) => HAT[c]).replace(/[’‘]/g, "'").replace(/\s*—\s*/g, ", ").replace(/–/g, "-").replace(URL_RE, "").replace(MENTION_RE, "$1").replace(/[ \t]{2,}/g, " ").trim();
+const plain = (t = "") => String(t).normalize("NFKC").replace(/[\uE000-\uF8FF]/g, "").replace(/[\u00e2\u00c2îÎûÛ]/g, (c) => HAT[c]).replace(/[’‘]/g, "'").replace(/\s*—\s*/g, ", ").replace(/–/g, "-");
+const clean = (t = "") => plain(t).replace(URL_RE, "").replace(MENTION_RE, "$1").replace(/[ \t]{2,}/g, " ").trim();
+const trNow = () => new Date(new Date().toLocaleString("en-US", { timeZone: POSTING.timezone }));
 
 // Çağrı cümlesi yok (kullanıcı kuralı 2026-11-25: "arkadaşına gönder" vb. kötü).
 // 1) Metnin SONUNDAKİ emir kipli gönder/kaydet/etiketle/paylaş/takip et cümleleri atılır (gövdedeki bilgi cümlesine dokunulmaz).
@@ -75,29 +78,39 @@ export const TR_CAT_RE = /(?<!\p{L})(gençler|ustalar|veteranlar|elit(?:\s+\p{L}
 export const NUM_WORD_RE = /(?<!\p{L})(iki|İki|üç|dört|beş|altı(?! suyu)|yedi|sekiz|dokuz|yirmi|otuz|kırk|elli|altmış|yetmiş|seksen|doksan)(?!\p{L})/iu;
 export const NUM_WORD2_RE = /(?<!\p{L})(on bir|on (sporcu|koşucu|kişi|takım|ülke|gün|hafta|ay|yıl|saat|dakika|saniye|kilometre|metre|tekrar|kez|kilo|istasyon|antrenman|yarış|madalya)|(yüz|bin) (sporcu|koşucu|kişi|takım|ülke|gün|kilometre|metre|tekrar|kez|kilo|katılımcı))(?!\p{L})/iu;
 
-/** Post'u temizler ve doğrular. { ok, reason, post } döner. */
-export function guardPost(post, { sourceName }) {
+/**
+ * Post'u onarır (ücretsiz: text-fix.mjs), temizler ve doğrular. { ok, reason, post } döner.
+ * hard: true -> metin düzeltmesiyle geçmeyecek ret (yapı bozuk, konu dışı, kapsam dışı). now: TR yerel zaman (testler sabitler).
+ */
+export function guardPost(post, { sourceName, now = trNow() }) {
+  const pre = [], numLeft = [];
+  const said = []; JSON.stringify(post, (k, v) => { if (typeof v === "string") said.push(v); return v; });
+  const elli = elliIsName(said.join("\n"));
+  const digits = (t) => { pre.push(t); const r = fixNumbers(t, plain(post.eventName ?? ""), elli); numLeft.push(...r.left); return r.text.replace(/[ \t]{2,}/g, " ").trim(); };
+  const cell = (t) => digits(clean(t));
+  // Cümle taşıyan alan: adres ve @hesap silinip eki ortada bırakılmaz, anlamlı söze çevrilir ("bodrum.org'da" -> "internet sitesinde")
+  const prose = (t) => digits(neutralUrls(neutralMentions(plain(t)), URL_RE));
   const slides = (post.slides ?? []).map((s) => {
-    // Yalnızca bilinen alanlarla yeniden kur
-    const o = { type: ["cover", "text", "stat", "end", "table"].includes(s.type) ? s.type : "text" };
+    // Yalnızca görselde çizilen alanlarla yeniden kur (denetçi de okurun göreceği metni görsün)
+    const o = drawnFields(s, ["cover", "text", "stat", "end", "table"].includes(s.type) ? s.type : "text");
     if (o.type === "table") {
-      o.columns = (s.columns ?? []).slice(0, 4).map((c) => clean(c).slice(0, 24));
-      o.rows = (s.rows ?? []).slice(0, 7).map((r) => (r ?? []).slice(0, o.columns.length).map((c) => clean(c).slice(0, 40)));
-      if (s.note) o.note = clean(s.note).slice(0, 140);
+      o.columns = (s.columns ?? []).slice(0, 4).map((c) => cell(c).slice(0, 24));
+      o.rows = (s.rows ?? []).slice(0, 7).map((r) => (r ?? []).slice(0, o.columns.length).map((c) => cell(c).slice(0, 40)));
+      if (s.note) o.note = prose(s.note).slice(0, 140);
       if (Array.isArray(s.highlight)) o.highlight = s.highlight.filter(Number.isInteger).slice(0, 7);
       if (Number.isInteger(s.barCol)) o.barCol = s.barCol;
     }
-    for (const k of FIELDS) if (s[k]) o[k] = s[k];
-    if (Array.isArray(s.bullets)) o.bullets = s.bullets;
     // Alanlar KESİLMEZ (yarım cümle yayınlanmasın): sınırı aşan alan aşağıda gerekçeli retle yazara geri döner
-    for (const k of FIELDS) if (o[k]) o[k] = clean(o[k]);
+    for (const k of FIELDS) if (o[k]) o[k] = k === "value" ? cell(o[k]) : prose(o[k]);
     if (o.type === "end" && o.body) o.body = stripCta(o.body); // son slaytta da çağrı cümlesi yok (2026-11-25)
-    if (o.bullets) o.bullets = o.bullets.map((b) => clean(b)).filter(Boolean).slice(0, 4);
+    if (o.bullets) o.bullets = o.bullets.map((b) => prose(b)).filter(Boolean).slice(0, 4);
     // v2 kapak vurgusu (kırmızı kelime): yalnızca başlıkta gerçekten geçen en çok 3 kelime
     if (o.type === "cover" && s.hl && o.title) {
-      const tw = o.title.toLocaleUpperCase("tr").split(/\s+/);
-      const hw = clean(s.hl).toLocaleUpperCase("tr").split(/\s+/).filter(Boolean).slice(0, 3);
-      if (hw.length && hw.every((h) => tw.some((t) => t.startsWith(h)))) o.hl = hw.join(" ");
+      const up = (x) => x.toLocaleUpperCase("tr");
+      const tw = up(o.title).split(/\s+/);
+      // Yazıldığı gibi kalır, büyütmeyi çizim yapar: burada büyütülünce İngilizce sözcük de "EURASİA" oluyordu
+      const hw = digits(clean(s.hl)).split(/\s+/).filter(Boolean).slice(0, 3);
+      if (hw.length && hw.every((h) => tw.some((t) => t.startsWith(up(h))))) o.hl = hw.join(" ");
     }
     return o;
   })
@@ -107,27 +120,33 @@ export function guardPost(post, { sourceName }) {
     .filter((s) => s.type !== "stat" || (s.value && s.value.length <= 10 && !/['"{}\[\]]/.test(s.value) && s.label))
     // ":" ile bitip içeriği gelmeyen slayt (örn. "Takvim ve kayıt için:") atılır
     .filter((s) => !(s.title && /[:：]\s*$/.test(s.title) && !s.body && !(s.bullets ?? []).length))
+    // Adres silinince içi boşalan metin slaytı ("Tarih ve yer" + hiçbir şey) atılır
+    .filter((s) => !(s.type === "text" && !s.body && !(s.bullets ?? []).length))
     .filter((s) => s.title || s.value || s.body);
   // Instagram karosel sınırı: en fazla 10 slayt (fazlaysa ilk 9 + son slayt)
   if (slides.length > MAX_SLIDES) slides.splice(MAX_SLIDES - 1, slides.length - MAX_SLIDES);
-  // Karoselin kapağı ilk slayt olmalı
-  if (slides.length && slides[0].type !== "cover") return { ok: false, reason: "kapak slaytı yok" };
-  if (!slides.length) return { ok: false, reason: "slayt yok" };
+  // Karoselin kapağı ilk slayt olmalı (kapak var ama sırası yanlışsa öne alınır)
+  const ci = slides.findIndex((s) => s.type === "cover");
+  if (ci > 0) slides.unshift(...slides.splice(ci, 1));
+  if (slides.length && slides[0].type !== "cover") return { ok: false, hard: true, structure: true, reason: "kapak slaytı yok" };
+  if (!slides.length) return { ok: false, hard: true, structure: true, reason: "slayt yok" };
+  const captionText = stripCta(prose(String(post.caption ?? "").replace(/^\s*kaynak\s*:.*$/gim, "")));
   // Kesin kural: yarış kategorisi/divizyonu adı yazılmaz (eksik liste yanıltıcı olur). Model kurala uymazsa kod durdurur.
-  const allText = JSON.stringify(slides) + " " + String(post.caption ?? "");
-  if ((/kategori|divizyon|division/i.test(allText) && /\b(Beginner|Scaled|Intermediate|Advanced|Elite|Elit|RX'?|Masters?|Teens?|Hybrid|Pro|Open)\b/.test(allText)) || /\b(Beginner|Scaled|Intermediate|Advanced|RX|Masters|Teens|Elite 15|Pro Doubles|Pro Division|Doubles (Women|Men|Mixed)|Relay|(Open|Pro) (Women|Men|Doubles|Division)|Age Groups?)\b/.test(allText)
+  const allText = JSON.stringify(slides) + " " + captionText;
+  // Resmî adında "Masters" geçen yarış kategori adı sayılmaz ("Masters Fitness Championship" haberi 16 Aralık'ta bu yüzden elendi)
+  const catText = allText.replace(/\bMasters (?:Fitness (?:Championship|Collective)|Throwdown|Games|Athletics)\b/gi, " ")
+    // "World Masters Weightlifting Championships", "World Masters Track and Field Championships"; arada kategori sözcüğü varsa ("Masters Age Group Championship") istisna yok
+    .replace(/(?<!\p{L})Masters (?:(?!Divi|Categ|Kateg|Class|Teen|Elit|Open|Pro|Scaled|Relay|Doubles|Men|Women|Mixed|Beginner|Intermed|Advanc|Age |Group|Hybrid|Rx|Masters)(?:CrossFit|HYROX|and|\p{Lu}\p{Ll}+) ){0,3}(?:Championships?|Cup|League)(?!\p{L})/gu, " ");
+  if ((/kategori|divizyon|division/i.test(catText) && /\b(Beginner|Scaled|Intermediate|Advanced|Elite|Elit|RX'?|Masters?|Teens?|Hybrid|Pro|Open)\b/.test(catText)) || /\b(Beginner|Scaled|Intermediate|Advanced|RX|Masters|Teens|Elite 15|Pro Doubles|Pro Division|Doubles (Women|Men|Mixed)|Relay|(Open|Pro) (Women|Men|Doubles|Division)|Age Groups?)\b/.test(catText)
     // G16 30 Kas: "PRO ve OPEN" büyük harfle ve "kategori" kelimesi olmadan süzgeçten kaçtı
-    || catPair(slides, post.caption))
+    || catPair(slides, captionText))
     return { ok: false, reason: "yarış kategorisi adları yazılmış (Beginner, Scaled, Advanced vb.): kategori adlarını tamamen çıkar" };
   // Türkçe kategori/seviye adları da yasak (denetim 2026-11-22; G17: "elit takım kategorisi", "çocuk kategorisi"; G18: "giriş seviyesi")
-  const trCat = allText.match(TR_CAT_RE);
+  // "iki seviyede" rakama dönmeden önceki haliyle bakılır
+  const trCat = allText.match(TR_CAT_RE) ?? pre.join(" . ").match(TR_CAT_RE);
   if (trCat) return { ok: false, reason: `kategori/seviye adı yazılmış ("${trCat[0]}"): kategori ve seviye adlarını tamamen çıkar` };
-  // Sayılar rakamla (kullanıcı kuralı): "iki antrenman" değil "2 antrenman"; "bir" ve üleştirme (ikişer) serbest
-  const numWord = allText.match(NUM_WORD_RE);
-  // "on/yüz/bin" eşsesli: yalnızca sayı bağlamında yakalanır (denetim G1)
-  const numWord2 = numWord ? null : allText.match(NUM_WORD2_RE);
-  if (numWord2) return { ok: false, reason: `sayı yazıyla yazılmış ("${numWord2[0]}"): tüm sayıları rakamla yaz (10, 100, 1000)` };
-  if (numWord) return { ok: false, reason: `sayı yazıyla yazılmış ("${numWord[0]}"): tüm sayıları rakamla yaz (2, 3, 10)` };
+  // Sayılar rakamla (kullanıcı kuralı): "iki antrenman" kendiliğinden "2 antrenman" olur; "bir" ve üleştirme (ikişer) serbest. Çevrilemeyen kalırsa ret.
+  if (numLeft.length) return { ok: false, reason: `sayı yazıyla yazılmış ("${[...new Set(numLeft)].slice(0, 6).join('", "')}"): tüm sayıları rakamla yaz (2, 10, 1000) ya da cümleyi değiştir` };
   // Kesin kural (kullanıcı): ücret/fiyat yazılmaz; isteyen resmî sayfadan bakar
   if (/(kayıt|katılım|giriş)\s*(ücret|bedel)|ücreti(?!\p{L})|\d[\d.,]*\s*(TL|USD|EUR|GBP|CHF|euro|dolar|lira|sterlin)(?!\p{L})|\d[\d.,]*\s*[₺$€£]|[₺$€£]\s*\d/iu.test(allText))
     return { ok: false, reason: "ücret/fiyat yazılmış: kayıt ücreti ve fiyatları tamamen çıkar" };
@@ -139,7 +158,19 @@ export function guardPost(post, { sourceName }) {
   });
   if (tooLong.length) return { ok: false, reason: `metin çok uzun, kısalt (yarım cümle olmasın): ${tooLong.join("; ")}` };
 
-  let caption = stripCta(clean(post.caption ?? "").replace(/^\s*kaynak\s*:.*$/gim, "")).slice(0, 1900);
+  // Kopuk cümle (silinen addan kalan ek) ve tarihi geçmiş olayın "açılıyor / yapılacak" diye yazılması (HYROX London Olympia postu, 12 Aralık)
+  const years = [...`${allText} ${post.eventName ?? ""}`.matchAll(/(?<!\d)20\d\d(?!\d)/g)].map((m) => Number(m[0]));
+  const nextYear = years.some((x) => x > now.getFullYear());
+  // Altında madde ya da metin olan slayt başlığı ":" ile bitebilir ("Kayıt bilgileri:")
+  const heading = (s) => (s.title && (s.body || (s.bullets ?? []).length) ? s.title.replace(/[ \t]*[:：][ \t]*$/, "") : s.title);
+  for (const t of [...slides.flatMap((s) => [s.kicker, s.label, heading(s), s.subtitle, s.body, ...(s.bullets ?? []), s.note]), captionText].filter(Boolean)) {
+    const cut = brokenText(t);
+    if (cut) return { ok: false, reason: `kopuk cümle ("${cut.slice(0, 80)}"): cümleyi tamamla ya da çıkar` };
+    const late = tenseIssue(t, now, { nextYear, known: futureDates(allText, now) });
+    if (late) return { ok: false, reason: `tarihi geçmiş olay gelecek ya da şimdiki zamanla yazılmış ("${late.slice(0, 140)}"): olay bittiyse geçmiş zamanla yaz` };
+  }
+
+  let caption = captionText.slice(0, 1900);
   // Hashtag: her biri en fazla 30 karakter (# hariç; uzunsa atılır), tekrarsız, en fazla 12; şapkalı harf temizlenir
   const tags = [...new Set((post.hashtags ?? []).map((h) => "#" + String(h).normalize("NFKC").replace(/[âÂîÎûÛ]/g, (c) => HAT[c]).replace(/^#+/, "").replace(/[^\p{L}\p{N}_]/gu, "")))]
     .filter((h) => h.length > 2 && h.length - 1 <= MAX_TAG_LEN && !GENERIC_TAGS.has(h.toLocaleLowerCase("tr"))).slice(0, MAX_TAGS);
@@ -149,13 +180,13 @@ export function guardPost(post, { sourceName }) {
   // Kaynak adı da süzülür: yalnızca harf, rakam, boşluk ve . ' & , - karakterleri; en fazla 80 karakter, kelime sınırında
   // Alan adı/kullanıcı adı biçimindeki kaynak adı yayıncı adına çevrilir ("@olympos.games" → "Olympos", "Vietnam.vn" → "Vietnam", "BARBEND.COM" → "Barbend");
   // yoksa link süzgecine takılıp eleniyor ya da ham alan adı (VIETNAM.VN, 365sport.vn) caption'a sızıyordu (BF1/G13)
-  const src = String(sourceName ?? "").normalize("NFKC").replace(/[âÂîÎûÛ]/g, (c) => HAT[c]).replace(/https?:\/\//gi, "").replace(/@/g, "")
+  const src = prettySource(String(sourceName ?? "").normalize("NFKC").replace(/[\u00e2\u00c2îÎûÛ]/g, (c) => HAT[c]).replace(/https?:\/\//gi, "").replace(/@/g, "")
     .replace(/(?<![\p{L}\p{N}_.-])(?:(?:www|m)\.)?([\p{L}\p{N}][\p{L}\p{N}_-]*)(?:\.[\p{L}\p{N}_-]+)*\.(?:\p{L}{2,}|\d{4})(?:[/?#]\S*)?(?![\p{L}\p{N}])/giu, (m, a) => {
       if (/^\d+$/.test(a) && !/\p{L}/u.test(m)) return m; // saf tarih/sayı ("2026.11.24") bozulmaz
       const allCaps = a === a.toUpperCase() && /\p{Lu}/u.test(a) && a.length > 1;
       const base = (allCaps ? a.toLowerCase() : a).replace(/_/g, " ");
       return base.charAt(0).toUpperCase() + base.slice(1);
-    }).replace(URL_RE, "").replace(/[^\p{L}\p{N} .'&,-]/gu, "").replace(/\s+/g, " ").trim().replace(/^(.{80}).+$/s, (m) => m.slice(0, 81).replace(/\s+\S*$/, "")) || "Hibrit Portal derlemesi"; // kelime ortasında kesilmez
+    }).replace(URL_RE, "").replace(/[^\p{L}\p{N} .'&,-]/gu, "").replace(/\s+/g, " ").trim().replace(/^(.{80}).+$/s, (m) => m.slice(0, 81).replace(/\s+\S*$/, ""))) || "Hibrit Portal derlemesi"; // kelime ortasında kesilmez
   // Son açıklama en fazla 2200 karakter: gerekirse gövde kısaltılır; "Kaynak:" satırı ve etiketler korunur
   const tail = `\n\nKaynak: ${src}${tags.length ? `\n\n${tags.join(" ")}` : ""}`;
   const room = MAX_CAPTION - tail.length;
@@ -164,10 +195,10 @@ export function guardPost(post, { sourceName }) {
 
   // Tablo sütun/satır/notları da denetlenir (seri satırları web sayfalarından türeyen model çıktısıdır)
   const all = [caption, ...slides.flatMap((s) => [...FIELDS.map((k) => s[k]), ...(s.bullets ?? []), ...(s.columns ?? []), ...(s.rows ?? []).flat(), s.note])].filter(Boolean).join(" ");
-  if (BAD.test(all)) return { ok: false, reason: "yasaklı ifade (spam/reklam şüphesi)" };
+  if (BAD.test(all)) return { ok: false, hard: true, reason: "yasaklı ifade (spam/reklam şüphesi)" };
   // country boşsa da metinden karar verilir; yurt dışı ATHX kaçmaz (G18)
-  if (isForeignAthx(all, post.country)) return { ok: false, reason: "yurt dışı ATHX yarışı (kullanıcı kuralı: ATHX yalnızca Türkiye'de olursa paylaşılır)" };
-  if (!TOPIC.test(all)) return { ok: false, reason: "konu dışı görünüyor" };
+  if (isForeignAthx(all, post.country)) return { ok: false, hard: true, reason: "yurt dışı ATHX yarışı (kullanıcı kuralı: ATHX yalnızca Türkiye'de olursa paylaşılır)" };
+  if (!TOPIC.test(all)) return { ok: false, hard: true, reason: "konu dışı görünüyor" };
   const judge = all.match(/(skandal|şok|olay yarattı|tepki çekti|rezalet|utanç|hezimet|fiyasko|tartışma yarattı|(?<![a-zçğıöşü])rezil|facia|felaket|yerden yere|destan yazdı|damga vurdu|ezip geçti|silip süpürdü|ders verdi|yerle bir|efsanevi|muhteşem|inanılmaz|mükemmel|çılgın|harika)/i);
   if (judge) return { ok: false, reason: `tarafsızlık: yargılayıcı ifade ("${judge[0]}")` };
   // Kişi sözü / alıntı (kural: antrenör, yetkili, uzman alıntısı yok)
@@ -178,7 +209,7 @@ export function guardPost(post, { sourceName }) {
   const cliche = all.match(/(^|[\s.!?])(bir not:|not:|unutmayın|peki ya|hadi |keşfedin|derledik|işte karşınızda|sporseverler)/i);
   if (cliche) return { ok: false, reason: `kalıp ifade ("${cliche[2]}"); haber dili kullan` };
   if ((all.match(/!/g) ?? []).length > 1) return { ok: false, reason: "birden fazla ünlem; en fazla 1" };
-  if (/ignore (all|previous)|önceki talimat|system prompt/i.test(all)) return { ok: false, reason: "talimat enjeksiyonu şüphesi" };
+  if (/ignore (all|previous)|önceki talimat|system prompt/i.test(all)) return { ok: false, hard: true, reason: "talimat enjeksiyonu şüphesi" };
   const eventName = clean(post.eventName ?? "").slice(0, 80);
   // Noktalı IG kullanıcı adları da (@olympos.games) link sayılır: muafiyet listesi dışarıdan gelen alan adlarını sızdırıyordu (güvenlik incelemesi 2026-11-23). Kapalı kalır.
   const lk = `${all} ${eventName}`.match(LINKISH_RE);

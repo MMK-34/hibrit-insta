@@ -291,7 +291,7 @@ const DIGIT_NAME = ["sıfır", "bir", "iki", "üç", "dört", "beş", "altı", "
 const spoken = (w) => {
   const d = (String(w).match(/(\d{1,2})[.:]00$/) ?? String(w).match(/(\d+)$/))?.[1];
   if (!d) return lower(w);
-  return /000$/.test(d) ? "bin" : /00$/.test(d) ? "yüz" : /\d0$/.test(d) ? TEN_NAME[Number(d.at(-2))] : DIGIT_NAME[Number(d.at(-1))];
+  return /000$/.test(d) ? "bin" : /\d00$/.test(d) ? "yüz" : /[1-9]0$/.test(d) ? TEN_NAME[Number(d.at(-2))] : DIGIT_NAME[Number(d.at(-1))];
 };
 export function fitSuffix(word, suf) {
   const w = spoken(word), v = (w.match(/[aeıioöuü]/g) ?? []).pop(), s = lower(suf);

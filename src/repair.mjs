@@ -59,22 +59,40 @@ function changes(from, to, at) {
   return out;
 }
 
-// Ay adları (fold edilmiş): Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, İtalyanca
-const MONTHS = ["ocak?|jan(?:uar|uary|v|vier)?|ene(?:ro)?|gen(?:naio)?", "sub(?:at)?|feb(?:ruar|ruary|rero|braio)?|fev(?:r|rier)?", "mart?|march|marz|maerz|mars|marzo", "nis(?:an)?|apr(?:il|ile)?|avr(?:il)?|abr(?:il)?",
-  "may(?:is|o)?|mai|mag(?:gio)?", "haz(?:iran)?|june?|juni|juin|junio|giu(?:gno)?", "tem(?:muz)?|july?|juli|juil(?:let)?|julio|lug(?:lio)?", "agu(?:stos)?|aug(?:ust)?|aout|ago(?:sto)?", "eyl(?:ul)?|sept?(?:ember|embre|iembre)?|set(?:tembre)?",
-  "ekim?|oct(?:ober|obre|ubre)?|okt(?:ober)?|ott(?:obre)?", "kas(?:im)?|nov(?:ember|embre|iembre)?", "ara(?:lik)?|dec(?:ember|embre)?|dez(?:ember)?|dic(?:iembre|embre)?"];
-const monthNo = (w) => MONTHS.findIndex((m) => new RegExp(`^(?:${m})$`).test(fold(w))) + 1;
+// Kaynaktaki ay adları (Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, İtalyanca, Portekizce, Felemenkçe, Lehçe; fold edilmiş); gönderide yalnızca Türkçe tam ad aranır
+const MONTHS = ["ocak?|jan(?:uary?|uari|v|vier|eiro)?|ene(?:ro)?|gen(?:naio)?|stycznia", "sub(?:at)?|feb(?:ruary?|ruari|rero|braio)?|fev(?:r|rier|ereiro)?|lutego", "mart?|march|marz|maerz|mars|marzo|marco|maart|mrt|marca", "nis(?:an)?|apr(?:il|ile)?|avr(?:il)?|abr(?:il)?|kwietnia",
+  "may(?:is|o)?|mai|mei|maio|maja|mag(?:gio)?", "haz(?:iran)?|june?|juni|juin|junio|junho|giu(?:gno)?|czerwca", "tem(?:muz)?|july?|juli|juil(?:l(?:et)?)?|julio|julho|lug(?:lio)?|lipca", "agu(?:stos)?|aug(?:ust|ustus)?|aout|ago(?:sto)?|sierpnia", "eyl(?:ul)?|sept?(?:ember|embre|iembre)?|set(?:t(?:embre)?|embro)?|wrzesnia",
+  "ekim?|oct(?:ober|obre|ubre)?|okt(?:ober)?|ott(?:obre)?|outubro|pazdziernika", "kas(?:im)?|nov(?:ember|embre|iembre|embro)?|listopada", "ara(?:lik)?|dec(?:ember|embre)?|dez(?:ember|embro)?|dic(?:iembre|embre)?|grudnia"].map((m) => new RegExp(`(?<![a-z])(?:${m})(?![a-z])\\.?`, "g"));
+const AYLAR = ["ocak", "subat", "mart", "nisan", "mayis", "haziran", "temmuz", "agustos", "eylul", "ekim", "kasim", "aralik"];
+// Başka anlamı da olan kısaltmalar: küçük harfle yazılıp ardından nokta, yıl ya da "- 17 set 2027" gelmiyorsa ("14-17 kas grubu", "3-5 set", "ages 14-17 may register") ay değildir; öbürleri yalnızca günün ardında aydır ("Set 8-12 tekrar")
+const AY_DEGIL = /(?<!\p{L})(?:set|ara|kas|eki|ago|sub|may|mag|gen)(?!\p{L}|\.| ?20\d\d| ?[-–] ?\d{1,2}\.? \p{Ll}{3}(?:\.| 20\d\d))/gu, AY_KISA = /^(?:set|ara|kas|tem|mag|gen|ago|eki|sub|lug|giu|ott|dic|ene|abr)\.?$/;
+const WEEKDAY = new RegExp("(?:, ?)?(?<![a-z])(?:(?:(?:mon|tues?|wed(?:nes)?|thu(?:rs?)?|fri|sat(?:ur)?|sun)(?:day)?|pazartesi|sali|carsamba|persembe|cuma(?:rtesi)?|pazar|(?:mon|diens|donners|frei|sams|sonn)tag|mittwoch|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|lunes|martes|miercoles|jueves|viernes"
+  + "|sabado|domingo|(?:lune|marte|mercole|giove|vener)di|sabato|domenica|(?:segunda|terca|quarta|quinta|sexta)(?:-feira)?|(?:maan|dins|woens|donder|vrij|zater|zon)dag)(?![a-z])\\.?,?|(?:mo|di|mi|do|fr|sa|so)\\.,?(?= ?\\d))", "g");
+const TO = "(?:-|'[dt][ae]n(?![a-z])|(?<![a-z])(?:to|through|thru|until|till|ile|ila|bis|al|all'|a|au|jusqu'au|hasta|tot(?: en met)?|t/m|do)(?![a-z]))";
+const NUM_RANGE = new RegExp(`(?<![\\d.,:/])(\\d{1,2})([./])(\\d{1,2})(?:\\2(20\\d\\d))? ?${TO} ?(\\d{1,2})\\2(\\d{1,2})(?:\\2(20\\d\\d))?(?![\\d:]|[.,/]\\d)`, "g");
+const RANGE = new RegExp(`(?:(?<!(?<!\\d)\\d{1,2}\\.? )<(\\d+)> )?(?<![\\d.,:/])(\\d{1,2})\\.?(?: <(\\d+)>)?(?: (20\\d\\d))?,? ?${TO} ?(?:<(\\d+)> )?(\\d{1,2})(?![.,:/]?\\d)(?=\\.?(?: <(\\d+)>)?(?: (20\\d\\d))?)`, "g");
 /**
- * Metindeki tarih aralıkları: "14-17 Ekim 2027", "October 14–17, 2027", "14. bis 17. Oktober", "14 Ekim 2027 - 17 Ekim 2027", "2027-10-14 - 2027-10-17" -> "14-17/10" ve
- * yıl yazıyorsa "14-17/10/2027"; "28 Oct - 2 Nov" -> "28-2/11". Ayı yazmayan aralık (yaş, saat, km) alınmaz.
+ * Metindeki tarih aralıkları: "14-17 Ekim 2027", "October 14–17, 2027", "14. bis 17. Oktober", "14 Ekim 2027 - 17 Ekim 2027", "2027-10-14 - 2027-10-17", "14, 15, 16 and 17 October"
+ * -> "14-17/10" ve yıl yazıyorsa "14-17/10/2027"; "28 Oct - 2 Nov" -> "28-2/11". Ayı yazmayan aralık (yaş, saat, km) alınmaz. "10/04/2027 - 10/06/2027" iki türlü de okunur.
  */
 export function dateRanges(text) {
-  let t = fold(text).replace(/[–—]/g, "-").replace(/(?<!\d)(20\d\d)-(\d\d)-(\d\d)(?!\d)/g, " $3 <$2> $1 ").replace(/(?<![\d.,:])(\d{1,2})[./](\d{1,2})(?:[./](20\d\d)|\.)(?!\d)/g, (_, d, m, y) => ` ${m > 12 ? `${m} <${d}>` : `${d} <${m}>`} ${y ?? ""} `);
-  MONTHS.forEach((m, i) => { t = t.replace(new RegExp(`(?<![a-z])(?:${m})(?![a-z])\\.?`, "g"), ` <${i + 1}> `); });
-  t = t.replace(/(?<=\d)(?:st|nd|rd|th|er)(?![a-z])|(?<![a-z])(?:(?:mon|tues?|wed(?:nes)?|thu(?:rs)?|fri|sat(?:ur)?|sun)(?:day)?|pazartesi|sali|carsamba|persembe|cuma(?:rtesi)?|pazar|de|of|the)(?![a-z])\.?|[,()]/g, " ").replace(/[ \u00a0]+/g, " ");
-  const out = new Set();
-  for (const m of t.matchAll(/(?:<(\d+)> )?(?<![\d.,:/])(\d{1,2})\.?(?: <(\d+)>)?(?: 20\d\d)? ?(?:-|(?<![a-z])(?:to|through|thru|until|till|ile|bis|al|au)(?![a-z])) ?(?:<(\d+)> )?(\d{1,2})(?![.,:/]?\d)(?=\.?(?: <(\d+)>)?(?: (20\d\d))?)/g))
-    for (const mo of m[3] ? [m[6] ?? m[3]] : m[4] ? [m[4]] : [m[1], m[6]]) if (mo) { const k = `${Number(m[2])}-${Number(m[5])}/${Number(mo)}`; out.add(k); if (m[7]) out.add(`${k}/${m[7]}`); }
+  const out = new Set(), add = (a, b, mo, y) => { if (![a, b].every((x) => x >= 1 && x <= 31) || !(mo >= 1 && mo <= 12)) return; const k = `${Number(a)}-${Number(b)}/${Number(mo)}`; out.add(k); if (y) out.add(`${k}/${y}`); };
+  let t = fold(String(text ?? "").replace(AY_DEGIL, "·")).replace(/[\u2010-\u2015\u2212~]/g, "-").replace(/[’‘]/g, "'").replace(/[ \u00a0]+/g, " ")
+    .replace(/(?<!\d)(20\d\d)-(\d\d)-(\d\d)(?!\d)(?:t\d\d:\d\d[\d:.]*(?:z|[+-]\d\d:?\d\d)?)?(\/(?=20\d\d-\d\d-\d\d))?/g, (_, y, m, d, to) => ` ${d} <${m}> ${y} ${to ? "- " : ""}`)
+    .replace(NUM_RANGE, (w, a, sep, b, y1, c, d, y2) => { if (sep === "." && !y1 && !y2) return w; if (b <= 12) add(a, c, d, y2 ?? y1); if (sep === "/" && a <= 12) add(b, d, c, y2 ?? y1); return " ; "; })
+    .replace(/(?<![\d.,:])(\d{1,2})[./](\d{1,2})(?:[./](20\d\d)|\.)(?!\d)/g, (_, d, m, y) => ` ${m > 12 ? `${m} <${d}>` : `${d} <${m}>`} ${y ?? ""} `)
+    .replace(/(?<=\d)(?:st|nd|rd|th|er|o|°)(?![a-z])/g, "").replace(WEEKDAY, " ").replace(/(?<![a-z'])(?:de|del|of|the|el|le|dem|den|zum|zur)(?![a-z])/g, " ").replace(/\([ \u00a0]*\)/g, " ").replace(/[()]/g, " , ").replace(/ +/g, " ");
+  MONTHS.forEach((re, i) => { t = t.replace(re, (w, at) => (AY_KISA.test(w) && !/\d\.? $/.test(t.slice(Math.max(0, at - 4), at)) ? w : ` <${i + 1}> `)).replace(/ +/g, " "); });
+  // "14 October 2027, 09:00 - 17 October": iki tarih arasındaki saat atılır
+  t = t.replace(/ ?,(?= ?20\d\d(?!\d))/g, "").replace(/(?<=<\d+>(?: 20\d\d)?),? (?:at |saat )?\d{1,2}[:.]\d\d(?: ?[ap]\.?m\.?)?(?= ?- ?(?:<\d+> \d|\d{1,2}\.? <))/g, "")
+    .replace(/(?<![a-z])(?:between|zwischen|entre),? ((?:<\d+> )?\d{1,2}\.?(?: <\d+>)?(?: 20\d\d)?),? (?:and|und|et|y|e) (?=(?:<\d+> )?\d)/g, "$1 - ")
+    // Günler tek tek de yazılır: "12 y 13 de junio", "17, 18 and 19 September", "10-11-12". Art arda gelen günler aralıktır; "1st, 8th and 15th" ile "5 Ekim, 6 sporcu" değildir
+    .replace(/(?<![\d.,:/<-])\d{1,2}(?!\d)\.?(?: <\d+>)?(?: ?(?:,? ?(?<![a-z])(?:and|ve|und|et|y|e)(?![a-z])|[&+,-]) ?\d{1,2}(?![\d:>]|[.,]\d)\.?(?: <\d+>)?)+/g, (w) => {
+      const L = [...w.matchAll(/(?<![\d<])(\d{1,2})(?![\d>])\.?(?: (<\d+>))?/g)], d = L.map((x) => Number(x[1])), last = L.at(-1);
+      return d.every((x, i) => !i || x === d[i - 1] + 1 || (x === 1 && d[i - 1] >= 28)) && (d.length > 2 || /[a-z&+]/.test(w)) && (last[2] || !L.some((x) => x[2])) ? `${L[0][0]} - ${last[0]}` : w;
+    });
+  // Ay sırayla: bitişin ardındaki ("28 Oct - 2 Nov"), bitişin önündeki ("Oct 28 - Nov 2"), aralığın önündeki ("October 14-17"); yıl yalnızca ilk uçta yazıyorsa o sayılır (yeni yıla geçiyorsa bir sonraki)
+  for (const [, m0, a, m1, y1, m2, b, m3, y2] of t.matchAll(RANGE)) { const mo = m1 ? (m3 ?? m2 ?? m1) : (m2 ?? m0 ?? m3); if (mo) add(a, b, mo, y2 ?? (y1 && m1 && Number(mo) < Number(m1) ? String(Number(y1) + 1) : y1)); }
   return out;
 }
 
@@ -114,14 +132,22 @@ export function applyEdits(post, edits, sourceText = "") {
       return { ok: false, reason: `"${find.trim()}" postta birden çok yerde farklı anlamda geçiyor` };
   }
   const hits = new Set();
-  // Tek bir günü düzelten satır ("17 Ekim" -> "16 Ekim"), o gün postta tek başına da geçiyorsa kaynağın da yazdığı aralığın ("14-17 Ekim") sonuna dokunmaz, orada yalnızca yanlış yılı
-  // düzeltir; kaynak bu aralığı yazmıyorsa o da yanlıştır, aynı satırla düzelir ("14-17" -> "14-16")
-  const ranges = dateRanges(sourceText), SPAN = /(?<![\p{N}.,:])(\d{1,2})(?:[ \u00a0]\p{L}+)?(?:[ \u00a0]20\d\d)?[ \u00a0]?[-–][ \u00a0]?$/u;
+  // Tek bir günü düzelten satır ("17 Ekim" -> "16 Ekim"), o gün postta tek başına da geçiyorsa kaynağın da yazdığı aralığın ("14-17 Ekim") sonuna dokunmaz; satır yılı da düzeltiyorsa ve
+  // aralığın yılı da yanlışsa orada yalnızca yıl düzelir. Kaynak bu aralığı yazmıyorsa o da yanlıştır, aynı satırla düzelir ("14-17" -> "14-16")
+  const ranges = dateRanges(sourceText), SPAN = /(?<![\p{N}.,:])(\d{1,2})(?:[ \u00a0]\p{L}+)?(?:[ \u00a0]20\d\d)?[ \u00a0]?[-–][ \u00a0]?$/u, DAY = /^(\d{1,2})(?!\d)(?:[ \u00a0](\p{L}+)(?:[ \u00a0](20\d\d)(?!\d))?)?/u;
   const alone = list.map(({ find }) => /^\p{N}/u.test(find) && texts(post).some((t) => [...t.matchAll(finder(find))].some((m) => !SPAN.test(t.slice(0, m.index)))));
-  /** a yerindeki gün kaynağın da yazdığı bir aralığın sonuysa doğrulanan bölümün ("17 Ekim", yılı da tutuyorsa "17 Ekim 2027") bittiği yer, değilse a. */
-  const sureTo = (t, a) => {
-    const from = t.slice(0, a).match(SPAN), d = from && t.slice(a).match(/^(\d{1,2})[ \u00a0](\p{L}+)(?:[ \u00a0](20\d\d))?/u), key = d && `${Number(from[1])}-${Number(d[1])}/${monthNo(d[2])}`;
-    return !key || !ranges.has(key) ? a : a + d[0].length - (d[3] && !ranges.has(`${key}/${d[3]}`) ? d[3].length : 0);
+  /** a yerindeki gün kaynağın da yazdığı bir aralığın sonuysa orada yapılacak değişiklikler (çoğunlukla boş: dokunma); aralık değilse, kaynak yazmıyorsa ya da satır olduğu gibi uygulanacaksa null. */
+  const atRangeEnd = (t, a, { find, replace }) => {
+    const from = t.slice(0, a).match(SPAN), d = from && t.slice(a).match(DAY), key = d?.[2] && `${Number(from[1])}-${Number(d[1])}/${AYLAR.indexOf(fold(d[2])) + 1}`;
+    if (!key || !ranges.has(key)) return null;
+    const f = find.match(DAY), r = replace.match(DAY), years = [...ranges].filter((x) => x.startsWith(`${key}/`)).map((x) => x.slice(key.length + 1));
+    // Kaynak aralığın yılını yazmıyorsa, posttaki yıl kaynakta hiç geçmiyorsa yanlış sayılır
+    const badYear = !!f?.[3] && r?.[3] !== f[3] && (years.length ? !years.includes(f[3]) : !sourceText.includes(f[3]));
+    if (f && r && Number(f[1]) === Number(r[1]) && fold(f[2] ?? "") === fold(r[2] ?? "")) return badYear || !f[3] || r[3] === f[3] ? null : [];
+    const y = !years.length || years.includes(r?.[3]) ? r?.[3] ?? "" : years.length === 1 ? years[0] : null;
+    if (!badYear || y === null) return [];
+    const e = a + d[0].length, suf = t.slice(e).match(/^'(\p{L}{1,7})(?!\p{L})/u)?.[1], old = suf && withSuffix(f[3], y || d[2], suf), fit = old?.includes("'") ? old.slice(old.lastIndexOf("'") + 1) : suf;
+    return [{ s: e - 4 - (y ? 0 : 1), e, t: y }, ...(suf && fit !== suf ? [{ s: e + 1, e: e + 1 + suf.length, t: fit }] : [])];
   };
   /**
    * Bütün düzeltmeleri bir alana aynı anda uygular: her parça özgün metinde aranır, yalnızca değiştirdiği yer yazılır. Böylece bir düzeltmenin yazdığını
@@ -137,13 +163,13 @@ export function applyEdits(post, edits, sourceText = "") {
       // Doğru hali metinde zaten yazan yer korunur: "Fitness Park Fitness Park HYROX Paris" olmasın
       const right = replace.includes(find) ? [...t.matchAll(finder(replace))].map((m) => [m.index, m.index + m[0].length]) : [];
       for (const m of t.matchAll(finder(find))) {
-        const a = m.index, b = a + m[0].length, sure = alone[n] ? sureTo(t, a) : a;
+        const a = m.index, b = a + m[0].length, range = alone[n] ? atRangeEnd(t, a, list[n]) : null;
         if (right.some(([x, y]) => a < y && b > x)) continue;
         // Kesmeli ek yeni ada uyar; ek ayrı bir değişikliktir, uzun düzeltme eki de yazdıysa onunki kalır
         const put = withSuffix(find, replace, m[1]), suf = m[1] && put.startsWith(`${replace}'`) ? put.slice(replace.length + 1) : null;
-        const own = (suf === null ? changes(m[0], put, a) : changes(find, replace, a)).map((x) => ({ ...x, n, a, b: a + find.length })).filter((x) => sure === a || (x.s >= sure && x.e > x.s)), tail = { s: a + find.length + 1, e: b, t: suf, n };
+        const own = (range ?? (suf === null ? changes(m[0], put, a) : changes(find, replace, a))).map((x) => ({ ...x, n, a, b: a + find.length })), tail = { s: a + find.length + 1, e: b, t: suf, n };
         if (!own.length || own.some(clash)) continue;
-        done.push(...own.filter((x) => !has(x)), ...(suf !== null && suf !== m[1] && !has(tail) && !clash(tail) ? [tail] : []));
+        done.push(...own.filter((x) => !has(x)), ...(!range && suf !== null && suf !== m[1] && !has(tail) && !clash(tail) ? [tail] : []));
         hits.add(n);
       }
     }

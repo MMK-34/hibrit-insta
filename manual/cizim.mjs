@@ -9,6 +9,7 @@ const FONTS = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "fon
 const C = { ink: "#0e0f12", paper: "#f3efe7", red: "#e8321e", mute: "#8e897f", line: "#2a2c31", cell: "#1d1f25", soft: "#5a2018", steel: "#4a4c52" };
 const MONTHS = ["OCAK", "ŞUBAT", "MART", "NİSAN", "MAYIS", "HAZİRAN", "TEMMUZ", "AĞUSTOS", "EYLÜL", "EKİM", "KASIM", "ARALIK"];
 const HEAD = 'font-family="Big Shoulders Display" font-weight="800"', TEXT = 'font-family="Inter" font-weight="600"';
+const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const draw = (body) => sharp(new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="${C.ink}"/>${body}</svg>`,
   { font: { fontFiles: ["BigShouldersDisplay-ExtraBold.ttf", "Inter-700.ttf", "Inter-600.ttf"].map((f) => path.join(FONTS, f)), loadSystemFonts: false } }).render().asPng()).jpeg({ quality: 95 }).toBuffer();
 
@@ -37,6 +38,6 @@ export function plateArt(plates) {
   return draw(`<rect x="0" y="${y - 11}" width="${W}" height="22" fill="#3a3c42"/>${plates.slice(0, 3).map(([big, small], i) => {
     const x = 218 + i * 322, hot = i === 0;
     return `<circle cx="${x}" cy="${y}" r="${r}" fill="#17191e" stroke="${hot ? C.red : C.steel}" stroke-width="10"/><circle cx="${x}" cy="${y}" r="${r - 26}" fill="none" stroke="${C.line}" stroke-width="3"/>`
-      + `<text x="${x}" y="${y + 6}" text-anchor="middle" ${HEAD} font-size="78" fill="${C.paper}">${big}</text><text x="${x}" y="${y + 58}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="25" letter-spacing="2" fill="${hot ? C.red : C.mute}">${small}</text>`;
+      + `<text x="${x}" y="${y + 6}" text-anchor="middle" ${HEAD} font-size="78" fill="${C.paper}">${esc(big)}</text><text x="${x}" y="${y + 58}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="25" letter-spacing="2" fill="${hot ? C.red : C.mute}">${esc(small)}</text>`;
   }).join("")}`);
 }

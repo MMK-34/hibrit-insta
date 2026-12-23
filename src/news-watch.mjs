@@ -51,8 +51,8 @@ export function trackMust(watch, items, now = Date.now(), { count = true, why = 
 }
 
 /** Sonucu yazar: "yayında", "elendi", "tekrar", "bekliyor". Kayıtta olmayan haber için bir şey yapmaz. */
-export function markMust(watch, ids, st, why = "") {
-  for (const id of ids ?? []) if (watch[id]) { watch[id].st = st; watch[id].at = new Date().toISOString(); watch[id].why = String(why).replace(/\s+/g, " ").slice(0, 200); }
+export function markMust(watch, ids, st, why = "", now = Date.now()) {
+  for (const id of ids ?? []) if (watch[id]) { watch[id].st = st; watch[id].at = new Date(now).toISOString(); watch[id].why = String(why).replace(/\s+/g, " ").slice(0, 200); }
 }
 
 /** Seçici önemli habere 5-6 verdiyse eşik puanına çıkarılır (ön eleme, süzgeç ve denetçi yine çalışır). */

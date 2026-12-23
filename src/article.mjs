@@ -69,7 +69,8 @@ const slim = (html) => eachTag(html, (t) => {
   const keep = [...t.matchAll(/\s(class|id|itemprop|property)\s*=\s*("[^"<>]{0,400}"|'[^'<>]{0,400}')/gi)].map((m) => ` ${m[1]}=${m[2]}`).join("");
   return `${n}${keep}>`;
 });
-const strip = (html) => slim(String(html).replace(/<!--[\s\S]*?(?:-->|$)/g, " ").replace(/<head\b[\s\S]*?<\/head\s*>/i, " ").replace(/<(script|style)\b[\s\S]*?(?:<\/\1\s*>|$)/gi, " ")).replace(DROP, " ")
+// Yorum ve betik belge sırasıyla tek geçişte atılır: betiğin içindeki "<!--" yorum başlangıcı sanılıp makale silinmesin
+const strip = (html) => slim(String(html).replace(/<!--[\s\S]*?(?:-->|$)|<(script|style)\b[\s\S]*?(?:<\/\1\s*>|$)/gi, " ").replace(/<head\b[\s\S]*?<\/head\s*>/i, " ")).replace(DROP, " ")
   // ASP.NET siteleri bütün sayfayı tek <form> içine koyar: yalnızca küçük formlar (arama, bülten) atılır
   .replace(/<form\b[\s\S]*?<\/form\s*>/gi, (m) => (m.length < 3000 ? " " : m));
 
@@ -105,8 +106,15 @@ export function htmlLines(html) {
     if (t) out.push({ t, kind, links });
   }
   // Boş hücreler: iç içe \s* kullanılmaz (30 boş hücreli tek satır botu dakikalarca kilitliyordu)
+  // gap: hemen öncesinde atılan bir bağlantı satırı var (ilgili haber kartının başlığı); cutTail kart özetlerini makale sanmasın
+  let gap = false;
   return out.map((l) => ({ ...l, t: l.t.replace(/(?:\s*\|)+\s*$/, "").replace(/^(?:\|\s*)+/, "").replace(/\s*\|(?:\s*\|)+\s*/g, " | ").trim() }))
-    .filter((l) => l.t && /[\p{L}\p{N}]/u.test(l.t) && !hits(JUNK, l.t) && !(l.links > l.t.length * 0.8 && l.t.length < 120));
+    .filter((l) => {
+      if (l.links > l.t.length * 0.8 && l.t.length < 120) { gap ||= !!l.t; return false; }
+      if (!l.t || !/[\p{L}\p{N}]/u.test(l.t) || hits(JUNK, l.t)) return false;
+      l.gap = gap; gap = false;
+      return true;
+    });
 }
 
 const size = (lines) => lines.reduce((a, l) => a + l.t.length + 1, 0);
@@ -126,8 +134,10 @@ function cutTail(lines) {
     const l = lines[i];
     if (n >= 300 && hits(TAGS, l.t)) return out;
     if (n >= 300 && l.t.length < 70 && hits(STOP, l.t)) {
-      const k = hits(BOX, l.t) ? lines.findIndex((x, j) => j > i && j <= i + 8 && para(x) && para(lines[j + 1])) : -1;
-      if (k < 0 || lines.slice(i, k).some((x) => /comment|yorum/i.test(x.t))) return out;
+      // Kutudan sonra makale sürüyor mu: art arda iki gerçek paragraf. İkisinin de önünde bağlantı satırı varsa bunlar kart özetidir; araya etiket,
+      // yazar tanıtımı ya da yorum girdiyse makale bitmiştir
+      const k = hits(BOX, l.t) ? lines.findIndex((x, j) => j > i && j <= i + 8 && para(x) && para(lines[j + 1]) && !(x.gap && lines[j + 1].gap)) : -1;
+      if (k < 0 || lines.slice(i + 1, k).some((x) => /comment|yorum/i.test(x.t) || hits(TAGS, x.t) || (x.t.length < 70 && hits(STOP, x.t) && !hits(BOX, x.t)))) return out;
       i = k - 1; continue;
     }
     out.push(l); n += l.t.length + 1;

@@ -74,9 +74,10 @@ function inflected(w, over = false) {
 
 /**
  * Yazıyla sayıları rakama çevirir. keep: dokunulmayacak özel ad (etkinlik adı, ör. "Yedi Tepe Koşusu").
+ * elli: bu postta "Elli" bir sporcunun adı (Elli Stenfors), sayı değil.
  * Döner: { text, left } (left: çevrilemeyen açık sayı sözcükleri; süzgeç bunlarda reddeder).
  */
-export function fixNumbers(text, keep = "") {
+export function fixNumbers(text, keep = "", elli = false) {
   let src = String(text ?? "");
   if (!/\p{L}/u.test(src)) return { text: src, left: [] };
   const left = [];
@@ -91,7 +92,7 @@ export function fixNumbers(text, keep = "") {
   const spans = [];
   const kw = lower(keep).replace(/\s*\b20\d\d\b\s*/g, " ").trim();
   if (kw.length >= 5 && lowSrc.length === src.length && kw.split(/\s+/).some(isNum)) for (let p = lowSrc.indexOf(kw); p >= 0; p = lowSrc.indexOf(kw, p + 1)) spans.push([p, p + kw.length]);
-  const kept = (t) => spans.some(([a, b]) => t.s >= a && t.e <= b);
+  const kept = (t) => (elli && t.raw === "Elli") || spans.some(([a, b]) => t.s >= a && t.e <= b);
 
   const tok = [...src.matchAll(/\p{L}+/gu)].map((m) => ({ s: m.index, e: m.index + m[0].length, raw: m[0], w: lower(m[0]) }));
   const adj = (k) => k + 1 < tok.length && /^[ \u00a0]+$/.test(src.slice(tok[k].e, tok[k + 1].s));
@@ -214,7 +215,7 @@ export function neutralUrls(text, urlRe) {
     if (inRaw) suf = inRaw[1]; else if (after0) { suf = after0[1]; end += after0[0].length; }
     let before = out + src.slice(pos, m.index), rest = src.slice(end), put = "";
     hit = true;
-    const paren = before.match(/[ \t]*[([][ \t]*(?:(?:[\p{L} ]{0,30}:|bkz\.?|bk\.)[ \t]*)?$/u);
+    const paren = before.match(/[ \t]*[([][ \t]*(?:(?:[\p{L} ]{0,30}:|bkz\.?|bk\.)[ \t]*)?$/iu);
     const noun = rest.match(/^[ \t]+(adres|site|sayfa|platform|portal|sistem|uygulama)(\p{L}*)/iu);
     const poss = before.match(POSSESSED), ends = /^[ \t]*(?:[.!?](?=\s|$)|\n|$)/.test(rest);
     // "Kayıt: site.com" (ardından cümle sürmüyorsa); "Not: site.com yeni tarihi açıkladı" cümledir, etiketi silinmez
@@ -288,7 +289,7 @@ export function fitSuffix(word, suf) {
 /** Önünde sözcük kalmamış kesmeli ek (" 'da") ya da içeriği silinmiş "Kayıt:" satırı: bozuk cümle örneği, yoksa "". */
 export function brokenText(text) {
   const t = String(text ?? "");
-  const orphan = t.match(/(?:^|[\s(])'(?:[dt][ae]n?|[dt][ae]ki|n?[ıiuü]n|y?[ae]|y?[ıiuü]|y?l[ae])(?!\p{L})[^\n]{0,30}/u);
+  const orphan = t.match(/(?:^|[\s(])'(?:[dt][ae]n?|[dt][ae]ki|s?[ıiuü]nd[ae](?:n|ki)?|n?[ıiuü]n|y?[ae]|s?[ıiuü]|y[ıiuü]|y?l[ae])(?!\p{L})[^\n]{0,30}/u);
   if (orphan) return orphan[0].trim();
   // "Kayıt bilgileri:" altında liste varsa geçerli başlıktır
   const label = t.match(/(?:^|\n)[ \t]*[-•]?[ \t]*((?:kayıt|başvuru|bilet|detay|ayrıntı|bilgi|site|web|adres|internet)[\p{L} ]{0,24}:)[ \t]*(?=\n[ \t]*\n(?!\s*[-•\d])|$)/iu);
@@ -343,10 +344,10 @@ const dayNo = (y, m, d) => Math.round(Date.UTC(y, m, d) / 864e5);
  * Bir cümledeki tarihlerin hepsi geçmişteyse ama fiil gelecek ya da şimdiki zamansa o cümleyi döner; sorun yoksa "". now: TR yerel Date.
  * nextYear: post gelecek yılı anlatıyor; yılsız "20 Kasım" büyük olasılıkla gelecek yılındır, yalnızca son 10 gün geçmiş sayılır.
  */
-/** Postta yılıyla yazılmış, henüz gelmemiş günler ("26-27 Haziran 2027" -> 5-26, 5-27): aynı gün başka yerde yılsız geçerse o yıla aittir. */
+/** Postta yılıyla yazılmış, henüz gelmemiş günler ("19-22 Haziran 2027" -> 5-19'dan 5-22'ye her gün): aynı gün başka yerde yılsız geçerse o yıla aittir. */
 export function futureDates(text, now = new Date()) {
   const today = dayNo(now.getFullYear(), now.getMonth(), now.getDate()), out = new Set();
-  for (const m of lower(String(text ?? "")).matchAll(DATE_RE)) if (m[4]) for (const d of [m[1], m[2]]) if (d && dayNo(Number(m[4]), MONTHS.indexOf(m[3]), Number(d)) >= today) out.add(`${MONTHS.indexOf(m[3])}-${Number(d)}`);
+  for (const m of lower(String(text ?? "")).matchAll(DATE_RE)) if (m[4]) for (let d = Number(m[1]); d <= Number(m[2] ?? m[1]); d++) if (dayNo(Number(m[4]), MONTHS.indexOf(m[3]), d) >= today) out.add(`${MONTHS.indexOf(m[3])}-${d}`);
   return out;
 }
 export function tenseIssue(text, now = new Date(), { nextYear = false, known = new Set() } = {}) {

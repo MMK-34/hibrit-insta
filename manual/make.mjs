@@ -46,7 +46,8 @@ for (const s of specs) {
       : { left: 0, top: Math.round(m.height * 0.45 * i), width: m.width, height: Math.round(m.height * 0.55) };
     return Promise.all([0, 1].map(async (i) => ({ ...ph, buf: await sharp(ph.buf).extract(part(i)).jpeg({ quality: 92 }).toBuffer() })));
   };
-  if (s.split !== false) for (let k = photos.length - 1; k >= 0 && photos.length < need; k--) photos.splice(k, 1, ...(await split(photos[k])));
+  // Kendi çizimimiz (art) bölünmez: yarım takvim ya da yarım grafik olmaz
+  if (s.split !== false) for (let k = photos.length - 1; k >= 0 && photos.length < need; k--) if (!photos[k].art) photos.splice(k, 1, ...(await split(photos[k])));
   const [y, m, d] = s.publishAt.slice(0, 10).split("-").map(Number);
   const outDir = path.join("out", "manual", s.id);
   fs.mkdirSync(outDir, { recursive: true });

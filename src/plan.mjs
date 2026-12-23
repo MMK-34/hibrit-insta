@@ -237,7 +237,8 @@ async function claudeCall({ system, user, tool, maxTokens = 4000, model = MODEL,
       ...(/haiku/.test(model) ? {} : { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" }),
     });
     stream.on("streamEvent", (_ev, snap) => { used = snap?.usage ?? used; });
-    try { res = await stream.finalMessage(); } catch (e) { if (used && isCut(e)) addSpend(model, used); throw e; }
+    // Yanıt başladıktan sonra kesilen istek de ücretlidir (bağlantı kopması, erken bitiş, akış içinde gelen hata): hangisi olursa olsun harcamaya yazılır
+    try { res = await stream.finalMessage(); } catch (e) { if (used) addSpend(model, used); throw e; }
     addSpend(res.model ?? model, res.usage);
     if (res.stop_reason !== "pause_turn") break;
     messages.push({ role: "assistant", content: res.content }); // uzun arama: kaldığı yerden devam

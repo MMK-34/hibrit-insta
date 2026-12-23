@@ -321,6 +321,7 @@ async function main() {
       if (!useGemini(reason)) {
         if (!isCred) throw e;
         log("Anthropic kredisi yok; bot duraklatıldı (ödeme yapılmaz).");
+        await quietDay();
         return SKIPPED;
       }
       log(`${reason}; bot Gemini (ücretsiz) ile devam ediyor.`);
@@ -469,8 +470,10 @@ async function main() {
       // Saat dilimi hakkı ya da ret freni doluysa yalnızca önemli haberlere bakılır
       const pool = open.filter((i) => !capped || i.must);
       if (capped) log(`Taslak hakkı şimdilik dolu; yalnızca önemli haberlere bakılıyor (${pool.length}).`);
+      // Seçim yapay zeka kesintisiyle düştüyse tur sayılmaz: haber hiç bakılmadan "seçilmedi" sanılıp öne alınmasın
+      const chosen = pool.length ? await selectNews(pool, { limit: 4, postedIds, recentTitles }).catch((e) => { trackMust(state.watch, pool, Date.now(), { count: false, why: "yapay zeka yanıt vermedi, sıra gelmedi" }); throw e; }) : [];
       trackMust(state.watch, pool);
-      if (pool.length) picks = raiseMust(await selectNews(pool, { limit: 4, postedIds, recentTitles }), pool, POSTING.minScore); // 6 -> 4: zayıf 5.-6. adaylara pahalı yazım gitmesin (2026-12-20)
+      picks = raiseMust(chosen, pool, POSTING.minScore); // 6 -> 4: zayıf 5.-6. adaylara pahalı yazım gitmesin (2026-12-20)
       const late = overduePicks(state.watch, pool, picks, { score: POSTING.minScore, isDup: alreadyCovered });
       if (late.length) { log("Önemli haber takibi, seçilmeden bekleyen aday eklendi:", late.map((p) => state.watch[p.ids[0]]?.t).join(" | ")); picks.push(...late); }
       picks.sort((a, b) => b.score - a.score || Number(!!b.must) - Number(!!a.must)); // eşit puanda önemli haber öne geçer
@@ -491,6 +494,7 @@ async function main() {
       if (!DRY && SCHEDULED && !published && processed === 0) { state.lastRunAt = prevLastRunAt; saveState(); }
       try { if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, "skipped=true\n"); } catch {}
       log("Yapay zekâ geçici olarak yanıt vermiyor; bu çalışma atlandı.");
+      await quietDay();
       return AI_SKIP;
     }
     {
@@ -529,7 +533,7 @@ async function main() {
       };
       const ws = pick.must ? srcItems.find((x) => state.watch?.[x.id]) : null, wm = ws && state.watch[ws.id];
       if (dupPre && wm && Date.parse(ws.date ?? 0) > Date.parse(dupPre.at ?? 0)) { // gönderiden sonra çıkan haber yeni gelişmedir: silinmez, bekletilir
-        wm.next = Date.now() + 6 * 36e5; wm.why = `aynı etkinlik yakın zamanda paylaşıldı: ${dupPre.eventName}`; saveState();
+        wm.next = Date.now() + 6 * 36e5; wm.with = pick.ids; wm.why = `aynı etkinlik yakın zamanda paylaşıldı: ${dupPre.eventName}`; saveState();
         log("Önemli haber: aynı etkinlik az önce paylaşıldı, 6 saat sonra yeniden bakılacak:", String(srcItems[0].title ?? "").slice(0, 80)); continue;
       }
       if (dupPre) { skipFree(`aynı etkinlik yakın zamanda paylaşıldı: ${dupPre.eventName}`, "tekrar"); continue; }
@@ -627,7 +631,7 @@ async function main() {
       // Çalışma başına en fazla PER_RUN post; günlük üst sınıra da uy
       if (publishedCount >= PER_RUN || todayCount >= MAX_PER_DAY) break; // todayCount her yayında artar (denetim G1)
     } catch (e) {
-    if (isCreditError(e)) throw e; // kredi bitti: üst seviyede duraklat
+      if (isCreditError(e)) { if (!draftPaid(spentBefore)) undoDraft(draftsBefore); throw e; } // kredi bitti: üst seviyede duraklat
       if (isTransientAi(e)) {
         const id = pick.ids?.[0], paid = draftPaid(spentBefore);
         if (!paid) undoDraft(draftsBefore);
@@ -653,10 +657,13 @@ async function main() {
   // Haber çıkmadıysa: vadesi gelen takip postu; o da yoksa günün son çalışmasında stoktan sıradaki hazır post
   if (POSTING.maxTakipPerDay > 0 && !published && todayCount < MAX_PER_DAY && !usingGemini()) published = await publishFollowup();
   if (!published && ((isLast && todayCount === 0) || STOCK)) await publishStock();
-  // Habersiz gün (kullanıcı isteği 2026-12-23): akşama kadar hiç gönderi çıkmadıysa kullanıcının onayladığı kendi çizimimiz paylaşılır. API harcamaz.
-  if (!published && !DRY && isLast && todayCount === 0) {
-    try { await publishManualQueue(true); } catch (e) { log("Habersiz gün görseli paylaşılamadı:", String(e?.message ?? e).slice(0, 200)); }
-  }
+  if (!published) await quietDay();
+}
+
+/** Habersiz gün (kullanıcı isteği 2026-12-23): akşama kadar hiç gönderi çıkmadıysa kullanıcının onayladığı kendi çizimimiz paylaşılır. API harcamaz; kredi bittiğinde ve kesintide de çalışır. */
+async function quietDay() {
+  if (DRY || hour < 20 || todayCount > 0) return;
+  try { await publishManualQueue(true); } catch (e) { log("Habersiz gün görseli paylaşılamadı:", String(e?.message ?? e).slice(0, 200)); }
 }
 
 /**
@@ -739,7 +746,7 @@ async function prepareVerified(pick, srcItems, sourceName, { cacheSystem = false
   let ownC21 = srcItems.find((s) => /^c21(son)?:/.test(s.id)) ?? null;
   const usable = (s, eventName) => !s.id.startsWith("c21ref:") || c21Ok(s, eventName);
   // Düzeltici yalnızca gerçek kaynak metnini görür (okur ihbarı ve görev metinleri kaynak değildir)
-  const repairSources = (eventName, extra = []) => [...srcItems.filter((s) => !/^(dm|stat|fu):/.test(s.id) && usable(s, eventName)).map((s) => ({ source: `${s.source}${dayNote(s)}`, text: s.full || s.snippet })), ...extra.map((x) => ({ source: x.url, text: x.text }))];
+  const repairSources = (eventName, extra = []) => [...srcItems.filter((s) => !/^(dm|stat|fu):/.test(s.id) && usable(s, eventName)).map((s) => ({ source: s.source, note: dayNote(s), text: s.full || s.snippet })), ...extra.map((x) => ({ source: x.url, note: dayNote(x), text: x.text }))];
   // Koşu/doğa/su/bisiklet: kısa post, en çok 3 slayt (kapak + 1 bilgi + son); kural yalnızca prompt'ta kalmasın (denetim 2026-11-22)
   const trimSlides = (post) => {
     if (!ONE_POST_CATS.has(pick.category) || post.slides.length <= 3) return post;

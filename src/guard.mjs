@@ -84,7 +84,8 @@ export const NUM_WORD2_RE = /(?<!\p{L})(on bir|on (sporcu|koşucu|kişi|takım|�
  */
 export function guardPost(post, { sourceName, now = trNow() }) {
   const pre = [], numLeft = [];
-  const digits = (t) => { pre.push(t); const r = fixNumbers(t, plain(post.eventName ?? "")); numLeft.push(...r.left); return r.text.replace(/[ \t]{2,}/g, " ").trim(); };
+  const elli = /(?<!\p{L})Elli[ \u00a0]\p{Lu}\p{Ll}/u.test(JSON.stringify(post));
+  const digits = (t) => { pre.push(t); const r = fixNumbers(t, plain(post.eventName ?? ""), elli); numLeft.push(...r.left); return r.text.replace(/[ \t]{2,}/g, " ").trim(); };
   const cell = (t) => digits(clean(t));
   // Cümle taşıyan alan: adres ve @hesap silinip eki ortada bırakılmaz, anlamlı söze çevrilir ("bodrum.org'da" -> "internet sitesinde")
   const prose = (t) => digits(neutralUrls(neutralMentions(plain(t)), URL_RE));

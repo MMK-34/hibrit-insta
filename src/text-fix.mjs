@@ -16,6 +16,11 @@ const isNum = (w) => UNIT.has(w) || TEN.has(w) || w === "yüz" || w === "bin";
 const AMBIGUOUS = new Set(["altı", "yedi", "on", "yüz", "bin"]);
 const COUNTED = /^(?:sporcu|koşucu|yarışmacı|yarışçı|atlet|kişi|takım|ekip|çift|ülke|şehir|şehr|ilçe|kıta|gün(?!eş)|hafta|yıl|sezon|saat|dakika|saniye|salise|kilometre|metre|santim|kilo|gram|litre|kalori|tekrar|kez|kere|defa|tur|set|seri|raunt|raund|round|istasyon|etap|etab|parkur|bölüm|hareket|antrenman|seans|ders|yarış|maraton|etkinlik|organizasyon|turnuva|madalya|kupa|rekor|derece|puan|sıra|basamak|katılımcı|kadın|erkek|çocuk|genç|gönüllü|hakem|antrenör|uzman|salon|kulüp|kulüb|merkez|nokta|adım|başlık|başlığ|madde|soru|kural|kategori|sınıf|grup|grub|branş|farklı|ayrı|yeni|büyük|küçük|kısa|uzun|ana|türk|yabancı|yerli|milli|bölgesel|ulusal|uluslararası|wod|workout|event|kontenjan|bilet|kota|finalist|şampiyon|dünya|avrupa|burpee|wall|squat|lunge|pull|push|box|deadlift|thruster|snatch|clean|barfiks|şınav|mekik|yaş)|^(?:ay(?:lık|da|dan|ı|a|ın|dır)?|il(?:de|den)?|mil|km|m|kg|altın(?:ı|la)?|gümüş(?:ü|le)?|bronz(?:u|la)?)$/u;
 const PERSON = /^(?:sporcu|koşucu|yarışmacı|yarışçı|atlet|kişi|katılımcı|gönüllü|seyirci|izleyici|taraftar|öğrenci|çocuk|genç|kadın|erkek|üye|bisikletçi|yüzücü)/u;
+// "Elli" hem 50 hem sporcu adı (Elli Stenfors). Ardından özel ad geliyorsa ya da cümle ortasında büyük harfliyse addır;
+// o postta "Elli yarışı kazandı" 50 yarış olmaz, yalnızca ardından yalın "sporcu, ülke" gibi sayılan söz gelirse sayıdır.
+const ELLI_COUNT = /^(?:sporcu|koşucu|yarışmacı|yarışçı|atlet|kişi|katılımcı|gönüllü|takım|ekip|ülke|şehir|salon|kulüp)$/u;
+export const elliIsName = (s) => [...String(s ?? "").matchAll(/(?<!\p{L})Elli(?!\p{L})(?:[ \u00a0]+(\p{L}+))?/gu)]
+  .some((m) => (/^\p{Lu}\p{Ll}/u.test(m[1] ?? "") && !COUNTED.test(lower(m[1]))) || /\p{Ll}[ \u00a0]$/u.test(s.slice(0, m.index)));
 const NUMBERY_BEFORE = new Set(["ilk", "son", "toplam", "tam", "yaklaşık", "yüzde", "iyi", "artı"]);
 // "23 yaş altı", "3 saat altı", "40 dk altı", "su altı", "diz altı": sayı değil, "altında"
 const UNDER_BEFORE = /^(?:(?:k|dk|sn|sa)$|yaş|saat|dakika|saniye|kilometre|km|metre|su|deniz|yer|ayak|çatı|gün|kilo|kg|ton|sıfır|peynir|baraj|eşi[kğ]|paralel|sınır|limit|diz|bile[kğ]|rekor|hedef|ortalama|süre|bar$)/u;
@@ -74,7 +79,7 @@ function inflected(w, over = false) {
 
 /**
  * Yazıyla sayıları rakama çevirir. keep: dokunulmayacak özel ad (etkinlik adı, ör. "Yedi Tepe Koşusu").
- * elli: bu postta "Elli" bir sporcunun adı (Elli Stenfors), sayı değil.
+ * elli: bu postta "Elli" bir sporcunun adı (elliIsName).
  * Döner: { text, left } (left: çevrilemeyen açık sayı sözcükleri; süzgeç bunlarda reddeder).
  */
 export function fixNumbers(text, keep = "", elli = false) {
@@ -92,7 +97,8 @@ export function fixNumbers(text, keep = "", elli = false) {
   const spans = [];
   const kw = lower(keep).replace(/\s*\b20\d\d\b\s*/g, " ").trim();
   if (kw.length >= 5 && lowSrc.length === src.length && kw.split(/\s+/).some(isNum)) for (let p = lowSrc.indexOf(kw); p >= 0; p = lowSrc.indexOf(kw, p + 1)) spans.push([p, p + kw.length]);
-  const kept = (t) => (elli && t.raw === "Elli") || spans.some(([a, b]) => t.s >= a && t.e <= b);
+  const named = (t) => elli && /^(?:Elli|ELL[Iİ])$/.test(t.raw) && !ELLI_COUNT.test(lower(src.slice(t.e).match(/^[ \u00a0]+(\p{L}+)/u)?.[1] ?? ""));
+  const kept = (t) => named(t) || spans.some(([a, b]) => t.s >= a && t.e <= b);
 
   const tok = [...src.matchAll(/\p{L}+/gu)].map((m) => ({ s: m.index, e: m.index + m[0].length, raw: m[0], w: lower(m[0]) }));
   const adj = (k) => k + 1 < tok.length && /^[ \u00a0]+$/.test(src.slice(tok[k].e, tok[k + 1].s));
@@ -282,14 +288,15 @@ export function fitSuffix(word, suf) {
   if (!v) return suf;
   const y = /[aeıioöuü]$/.test(w), A = "aıou".includes(v) ? "a" : "e", I = { a: "ı", ı: "ı", e: "i", i: "i", o: "u", u: "u", ö: "ü", ü: "ü" }[v], D = /[fstkçşhpx]$/.test(w) ? "t" : "d";
   const m = s.match(/^[dt][ae](n|ki)?$/);
-  const form = m ? `${D}${A}${m[1] ?? ""}` : /^n?[ıiuü]n$/.test(s) ? `${y ? "n" : ""}${I}n` : /^y?[ae]$/.test(s) ? `${y ? "y" : ""}${A}` : /^y?[ıiuü]$/.test(s) ? `${y ? "y" : ""}${I}` : /^y?l[ae]$/.test(s) ? `${y ? "y" : ""}l${A}` : /^l[ıiuü]k$/.test(s) ? `l${I}k` : /^s[ıiuü]$/.test(s) ? `${y ? "s" : ""}${I}` : /^s?[ıiuü]nd[ae]n?$/.test(s) ? `${y ? "s" : ""}${I}nd${A}${s.endsWith("n") ? "n" : ""}` : s;
+  const form = m ? `${D}${A}${m[1] ?? ""}` : /^n?[ıiuü]n$/.test(s) ? `${y ? "n" : ""}${I}n` : /^y?[ae]$/.test(s) ? `${y ? "y" : ""}${A}` : /^y?[ıiuü]$/.test(s) ? `${y ? "y" : ""}${I}` : /^y?l[ae]$/.test(s) ? `${y ? "y" : ""}l${A}` : /^l[ıiuü]k$/.test(s) ? `l${I}k` : /^s[ıiuü]$/.test(s) ? `${y ? "s" : ""}${I}` : /^s?[ıiuü]nd[ae](?:n|ki)?$/.test(s) ? `${y ? "s" : ""}${I}nd${A}${(s.match(/(?:n|ki)$/) ?? [""])[0]}`
+    : /^s?[ıiuü]n(?:[ae]|[ıiuü]n?)$/.test(s) ? `${y ? "s" : ""}${I}n${/[ae]$/.test(s) ? A : I}${s.endsWith("n") ? "n" : ""}` : s;
   return form === s ? suf : isUpper(suf) ? form.toLocaleUpperCase("tr") : form;
 }
 
 /** Önünde sözcük kalmamış kesmeli ek (" 'da") ya da içeriği silinmiş "Kayıt:" satırı: bozuk cümle örneği, yoksa "". */
 export function brokenText(text) {
   const t = String(text ?? "");
-  const orphan = t.match(/(?:^|[\s(])'(?:[dt][ae]n?|[dt][ae]ki|s?[ıiuü]nd[ae](?:n|ki)?|n?[ıiuü]n|y?[ae]|s?[ıiuü]|y[ıiuü]|y?l[ae])(?!\p{L})[^\n]{0,30}/u);
+  const orphan = t.match(/(?:^|[\s(])'(?:[dt][ae]n?|[dt][ae]ki|s?[ıiuü]nd[ae](?:n|ki)?|s?[ıiuü]n(?:[ae]|[ıiuü]n?)|n?[ıiuü]n|y?[ae]|s?[ıiuü]|y[ıiuü]|y?l[ae])(?!\p{L})[^\n]{0,30}/u);
   if (orphan) return orphan[0].trim();
   // "Kayıt bilgileri:" altında liste varsa geçerli başlıktır
   const label = t.match(/(?:^|\n)[ \t]*[-•]?[ \t]*((?:kayıt|başvuru|bilet|detay|ayrıntı|bilgi|site|web|adres|internet)[\p{L} ]{0,24}:)[ \t]*(?=\n[ \t]*\n(?!\s*[-•\d])|$)/iu);

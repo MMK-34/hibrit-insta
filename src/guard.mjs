@@ -1,7 +1,7 @@
 // Yayın öncesi otomatik kontrol (insan onayı yerine). Tam otomatik modda modelin ürettiği metin
 // kaynaktaki olası talimat enjeksiyonuna karşı burada süzülür. Sorun varsa post paylaşılmaz.
 import { BRAND, POSTING } from "./config.mjs";
-import { brokenText, drawnFields, fixNumbers, neutralMentions, neutralUrls, prettySource, tenseIssue, futureDates } from "./text-fix.mjs";
+import { brokenText, drawnFields, fixNumbers, elliIsName, neutralMentions, neutralUrls, prettySource, tenseIssue, futureDates } from "./text-fix.mjs";
 
 // Yalnızca gerçek adresleri yakalar: http(s)://..., www.... ya da beyaz listedeki KÜÇÜK HARFLİ bir TLD ile biten alan adı
 // ("ad.com", "ad[.]com", "ad(.)com", "ad。com", "alt.ad.com.tr/yol"). "açıldı.Ücret", "St.Louis", "Aralık'ta.Kayıt" gibi
@@ -84,7 +84,8 @@ export const NUM_WORD2_RE = /(?<!\p{L})(on bir|on (sporcu|koşucu|kişi|takım|�
  */
 export function guardPost(post, { sourceName, now = trNow() }) {
   const pre = [], numLeft = [];
-  const elli = /(?<!\p{L})Elli[ \u00a0]\p{Lu}\p{Ll}/u.test(JSON.stringify(post));
+  const said = []; JSON.stringify(post, (k, v) => { if (typeof v === "string") said.push(v); return v; });
+  const elli = elliIsName(said.join("\n"));
   const digits = (t) => { pre.push(t); const r = fixNumbers(t, plain(post.eventName ?? ""), elli); numLeft.push(...r.left); return r.text.replace(/[ \t]{2,}/g, " ").trim(); };
   const cell = (t) => digits(clean(t));
   // Cümle taşıyan alan: adres ve @hesap silinip eki ortada bırakılmaz, anlamlı söze çevrilir ("bodrum.org'da" -> "internet sitesinde")

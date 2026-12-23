@@ -72,7 +72,7 @@ export async function countdownsDue() {
     const city = (e.address.match(/\d{5}\s+([^/,]+)\//) ?? [])[1]?.trim() ?? "";
     races.push({ name: e.name, ...c21Days(e), place: city, logoUrl: e.logo || "" });
   }
-  // Günde tek hikaye var: önce yakın yarış; aynı gün başlayan iki kayıttan aşaması yazılı olan ("Ad — online qualifier") önce gelir, doğru yazılanı çıksın
+  // Aynı gün başlayan iki kayıttan aşaması yazılı olan ("Ad — online qualifier") önce gelir: doğru yazılanı çıksın
   const staged = (r) => /\s[—–-]\s/.test(r.name);
   races.sort((a, b) => String(a.start).slice(0, 10).localeCompare(String(b.start).slice(0, 10)) || staged(b) - staged(a));
   // Aynı yarış iki kaynakta: yılsız ad + başlangıç tarihine göre tekilleştir (G18)
@@ -97,5 +97,6 @@ export async function countdownsDue() {
       if (REG_DAYS.includes(dr)) out.push({ key: `cd:${id}:reg:${dr}`, oldKey: `cd:${oldId}:reg:${dr}`, kicker: "Kayıtların kapanmasına", number: dr, title, date: `Son kayıt: ${trDate(r.regTo)}`, place: r.place, logoUrl: r.logoUrl });
     }
   }
-  return out;
+  // Günde tek hikaye var: süresi en az kalan (kayıt kapanışı dahil) önce
+  return out.sort((a, b) => a.number - b.number);
 }

@@ -22,11 +22,11 @@ const CALENDAR = new Set(("ocak subat mart nisan mayis haziran temmuz agustos ey
   + "floransa roma venedik napoli lizbon kopenhag stokholm varsova prag budapeste bukres belgrad moskova pekin sanghay singapur tokyo dubai").split(" "));
 
 // "15" aranırken "2015" ya da "15.30" bozulmasın, "on" aranırken "son", "Pro" aranırken "Program" değişmesin: parça sayıyla/harfle başlıyor ya da bitiyorsa komşusu aynı türden olamaz
-const finder = (find) => new RegExp(`${/^\p{N}/u.test(find) ? "(?<!\\p{N}[.,:]?)" : /^\p{L}/u.test(find) ? "(?<!\\p{L})" : ""}${find.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}${/\p{N}[.,:]?$/u.test(find) ? "(?![.,:]?\\p{N})" : /\p{L}$/u.test(find) ? "(?!\\p{L})" : ""}(?:'(\\p{L}{1,6})(?!\\p{L}))?`, "gu");
+const finder = (find) => new RegExp(`${/^\p{N}/u.test(find) ? "(?<!\\p{N}[.,:]?)" : /^\p{L}/u.test(find) ? "(?<!\\p{L})" : ""}${find.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}${/\p{N}[.,:]?$/u.test(find) ? "(?![.,:]?\\p{N})" : /\p{L}$/u.test(find) ? "(?!\\p{L})" : ""}(?:'(\\p{L}{1,7})(?!\\p{L}))?`, "gu");
 /** Aranan parçanın ardındaki kesmeli ek: silinen parçayla gider; özel ad ya da sayıya uyarlanır; "Florida eyaletinde" gibi kendi eki olan metne eklenmez. */
 function withSuffix(find, replace, suf) {
   // Yeni metin kendi ekiyle geldiyse ("ORLANDO'DA") ikinci ek eklenmez
-  if (!suf || !replace.trim() || /'\p{L}{1,6}$/u.test(replace)) return replace;
+  if (!suf || !replace.trim() || /'\p{L}{1,7}$/u.test(replace)) return replace;
   const lastWord = (t) => (t.match(/[\p{L}\p{N}]+$/u) ?? [""])[0], last = lastWord(replace);
   // Son sözcük aynı kaldıysa (180 kg'la -> 186 kg'la) ek de aynı kalır; saatte değişir (20.00'de -> 23.00'te)
   if (/^\p{L}+$/u.test(last) && last === lastWord(find)) return `${replace}'${suf}`;
@@ -147,7 +147,7 @@ ${src.map((s, i) => `<kaynak no="${i + 1}" ad="${e(s.source ?? s.label ?? "").sl
     tool: REPAIR_TOOL, maxTokens: 2000,
   });
   if (!res?.canFix) return { post: null, reason: `düzeltilemez: ${String(res?.why ?? "").slice(0, 160)}` };
-  const r = applyEdits(post, res.edits, src.map((s) => s.text).join("\n"));
+  const r = applyEdits(post, res.edits, src.map((s) => `${s.note ?? ""}\n${s.text}`).join("\n")); // yayımlandığı gün de kaynakta var sayılır
   // Kodun reddettiği düzeltme (kaynakta olmayan sayı/ad, bulunamayan ya da çok kısa parça) haberi tek denemede öldürmez: gerekçeyle bir kez daha istenir
   if (!r.ok && again) return repairPost(post, [...issues, `Önceki düzeltmen uygulanamadı: ${r.reason}. Kaynaklarda ve taslakta geçmeyen sayıyı ya da adı yazma, o ayrıntıyı cümleden çıkar; aranan parçayı yanındaki sözcüklerle ver.`], sources, false);
   return r.ok ? { post: r.post, reason: String(res.why ?? "").slice(0, 200), applied: r.applied } : { post: null, reason: r.reason };

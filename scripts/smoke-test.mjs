@@ -475,7 +475,7 @@ try {
     if (drop.ok !== true || drop.post.slides.length !== 2) throw new Error(`içi boşalan slayt atılmalıydı: ${JSON.stringify(drop).slice(0, 200)}`);
     // [açıklama, aranan, yeni, kaynak, beklenen açıklama ya da ret gerekçesi]
     const cases = [
-      ["Yarış ayın 20'sinde başlıyor.", "20", "15", "15", "Yarış ayın 15'inde başlıyor."], ["Ayın 15'inden sonra kayıt yok.", "15", "20", "20", "Ayın 20'sinden sonra kayıt yok."],
+      ["Yarış ayın 20'sinde başlıyor.", "20", "15", "15", "Yarış ayın 15'inde başlıyor."], ["Ayın 15'inden sonra kayıt yok.", "15", "20", "20", "Ayın 20'sinden sonra kayıt yok."], ["Ayın 15'indeki yarış dolu.", "15", "20", "20", "Ayın 20'sindeki yarış dolu."], ["Kayıtlar ayın 20'sine kadar açık.", "20", "15", "15", "Kayıtlar ayın 15'ine kadar açık."],
       ["Yarış Miami'de koşulacak.", "Yarış Miami", "", "", "koşulacak."], ["Yarış Miami'de koşulacak.", "Miami", "Florida eyaletinde", "Florida", "Yarış Florida eyaletinde koşulacak."],
       ["Program açıklandı, Pro yok.", "Pro", "", "", "Program açıklandı, yok."], ["Yarış London'da koşuldu.", "London", "Londra", "", "Yarış Londra'da koşuldu."],
       ["Yayın Türkiye saatiyle 20.00'de başlıyor.", "20.00", "23.00", "12:00 PT", "Yayın Türkiye saatiyle 23.00'te başlıyor."], ["Yayın 20.00'de başlıyor.", "20.00", "23.00", "12:00 PT", "sayı"],
@@ -555,7 +555,7 @@ try {
     const { fixNumbers, neutralUrls, brokenText, tenseIssue } = await import("../src/text-fix.mjs");
     const same = (x) => [x, x];
     const nums = [["İki bina arasında", "2 bina arasında"], ["Madalyonun iki yüzü var", "Madalyonun 2 yüzü var"], ["İki yüzden fazla koşucu", "200'den fazla koşucu"], ["Yarışın iki yüzüncü yılı", "Yarışın 200. yılı"], ["yirmi ikinci edisyon", "22. edisyon"], ["On altın madalya", "10 altın madalya"],
-      ["yirmi altını var", "20 altını var"], ["yüzde elli arttı", "yüzde 50 arttı"], ["altı-sekiz sporcu", "6-8 sporcu"], ["On/on beş dakika", "10/15 dakika"], ["iki-iki buçuk saat", "2-2,5 saat"], ["altı, yedi ve sekiz Mart", "6, 7 ve 8 Mart"], ["altı sporcu yarıştı", "6 sporcu yarıştı"], ["Yirmi altıncı sırada", "26. sırada"], ["On altıncı edisyon", "16. edisyon"], ["İki yüzü aşkın sporcu", "200'ü aşkın sporcu"],
+      ["yirmi altını var", "20 altını var"], ["yüzde elli arttı", "yüzde 50 arttı"], ["altı-sekiz sporcu", "6-8 sporcu"], ["On/on beş dakika", "10/15 dakika"], ["iki-iki buçuk saat", "2-2,5 saat"], ["altı, yedi ve sekiz Mart", "6, 7 ve 8 Mart"], ["altı sporcu yarıştı", "6 sporcu yarıştı"], ["Yirmi altıncı sırada", "26. sırada"], ["Elli Türk sporcu yarışacak", "50 Türk sporcu yarışacak"], ["On altıncı edisyon", "16. edisyon"], ["İki yüzü aşkın sporcu", "200'ü aşkın sporcu"],
       ["Beş yüzün üzerinde koşucu", "500'ün üzerinde koşucu"], ["Altı ya da yedi sporcu", "6 ya da 7 sporcu"], ["Altı ila sekiz hafta", "6 ila 8 hafta"], ["Yüz, iki yüz ve üç yüz metre", "100, 200 ve 300 metre"], ["Bisiklete bin ve on kilometre koş", "Bisiklete bin ve 10 kilometre koş"],
       ["Bisiklete bin, iki bin metre kürek çek", "Bisiklete bin, 2000 metre kürek çek"], ...["Önce yüz ve bir tur koş", "Bisiklete bin ve bir tur at"].map(same),
       ...["40 dk altı koşanlar", "10K altı yarışlar", "Diz altı kayışlar", "30 saniye ceza yedi ve elendi", "On the road serisi", "18 yaş ve altı sporcular", "3:00 altı koşanlar", "İlk yüz yüze yarış", "Elli Stenfors kazandı", "Dokuz Eylül Üniversitesi parkuru", "Flex Add-On bileti", "5 bin 10K koşucusu"].map(same)];
@@ -576,11 +576,12 @@ try {
     const { guardPost } = mods.get("guard.mjs");
     const g = guardPost({ slides: [{ type: "cover", title: "HYROX İzmir kayıtları" }, { type: "text", title: "Kayıt bilgileri:", bullets: ["Yarış 5 Eylül 2027'de"] }], caption: "HYROX İzmir 2027 kayıtları 20 Kasım'da açılacak.", hashtags: [] }, { sourceName: "HYROX", now });
     if (!g.ok) throw new Error(`maddeli başlık ya da gelecek yılın yılsız tarihi reddedildi: ${g.reason}`);
-    // Aralığın içindeki yılsız gün de o yarışa aittir; "Elli" bir sporcunun adıysa sayıya çevrilmez
+    // "Elli" hem 50 hem sporcu adı: adı geçen postta ad kalır, sayı cümlesi rakama döner
+    const elli = (body, caption) => guardPost({ slides: [{ type: "cover", title: "HYROX Londra sonuçları" }, { type: "text", title: "Yarış", body }], caption, hashtags: [] }, { sourceName: "HYROX", now }).post?.slides[1].body;
+    for (const [body, caption, want] of [["Elli yarışı önde bitirdi.", "Elli Stenfors HYROX Londra'yı kazandı.", "Elli yarışı önde bitirdi."], ["Elli yarışı önde bitirdi.", "Kadınlarda birinciliği Elli kazandı.", "Elli yarışı önde bitirdi."], ["Elli sporcu finale kaldı.", "Elli Stenfors HYROX Londra'yı kazandı.", "50 sporcu finale kaldı."], ["Elli Türk sporcu yarıştı.", "Londra'da yarış bitti.", "50 Türk sporcu yarıştı."]]) if (elli(body, caption) !== want) throw new Error(`Elli: ${body} -> ${elli(body, caption)}`);
+    // Aralığın içindeki yılsız gün de o yarışa aittir
     const ara = guardPost({ slides: [{ type: "cover", title: "HYROX Melbourne takvimi" }, { type: "text", title: "Final", body: "Finaller 21 Aralık'ta koşulacak." }], caption: "HYROX Melbourne 19-22 Aralık 2027'de yapılacak.", hashtags: [] }, { sourceName: "HYROX", now });
     if (!ara.ok) throw new Error(`aralığın içindeki gün geçmiş sayıldı: ${ara.reason}`);
-    const ad = guardPost({ slides: [{ type: "cover", title: "HYROX Londra'da Stenfors kazandı" }, { type: "text", title: "Yarış", body: "Elli yarışı önde bitirdi." }], caption: "Elli Stenfors HYROX Londra'yı kazandı.", hashtags: [] }, { sourceName: "HYROX", now });
-    if (ad.post?.slides[1].body !== "Elli yarışı önde bitirdi.") throw new Error(`sporcu adı sayı sanıldı: ${ad.reason ?? ad.post.slides[1].body}`);
     const bos = guardPost({ slides: [{ type: "cover", title: "HYROX İzmir kayıtları" }, { type: "text", title: "Kayıt adresi", body: "hyrox.com" }, { type: "text", title: "Tarih", body: "Yarış 5 Eylül 2027'de." }], caption: "HYROX İzmir 2027 kayıtları açıldı.", hashtags: [] }, { sourceName: "HYROX", now });
     if (!bos.ok || bos.post.slides.length !== 2) throw new Error(`adresi silinince boşalan slayt: ${bos.reason ?? bos.post.slides.length}`);
   });
@@ -628,8 +629,8 @@ try {
     fs.readFileSync = (p, ...a) => (/calendar\.json$/.test(String(p?.href ?? p)) ? JSON.stringify({ items }) : read(p, ...a));
     const cd = await mods.get("countdown.mjs").countdownsDue().finally(() => { fs.readFileSync = read; });
     const got = cd.map((c) => `${c.title} ${c.kicker} ${c.number}`).join("; ");
-    // Yakın yarış önce; aynı gün başlayan iki kayıttan aşaması yazılı olan önce
-    if (got !== "BATTLE OF ANATOLIA Kayıtların açılmasına 3; HYROX Istanbul Yarışa 7; Belgrade Games Qualifiers Online elemeye 7; Athens Throwdown 2027 Online elemeye 14; Athens Throwdown Yarışa 14; Eurasia Throwdown Yarışa 14; Eurasia Throwdown Kayıtların kapanmasına 3") throw new Error(got);
+    // Süresi en az kalan önce (kayıt kapanışı dahil); aynı gün başlayan iki kayıttan aşaması yazılı olan önce
+    if (got !== "BATTLE OF ANATOLIA Kayıtların açılmasına 3; Eurasia Throwdown Kayıtların kapanmasına 3; HYROX Istanbul Yarışa 7; Belgrade Games Qualifiers Online elemeye 7; Athens Throwdown 2027 Online elemeye 14; Athens Throwdown Yarışa 14; Eurasia Throwdown Yarışa 14") throw new Error(got);
   });
 
   // 29) Takvim senkronu yerel gün çevrimini ve eksik liste korumasını kullanıyor

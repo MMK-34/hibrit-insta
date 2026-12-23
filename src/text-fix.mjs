@@ -188,7 +188,9 @@ export function fixNumbers(text, keep = "", elli = false) {
         // yüz ve bin fiil de olabildiğinden ardındaki sayı en az o kadar büyük olmalı ("bisiklete bin ve on kilometre koş")
         const link = !last || !nx ? 0 : /^(?:ve|veya|ile|ila)$/.test(nx.w) ? 1 : nx.w === "ya" && next2?.w === "da" ? 2 : 0;
         const after = link && adj(n + link - 1) ? valueAt(n + link) : last && n < tok.length && /^,[ \u00a0]*$/.test(src.slice(tok[n - 1].e, tok[n].s)) ? valueAt(n) : 0;
-        const listed = after >= (one === "yüz" || one === "bin" ? it.v : 2);
+        // "iki yüz, yüz ve elli metre": iki yanı da sayı olan liste
+        const p1 = n - run.length - 1, listBefore = it.a === 0 && p1 >= 0 && isNum(tok[p1].w) && /^,[ \u00a0]*$/.test(src.slice(tok[p1].e, s));
+        const listed = after >= (one === "yüz" || one === "bin" ? it.v : 2) || (after > 1 && listBefore);
         if (!(nx && COUNTED.test(nx.w)) && !NUMBERY_BEFORE.has(pv) && !listed) {
           // Sayı mı değil mi belli olmayan "altı", "yedi", "on" + sözcük: süzgece bildirilir; tek başına kalan "yüz", "bin", "yedi." serbest
           if (nx && ["altı", "yedi", "on"].includes(one) && !/^(?:binlerce|milyonlarca|suyu)$/.test(nx.w)) left.push(`${one} ${nx.w}`);
@@ -246,7 +248,9 @@ export function neutralUrls(text, urlRe) {
       else if (c) put = addCase(/(?:internet|web)[ \t]+$/iu.test(before) ? "sitesi" : "internet sitesi", c);
       else put = "internet sitesi";
     } else if (label) {
-      if (/kayıt|kayd|başvuru|bilet|katılım/iu.test(label[1])) put = "internet sitesi üzerinden"; else if (/(?<!\d)(?!20\d\d(?!\d))\d|\p{L}'\p{L}|(?:[dt][ıiuü]|yor|[ae]cak)[ \t]*$/u.test(label[1]) && !/site|adres|sayfa|detay|ayrıntı|bilgi/iu.test(label[1])) before = before.replace(/[ \t]*:[ \t]*$/, ""); else before = before.slice(0, label.index);
+      // "Biletler tükendi: site.com" -> "Biletler tükendi": yüklemi olan söz tek başına cümledir
+      if (isVerb(label[1])) before = before.replace(/[ \t]*:[ \t]*$/, "");
+      else if (/kayıt|kayd|başvuru|bilet|katılım/iu.test(label[1])) put = "internet sitesi üzerinden"; else if (/(?<!\d)(?!20\d\d(?!\d))\d|\p{L}'\p{L}/u.test(label[1]) && !/site|adres|sayfa|detay|ayrıntı|bilgi/iu.test(label[1])) before = before.replace(/[ \t]*:[ \t]*$/, ""); else before = before.slice(0, label.index);
     } else if (ends && /(?:^|\n|[.!?…])[ \t]*(?:[-•–][ \t]*)?$/.test(before) && !/(?<!\p{L})bkz?\.[ \t]*$/iu.test(before)) rest = rest.replace(/^[ \t]*[.!?]+[ \t]*/, ""); // tek başına cümle ya da madde olan adres atılır
     else if (ends && /(?:,|[ \t][-–—|])[ \t]*$/.test(before)) before = before.replace(/[ \t]*[,–—|-][ \t]*$/, ""); // "5 Mayıs 2027, site.com"
     else if (poss || /(?:site|adres|sayfa|platform|portal)\p{L}*[ \t]*[,:]?[ \t]*$/iu.test(before) || !/[^\s]/.test(before.split("\n").pop()) && !/^[^\n]*\p{L}/u.test(rest)) put = "";
@@ -278,7 +282,7 @@ export function neutralMentions(text) {
 
 /** Silme sonrası artıklar: boş parantez, noktalama öncesi boşluk, çift boşluk, yalnızca noktalama kalan satır. */
 function tidy(t) {
-  return t.replace(/\([ \t]*\)|\[[ \t]*\]/g, "").replace(/([.!?])[ \t]+[.,](?=\s|$)/g, "$1").replace(/[ \t]+([.,;!?])(?!\d)/g, "$1").replace(/(?<!\.)([.!?])\.(?=\s|$)/g, "$1").replace(/(^|\n)[ \t]*[.,;:!?]+[ \t]+/g, "$1").replace(/,[ \t]*\./g, ".").replace(/[ \t]{2,}/g, " ")
+  return t.replace(/\([ \t]*\)|\[[ \t]*\]/g, "").replace(/([.!?])[ \t]+[.,](?=\s|$)/g, "$1").replace(/[ \t]+([.,;!?])(?!\d)/g, "$1").replace(/(?<!\.)([.!?])\.(?=\s|$)/g, "$1").replace(/\.{4,}/g, "...").replace(/(^|\n)[ \t]*[.,;:!?]+[ \t]+/g, "$1").replace(/,[ \t]*\./g, ".").replace(/[ \t]{2,}/g, " ")
     .split("\n").map((l) => l.replace(/[ \t]+$/, "")).filter((l) => !/^[ \t]*[-•.,;:]+[ \t]*$/.test(l)).join("\n").replace(/\n{3,}/g, "\n\n").trim();
 }
 
@@ -349,7 +353,11 @@ const PAST_PART = /(?:[ıiuü]l|[aeıiuü]n|[şyç])[ae]n$|[dt][ıiuü]ğ[ıiuü
 const NOT_VERB = new Set(["kendi", "efendi", "kaydı", "kilidi", "cildi", "soyadı", "üstü", "hattı", "testi", "postu", "dostu", "yurdu", "ordu", "pisti", "bandı", "standı", "haydi", "gümüş", "geçmiş", "dolmuş",
   "bayan", "yunan", "italyan", "ilan", "beyan", "planlanan", "beklenen", "öngörülen", "hedeflenen", "bacak", "gelecek", "yiyecek", "içecek", "giyecek"]);
 const notVerb = (x) => NOT_VERB.has(x) || NOT_VERB.has(x.replace(/l[ae]r(?:[ıiae]|[ıi]n|d[ae]n?)?$/u, ""));
-const REFERS = new RegExp(`(?:${MONTHS.join("|")})(?:[ \\u00a0]+20\\d\\d)?'[dt][ae]ki[ \\u00a0]+(?:[^ .!?]+[ \\u00a0]+){0,5}?(?:sonra(?!\\p{L})|ardından|(?:derece|duyuru|açıklama)s[ıiuü]|paylaşımı|[^ .!?]*[ıiuü]n[ \\u00a0]+(?:sonuç|kazanan|puan|galib)(?!.*(?<!\\p{L})(?:belli|belirlen|netleş)))`, "u");
+/** Söz bir yüklemle mi bitiyor ("Kayıtlar başladı"; "Alan adı", "Yarış kaydı" değil) */
+function isVerb(t) { const w = lower((String(t ?? "").match(/\p{L}+(?=[ \t]*$)/u) ?? [""])[0]); return (PAST_VERB.test(w) || NOW_VERB.test(w) || FUTURE.test(w)) && !notVerb(w); }
+const REFERS = new RegExp(`(?:${MONTHS.join("|")})(?:[ \\u00a0]+20\\d\\d)?'[dt][ae]ki[ \\u00a0]+(?:[^ .!?]+[ \\u00a0]+){0,5}?(?:sonra(?!\\p{L})|ardından|(?:derece|duyuru|açıklama)s[ıiuü]|paylaşımı|[^ .!?]*[ıiuü]n[ \\u00a0]+(?:sonuç|kazanan|puan|galib))`, "u");
+// "20 Aralık'taki finalin kazananı bu akşam belli olacak / kim olacak / belirlenecek": final o gün yapıldı, kazanan artık belli. "kazananı belli: X, Miami'de yarışacak" doğrudur
+const UNDECIDED = /(?:kazanan|galib)[^ .!?]*[ \u00a0]+(?:[^ .!?]+[ \u00a0]+){0,4}?(?:(?:belli|kim)[ \u00a0]+ol(?:acak|uyor)|belirle(?:n|y)(?:ecek|iyor)|netleş(?:ecek|iyor))/u;
 const sentences = (t) => String(t ?? "").split(/\n+|(?<=[^\d\s][.!?…])\s+|(?<=\d{4}[.!?])\s+(?=\p{Lu})/u).filter((x) => x.trim());
 const dayNo = (y, m, d) => Math.round(Date.UTC(y, m, d) / 864e5);
 
@@ -379,7 +387,7 @@ export function tenseIssue(text, now = new Date(), { nextYear = false, known = n
     }
     if (!n || past < n) continue;
     // Yalnızca ay adı ya da gelecek yıl geçiyorsa ("5 Aralık tarihli duyuruya göre yarış nisanda / 2027'de yapılacak") fiil o tarihe aittir
-    if (REFERS.test(low)) continue;
+    if (REFERS.test(low) && !UNDECIDED.test(low)) continue;
     const other = low.replace(DATE_RE, " ");
     if (new RegExp(`(?<!\\p{L})(?:${MONTHS.join("|")}|göre|tarihli|itibarıyla|itibariyle)(?!\\p{L})`, "u").test(other)) continue;
     if ([...other.matchAll(/(20\d\d)(?:'[dt][ae]|\s+(?:yıl|sezon)ında|\s+(?:yıl|sezon)unda)/gu)].some((m) => Number(m[1]) > now.getFullYear())) continue;

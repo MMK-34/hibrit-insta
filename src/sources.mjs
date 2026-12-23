@@ -35,12 +35,14 @@ export function staleReason({ published = "", modified = "" } = {}, kind = "", n
 /**
  * Seçilen kaynakların bir kısmı eski çıktıysa (s.stale) aday bütünüyle eski mi? Tarihi yazmayan sayfa (s.undated), eski sayfayla aynı haberse
  * o da eskidir. Eşik 0,6: gerçek başlıklarda 0,3-0,55 arası çoğunlukla ayrı yarışlar (HYROX Helsinki / Vancouver 0,33, iki ayrı Ultra Trail 0,50).
+ * Her yıl yapılan yarışın geçen yılki yazısı aynı adı taşır: başlığında daha ileri bir yıl yazan sayfa ("... 2027 kayıtları" / "... 2026 koşuldu") ayrı haberdir.
  * Eşiğin altındaki sayfa düşmez, uyarı (s.doubt) alır: aynı haberin başka dildeki eskisi de olabilir, ön eleme ve yazar metne bakıp karar verir.
  */
 export function allStale(items, { sim, day = (x) => x } = {}) {
-  const olds = items.filter((s) => s.stale);
+  const olds = items.filter((s) => s.stale), year = (t) => Math.max(0, ...(String(t ?? "").match(/(?<!\d)20\d\d(?!\d)/g) ?? []).map(Number));
   if (!olds.length) return false;
-  if (items.every((s) => s.stale || (s.undated && olds.some((o) => sim(o.title, s.title) >= 0.6)))) return true;
+  const sameNews = (o, s) => sim(o.title, s.title) >= 0.6 && year(s.title) <= Math.max(year(o.title), year(String(o.published ?? "").slice(0, 4)));
+  if (items.every((s) => s.stale || (s.undated && olds.some((o) => sameNews(o, s))))) return true;
   for (const s of items) if (s.undated) s.doubt = `bu sayfada yayın tarihi yok; aynı aramada çıkan "${String(olds[0].title ?? "").slice(0, 160)}" haberi ${day(olds[0].published)} tarihli. Metin onunla aynı olayı anlatıyorsa haber eskidir, yazılmaz`;
   return false;
 }

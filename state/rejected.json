@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-23T09:43:32.212Z",
-    "title": "@olympos.games Instagram paylaşımı: Sponsorumuz: İmmer.",
-    "url": "https://www.instagram.com/p/DgE9MNwiAZL/",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "süzgeç",
-        "item": "süzgeç",
-        "note": "link benzeri ifade: \"olympos.games\" (alan adı/link yazma; nokta sonrası boşluk bırak)"
-      }
-    ]
-  },
-  {
     "at": "2026-11-23T09:44:06.273Z",
     "title": "Liepa and Monopoli Win Singles as Doubles Thriller Unfolds at HYROX Rio",
     "url": "https://roxlyfe.com/hyrox-rio-november-2026/",
@@ -4171,6 +4158,19 @@
         "model": "yazar",
         "item": "kaynak",
         "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-23T06:44:27.558Z",
+    "title": "@uludagultratrail Instagram paylaşımı: Asfaltı şehre bırak.",
+    "url": "https://www.instagram.com/p/DhR76dagMG9/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "tekrar",
+        "item": "tekrar",
+        "note": "aynı etkinlik: Uludağ Ultra Trail"
       }
     ]
   }

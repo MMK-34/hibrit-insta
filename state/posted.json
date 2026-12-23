@@ -8485,7 +8485,7 @@
         "place": "Bodrum"
       },
       "ins": {
-        "at": "2026-12-22T18:42:43.095Z",
+        "at": "2026-12-23T18:42:33.146Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -8527,7 +8527,7 @@
         "place": "Muğla/Fethiye"
       },
       "ins": {
-        "at": "2026-12-22T18:42:43.517Z",
+        "at": "2026-12-23T18:42:33.795Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -8673,7 +8673,7 @@
         "place": "Rimini"
       },
       "ins": {
-        "at": "2026-12-22T18:42:44.322Z",
+        "at": "2026-12-23T18:42:34.886Z",
         "likes": 2,
         "comments": 0,
         "basic": true,
@@ -8752,7 +8752,7 @@
         "place": "Fort Worth"
       },
       "ins": {
-        "at": "2026-12-22T18:42:44.867Z",
+        "at": "2026-12-23T18:42:35.583Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -8873,7 +8873,7 @@
         "place": "Paris"
       },
       "ins": {
-        "at": "2026-12-22T18:42:39.331Z",
+        "at": "2026-12-23T18:42:36.132Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -8972,7 +8972,7 @@
         "place": "Busan"
       },
       "ins": {
-        "at": "2026-12-22T18:42:40.186Z",
+        "at": "2026-12-23T18:42:36.819Z",
         "likes": 4,
         "comments": 0,
         "basic": true,
@@ -9054,7 +9054,7 @@
         "place": ""
       },
       "ins": {
-        "at": "2026-12-22T18:42:40.906Z",
+        "at": "2026-12-23T18:42:37.731Z",
         "likes": 7,
         "comments": 0,
         "basic": true,
@@ -9112,6 +9112,13 @@
         "eventName": "HYROX Ghent",
         "country": "Belçika",
         "place": "Gent"
+      },
+      "ins": {
+        "at": "2026-12-23T18:42:30.769Z",
+        "likes": 1,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 17985130086140125/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
       }
     },
     {
@@ -9199,6 +9206,13 @@
         "eventName": "Amanos Ultra Trail 2027",
         "country": "Türkiye",
         "place": "Osmaniye"
+      },
+      "ins": {
+        "at": "2026-12-23T18:42:32.363Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18138250837681061/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
       }
     },
     {
@@ -9615,7 +9629,8 @@
       "rejected": 8,
       "aiCalls": 35,
       "usd": 2.311,
-      "rejStreak": 5
+      "rejStreak": 5,
+      "summarySent": true
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -9647,7 +9662,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-23T17:42:34.992Z",
+  "lastRunAt": "2026-12-23T18:42:30.766Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -9752,7 +9767,7 @@
     "rdd751651",
     "r3a58f097"
   ],
-  "insDay": "2026-12-22",
+  "insDay": "2026-12-23",
   "shortReels": [
     {
       "ev": "wolfhaven2event",

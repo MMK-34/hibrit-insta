@@ -83,7 +83,7 @@ const notPrimary = (s) => !!s.weak || /BİRİNCİL KANIT DEĞİL/.test(String(s.
 const primaryTexts = (sourceTexts) => sourceTexts.filter((s) => !notPrimary(s));
 /**
  * Tek denetçi yeter mi? İkinci (pahalı) denetçi yalnızca birincil kaynak metni olmayan zayıf haberlerde (Instagram/DM ihbarı, kısa özet) çalışır
- * (kullanıcı kararı 2026-11-22). Yazar başka sayfalardan bilgi eklediyse (weak) birincil metin uzun da olsa ikinci denetçi bakar.
+ * (kullanıcı kararı 2026-11-22). Yazar başka sayfalardan bilgi eklediyse (weak) birincil metin uzun da olsa, haberin kaynağı takvim kaydı da olsa ikinci denetçi bakar.
  * DM'den gelen Instagram gönderisi hangi hesabın olursa olsun gelebilir: uzun da olsa tek başına yetmez.
  * Habere sonradan eşleştirilen resmi kayıt (ref) adı, tarihi ve yeri doğrular; ihbardaki, doğrulanmamış hesaptaki ya da kısa özetteki derece ve sonucu
  * doğrulamaz: tek başına yetmez, ama birincil haber metninin yanında ikinci denetçiyi de gerektirmez.
@@ -91,16 +91,16 @@ const primaryTexts = (sourceTexts) => sourceTexts.filter((s) => !notPrimary(s));
 export function strongSource(sourceTexts = [], { referenceData = "", referenceIsSource = false, unread = false } = {}) {
   // Yazar bizim de açamadığımız bir sayfayı kanıt gösterdiyse ikinci denetçi her durumda bakar
   if (unread) return false;
+  if (sourceTexts.some((s) => s.weak)) return false;
   // Haberin kaynağı resmi kaydın kendisiyse ya da post yalnızca sistem verisinden yazıldıysa (istatistik) yeter
   if (referenceIsSource || (referenceData && !sourceTexts.length)) return true;
-  if (sourceTexts.some((s) => s.weak)) return false;
   return primaryTexts(sourceTexts).some((s) => !s.ref && ((!s.dm && String(s.text ?? "").length > 300) || (s.official && String(s.text ?? "").trim().length >= 80)));
 }
 
 /**
  * post: guard'dan geçmiş post; sourceUrls: orijinal kaynak URL'leri; photos: [{alt, license, credit}]
  * sourceTexts: [{ label, url, text, official?, weak?, dm? }] official: izlenen organizatörün kendi paylaşımı; weak: yazarın bulduğu sayfa (birincil sayılmaz);
- * dm: hesap sahibinin DM ile ilettiği gönderi; ref: habere sonradan eşleştirilen resmi kayıt ya da o kaydın kendi sayfası
+ * dm: hesap sahibinin DM ile ilettiği gönderi; ref: başka kaynaktan gelen haberin yanındaki resmi kayıt ya da o kaydın kendi sayfası
  * previousFails: düzeltme öncesi denetimin bulduğu sorunlar (ikinci denetim bunların gerçekten giderildiğine de bakar)
  * Döner: { ok, fails: [{model,item,note}], results }
  */
@@ -112,7 +112,8 @@ export async function verifyGate(post, { sourceUrls, photos, sourceName, referen
 ${e(referenceData)}
 
 ` : "";
-  const haveText = primaryTexts(sourceTexts).some((s) => String(s.text ?? "").trim().length >= 80);
+  // Sonradan eşleşen kayıt (ref) haberin kendi metni değildir: asıl sayfa okunamadıysa denetçi onu açmayı dener, açamazsa haber geçmez
+  const haveText = primaryTexts(sourceTexts).some((s) => !s.ref && String(s.text ?? "").trim().length >= 80);
   const prev = previousFails.length ? `ÖNCEKİ DENETİMDE BULUNAN SORUNLAR (post bunlar için düzeltildi; her birinin postun TAMAMINDA gerçekten giderildiğini kontrol et, kalan varsa ilgili maddeye fail ver):
 ${previousFails.map((f) => `- ${e(f.item)}: ${e(String(f.note ?? "").slice(0, 400))}`).join("\n")}
 

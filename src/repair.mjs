@@ -22,7 +22,7 @@ const CALENDAR = new Set(("ocak subat mart nisan mayis haziran temmuz agustos ey
   + "floransa roma venedik napoli lizbon kopenhag stokholm varsova prag budapeste bukres belgrad moskova pekin sanghay singapur tokyo dubai").split(" "));
 
 // "15" aranırken "2015" ya da "15.30" bozulmasın, "on" aranırken "son", "Pro" aranırken "Program" değişmesin: parça sayıyla/harfle başlıyor ya da bitiyorsa komşusu aynı türden olamaz
-const finder = (find) => new RegExp(`${/^\p{N}/u.test(find) ? "(?<!\\p{N}[.,:]?)" : /^\p{L}/u.test(find) ? "(?<!\\p{L})" : ""}${find.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}${/\p{N}[.,:]?$/u.test(find) ? "(?![.,:]?\\p{N})" : /\p{L}$/u.test(find) ? "(?!\\p{L})" : ""}(?:'(\\p{L}{1,7})(?!\\p{L}))?`, "gu");
+const finder = (find) => new RegExp(`${/^\p{N}/u.test(find) ? "(?<!\\p{N}[.,:]?)" : /^\p{L}/u.test(find) ? "(?<!\\p{L})" : ""}${find.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}${/\p{N}[.,:]?$/u.test(find) ? "(?![.,:]?\\p{N})" : /\p{L}$/u.test(find) ? "(?!\\p{L})" : ""}${/[\p{L}\p{N}]$/u.test(find) ? "(?:'(\\p{L}{1,7})(?!\\p{L}))?" : ""}`, "gu");
 /** Aranan parçanın ardındaki kesmeli ek: silinen parçayla gider; özel ad ya da sayıya uyarlanır; "Florida eyaletinde" gibi kendi eki olan metne eklenmez. */
 function withSuffix(find, replace, suf) {
   // Yeni metin kendi ekiyle geldiyse ("ORLANDO'DA") ikinci ek eklenmez
@@ -34,21 +34,29 @@ function withSuffix(find, replace, suf) {
   return `${replace}'${fitSuffix(find, suf) === suf ? fitSuffix(replace, suf) : suf}`;
 }
 
-// Sayı ("51:57", "16-17"), sözcük, boşluk ve noktalama ayrı parçadır
-const PIECE = /\p{N}+(?:[.,:/–-]\p{N}+)*|\p{L}+|\s+|[^\s\p{L}\p{N}]/gu;
+// Sayı ("51:57", "1.250"), sözcük, boşluk ve noktalama ayrı parçadır; "16-17" aralığının iki ucu da ayrıdır (biri başka bir düzeltmeyle değişebilir)
+const PIECE = /\p{N}+(?:[.,:/]\p{N}+)*|\p{L}+|\s+|[^\s\p{L}\p{N}]/gu;
 /**
- * Bir düzeltmenin gerçekten değiştirdiği yerler: [{ s, e, t }] (at: parçanın metindeki yeri). Parça sayısı eşitse değişen her parça, değilse ortak baş ve
- * son dışında kalan bölüm: "57:10 ile 2. oldu" -> "57:10 ile 3. oldu" yalnızca "2"yi değiştirir, "57:10" başka bir düzeltmeye açık kalır.
+ * Bir düzeltmenin gerçekten değiştirdiği yerler: [{ s, e, t }] (at: parçanın metindeki yeri). Ortak baş ve son ayrılır; kalan bölümde parça sayısı eşitse
+ * değişen her parça, değilse iki yanda da bir kez ve aynı sırada geçen ortak sözcükten bölünür: "Can 57:10 ile 2. oldu" -> "Fransız Can 57:10 ile 3. oldu"
+ * yalnızca "Fransız" ekler ve "2"yi değiştirir, "57:10" başka bir düzeltmeye açık kalır. Sayıdan ve yer değiştiren addan bölünmez ("A ve B" -> "B ve A").
  */
 function changes(from, to, at) {
-  const a = [...from.matchAll(PIECE)], b = [...to.matchAll(PIECE)], n = Math.min(a.length, b.length), same = (i, j) => a[i][0] === b[j][0];
-  if (a.length === b.length) return a.flatMap((m, i) => (same(i, i) ? [] : [{ s: at + m.index, e: at + m.index + m[0].length, t: b[i][0] }]));
-  let head = 0, tail = 0;
-  while (head < n && same(head, head)) head++;
-  while (tail < n && same(a.length - 1 - tail, b.length - 1 - tail)) tail++;
-  if (head + tail > n) { if (tail > head) head = n - tail; else tail = n - head; }
-  const pos = (L, i, t) => L[i]?.index ?? t.length;
-  return [{ s: at + pos(a, head, from), e: at + pos(a, a.length - tail, from), t: to.slice(pos(b, head, to), pos(b, b.length - tail, to)) }];
+  const a = [...from.matchAll(PIECE)], b = [...to.matchAll(PIECE)], out = [], pos = (L, i, t) => L[i]?.index ?? t.length;
+  const put = (i, j, k, l) => out.push({ s: at + pos(a, i, from), e: at + pos(a, j, from), t: to.slice(pos(b, k, to), pos(b, l, to)) });
+  const walk = (i, j, k, l) => {
+    while (i < j && k < l && a[i][0] === b[k][0]) { i++; k++; }
+    while (i < j && k < l && a[j - 1][0] === b[l - 1][0]) { j--; l--; }
+    if (i === j && k === l) return;
+    if (j - i === l - k) { for (let x = 0; x < j - i; x++) if (a[i + x][0] !== b[k + x][0]) put(i + x, i + x + 1, k + x, k + x + 1); return; }
+    const once = (L, x, y) => L.slice(x, y).map((m) => m[0]).filter((w, _, W) => /\p{L}/u.test(w) && W.indexOf(w) === W.lastIndexOf(w));
+    const A = once(a, i, j), B = once(b, k, l), inA = A.filter((w) => B.includes(w)), inB = B.filter((w) => A.includes(w)), mid = inA.find((w, x) => w === inB[x]);
+    if (!mid) { put(i, j, k, l); return; }
+    const x = a.findIndex((m, n) => n >= i && m[0] === mid), y = b.findIndex((m, n) => n >= k && m[0] === mid);
+    walk(i, x, k, y); walk(x + 1, j, y + 1, l);
+  };
+  walk(0, a.length, 0, b.length);
+  return out;
 }
 
 /** Postun metin taşıyan tüm alanları (değiştirme ve karşılaştırma aynı listeyi kullanır). */
@@ -87,6 +95,8 @@ export function applyEdits(post, edits, sourceText = "") {
       return { ok: false, reason: `"${find.trim()}" postta birden çok yerde farklı anlamda geçiyor` };
   }
   const hits = new Set();
+  // Tek bir günü düzelten satır ("17 Ekim" -> "16 Ekim"), o gün postta tek başına da geçiyorsa aralığın ("14-17 Ekim") sonuna dokunmaz: aralık doğru olabilir
+  const SPAN = /\p{N}[ \u00a0]?[-–][ \u00a0]?$/u, alone = list.map(({ find }) => /^\p{N}/u.test(find) && texts(post).some((t) => [...t.matchAll(finder(find))].some((m) => !SPAN.test(t.slice(0, m.index)))));
   /**
    * Bütün düzeltmeleri bir alana aynı anda uygular: her parça özgün metinde aranır, yalnızca değiştirdiği yer yazılır. Böylece bir düzeltmenin yazdığını
    * öteki bozmaz ([9 Ocak -> 8 Ocak, 10 Ocak -> 9 Ocak]). Aynı yeri başka türlü yazan iki düzeltmeden uzun parçalı olan geçerlidir.
@@ -94,16 +104,18 @@ export function applyEdits(post, edits, sourceText = "") {
   const fix = (t) => {
     if (typeof t !== "string" || !t) return t;
     const done = [], has = (x) => done.some((y) => y.s === x.s && y.e === x.e && y.t === x.t);
-    const clash = (x) => !has(x) && done.some((y) => (x.s < y.e && y.s < x.e) || (x.s === x.e && y.s === y.e && x.s === y.s));
+    // Ad silinirken aynı ada ek söz yazan düzeltme ("HYROX Paris" silinir, "Fitness Park HYROX Paris" istenir) boşta kalan sözü eklemez
+    const orphan = (x, y) => x.s === x.e && !y.t && y.s <= x.s && x.s <= y.e && y.s < x.b && x.a < y.e;
+    const clash = (x) => !has(x) && done.some((y) => (x.s < y.e && y.s < x.e) || (x.s === x.e && y.s === y.e && x.s === y.s) || orphan(x, y) || orphan(y, x));
     for (const [n, { find, replace }] of list.entries()) {
       // Doğru hali metinde zaten yazan yer korunur: "Fitness Park Fitness Park HYROX Paris" olmasın
       const right = replace.includes(find) ? [...t.matchAll(finder(replace))].map((m) => [m.index, m.index + m[0].length]) : [];
       for (const m of t.matchAll(finder(find))) {
         const a = m.index, b = a + m[0].length;
-        if (right.some(([x, y]) => a < y && b > x)) continue;
+        if (right.some(([x, y]) => a < y && b > x) || (alone[n] && SPAN.test(t.slice(0, a)))) continue;
         // Kesmeli ek yeni ada uyar; ek ayrı bir değişikliktir, uzun düzeltme eki de yazdıysa onunki kalır
         const put = withSuffix(find, replace, m[1]), suf = m[1] && put.startsWith(`${replace}'`) ? put.slice(replace.length + 1) : null;
-        const own = suf === null ? changes(m[0], put, a) : changes(find, replace, a), tail = { s: a + find.length + 1, e: b, t: suf };
+        const own = (suf === null ? changes(m[0], put, a) : changes(find, replace, a)).map((x) => ({ ...x, n, a, b })), tail = { s: a + find.length + 1, e: b, t: suf, n, a, b };
         if (own.some(clash)) continue;
         done.push(...own.filter((x) => !has(x)), ...(suf !== null && suf !== m[1] && !has(tail) && !clash(tail) ? [tail] : []));
         hits.add(n);
@@ -114,9 +126,11 @@ export function applyEdits(post, edits, sourceText = "") {
     let s = "", pos = 0;
     for (const x of done) { s += t.slice(pos, x.s) + x.t; pos = x.e; x.end = s.length; }
     s += t.slice(pos);
-    // "HYROX Londra Elite 15'te" -> "HYROX Londra'da" ile "Londra" -> "Paris" birlikte gelirse, araya giren silinince adın ardına düşen ek de Paris'e uyar
+    // Ek, sonunda hangi sözcüğün ardına düştüyse ona uyar: "HYROX Londra Elite 15'te" -> "HYROX Londra'da" ile "Londra" -> "Paris" birlikte gelirse "Paris'te";
+    // "Paris'te" -> "Paris'ten" ile "Paris" -> "Londra" birlikte gelirse "Londra'dan". Adı ve eki aynı düzeltme yazdıysa dokunulmaz
     for (const x of done.reverse()) {
-      const ek = x.t && x.e > x.s && t[x.e] !== "'" ? s.slice(x.end).match(/^'(\p{L}{1,7})(?!\p{L})/u) : null;
+      const near = t[x.e] === "'" ? done.find((y) => y.s === x.e + 1) : null;
+      const ek = x.t && (t[x.e] !== "'" || (near && near.n !== x.n)) ? s.slice(x.end).match(/^'(\p{L}{1,7})(?!\p{L})/u) : null;
       if (ek) s = s.slice(0, x.end) + withSuffix(t.slice(x.s, x.e), x.t, ek[1]).slice(x.t.length) + s.slice(x.end + ek[0].length);
     }
     return s.replace(/[ \t]*\([ \t]*\)/g, "").replace(/[ \t]{2,}/g, " ").replace(/ +([.,;:!?])/g, "$1").trim();

@@ -188,8 +188,8 @@ export function fixNumbers(text, keep = "", elli = false) {
         // yüz ve bin fiil de olabildiğinden ardındaki sayı en az o kadar büyük olmalı ("bisiklete bin ve on kilometre koş")
         const link = !last || !nx ? 0 : /^(?:ve|veya|ile|ila)$/.test(nx.w) ? 1 : nx.w === "ya" && next2?.w === "da" ? 2 : 0;
         const after = link && adj(n + link - 1) ? valueAt(n + link) : last && n < tok.length && /^,[ \u00a0]*$/.test(src.slice(tok[n - 1].e, tok[n].s)) ? valueAt(n) : 0;
-        // "iki yüz, yüz ve elli metre": iki yanı da sayı olan liste
-        const p1 = n - run.length - 1, listBefore = it.a === 0 && p1 >= 0 && isNum(tok[p1].w) && /^,[ \u00a0]*$/.test(src.slice(tok[p1].e, s));
+        // "iki yüz, yüz ve elli metre": iki yanı da sayı olan liste; öndeki rakama çevrilmediyse ("bisiklete bin, yüz ve beş kilometre koş") sayı değildir
+        const p1 = n - run.length - 1, listBefore = it.a === 0 && p1 >= 0 && isNum(tok[p1].w) && pos === tok[p1].e && /\d$/.test(out) && /^,[ \u00a0]*$/.test(src.slice(tok[p1].e, s));
         const listed = after >= (one === "yüz" || one === "bin" ? it.v : 2) || (after > 1 && listBefore);
         if (!(nx && COUNTED.test(nx.w)) && !NUMBERY_BEFORE.has(pv) && !listed) {
           // Sayı mı değil mi belli olmayan "altı", "yedi", "on" + sözcük: süzgece bildirilir; tek başına kalan "yüz", "bin", "yedi." serbest
@@ -356,8 +356,10 @@ const notVerb = (x) => NOT_VERB.has(x) || NOT_VERB.has(x.replace(/l[ae]r(?:[ıia
 /** Söz bir yüklemle mi bitiyor ("Kayıtlar başladı"; "Alan adı", "Yarış kaydı" değil) */
 function isVerb(t) { const w = lower((String(t ?? "").match(/\p{L}+(?=[ \t]*$)/u) ?? [""])[0]); return (PAST_VERB.test(w) || NOW_VERB.test(w) || FUTURE.test(w)) && !notVerb(w); }
 const REFERS = new RegExp(`(?:${MONTHS.join("|")})(?:[ \\u00a0]+20\\d\\d)?'[dt][ae]ki[ \\u00a0]+(?:[^ .!?]+[ \\u00a0]+){0,5}?(?:sonra(?!\\p{L})|ardından|(?:derece|duyuru|açıklama)s[ıiuü]|paylaşımı|[^ .!?]*[ıiuü]n[ \\u00a0]+(?:sonuç|kazanan|puan|galib))`, "u");
-// "20 Aralık'taki finalin kazananı bu akşam belli olacak / kim olacak / belirlenecek": final o gün yapıldı, kazanan artık belli. "kazananı belli: X, Miami'de yarışacak" doğrudur
-const UNDECIDED = /(?:kazanan|galib)[^ .!?]*[ \u00a0]+(?:[^ .!?]+[ \u00a0]+){0,4}?(?:(?:belli|kim)[ \u00a0]+ol(?:acak|uyor)|belirle(?:n|y)(?:ecek|iyor)|netleş(?:ecek|iyor))/u;
+// "20 Aralık'taki finalin kazananı bu akşam belli olacak / kim olacak / belirlenecek", "kazananını jüri belirleyecek": final o gün yapıldı, kazanan artık belli.
+// "kazananı belli: X, Miami'de yarışacak", "etabın kazananı, serinin liderini belirleyecek", "elemelerin ardından kazananlar finalde belli olacak" doğrudur
+const UNDECIDED = new RegExp(`[ıiuü]n[ \\u00a0]+(?:kazanan|galib)(?:[^ .!?]*[ \\u00a0]+(?:[^ .!?]+[ \\u00a0]+){0,4}?(?:(?:belli|kim)[ \\u00a0]+ol(?:acak|uyor)|belirlen(?:ecek|iyor)|netleş(?:ecek|iyor))`
+  + `|[^ .!?,]*n[ıi][ \\u00a0]+(?:[^ .!?]+[ \\u00a0]+){0,4}?belirl(?:eyecek|iyor))`, "u");
 const sentences = (t) => String(t ?? "").split(/\n+|(?<=[^\d\s][.!?…])\s+|(?<=\d{4}[.!?])\s+(?=\p{Lu})/u).filter((x) => x.trim());
 const dayNo = (y, m, d) => Math.round(Date.UTC(y, m, d) / 864e5);
 

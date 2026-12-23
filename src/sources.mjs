@@ -39,7 +39,7 @@ export function staleReason({ published = "", modified = "" } = {}, kind = "", n
  * Eşiğin altındaki sayfa düşmez, uyarı (s.doubt) alır: aynı haberin başka dildeki eskisi de olabilir, ön eleme ve yazar metne bakıp karar verir.
  */
 export function allStale(items, { sim, day = (x) => x } = {}) {
-  const olds = items.filter((s) => s.stale), year = (t) => Math.max(0, ...(String(t ?? "").match(/(?<!\d)20\d\d(?!\d)/g) ?? []).map(Number));
+  const olds = items.filter((s) => s.stale), year = (t) => Math.max(0, ...(String(t ?? "").match(/(?<!\d)20[23]\d(?!\d)/g) ?? []).map(Number)); // "2050 m" yükseklik, yıl değil
   if (!olds.length) return false;
   const sameNews = (o, s) => sim(o.title, s.title) >= 0.6 && year(s.title) <= Math.max(year(o.title), year(String(o.published ?? "").slice(0, 4)));
   if (items.every((s) => s.stale || (s.undated && olds.some((o) => sameNews(o, s))))) return true;

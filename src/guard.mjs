@@ -135,7 +135,8 @@ export function guardPost(post, { sourceName, now = trNow() }) {
   const allText = JSON.stringify(slides) + " " + captionText;
   // Resmî adında "Masters" geçen yarış kategori adı sayılmaz ("Masters Fitness Championship" haberi 16 Aralık'ta bu yüzden elendi)
   const catText = allText.replace(/\bMasters (?:Fitness (?:Championship|Collective)|Throwdown|Games|Athletics)\b/gi, " ")
-    .replace(/(?<!\p{L})Masters (?:(?!Divi|Categ|Kateg|Class|Teen|Elit|Open|Pro|Scaled|Relay|Doubles|Men|Women|Mixed)\p{Lu}\p{Ll}+ ){0,2}(?:Championships?|Cup|League)(?!\p{L})/gu, " "); // "World Masters Weightlifting Championships"
+    // "World Masters Weightlifting Championships", "World Masters Track and Field Championships"; arada kategori sözcüğü varsa ("Masters Age Group Championship") istisna yok
+    .replace(/(?<!\p{L})Masters (?:(?!Divi|Categ|Kateg|Class|Teen|Elit|Open|Pro|Scaled|Relay|Doubles|Men|Women|Mixed|Beginner|Intermed|Advanc|Age |Group|Hybrid|Rx|Masters)(?:CrossFit|HYROX|and|\p{Lu}\p{Ll}+) ){0,3}(?:Championships?|Cup|League)(?!\p{L})/gu, " ");
   if ((/kategori|divizyon|division/i.test(catText) && /\b(Beginner|Scaled|Intermediate|Advanced|Elite|Elit|RX'?|Masters?|Teens?|Hybrid|Pro|Open)\b/.test(catText)) || /\b(Beginner|Scaled|Intermediate|Advanced|RX|Masters|Teens|Elite 15|Pro Doubles|Pro Division|Doubles (Women|Men|Mixed)|Relay|(Open|Pro) (Women|Men|Doubles|Division)|Age Groups?)\b/.test(catText)
     // G16 30 Kas: "PRO ve OPEN" büyük harfle ve "kategori" kelimesi olmadan süzgeçten kaçtı
     || catPair(slides, captionText))

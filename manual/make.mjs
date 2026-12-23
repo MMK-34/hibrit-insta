@@ -33,7 +33,7 @@ for (const s of specs) {
   if (s.post.style) post.style = s.post.style;
   post.slides = post.slides.map((sl, i) => ({ ...sl, ...["stat", "statLabel"].reduce((o, k) => (s.post.slides[i]?.[k] && sl.type === "cover" ? { ...o, [k]: s.post.slides[i][k] } : o), {}) }));
   let photos = [];
-  for (const p of s.photos) photos.push({ id: p.id ?? `event:${s.id}`, buf: await sharp(`manual/work/${p.file}`).rotate().jpeg({ quality: 92 }).toBuffer(), credit: p.credit, source: p.credit });
+  for (const p of s.photos) photos.push({ art: p.art === true, id: p.id ?? `event:${s.id}`, buf: await sharp(`manual/work/${p.file}`).rotate().jpeg({ quality: 92 }).toBuffer(), credit: p.credit, source: p.credit });
   // Kullanıcı kuralı (2026-11-11): karoselde her fotoğrafın en az %50'si diğerlerinden farklı.
   // Fotoğraf slayt sayısından azsa: son fotoğraflardan başlayarak bazıları iki yarıya bölünür (yatay: sol/sağ, dikey: üst/alt; örtüşme %10).
   // Bölünen fotoğrafın tamamı ayrıca kullanılmaz (yarısı tamamının içinde kalırdı). Yine yetmezse kalan slaytlar fotoğrafsız.
@@ -50,10 +50,10 @@ for (const s of specs) {
   const [y, m, d] = s.publishAt.slice(0, 10).split("-").map(Number);
   const outDir = path.join("out", "manual", s.id);
   fs.mkdirSync(outDir, { recursive: true });
-  const files = await renderPost({ ...post, photos, category: s.category, source: s.sourceName, dateLabel: `${d} ${AY[m - 1]} ${y}` }, outDir);
+  const files = await renderPost({ ...post, photos, category: s.category, source: s.sourceName, dateLabel: s.quiet === true ? `${AY[m - 1]} ${y}` : `${d} ${AY[m - 1]} ${y}` }, outDir); // habersiz gün görselinin çıkacağı gün belli değil
   const storyFile = path.join(outDir, "story.jpg");
   await renderStory(files[0], storyFile);
-  let caption = !s.photos.length ? post.caption : post.caption.replace(/(Kaynak:[^\n]*)/, `$1\nGörsel: ${[...new Set(s.photos.map((p) => String(p.credit ?? "").replace(/[âÂîÎûÛ]/g, (c) => ({ â: "a", Â: "A", î: "i", Î: "İ", û: "u", Û: "U" })[c])))].join(", ")}`);
+  let caption = !s.photos.some((p) => !p.art) ? post.caption : post.caption.replace(/(Kaynak:[^\n]*)/, `$1\nGörsel: ${[...new Set(s.photos.map((p) => String(p.credit ?? "").replace(/[âÂîÎûÛ]/g, (c) => ({ â: "a", Â: "A", î: "i", Î: "İ", û: "u", Û: "U" })[c])))].join(", ")}`);
   // Etkinliğin IG hesabı etiketlenir (botla aynı satır, run.mjs); kullanıcı adı guard'da doğrulanır
   if (post.officialInstagram && !caption.includes(`@${post.officialInstagram}`)) caption = /\nKaynak:/.test(caption) ? caption.replace(/\nKaynak:/, `\nYarışın Instagram hesabı: @${post.officialInstagram}\n\nKaynak:`) : `${caption}\n\nYarışın Instagram hesabı: @${post.officialInstagram}`;
   // Metinde, slaytlarda veya görsel kredisinde ticari marka geçiyorsa Reklam / Tanıtım eklenir (G18)
@@ -64,7 +64,7 @@ for (const s of specs) {
   if (q.some((x) => x.id === s.id)) { console.log("zaten sırada:", s.id); continue; }
   const urls = await uploadFiles(files, `manual/${s.id}`);
   const [story] = await uploadFiles([storyFile], `manual/${s.id}-story`);
-  q.push({ id: s.id, publishAt: s.publishAt, urls, story, caption, photos: s.photos.map((p) => p.id ?? `event:${s.id}`), title: post.slides[0].title, kind: s.kind, category: s.category, eventName: post.eventName, athlete: post.athleteName || undefined, srcUrl: s.srcUrl, storyOk: s.story === true, allowRepeat: s.allowRepeat === true || undefined });
+  q.push({ id: s.id, publishAt: s.publishAt, urls, story, caption, photos: s.photos.map((p) => p.id ?? `event:${s.id}`), title: post.slides[0].title, kind: s.kind, category: s.category, eventName: post.eventName, athlete: post.athleteName || undefined, srcUrl: s.srcUrl, storyOk: s.story === true, allowRepeat: s.allowRepeat === true || undefined, quiet: s.quiet === true || undefined, until: s.until || undefined });
   console.log("sıraya alındı:", s.id, s.publishAt);
 }
 // Yazmadan hemen önce sıra yeniden okunur ve yalnızca bu çalışmada eklenenler eklenir: aynı anda çalışan başka bir

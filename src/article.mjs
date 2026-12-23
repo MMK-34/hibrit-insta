@@ -63,13 +63,13 @@ function eachTag(html, fn) {
 /** Etiketleri sadeleştirir: adı kalır, öznitelikleri atılır; class/id ve articleBody işareti korunur. */
 const slim = (html) => eachTag(html, (t) => {
   const n = (t.match(/^<\/?[a-z][a-z0-9:-]*/i) ?? ["<x"])[0];
+  // Kendinden kapanan <svg ... />: kapanışı aşağıdaki başka bir </svg> sanılıp aradaki makale silinmesin
+  if (t.endsWith("/>") && /^<(?:svg|iframe|video|audio|object|template)$/i.test(n)) return " ";
   if (n[1] === "/" || t.length < 40) return t.replace(/=\s*(?:"[^"]*[<>][^"]*"|'[^']*[<>][^']*')/g, "");
   const keep = [...t.matchAll(/\s(class|id|itemprop|property)\s*=\s*("[^"<>]{0,400}"|'[^'<>]{0,400}')/gi)].map((m) => ` ${m[1]}=${m[2]}`).join("");
   return `${n}${keep}>`;
 });
-const strip = (html) => slim(String(html).replace(/<!--[\s\S]*?-->/g, " ").replace(/<head\b[\s\S]*?<\/head\s*>/i, " ").replace(/<(script|style)\b[\s\S]*?<\/\1\s*>/gi, " ")
-  // Kendinden kapanan <svg ... />: kapanışı aşağıdaki başka bir </svg> sanılıp aradaki makale silinmesin
-  .replace(/<(?:svg|iframe|video|audio|object|template)\b[^<>]*\/>/gi, " ")).replace(DROP, " ")
+const strip = (html) => slim(String(html).replace(/<!--[\s\S]*?(?:-->|$)/g, " ").replace(/<head\b[\s\S]*?<\/head\s*>/i, " ").replace(/<(script|style)\b[\s\S]*?(?:<\/\1\s*>|$)/gi, " ")).replace(DROP, " ")
   // ASP.NET siteleri bütün sayfayı tek <form> içine koyar: yalnızca küçük formlar (arama, bülten) atılır
   .replace(/<form\b[\s\S]*?<\/form\s*>/gi, (m) => (m.length < 3000 ? " " : m));
 
@@ -117,13 +117,22 @@ function fit(t, max) {
   return nl >= max * 0.7 ? cut.slice(0, nl) : cut.replace(/\s\S*$/, "");
 }
 /** "İlgili haberler", "Trending" gibi bölüm başlığında kesilir (makale başladıktan sonra). */
+const BOX = /^(?:related|more (?:news|from|stories|on)|read (?:more|next|also)|recommended|trending|ilgini(?:zi)? çekebilir|bunlar da|bu haberler de|(?:ilgili|benzer|diğer) haberler)/i;
+const TAGS = /^(?:tags?|keywords?|anahtar kelimeler|etiket(?:ler)?)\s*:/i;
 function cutTail(lines) {
-  let n = 0;
-  for (const [i, l] of lines.entries()) {
-    if (n >= 300 && l.t.length < 70 && hits(STOP, l.t)) return lines.slice(0, i);
-    n += l.t.length + 1;
+  const para = (l) => !!l && !l.kind && l.t.length >= 70 && l.links < l.t.length * 0.5;
+  const out = []; let n = 0;
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i];
+    if (n >= 300 && hits(TAGS, l.t)) return out;
+    if (n >= 300 && l.t.length < 70 && hits(STOP, l.t)) {
+      const k = hits(BOX, l.t) ? lines.findIndex((x, j) => j > i && j <= i + 8 && para(x) && para(lines[j + 1])) : -1;
+      if (k < 0 || lines.slice(i, k).some((x) => /comment|yorum/i.test(x.t))) return out;
+      i = k - 1; continue;
+    }
+    out.push(l); n += l.t.length + 1;
   }
-  return lines;
+  return out;
 }
 const print = (lines) => {
   const seen = new Set();

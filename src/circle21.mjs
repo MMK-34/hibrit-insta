@@ -15,13 +15,18 @@ const UA = "Mozilla/5.0 (compatible; hibrit-portal-news/1.0)";
 
 const strip = (h) => String(h ?? "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 // Tarih, yarışın kendi ülkesindeki gündür. Bitiş ve son kayıt gece yarısı verildiyse (20 Şubat 00.00) son gün bir öncekidir (19 Şubat).
-const ZONE = { CY: "Asia/Nicosia", GR: "Europe/Athens", BG: "Europe/Sofia", AL: "Europe/Tirane", RS: "Europe/Belgrade", RO: "Europe/Bucharest", MK: "Europe/Skopje", ME: "Europe/Podgorica", GE: "Asia/Tbilisi" };
-const local = (iso, e, last, loc, opt) => { const t = iso ? Date.parse(iso) : NaN; return Number.isNaN(t) ? "" : new Date(t - (last ? 60e3 : 0)).toLocaleDateString(loc, { timeZone: ZONE[e?.country] ?? "Europe/Istanbul", ...opt }); };
+const ZONE = { CY: "Asia/Nicosia", GR: "Europe/Athens", BG: "Europe/Sofia", AL: "Europe/Tirane", RS: "Europe/Belgrade", RO: "Europe/Bucharest", MK: "Europe/Skopje", ME: "Europe/Podgorica", GE: "Asia/Tbilisi",
+  GB: "Europe/London", IE: "Europe/Dublin", PT: "Europe/Lisbon", AE: "Asia/Dubai" };
+// Listede olmayan ülke (elle istenen yarış) Orta Avrupa saatindedir; Türkiye ve ülkesi yazılmayan kayıt İstanbul
+const zoneOf = (e) => ZONE[e?.country] ?? (!e?.country || e.country === "TR" ? "Europe/Istanbul" : "Europe/Berlin");
+const local = (iso, e, last, loc, opt) => { const t = iso ? Date.parse(iso) : NaN; return Number.isNaN(t) ? "" : new Date(t - (last ? 60e3 : 0)).toLocaleDateString(loc, { timeZone: zoneOf(e), ...opt }); };
 const LONG = { day: "numeric", month: "long", year: "numeric" };
 const day = (iso, e) => local(iso, e, false, "tr-TR", LONG);
-const lastDay = (iso, e) => local(iso, e, true, "tr-TR", LONG);
+/** Son gün. from: başlangıç; ikisi de aynı gece yarısı verilen tek günlük yarışta son gün başlangıçtan önceye düşmez. */
+const lastDay = (iso, e, from) => { const end = local(iso, e, true, "sv-SE"), start = local(from, e, false, "sv-SE"); return end && start && end < start ? day(from, e) : local(iso, e, true, "tr-TR", LONG); };
+const span = (from, to, e) => `${day(from, e)} - ${lastDay(to, e, from)}`;
 /** Geri sayım için yerel günler (YYYY-AA-GG): başlangıç ve son kayıt günü. */
-export const c21Days = (e) => ({ start: local(e?.start, e, false, "en-CA"), regTo: local(e?.regTo, e, true, "en-CA") });
+export const c21Days = (e) => ({ start: local(e?.start, e, false, "sv-SE"), regTo: local(e?.regTo, e, true, "sv-SE") });
 
 async function page(params) {
   try {
@@ -94,8 +99,8 @@ export function c21Facts(e) {
   const city = parts.length === 2 ? parts.join(", ") : "";
   return [
     `Resmî ad: ${name}`,
-    `Yarış tarihleri: ${day(e.start, e)} - ${lastDay(e.end, e)}`,
-    e.regFrom || e.regTo ? `Kayıt dönemi: ${day(e.regFrom, e)} - ${lastDay(e.regTo, e)}` : "",
+    `Yarış tarihleri: ${span(e.start, e.end, e)}`,
+    e.regFrom || e.regTo ? `Kayıt dönemi: ${span(e.regFrom, e.regTo, e)}` : "",
     city ? `Yer: ${city}` : "",
     `Biçim: ${e.onsite ? "yüz yüze" : "çevrim içi"}`,
   ].filter(Boolean).join("\n");
@@ -105,8 +110,8 @@ export function c21Facts(e) {
 export function c21Text(e) {
   return [
     `Resmî ad: ${e.name}`,
-    `Yarış tarihleri: ${day(e.start, e)} - ${lastDay(e.end, e)}`,
-    e.regFrom || e.regTo ? `Kayıt dönemi: ${day(e.regFrom, e)} - ${lastDay(e.regTo, e)}` : "",
+    `Yarış tarihleri: ${span(e.start, e.end, e)}`,
+    e.regFrom || e.regTo ? `Kayıt dönemi: ${span(e.regFrom, e.regTo, e)}` : "",
     e.address ? `Adres: ${e.address}` : "",
     e.onsite ? "Biçim: yüz yüze (on-site)" : "Biçim: çevrim içi",
     e.instagram ? `Resmî Instagram: ${e.instagram}` : "",

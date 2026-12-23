@@ -5,8 +5,8 @@
 import { igHasDate } from "./ig-watch.mjs";
 
 const TOPIC = /\bcrossfit\b[^.]{0,40}\b(games|open|quarter-?finals?|semi-?finals?|season|rulebook)\b|\b(quarter|semi)-?finals?\b|\bhyrox\b|\bworld fitness (project|championships?|series)\b|\bwfp\b|\bwfc\b|rogue invitational|wodapalooza|\bwza\b|throwdown|\bathx\b|\bdeka\b|masters fitness (championship|collective)|mayhem (classic|madness)|copa sur|syndicate crown|torian pro|\btfx\b|mad fitness/i;
-const ACTION = /\b(dates?|schedule|calendar|tickets?|registrations?|host(s|ed)?|host city|venue|location|headed to|heads to|moves? to|returns? to|comes? to|coming to|heading to|expands?|adds?|added|new (race|city|event|format|division|rules?)|rulebook|rule changes?|format|qualif\w*|roster|line-?up|field|results?|winners?|wins?|won|crowned|rankings?|leaderboard|records?|announce[sd]?|announcement|unveil\w*|reveal\w*|confirm\w*|launch(es|ed)?|cancel\w*|postpone\w*|bans?|banned|prize|olympics?)\b/i;
-const NOISE = /\b(how to(?! (qualify|register|enter|get tickets|buy tickets))|how i|tips|guide|training plan|program(me)?s?|training (for|tips|block)|best (shoes|gear|supplements?)|shoes?|review(ed|s)?|deals?|discounts?|(?<!on )sale|coupon|podcast|opinion|why (you|i|we)|my (first|race)|i (ran|tried|did|learned)|beginner'?s?|nutrition|diet|supplements?|recipes?|mobility|injur\w*|die[sd]?|death|dead|tragedy|tragic|killed|arrest\w*|lawsuits?|sued|sponsor\w*|partnership|partners with|net worth|wife|husband|girlfriend|boyfriend|vs\.? )\b/i;
+const ACTION = /\b(dates?|schedule|calendar|tickets?|registrations?|host(s|ed)?|host city|venue|location|headed to|heads to|moves? to|returns? to|comes? to|coming to|heading to|expands?|adds?|added|new (race|city|event|format|division|rules?)|rulebook|rule changes?|format|qualif\w*|roster|line-?up|field|results?|winners?|wins?|won|crowned|rankings?|leaderboard|records?|announce[sd]?|announcement|unveil\w*|reveal\w*|confirm\w*|launch(es|ed)?|cancel\w*|postpone\w*|the end of|walks? away|to retire|bans?|banned|prize|olympics?)\b/i;
+const NOISE = /\b(how to(?! (qualify|register|enter|get tickets|buy tickets))|how i|tips|guide|training plan|program(me)?s?|training (for|tips|block)|best (shoes|gear|supplements?)|shoes?|review(ed|s)?|deals?|discounts?|(?<!on )sale|coupon|podcast|opinion|why (you|i|we)|my (first|race)|i (ran|tried|did|learned)|beginner'?s?|nutrition|diet|supplements?|recipes?|mobility|injur\w*|die[sd]?|death|dead|tragedy|tragic|killed|arrest\w*|lawsuits?|sued|sponsor\w*|partnership|partners with|official [\w&' -]{0,30}partners?|net worth|wife|husband|girlfriend|boyfriend|vs\.? )\b/i;
 
 // Yazıma hiç gitmeyecek konular, yapay zekaya sorulmadan elenir. Türkçede \b çalışmaz (ş, ğ, ı): harf sınırı elle yazılır.
 const JUNK = [
@@ -52,7 +52,7 @@ export function trackMust(watch, items, now = Date.now(), { count = true, why = 
 
 /** Sonucu yazar: "yayında", "elendi", "tekrar", "bekliyor". Kayıtta olmayan haber için bir şey yapmaz. */
 export function markMust(watch, ids, st, why = "") {
-  for (const id of ids ?? []) if (watch[id]) { watch[id].st = st; watch[id].why = String(why).replace(/\s+/g, " ").slice(0, 200); }
+  for (const id of ids ?? []) if (watch[id]) { watch[id].st = st; watch[id].at = new Date().toISOString(); watch[id].why = String(why).replace(/\s+/g, " ").slice(0, 200); }
 }
 
 /** Seçici önemli habere 5-6 verdiyse eşik puanına çıkarılır (ön eleme, süzgeç ve denetçi yine çalışır). */
@@ -78,14 +78,33 @@ export function overduePicks(watch, items, picks, { minRuns = 3, max = 1, score 
     if (out.length >= max) break;
     const w = watch[i.id];
     if (!i.must || i.curated || !w || w.st || w.n < minRuns || chosen.has(i.id)) continue;
-    if (isDup(i)) { markMust(watch, [i.id], "tekrar", "benzeri daha önce paylaşıldı"); continue; }
+    const dup = isDup(i);
+    if (dup === "belki") { w.why = "benzer başlıklı gönderi var, öne alınmadı"; continue; } // aday kalır, gün sonu özetinde görünür
+    if (dup) { markMust(watch, [i.id], "tekrar", "benzeri daha önce paylaşıldı"); continue; }
     out.push({ ids: [i.id], score, category: guessCategory(i.title, i.feedCat), kind: guessKind(i.title), format: "carousel", why: "önemli haber takibi: seçilmeden bekliyordu", must: i.must });
   }
   return out;
 }
 
-/** Son `hours` saatte ilk kez görülüp yayınlanmayan önemli haberler, gerekçesiyle (gün sonu özeti). */
+/**
+ * Önemli haber zaten paylaşıldı mı? ev: aynı etkinliğin son gönderisi, sim: başlık benzerliği. Gönderi haberden SONRA çıktıysa onu anlatıyordur: true.
+ * Haber gönderiden yeniyse ad benzerliği tek başına tekrar sayılmaz: "belki" (öne alınmaz, silinmez de).
+ */
+export function coveredBy(item, posts, { ev = null, sim }, now = Date.now()) {
+  const born = Date.parse(item.date ?? 0) || 0, after = (p) => Date.parse(p.at ?? 0) >= born;
+  if (ev && after(ev)) return true;
+  let maybe = !!ev;
+  for (const p of posts) {
+    if (!p.media || now - Date.parse(p.at ?? 0) >= 14 * 864e5) continue;
+    const s = Math.max(sim(item.title, p.title), sim(item.title, p.headline));
+    if (s >= 0.6 && after(p)) return true;
+    if (s >= 0.8) maybe = true;
+  }
+  return maybe && "belki";
+}
+
+/** Son `hours` saatte ilk kez görülen ya da sonuçlanan (ertesi gün elenen), yayınlanmamış önemli haberler, gerekçesiyle (gün sonu özeti). */
 export function missedMust(watch, now = Date.now(), hours = 24) {
-  return Object.values(watch).filter((w) => now - Date.parse(w.first ?? 0) <= hours * 36e5 && !["yayında", "tekrar"].includes(w.st))
+  return Object.values(watch).filter((w) => now - Date.parse(w.at ?? w.first ?? 0) <= hours * 36e5 && !["yayında", "tekrar"].includes(w.st))
     .map((w) => ({ title: w.t, url: w.u, why: w.why || (w.st === "elendi" ? "elendi" : "seçilmedi (puanı düşük ya da sırada)") }));
 }

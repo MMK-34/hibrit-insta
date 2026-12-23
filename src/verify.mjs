@@ -16,7 +16,7 @@ export const CHECK_ITEMS = [
   ["alinti_yok", "Antrenör, uzman ya da yetkili alıntısı yok; haberin kendisi olmayan kişi adı yok"],
   ["kaynak_satiri", "Caption sonundaki 'Kaynak:' satırı, verilen orijinal kaynak URL'lerinden birinin yayıncısını (site, kurum, dergi) ya da postun açıkça dayandığı bir kaynağı gösteriyor; haber ajansı kredisi (İHA, AA, DHA) aranmaz"],
   ["gorsel", "Fotoğraflar konuyla ilgili (açıklamalarına göre). Lisans: Pexels, Pixabay, CC0/kamu malı ya da 'Etkinlik görseli' (organizatörün sitesi/Instagram'ı, haber sayfası ya da ajans fotoğrafı; görsel denetimden geçmiş) kabul"],
-  ["kategori", "YASAK KONTROLÜ: Postta yarış kategorisi/divizyonu adı (Elite, Pro, Open, RX, Scaled, Beginner, Advanced, Master, Teen vb.) HİÇ geçmiyor; geçiyorsa ok=false. Kaynakta kategori olup postta olmaması DOĞRUDUR ve pass'tir (kategori yazmamak kuraldır, eksik bilgi sayılmaz). Etkinlik adı resmî kayıttaki (circle21 verilmişse oradaki) resmî ad"],
+  ["kategori", "YASAK KONTROLÜ: Postta yarış kategorisi/divizyonu adı (Elite, Pro, Open, RX, Scaled, Beginner, Advanced, Master, Teen vb.) HİÇ geçmiyor; geçiyorsa ok=false. Yarışın resmî adının parçası olan sözcük ('Masters Fitness Championship') kategori adı sayılmaz, resmî ad eksiksiz yazılır. Kaynakta kategori olup postta olmaması DOĞRUDUR ve pass'tir (kategori yazmamak kuraldır, eksik bilgi sayılmaz). Etkinlik adı resmî kayıttaki (circle21 verilmişse oradaki) resmî ad"],
   ["baslik", "Türkçe başlık ve kapak kaynağı abartmıyor, yanıltmıyor; tarafsız, yargısız"],
   ["dil", "Türkçe düzgün: yarım ya da kopuk cümle, havada kalan ek (\"'da.\"), anlamı bozuk ifade yok; bugünden önceki olay geçmiş zamanla, sonraki olay gelecek zamanla yazılmış. Üslup beğenisi fail sebebi değildir; yalnızca okurun hemen fark edeceği açık hata fail olur"],
 ];
@@ -85,9 +85,9 @@ const primaryTexts = (sourceTexts) => sourceTexts.filter((s) => !s.weak && !/Bİ
  * (kullanıcı kararı 2026-11-22). Yazar başka sayfalardan bilgi eklediyse (weak) birincil metin uzun da olsa ikinci denetçi bakar.
  * DM'den gelen Instagram gönderisi hangi hesabın olursa olsun gelebilir: uzun da olsa tek başına yetmez.
  */
-export function strongSource(sourceTexts = [], { referenceData = "", referenceIsSource = false } = {}) {
+export function strongSource(sourceTexts = [], { referenceData = "", referenceIsSource = false, unread = false } = {}) {
   if (referenceIsSource || referenceData) return true;
-  if (sourceTexts.some((s) => s.weak)) return false;
+  if (unread || sourceTexts.some((s) => s.weak)) return false;
   return primaryTexts(sourceTexts).some((s) => (!s.dm && String(s.text ?? "").length > 300) || (s.official && String(s.text ?? "").trim().length >= 80));
 }
 
@@ -98,7 +98,7 @@ export function strongSource(sourceTexts = [], { referenceData = "", referenceIs
  * previousFails: düzeltme öncesi denetimin bulduğu sorunlar (ikinci denetim bunların gerçekten giderildiğine de bakar)
  * Döner: { ok, fails: [{model,item,note}], results }
  */
-export async function verifyGate(post, { sourceUrls, photos, sourceName, referenceData = "", skipItems = [], rowEvidence = [], budget = {}, sourceTexts = [], referenceIsSource = false, previousFails = [] }) {
+export async function verifyGate(post, { sourceUrls, photos, sourceName, referenceData = "", skipItems = [], rowEvidence = [], budget = {}, sourceTexts = [], referenceIsSource = false, previousFails = [], unread = false }) {
   // Doğrulama kaynağı açmayı ister: Claude (web_fetch/web_search) ya da Gemini (url_context). İkisi de yoksa kapı kapalı.
   if (!aiAvailable()) return { ok: false, fails: [{ model: "-", item: "hata", note: "Yapay zekâ anahtarı yok: doğrulama yapılamaz, yayın yok" }], results: [] };
   const e = (t = "") => String(t).replace(/</g, "‹").replace(/>/g, "›");
@@ -130,7 +130,7 @@ ${rowEvidence.map((r) => `- ${e(r.claim)} → ${e(r.url)}`).join("\n")}` : ""}
 FOTOĞRAFLAR:
 ${(photos ?? []).map((p, i) => `${i + 1}. açıklama: ${e(p.alt || "?")} | lisans: ${e(p.license || "?")} | ${e(p.credit || "")}`).join("\n") || "(yok)"}`;
 
-  const models = strongSource(sourceTexts, { referenceData, referenceIsSource }) ? [MODEL] : [MODEL, MODEL_WRITE];
+  const models = strongSource(sourceTexts, { referenceData, referenceIsSource, unread }) ? [MODEL] : [MODEL, MODEL_WRITE];
   // Elimizde hiç metin yoksa denetçi sayfaları kendisi açar: 1 hak yetmiyor, 5 doğru haber "araç sınırı" diye düşmüştü (18-23 Aralık)
   const b = { ...budget, webFetch: budget.webFetch ?? (haveText ? 1 : 3) };
   // Sırayla: ucuz denetçi reddettiyse pahalı denetçiye gidilmez

@@ -63,7 +63,7 @@ function card(h, logoHtml) {
 fs.mkdirSync(OUT, { recursive: true });
 const L = await logo();
 for (const [i, h] of HIGHLIGHTS.entries()) {
-  const svg = await satori(html(card(h, L)), { width: W, height: H, fonts: FONTS });
+  const svg = await satori(html([card(h, L)]), { width: W, height: H, fonts: FONTS });
   const png = new Resvg(svg, { fitTo: { mode: "width", value: W } }).render().asPng();
   await sharp(png).jpeg({ quality: 92 }).toFile(path.join(OUT, `${i + 1}-hikaye-${h.file}.jpg`));
   if (fs.existsSync(path.join(KIT, h.cover))) fs.copyFileSync(path.join(KIT, h.cover), path.join(OUT, `${i + 1}-kapak-${h.file}.png`));

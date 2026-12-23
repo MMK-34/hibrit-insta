@@ -654,6 +654,39 @@
           "Kaynak: The Barbell Spin"
         ]
       }
+    },
+    {
+      "id": "clean-official-name-masters",
+      "description": "Resmî adında Masters geçen yarış kategori adı sayılmamalı",
+      "expectOk": true,
+      "override": {
+        "slides": [
+          {
+            "type": "cover",
+            "title": "Masters Fitness Championship 2027'de 2 elemeye ev sahipliği yapacak"
+          }
+        ],
+        "caption": "Masters Fitness Championship, 2027'de CrossFit yarı finaline ve takım elemesine ev sahipliği yapacak.",
+        "eventName": "Masters Fitness Championship 2027"
+      },
+      "checks": {
+        "titleEquals": "Masters Fitness Championship 2027'de 2 elemeye ev sahipliği yapacak"
+      }
+    },
+    {
+      "id": "fail-masters-category",
+      "description": "Kategori adı olarak Masters yine reddedilmeli",
+      "expectOk": false,
+      "expectReason": "kategori",
+      "override": {
+        "slides": [
+          {
+            "type": "cover",
+            "title": "Masters Fitness Championship kayıtları açıldı"
+          }
+        ],
+        "caption": "Yarış Masters ve RX sporcularına açık."
+      }
     }
   ]
 }

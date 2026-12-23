@@ -101,10 +101,13 @@ async function circle21() {
 
 // ---- HYROX takvimi: hyresult.com birincil (100'den fazla yarış), hyranking.com yedek (2026-12-23'te yalnızca 16 yarış listeliyordu) ----
 async function hyroxCalendar() {
-  const got = [];
   const year = new Date().getFullYear();
+  // Eksik liste sağlam takvimi silmesin: gelecek yarış sayısı bir anda yarının altına indiyse sıradaki kaynağa geçilir, o da eksikse eski kayıtlar korunur
+  const today = new Date().toISOString().slice(0, 10), ahead = (l) => l.filter((x) => x.source === "hyrox" && x.startDate >= today).length;
+  const had = ahead(readJson(OUT, { items: [] }).items ?? []);
+  let best = [];
   for (const base of ["https://www.hyresult.com", "https://www.hyranking.com"]) {
-    const slugs = new Set();
+    const slugs = new Set(), got = [];
     const listPages = await Promise.all(["/events", "/events/calendar", `/events/${year}`, `/events/${year + 1}`].map((p) => fetchJson(base + p, { timeout: 10000, retries: 1 })));
     for (const r of listPages) {
       if (r.ok && typeof r.body === "string") for (const m of r.body.matchAll(/\/event\/([a-z0-9-]+)/gi)) slugs.add(m[1]);
@@ -125,6 +128,7 @@ async function hyroxCalendar() {
         const country = ev.location?.address?.addressCountry;
         const name = cleanName(ev.name, city);
         const [startDate, endDate] = localRange(ev.startDate, ev.endDate);
+        if (!startDate) continue;
         got.push({
           id: `hyrox-${slug.replace(/^s\d+-/, "")}`,
           name,
@@ -134,6 +138,7 @@ async function hyroxCalendar() {
           country: /turkey|t[üu]rkiye/i.test(country ?? "") ? "Türkiye" : country,
           startDate,
           endDate,
+          localDate: true,
           status: ev.eventStatus?.includes("Cancelled") ? "cancelled" : "confirmed",
           url: "https://hyrox.com/find-my-race/",
           source: "hyrox",
@@ -142,14 +147,11 @@ async function hyroxCalendar() {
       }
       await sleep(150);
     }
-    if (got.length) break;
+    if (got.length && ahead(got) >= had / 2) return got;
+    if (got.length) console.warn(`${base}: eksik liste (${ahead(got)} gelecek yarış, önceki ${had})`);
+    if (ahead(got) >= ahead(best)) best = got;
   }
-  if (!got.length) throw new Error("hyrox takvimi: hiçbir kaynaktan veri yok");
-  // Eksik liste sağlam takvimi silmesin: gelecek yarış sayısı bir anda yarının altına indiyse hata sayılır, eski kayıtlar korunur
-  const today = new Date().toISOString().slice(0, 10), ahead = (l) => l.filter((x) => x.source === "hyrox" && x.startDate >= today).length;
-  const had = ahead(readJson(OUT, { items: [] }).items ?? []), now = ahead(got);
-  if (now < had / 2) throw new Error(`hyrox takvimi: eksik liste (${now}, önceki ${had})`);
-  return got;
+  throw new Error(best.length ? `hyrox takvimi: eksik liste (${ahead(best)}, önceki ${had})` : "hyrox takvimi: hiçbir kaynaktan veri yok");
 }
 
 const jobs = { circle21, hyrox: hyroxCalendar };

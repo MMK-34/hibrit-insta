@@ -95,6 +95,8 @@ function photoLayer(photo, mode) {
     return `<img src="${photo.bandUri ?? photo.uri}" style="position:absolute;left:0;top:0;width:${W}px;height:${bandH}px;object-fit:cover" />
       <div style="position:absolute;left:0;top:0;width:${W}px;height:${bandH}px;background-image:linear-gradient(180deg, rgba(14,15,18,0.6) 0%, rgba(14,15,18,0.12) 22%, rgba(14,15,18,0.15) 40%, rgba(14,15,18,0.35) 55%, rgba(14,15,18,0.6) 68%, rgba(14,15,18,0.8) 79%, rgba(14,15,18,0.93) 89%, ${C.ink} 100%)"></div>`;
   }
+  // Kendi çizimimiz (fotoğraf değil): alt yarısı zaten boş ve koyu, üstüne gölge gerekmez
+  if (mode === "art") return `<img src="${photo.uri}" style="position:absolute;left:0;top:0;width:${W}px;height:${H}px" />`;
   // Kapak: başlık bölgesi (~%50-80) koyu olmalı; hareketli fotoğrafta başlık okunmuyordu (kullanıcı 2026-11-28), koyulaşma yukarı alındı
   if (mode === "full2") return `<img src="${photo.uri}" style="position:absolute;left:0;top:0;width:${W}px;height:${H}px;object-fit:cover" />
     <div style="position:absolute;left:0;top:0;width:${W}px;height:${H}px;background-image:linear-gradient(180deg, rgba(14,15,18,0.55) 0%, rgba(14,15,18,0.05) 14%, rgba(14,15,18,0) 26%, rgba(14,15,18,0.3) 36%, rgba(14,15,18,0.62) 44%, rgba(14,15,18,0.84) 52%, rgba(14,15,18,0.93) 62%, rgba(14,15,18,0.97) 76%, ${C.ink} 100%)"></div>`;
@@ -145,7 +147,7 @@ const textW = (s, f, k = 0.58) => String(s ?? "").length * f * k;
 /** Başlık (Big Shoulders, büyük harf) satır sayısı tahmini */
 const headLines = (text, size) => Math.max(1, Math.ceil((String(text).length * size * 0.47) / TBL_W));
 
-function tableLayout(s) {
+export function tableLayout(s) {
   const cols = s.columns ?? [];
   const rows = (s.rows ?? []).slice(0, 7);
   const n = Math.max(cols.length, ...rows.map((r) => r.length), 1);
@@ -168,6 +170,11 @@ function tableLayout(s) {
     const textSum = textCols.reduce((a, b) => a + b, 0);
     if (free < 120 * textCols.filter(Boolean).length) continue;
     const widths = need.map((w, j) => (num[j] ? Math.ceil(w) : Math.floor((free * textCols[j]) / textSum)));
+    // Sütun başlığı bölünmez ve komşusuna taşmaz: dar kalan metin sütunu başlığı kadar genişler, eksiği en geniş metin sütunundan alınır
+    for (let j = 0; j < n; j++) if (!num[j]) {
+      const d = Math.ceil(hW(j)) + 4 - widths[j], k = widths.reduce((a, w, i) => (!num[i] && i !== j && (a < 0 || w > widths[a]) ? i : a), -1);
+      if (d > 0 && k >= 0 && widths[k] - d >= Math.ceil(hW(k)) + 4) { widths[k] -= d; widths[j] += d; }
+    }
     // metin sütunlarına artan alanı ver, kırılma satır sayısını hesapla
     const lines = rows.map((r) => Math.max(1, ...r.map((c, j) => (num[j] ? 1 : Math.ceil(textW(c, f) / Math.max(1, widths[j] - 4))))));
     const padV = f >= 30 ? 16 : 12;
@@ -229,7 +236,7 @@ function head2(text, size, hl = "") {
 }
 
 const T = {
-  cover2: (s, ctx) => frame({ ...ctx, photo: ctx.photo ? { ...ctx.photo, uri: ctx.photo.fullUri ?? ctx.photo.uri } : null, photoMode: "full2", footerRight: ctx.total > 1 ? "KAYDIR →" : ctx.date, inner: `
+  cover2: (s, ctx) => frame({ ...ctx, photo: ctx.photo ? { ...ctx.photo, uri: ctx.photo.fullUri ?? ctx.photo.uri } : null, photoMode: ctx.photo?.art ? "art" : "full2", footerRight: ctx.total > 1 ? "KAYDIR →" : ctx.date, inner: `
     <div style="display:flex;flex-direction:column;justify-content:flex-end;flex:1;padding-bottom:44px">
       ${ctx.eventLogo ? `<div style="display:flex;align-self:flex-start;margin-bottom:30px;border-radius:16px;overflow:hidden;border:3px solid ${C.paper}"><img src="${ctx.eventLogo.uri}" style="width:${Math.round(ctx.eventLogo.w * 0.7)}px;height:${Math.round(ctx.eventLogo.h * 0.7)}px" /></div>` : ""}
       ${pill(ctx, s.kicker)}
@@ -291,7 +298,8 @@ export async function renderSlide(slide, ctx) {
   // Kullanıcı kararı (2026-11-22): yeni tasarım (v2) varsayılan; eski kapak yalnızca style: "v1" ile
   const tpl = (ctx.style !== "v1" && slide.type === "cover" ? T.cover2 : null) ?? T[slide.type] ?? T.text;
   const logo = await brandLogo();
-  const svg = await satori(html(tpl(slide, { ...ctx, logo })), { width: W, height: H, fonts: FONTS });
+  // Metin dizi içinde verilir: düz metinde satori-html her karakterde baştan tarıyor, büyük fotoğrafta çizim dakikalarca sürüyordu
+  const svg = await satori(html([tpl(slide, { ...ctx, logo })]), { width: W, height: H, fonts: FONTS });
   const png = new Resvg(svg, { fitTo: { mode: "width", value: W } }).render().asPng();
   return sharp(png).jpeg({ quality: 90, mozjpeg: true }).toBuffer();
 }
@@ -376,7 +384,7 @@ export async function renderCountdown(c, outFile) {
       <div style="display:flex;color:${C.text3};font-size:28px;letter-spacing:3px">GERİ SAYIM</div>
     </div>
   </div></div>`;
-  const svg = await satori(html(markup), { width: SW, height: SH, fonts: FONTS });
+  const svg = await satori(html([markup]), { width: SW, height: SH, fonts: FONTS });
   const png = new Resvg(svg, { fitTo: { mode: "width", value: SW } }).render().asPng();
   const buf = await sharp(png).jpeg({ quality: 90, mozjpeg: true }).toBuffer();
   fs.writeFileSync(outFile, buf);
@@ -388,7 +396,7 @@ export async function renderPost(post, outDir) {
   fs.mkdirSync(outDir, { recursive: true });
   const total = post.slides.length;
   const photos = [];
-  for (const p of post.photos ?? []) photos.push({ ...(await toUri(p.buf, p.focus)), credit: p.credit });
+  for (const p of post.photos ?? []) photos.push(p.art ? { uri: `data:image/jpeg;base64,${p.buf.toString("base64")}`, art: true } : { ...(await toUri(p.buf, p.focus)), credit: p.credit });
   // Etkinlik logosu kapakta belirgin gösterilir (kullanıcı isteği: daha büyük ve görünür).
   //  - Saydam zeminli logo: renk kontrastına göre açık ya da koyu rozet içinde, yükseklik 120px (geniş logolar en çok 520px)
   //  - Saydam olmayan kare/fotoğraf logo (ör. Instagram profil görseli): rozetsiz, köşeleri yuvarlatılmış 190px kare karo
@@ -446,7 +454,7 @@ export async function renderSpecial(c, outFile) {
       <div style="display:flex;font-family:Body;font-weight:600;font-size:28px;color:${C.paper}">${esc(BRAND.handle.replace(/^@/, ""))}</div>
     </div>
   </div>`;
-  const svg = await satori(html(markup), { width: W, height: H, fonts: FONTS });
+  const svg = await satori(html([markup]), { width: W, height: H, fonts: FONTS });
   const png = new Resvg(svg, { fitTo: { mode: "width", value: W } }).render().asPng();
   fs.writeFileSync(outFile, await sharp(png).jpeg({ quality: 92, mozjpeg: true }).toBuffer());
   return outFile;

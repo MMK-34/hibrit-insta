@@ -33,6 +33,11 @@ const SKIP = { has: (f) => !RUN_IMPORTS.has(f) };
 
 const origFetch = globalThis.fetch;
 const ghCalls = [];
+// Sahte yapay zeka yanıtı (akış biçimi); yalnızca denetim 26 kullanır
+let aiAnswer = () => { throw new Error("ağsız testte beklenmeyen yapay zeka isteği"); };
+const sse = (o) => new Response([{ type: "message_start", message: { id: "m", type: "message", role: "assistant", model: "x", content: [], stop_reason: null, stop_sequence: null, usage: { input_tokens: 1, output_tokens: 1 } } },
+  { type: "content_block_start", index: 0, content_block: { type: "text", text: "" } }, { type: "content_block_delta", index: 0, delta: { type: "text_delta", text: JSON.stringify(o) } }, { type: "content_block_stop", index: 0 },
+  { type: "message_delta", delta: { stop_reason: "end_turn", stop_sequence: null }, usage: { output_tokens: 1 } }, { type: "message_stop" }].map((d) => `event: ${d.type}\ndata: ${JSON.stringify(d)}\n\n`).join(""), { status: 200, headers: { "content-type": "text/event-stream" } });
 globalThis.fetch = async (input, init) => {
   const url = typeof input === "string" ? input : input?.url ?? String(input);
   if (url.startsWith("https://pixabay.com/api/")) {
@@ -48,6 +53,7 @@ globalThis.fetch = async (input, init) => {
       ],
     }), { status: 200, headers: { "content-type": "application/json" } });
   }
+  if (url.startsWith("https://api.anthropic.com/")) return aiAnswer(JSON.parse(init.body));
   if (url.startsWith("https://api.openverse.org/")) {
     return new Response(JSON.stringify({ results: [] }), { status: 200, headers: { "content-type": "application/json" } });
   }
@@ -216,9 +222,12 @@ try {
   await check("collect.mjs upcomingEvents (salon/50% filtresi)", async () => {
     const colMod = mods.get("collect.mjs");
     if (!colMod?.upcomingEvents) throw new Error("upcomingEvents yüklenemedi");
-    const up = await colMod.upcomingEvents();
-    const bad = up.filter((e) => /\bbox\b|simulation|simülasyon|in-?house|50%/i.test(e.title));
-    if (bad.length) throw new Error(`salon/50% kaydı sızdı: ${bad.map((x) => x.title).join(", ")}`);
+    const day = (n) => new Date(Date.now() + 3 * 36e5 + n * 864e5).toISOString().slice(0, 10), it = (id, name, x = {}) => ({ id, name, type: "crossfit", status: "confirmed", city: "Box Sokağı, İzmir", country: "Türkiye", startDate: day(7), endDate: day(8), ...x });
+    const items = [it("a", "İzmir Throwdown"), it("b", "VU BOX Yarışı"), it("c", "HYROX SİMÜLASYON"), it("d", "Hybrid 50%"), it("e", "Bekleniyor Cup", { status: "expected" }), it("f", "Uzak Yarış", { country: "Almanya", startDate: day(20) }), it("g", "HYROX Eski Tarih", { source: "hyrox", stale: true })];
+    const f0 = globalThis.fetch; process.env.CALENDAR_URL = "https://takvim.test/calendar.json";
+    globalThis.fetch = async () => new Response(JSON.stringify({ items }), { status: 200 });
+    const up = await colMod.upcomingEvents().finally(() => { globalThis.fetch = f0; process.env.CALENDAR_URL = ""; });
+    if (up.map((e) => e.id).join() !== "cal:a") throw new Error(`adaylar: ${up.map((x) => x.title).join(", ")}`);
   });
 
   // 6) notify.mjs: issue #1 yönlendirme süzgeci (📈/⚠️/📊/🎬 yazar, ✅ yazmaz)
@@ -261,7 +270,9 @@ try {
     }
     const startIso = new Date(Date.now() + 5 * 864e5).toISOString();
     const endIso = new Date(Date.now() + 6 * 864e5).toISOString();
+    const gece = (n) => `${new Date(Date.now() + 3 * 36e5 + n * 864e5).toISOString().slice(0, 10)}T21:00:00.000000Z`;
     const fakeEvents = [
+      { id: "c21-eurasia", name: "Eurasia Throwdown", slug: "eurasia", country: "TR", date_from: gece(13), date_to: gece(15), registration_to: gece(3), competition_address: "34710 Kadıköy/İstanbul", onsite: true },
       { id: "c21-vubox", name: "VU BOX Hybrid (HYROX-style) simulation", slug: "vu-box-hybrid-simulation", country: "TR", date_from: startIso, date_to: endIso, competition_address: "34340 Beşiktaş/İstanbul", onsite: true },
       { id: "c21-alsancak", name: "ALSANCAK TEAM SERIES 2026", slug: "alsancak-team-series-2026", country: "TR", date_from: startIso, date_to: endIso, competition_address: "35220 Konak/İzmir", onsite: true },
       { id: "c21-open", name: "Open Cup", slug: "open-cup", country: "TR", date_from: startIso, date_to: endIso, competition_address: "06510 Çankaya/Ankara", onsite: true },
@@ -454,7 +465,13 @@ try {
     const p2 = { caption: "Yarış 15 Ocak 2015'te Miami'de yapıldı. Final 2027'de.", slides: [{ type: "cover", title: "MİAMİ'DE YARIŞ" }] };
     const r2 = applyEdits(p2, [{ find: "15", replace: "16" }, { find: "Miami", replace: "Orlando" }, { find: "2027", replace: "2026" }, { find: "MİAMİ", replace: "ORLANDO" }], "16 Orlando 2026");
     if (r2.post?.caption !== "Yarış 16 Ocak 2015'te Orlando'da yapıldı. Final 2026'da." || r2.post.slides[0].title !== "ORLANDO'DA YARIŞ") throw new Error(`sınır/ek: ${JSON.stringify(r2).slice(0, 220)}`);
+    const big = applyEdits(post, [{ find: "belli oldu", replace: "belli oldu ".repeat(200) }], src);
+    if (big.ok || !big.reason.includes("büyük")) throw new Error("çok büyük düzeltme kabul edildi");
     const drop = applyEdits(post, [{ find: "Dearden 57:10 ile kazandı.", replace: "" }, { find: "2. sırada Moriarty var", replace: "" }], src);
+    // Kısa parça uzununu bozmaz; tek harflik parça kabul edilmez; içi boşalan ayraç silinir
+    const one = (caption, edits, s) => { const r = applyEdits({ caption, slides: [{ type: "cover", title: "HYROX" }] }, edits, s); return r.post?.caption ?? r.reason; };
+    if (one("Dearden 57:10 ile 2. oldu.", [{ find: "57:10", replace: "57:17" }, { find: "57:10 ile 2. oldu", replace: "57:17 ile 1. oldu" }], "57:17 first") !== "Dearden 57:17 ile 1. oldu.") throw new Error("uzun parça önce uygulanmadı");
+    if (!/kısa/.test(one("Yarış a grubunda.", [{ find: "a", replace: "b" }, { find: "Yarış", replace: "Koşu" }], "")) || one("Yarış Orlando'da (7 Mart) yapıldı.", [{ find: "7 Mart", replace: "" }], "") !== "Yarış Orlando'da yapıldı.") throw new Error("kısa parça ya da boş ayraç");
     if (drop.ok !== true || drop.post.slides.length !== 2) throw new Error(`içi boşalan slayt atılmalıydı: ${JSON.stringify(drop).slice(0, 200)}`);
     // [açıklama, aranan, yeni, kaynak, beklenen açıklama ya da ret gerekçesi]
     const cases = [
@@ -462,6 +479,7 @@ try {
       ["Program açıklandı, Pro yok.", "Pro", "", "", "Program açıklandı, yok."], ["Yarış London'da koşuldu.", "London", "Londra", "", "Yarış Londra'da koşuldu."],
       ["Yayın Türkiye saatiyle 20.00'de başlıyor.", "20.00", "23.00", "12:00 PT", "Yayın Türkiye saatiyle 23.00'te başlıyor."], ["Yayın 20.00'de başlıyor.", "20.00", "23.00", "12:00 PT", "sayı"],
       ["Yarış 14 Ocak 2027'de.", "14 Ocak 2027", "15 Aralık 2026", "Tarih: 15.12.2026", "Yarış 15 Aralık 2026'da."],
+      ["180 kg'la rekor kırdı.", "180 kg", "186 kg", "186 kg", "186 kg'la rekor kırdı."], ["10 km'lik parkur.", "10 km", "15 km", "15 km", "15 km'lik parkur."], ["MİAMİ'DE YARIŞ", "MİAMİ", "ORLANDO'DA", "Orlando", "ORLANDO'DA YARIŞ"],
     ];
     for (const [cap, find, replace, s, want] of cases) { const r = applyEdits({ caption: cap, slides: [{ type: "cover", title: "HYROX" }] }, [{ find, replace }], s); if (r.ok ? r.post.caption !== want : !r.reason.includes(want)) throw new Error(`${cap} [${find} -> ${replace}]: ${r.post?.caption ?? r.reason}`); }
     const tags = applyEdits({ ...p2, athleteName: "Miami Koşucusu", hashtags: ["#hyroxmiami", "#hyrox"] }, [{ find: "Miami", replace: "Orlando" }, { find: "MİAMİ", replace: "ORLANDO" }], "Orlando");
@@ -476,7 +494,7 @@ try {
     // Tek denetçi yalnızca birincil metin elimizdeyken; yazarın bulduğu sayfa ya da DM gönderisi varsa ikinci denetçi de bakar
     const long = { label: "Kaynak metni", text: "a".repeat(400) }, weak = { label: "kanıt", text: "a".repeat(900), weak: true };
     for (const [list, opt, want] of [[[long], {}, true], [[long, weak], {}, false], [[weak], {}, false], [[{ ...long, dm: true }], {}, false], [[{ text: "a".repeat(100), official: true }], {}, true], [[{ text: "a".repeat(100) }], {}, false],
-      [[{ ...long, label: "@x: BİRİNCİL KANIT DEĞİL" }], {}, false], [[weak], { referenceIsSource: true }, true], [[], { referenceData: "x" }, true]]) if (v.strongSource(list, opt) !== want) throw new Error(`strongSource ${JSON.stringify(list).slice(0, 80)} != ${want}`);
+      [[{ ...long, label: "@x: BİRİNCİL KANIT DEĞİL" }], {}, false], [[long], { unread: true }, false], [[weak], { referenceIsSource: true }, true], [[], { referenceData: "x" }, true]]) if (v.strongSource(list, opt) !== want) throw new Error(`strongSource ${JSON.stringify(list).slice(0, 80)} != ${want}`);
   });
 
   // 16) Kaynak metni hazırlığı (sources.mjs + article.mjs)
@@ -514,6 +532,11 @@ try {
     for (const [ad, text] of has) if (text.length < 600) throw new Error(`${ad}: ${text.length} karakter`);
     if (pageText(`<body><h1>Antrenör semineri duyurusu</h1><p><a href="x.pdf">Ek dosya için tıklayınız</a></p><p>Türkiye Halter Federasyonu Ulus Mahallesi Spor Sokak No 5 Altındağ Ankara, telefon ve belgegeçer bilgileri</p></body>`)) throw new Error("altbilgi makale sanıldı");
     if (feedText(`<p>Başlık satırı</p><p>${"kelime ".repeat(1500)}</p>`).length < 5000) throw new Error("tek blok makale başlığa kesildi");
+    if (!pageText(`<body><svg class="icon icon-menu-buyuk" @click="open = a => !a" /><article><p>${"Yarışta yeni dünya rekoru kırıldı ve kürsü değişti. ".repeat(12)}</p></article><svg><path d="M0"/></svg></body>`)) throw new Error("kendinden kapanan svg makaleyi sildi");
+    // Kapanmamış yorum ve betik metne karışmaz; "ilgili haberler" kutusundan sonra süren makale okunur, kutu ve kuyruk alınmaz
+    const art = (x) => pageText(`<body><article><h1>Deneme</h1><p>${p}</p>${x}</article></body>`), kutu = '<h3>İlgili haberler</h3><ul><li><a href="/1">Başka haber başlığı</a></li></ul>';
+    if (/gizli/.test(art(`<script>var gizli = 1; ${"x(); ".repeat(50)}`) + art(`<!-- gizli ${"kod ".repeat(50)}`))) throw new Error("kapanmamış yorum ya da betik metne karıştı");
+    if (!/DEVAM/.test(art(`${kutu}<p>${p}DEVAM</p><p>${p}</p>`)) || /Başka haber/.test(art(`${kutu}<p>${p}</p><p>${p}</p>`) + art(kutu))) throw new Error("ilgili haberler kutusu");
     const ld = (d) => `<script type="application/ld+json">{"datePublished":"${d}"}</script>`, side = '<time itemprop="datePublished" datetime="2025-05-10">x</time>';
     for (const [h, want] of [[`<head>${ld("2026-12-23T08:00:00Z")}</head><body>${side}</body>`, "2026-12-23"], [`<head>${ld("23.12.2026")}</head><body><time itemprop="datePublished" datetime="2026-12-22T10:00:00Z">x</time></body>`, "2026-12-22"], ['<meta property="article:published_time" content="05/12/2026">', ""]])
       if (pageDates(h).published.slice(0, 10) !== want) throw new Error(`pageDates: ${pageDates(h).published} (beklenen ${want || "boş"})`);
@@ -527,21 +550,28 @@ try {
     const { fixNumbers, neutralUrls, brokenText, tenseIssue } = await import("../src/text-fix.mjs");
     const same = (x) => [x, x];
     const nums = [["İki bina arasında", "2 bina arasında"], ["Madalyonun iki yüzü var", "Madalyonun 2 yüzü var"], ["İki yüzden fazla koşucu", "200'den fazla koşucu"], ["Yarışın iki yüzüncü yılı", "Yarışın 200. yılı"], ["yirmi ikinci edisyon", "22. edisyon"], ["On altın madalya", "10 altın madalya"],
-      ["yirmi altını var", "20 altını var"], ["yüzde elli arttı", "yüzde 50 arttı"], ["altı-sekiz sporcu", "6-8 sporcu"], ["On/on beş dakika", "10/15 dakika"], ["iki-iki buçuk saat", "2-2,5 saat"], ["altı, yedi ve sekiz Mart", "6, 7 ve 8 Mart"], ["altı sporcu yarıştı", "6 sporcu yarıştı"],
-      ...["40 dk altı koşanlar", "10K altı yarışlar", "Diz altı kayışlar", "30 saniye ceza yedi ve elendi", "On the road serisi"].map(same)];
+      ["yirmi altını var", "20 altını var"], ["yüzde elli arttı", "yüzde 50 arttı"], ["altı-sekiz sporcu", "6-8 sporcu"], ["On/on beş dakika", "10/15 dakika"], ["iki-iki buçuk saat", "2-2,5 saat"], ["altı, yedi ve sekiz Mart", "6, 7 ve 8 Mart"], ["altı sporcu yarıştı", "6 sporcu yarıştı"], ["Yirmi altıncı sırada", "26. sırada"], ["On altıncı edisyon", "16. edisyon"], ["İki yüzü aşkın sporcu", "200'ü aşkın sporcu"],
+      ["Beş yüzün üzerinde koşucu", "500'ün üzerinde koşucu"], ["Altı ya da yedi sporcu", "6 ya da 7 sporcu"], ["Altı ila sekiz hafta", "6 ila 8 hafta"], ["Yüz, iki yüz ve üç yüz metre", "100, 200 ve 300 metre"], ["Bisiklete bin ve on kilometre koş", "Bisiklete bin ve 10 kilometre koş"],
+      ["Bisiklete bin, iki bin metre kürek çek", "Bisiklete bin, 2000 metre kürek çek"], ...["Önce yüz ve bir tur koş", "Bisiklete bin ve bir tur at"].map(same),
+      ...["40 dk altı koşanlar", "10K altı yarışlar", "Diz altı kayışlar", "30 saniye ceza yedi ve elendi", "On the road serisi", "18 yaş ve altı sporcular", "3:00 altı koşanlar", "İlk yüz yüze yarış", "Elli Stenfors kazandı", "Dokuz Eylül Üniversitesi parkuru", "Flex Add-On bileti", "5 bin 10K koşucusu"].map(same)];
     for (const [a, want] of nums) { const r = fixNumbers(a); if (r.text !== want || r.left.length) throw new Error(`sayı: ${a} -> ${JSON.stringify(r)} (beklenen ${want})`); }
-    for (const a of ["yirmi altının sahibi", "Seyirciler dört gözle bekliyor"]) if (!fixNumbers(a).left.length) throw new Error(`belirsiz sayı bildirilmedi: ${a}`);
+    for (const a of ["yirmi altının sahibi", "Seyirciler dört gözle bekliyor", "Yirmi beşinciliği kazandı", "On altıncısı düzenlendi"]) if (!fixNumbers(a).left.length) throw new Error(`belirsiz sayı bildirilmedi: ${a}`);
     const url = /[a-z0-9]+\.(?:com|org)(?![a-z])/g;
-    for (const [a, want] of [["Sorular için info@x.com'a yazın.", "Sorular için e-posta adresine yazın."], ["Not: olympos.com yeni tarihleri açıkladı.", "Not: internet sitesi yeni tarihleri açıkladı."], ["Kayıt: hyrox.com", "Kayıt: internet sitesi üzerinden"], ["Ayrıntılar bodrum.org'da.", "Ayrıntılar internet sitesinde."], ["Bilet platformu bilet.com'un duyurusu", "Bilet platformunun duyurusu"]])
+    for (const [a, want] of [["Sorular için info@x.com'a yazın.", "Sorular için e-posta adresine yazın."], ["Not: olympos.com yeni tarihleri açıkladı.", "Not: internet sitesi yeni tarihleri açıkladı."], ["Kayıt: hyrox.com", "Kayıt: internet sitesi üzerinden"], ["Ayrıntılar bodrum.org'da.", "Ayrıntılar internet sitesinde."], ["Bilet platformu bilet.com'un duyurusu", "Bilet platformunun duyurusu"],
+      ["Biletler satışta. hyrox.com. Yarış 5 Mayıs'ta.", "Biletler satışta. Yarış 5 Mayıs'ta."], ["5 Mayıs 2027, hyrox.com", "5 Mayıs 2027"], ["Tarihler:\n- 5 Mayıs\n- hyrox.com", "Tarihler:\n- 5 Mayıs"], ["Yarış Orlando'da (bkz. hyrox.com).", "Yarış Orlando'da."], ["Yer St. Petersburg, Fla., hyrox.com'da", "Yer St. Petersburg, Fla., internet sitesinde"], ["42K ve 10K: hyrox.com", "42K ve 10K"]])
       if (neutralUrls(a, url) !== want) throw new Error(`adres: ${a} -> ${neutralUrls(a, url)} (beklenen ${want})`);
     if (brokenText("Açıklandı.\n\nKayıt bilgileri:\n\n- Tarih: 5 Mayıs") || !brokenText("Açıklandı.\n\nKayıt:\n\nSon")) throw new Error("etiket altındaki liste");
     const now = new Date(2026, 11, 23);
     for (const [t, late, opt] of [["Yarış 5 Aralık'ta koşulacak.", true], ["Kayıtlar 20 Kasım'da açılacak.", true], ["Kayıtlar 20 Kasım'da açılacak.", false, { nextYear: true }], ["Yarış 18 Aralık'ta koşulacak.", true, { nextYear: true }], ["Koşu bandı yarışı 5 Aralık'ta yapılacak.", true], ["Ordu'da yarış 5 Aralık'ta yapılacak.", true],
       ["5 Aralık'ta bacaklar için antrenman önerisi", false], ["5 Aralık'ta yapıldığı duyurulan yarışın sonuçları açıklanacak.", false], ["5 Aralık'ta birinci çıkan sporcu finalde yarışacak.", false], ["5 Aralık'ta yapılacak olan yarış", true], ["5 Aralık'ta yapılması planlanan yarış için kayıtlar sürüyor.", true], ["İtalyan sporcu 5 Aralık'ta yarışacak.", true], ["Kayıtlar 1 Aralık'tan itibaren alınıyor.", false], ["Yarış 5 Aralık'ta koşuldu.", false]])
       if (!!tenseIssue(t, now, opt) !== late) throw new Error(`zaman: ${t} -> ${!late}`);
+    const ocak = new Date(2027, 0, 12);
+    for (const [t, late] of [["Şampiyona 10-12 Aralık'ta yapılacak.", false], ["Yarış 9 Ocak'ta koşulacak.", true], ["Yarış 12 Ocak'ta koşulacak.", false], ["Yarış 12 Ocak 2027'de koşulacak.", false], ["Yarış 11 Ocak 2027'de koşulacak.", true]]) if (!!tenseIssue(t, ocak) !== late) throw new Error(`ocak ayında zaman: ${t}`);
     const { guardPost } = mods.get("guard.mjs");
     const g = guardPost({ slides: [{ type: "cover", title: "HYROX İzmir kayıtları" }, { type: "text", title: "Kayıt bilgileri:", bullets: ["Yarış 5 Eylül 2027'de"] }], caption: "HYROX İzmir 2027 kayıtları 20 Kasım'da açılacak.", hashtags: [] }, { sourceName: "HYROX", now });
     if (!g.ok) throw new Error(`maddeli başlık ya da gelecek yılın yılsız tarihi reddedildi: ${g.reason}`);
+    const bos = guardPost({ slides: [{ type: "cover", title: "HYROX İzmir kayıtları" }, { type: "text", title: "Kayıt adresi", body: "hyrox.com" }, { type: "text", title: "Tarih", body: "Yarış 5 Eylül 2027'de." }], caption: "HYROX İzmir 2027 kayıtları açıldı.", hashtags: [] }, { sourceName: "HYROX", now });
+    if (!bos.ok || bos.post.slides.length !== 2) throw new Error(`adresi silinince boşalan slayt: ${bos.reason ?? bos.post.slides.length}`);
   });
 
   // 25) Aynı haberin kopyaları: temel kaynağın işareti ve tam metni kalır (collect.mjs)
@@ -549,6 +579,51 @@ try {
     const { uniqueNews } = mods.get("collect.mjs"), it = (id, x = {}) => ({ id, title: "2027 CrossFit Games dates", snippet: "", date: "2026-12-23", ...x });
     const r = uniqueNews([it("g"), it("ft", { feedText: "tam metin" }), it("c", { core: true }), it("b", { title: "Başka haber", date: "2026-12-24" })]);
     if (r.length !== 2 || r[0].id !== "b" || r[1].id !== "c" || r[1].feedText !== "tam metin") throw new Error(JSON.stringify(r));
+  });
+
+  // 26) Habersiz gün sırası: onaylı görsel olağan sıraya karışmaz, son günü geçince çıkmaz (ready-queue.mjs); tablo başlığı komşusuna taşmaz
+  await check("ready-queue.mjs + tablo başlığı", async () => {
+    const { readyDue, readyExpired } = mods.get("ready-queue.mjs"), { tableLayout } = mods.get("render.mjs");
+    const now = "2027-01-05T20:40", a = { publishAt: "2027-01-05T10:00" }, q = { ...a, quiet: true, until: "2027-01-05" };
+    if (!readyDue(a, now) || readyDue(a, now, true) || readyDue(q, now) || !readyDue(q, now, true) || readyDue({ ...q, publishAt: "2027-01-06T10:00" }, now, true) || readyDue({ quiet: true }, now, true)) throw new Error("readyDue");
+    if (readyExpired(q, "2027-01-05") || !readyExpired(q, "2027-01-06") || readyExpired(a, "2030-01-01")) throw new Error("readyExpired");
+    const { widths } = tableLayout({ title: "3 hafta, 3 antrenman", columns: ["Antrenman", "Açılış", "Kapanış"], rows: [["27.1", "17 Şubat Çarşamba 23.00", "23 Şubat Salı 04.00"], ["27.2", "24 Şubat Çarşamba 23.00", "2 Mart Salı 04.00"]] });
+    if (widths[0] < 150) throw new Error(`"ANTRENMAN" başlığı ${widths[0]} piksele sığmaz`);
+  });
+
+  // 27) Yayın kapısı: denetçi bir maddeyi reddeder, atlar ya da yanıt vermezse post yayınlanmaz (verify.mjs)
+  await check("verify.mjs verifyGate", async () => {
+    const { verifyGate, CHECK_ITEMS } = mods.get("verify.mjs"), all = CHECK_ITEMS.map(([item]) => ({ item, pass: true, evidenceUrl: "", note: "" }));
+    const run = (checks) => { aiAnswer = typeof checks === "function" ? checks : () => sse({ sourceAccessible: true, secondSource: "", checks }); return verifyGate({ slides: [{ type: "cover", title: "HYROX" }], caption: "x" }, { sourceUrls: [], photos: [], sourceName: "HYROX", sourceTexts: [{ label: "Kaynak metni", url: "", text: "a".repeat(400) }] }); };
+    if (!(await run(all)).ok) throw new Error("hepsi geçen post reddedildi");
+    for (const [ad, c] of [["ret", all.map((x) => (x.item === "tarih" ? { ...x, pass: false, note: "yanlış" } : x))], ["eksik madde", all.filter((x) => x.item !== "sayilar")], ["istek hatası", () => new Response('{"type":"error","error":{"type":"invalid_request_error","message":"x"}}', { status: 400, headers: { "content-type": "application/json" } })]])
+      if ((await run(c)).ok) throw new Error(`${ad}: kapı geçirdi`);
+  });
+
+  // 30) Görsel denetiminde kesinti: botta haber sonraki çalışmaya kalır, haftalık bültende yalnızca o kare atlanır (event-photos.mjs)
+  await check("event-photos.mjs screenPhotos kesintisi", async () => {
+    const { screenPhotos } = mods.get("event-photos.mjs"), sharp = (await import("sharp")).default, argv = process.argv[1], warn = console.warn;
+    const buf = await sharp({ create: { width: 64, height: 64, channels: 3, background: "#456" } }).jpeg().toBuffer();
+    aiAnswer = () => new Response('{"type":"error","error":{"type":"overloaded_error","message":"Overloaded"}}', { status: 529, headers: { "content-type": "application/json", "retry-after-ms": "1" } });
+    const run = async (file, ...arg) => { process.argv[1] = file; process.argv.push(...arg); console.warn = () => {}; try { return (await screenPhotos([{ buf }], "HYROX", "event")).length; } catch { return "hata"; } finally { process.argv[1] = argv; process.argv.length -= arg.length; console.warn = warn; } };
+    const got = [await run("src/run.mjs"), await run("reels/weekly.mjs"), await run("reels/weekly.mjs", "--short")].join();
+    if (got !== "hata,0,hata") throw new Error(got);
+  });
+
+  // 28) Geri sayım: yalnızca kesinleşmiş yarış, gün sayısı yarışın yerel gününe göre (countdown.mjs)
+  await check("countdown.mjs countdownsDue", async () => {
+    const day = (n) => new Date(Date.now() + 3 * 36e5 + n * 864e5).toISOString().slice(0, 10), it = (name, n, x = {}) => ({ name, status: "confirmed", city: "İstanbul", startDate: day(n), ...x });
+    const items = [it("HYROX Istanbul", 7), it("HYROX İzmir", 7, { status: "expected" }), it("HYROX Antalya", 8), it("HYROX Ankara Spectator", 7), it("Athens Throwdown 2027 — Online Qualifier", 14), it("Belgrade Games Qualifiers", 7)], read = fs.readFileSync;
+    fs.readFileSync = (p, ...a) => (/calendar\.json$/.test(String(p?.href ?? p)) ? JSON.stringify({ items }) : read(p, ...a));
+    const cd = await mods.get("countdown.mjs").countdownsDue().finally(() => { fs.readFileSync = read; });
+    const got = cd.map((c) => `${c.title} ${c.kicker} ${c.number}`).join("; ");
+    if (got !== "Athens Throwdown 2027 Online elemeye 14; HYROX Istanbul Yarışa 7; Belgrade Games Qualifiers Online elemeye 7; Eurasia Throwdown Yarışa 14; Eurasia Throwdown Kayıtların kapanmasına 3") throw new Error(got);
+  });
+
+  // 29) Takvim senkronu yerel gün çevrimini ve eksik liste korumasını kullanıyor
+  await check("sync-calendar.mjs yerel gün", async () => {
+    const sync = fs.readFileSync(path.join(SRC_DIR, "..", "cal", "scripts", "sync-calendar.mjs"), "utf8");
+    for (const x of ["= localRange(ev.startDate, ev.endDate)", "start = dayIn(e.date_from, zone)", "ahead(got) >= had / 2"]) if (!sync.includes(x)) throw new Error(`senkron: ${x}`);
   });
 
   // 17) Kitle kuralı: ücretli yazımdan önce kaynak metnine uygulanan hali (audience.mjs)
@@ -568,6 +643,8 @@ try {
       ...["Side street race, koşuya karşı", "Batman charity run", "Paris yarı maratonu tarihi"].map((t) => [{ kind: "haber", category: "kosu", score: 7 }, `${t}.${long}`, true]),
     ];
     for (const [pick, text, want] of cases) if (!!offAudienceSource(pick, [{ title: text.slice(0, 60), text }]) !== want) throw new Error(`${pick.kind}/${pick.category}: ${text.slice(0, 50)} != ${want}`);
+    const { offAudience } = mods.get("audience.mjs");
+    if (!offAudience({ caption: "Kayıtlar açıldı.", slides: [{ title: "Paris yarı maratonu" }], country: "Fransa" }, { kind: "haber", category: "kosu", score: 7 })) throw new Error("yabancı küçük koşu kitle süzgecinden geçti");
     const major = [["BMW Berlin-Marathon", true], ["New York City Marathon", true], ["Londra Maratonu'nda", true], ["2027 London Marathon", true], ["Yarı maraton dünya rekoru kırıldı", true], ["Worcester City Marathon", false], ["İzmir Yarı Maratonu", false], ["TCS NYC Marathon 2027", true], ["Abbott World Marathon Majors", true]];
     for (const [t, want] of major) if (isMajorRun(t) !== want) throw new Error(`isMajorRun ${t} != ${want}`);
   });
@@ -576,16 +653,19 @@ try {
   await check("plan.mjs isAiOutage", async () => {
     const { isAiOutage, BudgetError } = mods.get("plan.mjs"), { default: A } = await import("@anthropic-ai/sdk");
     const err = (status, type, message) => A.APIError.generate(status, { type: "error", error: { type, message } }, undefined, new Headers());
-    for (const x of [new Error("Gemini yanıt vermedi: 503"), err(529, "overloaded_error", "Overloaded"), err(500, "api_error", "x"), err(429, "rate_limit_error", "x"), new A.APIConnectionError({ message: "Connection error." }), new A.APIConnectionTimeoutError()]) if (!isAiOutage(x)) throw new Error(`kesinti sayılmadı: ${x.message}`);
-    for (const x of [err(400, "invalid_request_error", "bad"), err(401, "authentication_error", "x"), err(400, "invalid_request_error", "Your credit balance is too low"), err(429, "rate_limit_error", "You have reached your usage limit"), new Error("x"), new BudgetError("x")]) if (isAiOutage(x)) throw new Error(`kesinti sayıldı: ${x.message}`);
+    for (const x of [new Error("Gemini yanıt vermedi: 503"), err(529, "overloaded_error", "Overloaded"), err(500, "api_error", "x"), err(429, "rate_limit_error", "x"), new A.APIConnectionError({ message: "Connection error." }), new A.APIConnectionTimeoutError(), new A.AnthropicError("terminated"), new A.AnthropicError("request ended without sending any chunks")]) if (!isAiOutage(x)) throw new Error(`kesinti sayılmadı: ${x.message}`);
+    for (const x of [err(400, "invalid_request_error", "bad"), err(401, "authentication_error", "x"), err(400, "invalid_request_error", "Your credit balance is too low"), err(429, "rate_limit_error", "You have reached your usage limit"), new Error("x"), new BudgetError("x"), new A.AnthropicError("Could not resolve authentication method")]) if (isAiOutage(x)) throw new Error(`kesinti sayıldı: ${x.message}`);
+    // Kaynağın yayımlandığı gün: ABD'de hala önceki günse o da yazılır; saati bilinmeyen tarihte yazılmaz
+    const { pubDay } = mods.get("plan.mjs"), gece = pubDay("2026-12-23T22:30:00Z");
+    if (!/^24 Aralık 2026.*ABD'de 23 Aralık 2026/.test(gece) || /ABD/.test(pubDay("2026-12-23")) || pubDay("") || pubDay("x")) throw new Error(`pubDay: ${gece}`);
   });
 
   // 18) Önemli haber takibi (news-watch.mjs)
   await check("news-watch.mjs önemli haber takibi", async () => {
     const n = mods.get("news-watch.mjs"), core = (title) => ({ id: title, title, core: true, url: "https://ornek.com/a" });
     const yes = ["2027 World Fitness Championship Headed to ESPN Wide World of Sports in Orlando", "2026 World Fitness Project Season Results", "2027 CrossFit Games Rulebook Released: Fixed Prize Purse, Pairs Division, and Key Dates",
-      "How to Qualify for the 2027 Far East Throwdown: New 3-Stage Path for Individuals", "2027 CrossFit Games Tickets Go on Sale in January", "HYROX Targets Brisbane 2032 Through the Host City Route After IOC Snub", "Driscoll Defends Title as Eybergen Wins Women's Pro at HYROX Vancouver"];
-    const no = ["How to Train for Your First HYROX", "5 Fantastic Benefits of The Bus Driver Exercise", "HYROX Shoes on Sale: Best Deals", "Why I Quit CrossFit After My First Open", "Will HYROX Be an Olympic Sport?", "CrossFit Games Athlete Injured in Training"];
+      "How to Qualify for the 2027 Far East Throwdown: New 3-Stage Path for Individuals", "2027 CrossFit Games Tickets Go on Sale in January", "HYROX Targets Brisbane 2032 Through the Host City Route After IOC Snub", "Driscoll Defends Title as Eybergen Wins Women's Pro at HYROX Vancouver", "Bye, Buddy: Rich Froning Signals the End of the Mayhem Classic for 2027", "Mayhem Walks Away From 2027 Mayhem Classic Over FloElite Production Mandate"];
+    const no = ["How to Train for Your First HYROX", "5 Fantastic Benefits of The Bus Driver Exercise", "HYROX Shoes on Sale: Best Deals", "Why I Quit CrossFit After My First Open", "Will HYROX Be an Olympic Sport?", "CrossFit Games Athlete Injured in Training", "Puma Named Official Footwear Partner of the 2027 HYROX Season Schedule"];
     for (const t of yes) if (!n.mustCover(core(t))) throw new Error(`önemli sayılmadı: ${t}`);
     for (const t of no) if (n.mustCover(core(t))) throw new Error(`önemli sayıldı: ${t}`);
     if (n.mustCover({ ...core(yes[0]), core: false })) throw new Error("temel kaynak olmayan haber önemli sayıldı");
@@ -614,6 +694,14 @@ try {
     if (n.overduePicks(w2, items, []).length || n.missedMust(w2, now + 4 * 36e5)[0]?.why !== "günlük bütçe doluydu, sıra gelmedi") throw new Error("seçimsiz çalışma sayıldı ya da gerekçe yok");
     n.trackMust(w2, items, now + 4 * 36e5);
     if (w2[items[0].id].n !== 1 || w2[items[0].id].why) throw new Error(`sıraya giren haber: ${JSON.stringify(w2[items[0].id])}`);
+    // Gönderi haberden sonra çıktıysa tekrardır; haber daha yeniyse benzerlik yalnızca "belki": öne alınmaz, silinmez, özette görünür
+    const post = { media: "1", at: "2026-12-05T10:00:00Z", title: "HYROX London doubles results" }, cov = (hour, title = post.title, ev = null) => n.coveredBy({ title, date: `2026-12-05T${hour}:00:00Z` }, [post], { ev, sim: (a, b) => Number(a === b) }, Date.parse("2026-12-06T10:00:00Z"));
+    if (cov("08") !== true || cov("12") !== "belki" || cov("12", "x") !== false || cov("08", "x", post) !== true || cov("12", "x", post) !== "belki") throw new Error("coveredBy");
+    const w3 = {}; for (let k = 0; k < 3; k++) n.trackMust(w3, items, now + k * 36e5);
+    if (n.overduePicks(w3, items, [], { isDup: () => "belki" }).length || w3[items[0].id].st || !w3[items[0].id].why) throw new Error("benzer başlıklı haber öne alındı ya da silindi");
+    // Dün görülüp bugün elenen haber bugünün özetinde görünür
+    const w4 = {}; n.trackMust(w4, [items[0]], Date.now() - 28 * 36e5); n.markMust(w4, [items[0].id], "elendi", "tarih");
+    if (n.missedMust(w4)[0]?.why !== "tarih") throw new Error("ertesi gün elenen haber özette yok");
   });
 
   // 19) Kapak yazısı: İngilizce adlarda noktalı büyük İ yok, Türkçe ekte var (render.mjs)
@@ -629,11 +717,17 @@ try {
     const { localRange, dayIn } = await import(pathToFileURL(path.join(SRC_DIR, "..", "cal", "scripts", "lib.mjs")).href);
     const cases = [["2027-01-27 23:00:00+00", "2027-01-31 23:00:00+00", "2027-01-28 2027-01-31"], ["2027-01-20 00:00:00+00", "2027-02-01 00:00:00+00", "2027-01-20 2027-01-31"], ["2027-06-09 16:00:00+00", "2027-06-13 16:00:00+00", "2027-06-10 2027-06-13"],
       ["2027-03-12 07:00:00+00", "2027-03-15 06:00:00+00", "2027-03-12 2027-03-14"], ["2027-02-03 11:00:00+00", "2027-02-07 11:00:00+00", "2027-02-04 2027-02-07"], ["2027-03-27 00:00:00+00", "2027-03-28 23:00:00+00", "2027-03-27 2027-03-28"],
-      ["2027-01-22", "2027-01-31", "2027-01-22 2027-01-31"], ["2026-12-10T00:00:00+01:00", undefined, "2026-12-10 2026-12-10"]];
+      ["2027-01-22", "2027-01-31", "2027-01-22 2027-01-31"], ["2026-12-10T00:00:00+01:00", undefined, "2026-12-10 2026-12-10"],
+      // Hindistan (UTC+5.30) ve Adelaide: gece yarısı buçuklu saate düşer; akşam biten Amerika, sabah biten Sidney yarışı yerel günüyle; bozuk tarih hata fırlatmaz
+      ["2027-01-15 18:30:00+00", "2027-01-17 18:30:00+00", "2027-01-16 2027-01-17"], ["2027-05-01 14:30:00+00", "2027-05-03 14:30:00+00", "2027-05-02 2027-05-03"], ["2027-05-01 05:00:00+00", "2027-05-03 03:00:00+00", "2027-05-01 2027-05-02"],
+      ["2027-06-09 13:00:00+00", "2027-06-12 22:00:00+00", "2027-06-10 2027-06-13"], ["2027-13-01 00:00:00+00", undefined, " "], ["2027-05-01 08:30:00+00", "2027-05-03 08:30:00+00", "2027-05-01 2027-05-03"]];
     for (const [a, b, want] of cases) if (localRange(a, b).join(" ") !== want) throw new Error(`${a} -> ${localRange(a, b).join(" ")} (beklenen ${want})`);
     if (dayIn("2027-01-31T23:00:00Z", "Europe/Berlin") !== "2027-02-01" || dayIn("2027-02-19T21:00:00.000000Z", "Europe/Istanbul", { end: true }) !== "2027-02-19") throw new Error("dayIn");
     const { c21Days, c21Facts } = mods.get("circle21.mjs");
     const e = { name: "X", address: "", country: "GR", start: "2027-04-15T21:00:00Z", end: "2027-04-18T21:00:00Z", regFrom: "2026-11-14T10:00:00Z", regTo: "2027-01-09T22:00:00Z" };
+    // Aynı gece yarısıyla verilen tek günlük yarış ters aralık olmaz; listede olmayan Avrupa ülkesi kendi saatindedir
+    const one = c21Facts({ ...e, country: "TR", start: "2027-05-15T21:00:00Z", end: "2027-05-15T21:00:00Z" }), de = c21Facts({ ...e, country: "DE", start: "2027-05-13T22:00:00Z", end: "2027-05-16T22:00:00Z" });
+    if (!/16 Mayıs 2027 - 16 Mayıs 2027/.test(one) || !/14 Mayıs 2027 - 16 Mayıs 2027/.test(de)) throw new Error(`c21 tek gün / Almanya: ${one} ${de}`);
     if (Object.values(c21Days(e)).join(" ") !== "2027-04-16 2027-01-09" || !/16 Nisan 2027 - 18 Nisan 2027/.test(c21Facts(e)) || !/14 Kasım 2026 - 9 Ocak 2027/.test(c21Facts(e))) throw new Error(`c21: ${JSON.stringify(c21Days(e))} ${c21Facts(e)}`);
   });
 
@@ -645,7 +739,9 @@ try {
     let asked = 0;
     site.intercept({ path: (x) => x.startsWith("/haber-1/"), method: "GET" }).reply(() => { asked++; return { statusCode: 403, data: "Forbidden", responseOptions: { headers: { "content-type": "text/html" } } }; }).persist();
     site.intercept({ path: "/feed/", method: "GET" }).reply(200, `<?xml version="1.0"?><rss xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><item><title>Haber</title><link>https://thebarbellspin.com/haber-1/</link><content:encoded><![CDATA[<p>${body}</p>]]></content:encoded></item></channel></rss>`, { headers: { "content-type": "application/rss+xml" } }).persist();
+    site.intercept({ path: "/kural.pdf", method: "GET" }).reply(200, `%PDF-1.7 ${"stream obj ".repeat(200)}`, { headers: { "content-type": "application/pdf" } }).persist();
     const { articlePage } = mods.get("collect.mjs");
+    if ((await articlePage("https://thebarbellspin.com/kural.pdf")).text) throw new Error("PDF içeriği metin sanıldı");
     const p = await articlePage("https://thebarbellspin.com/haber-1/?utm=x");
     if (!asked || !/Orlando/.test(p.text)) throw new Error(`akış metni alınamadı (sayfa ${asked} kez istendi): ${JSON.stringify(p).slice(0, 160)}`);
   });

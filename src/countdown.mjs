@@ -29,7 +29,7 @@ export const isBigRace = (name) => {
   const title = toTrTitle(nm);
   return BIG_RACES.some((re) => re.test(nm) || re.test(title));
 };
-const isBig = isBigRace;
+const isBig = (name) => isBigRace(name) && !/spectator|seyirci|ticket|bilet/i.test(String(name ?? ""));
 
 // Yarış başlangıcına ve kayıt kapanışına kalan gün eşikleri
 const START_DAYS = [30, 14, 7, 3, 1];
@@ -70,6 +70,9 @@ export async function countdownsDue() {
     const city = (e.address.match(/\d{5}\s+([^/,]+)\//) ?? [])[1]?.trim() ?? "";
     races.push({ name: e.name, ...c21Days(e), place: city, logoUrl: e.logo || "" });
   }
+  // Aşaması yazılı kayıt ("Ad — online qualifier") önce gelir: günde tek hikaye var, doğru yazılanı çıksın
+  const staged = (r) => /\s[—–-]\s/.test(r.name);
+  races.sort((a, b) => staged(b) - staged(a));
   // Aynı yarış iki kaynakta: yılsız ad + başlangıç tarihine göre tekilleştir (G18)
   const seen = new Set(), out = [];
   for (const r of races) {
@@ -83,7 +86,7 @@ export async function countdownsDue() {
     const [base, stage = ""] = String(r.name).split(/\s+[—–-]\s+/);
     const title = base.replace(/\s*\([^)]*\)\s*$/, "").trim();
     const kicker = /kayıt açılış|registration open/i.test(stage) ? "Kayıtların açılmasına"
-      : /qualifier|eleme/i.test(stage) ? "Online elemeye"
+      : /qualifier|eleme/i.test(r.name) ? "Online elemeye"
       : /CrossFit Open/i.test(title) ? "Open'ın başlamasına"
       : "Yarışa";
     if (START_DAYS.includes(ds)) out.push({ key: `cd:${id}:start:${ds}`, oldKey: `cd:${oldId}:start:${ds}`, kicker, number: ds, title, date: trDate(r.start), place: r.place, logoUrl: r.logoUrl });

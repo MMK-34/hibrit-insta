@@ -1,7 +1,7 @@
 // Yayın öncesi otomatik kontrol (insan onayı yerine). Tam otomatik modda modelin ürettiği metin
 // kaynaktaki olası talimat enjeksiyonuna karşı burada süzülür. Sorun varsa post paylaşılmaz.
 import { BRAND, POSTING } from "./config.mjs";
-import { brokenText, drawnFields, fixNumbers, neutralMentions, neutralUrls, prettySource, tenseIssue } from "./text-fix.mjs";
+import { brokenText, drawnFields, fixNumbers, neutralMentions, neutralUrls, prettySource, tenseIssue, futureDates } from "./text-fix.mjs";
 
 // Yalnızca gerçek adresleri yakalar: http(s)://..., www.... ya da beyaz listedeki KÜÇÜK HARFLİ bir TLD ile biten alan adı
 // ("ad.com", "ad[.]com", "ad(.)com", "ad。com", "alt.ad.com.tr/yol"). "açıldı.Ücret", "St.Louis", "Aralık'ta.Kayıt" gibi
@@ -118,6 +118,8 @@ export function guardPost(post, { sourceName, now = trNow() }) {
     .filter((s) => s.type !== "stat" || (s.value && s.value.length <= 10 && !/['"{}\[\]]/.test(s.value) && s.label))
     // ":" ile bitip içeriği gelmeyen slayt (örn. "Takvim ve kayıt için:") atılır
     .filter((s) => !(s.title && /[:：]\s*$/.test(s.title) && !s.body && !(s.bullets ?? []).length))
+    // Adres silinince içi boşalan metin slaytı ("Tarih ve yer" + hiçbir şey) atılır
+    .filter((s) => !(s.type === "text" && !s.body && !(s.bullets ?? []).length))
     .filter((s) => s.title || s.value || s.body);
   // Instagram karosel sınırı: en fazla 10 slayt (fazlaysa ilk 9 + son slayt)
   if (slides.length > MAX_SLIDES) slides.splice(MAX_SLIDES - 1, slides.length - MAX_SLIDES);
@@ -129,7 +131,9 @@ export function guardPost(post, { sourceName, now = trNow() }) {
   const captionText = stripCta(prose(String(post.caption ?? "").replace(/^\s*kaynak\s*:.*$/gim, "")));
   // Kesin kural: yarış kategorisi/divizyonu adı yazılmaz (eksik liste yanıltıcı olur). Model kurala uymazsa kod durdurur.
   const allText = JSON.stringify(slides) + " " + captionText;
-  if ((/kategori|divizyon|division/i.test(allText) && /\b(Beginner|Scaled|Intermediate|Advanced|Elite|Elit|RX'?|Masters?|Teens?|Hybrid|Pro|Open)\b/.test(allText)) || /\b(Beginner|Scaled|Intermediate|Advanced|RX|Masters|Teens|Elite 15|Pro Doubles|Pro Division|Doubles (Women|Men|Mixed)|Relay|(Open|Pro) (Women|Men|Doubles|Division)|Age Groups?)\b/.test(allText)
+  // Resmî adında "Masters" geçen yarış kategori adı sayılmaz ("Masters Fitness Championship" haberi 16 Aralık'ta bu yüzden elendi)
+  const catText = allText.replace(/\bMasters (?:Fitness (?:Championship|Collective)|Throwdown|Games|Athletics)\b/gi, " ");
+  if ((/kategori|divizyon|division/i.test(catText) && /\b(Beginner|Scaled|Intermediate|Advanced|Elite|Elit|RX'?|Masters?|Teens?|Hybrid|Pro|Open)\b/.test(catText)) || /\b(Beginner|Scaled|Intermediate|Advanced|RX|Masters|Teens|Elite 15|Pro Doubles|Pro Division|Doubles (Women|Men|Mixed)|Relay|(Open|Pro) (Women|Men|Doubles|Division)|Age Groups?)\b/.test(catText)
     // G16 30 Kas: "PRO ve OPEN" büyük harfle ve "kategori" kelimesi olmadan süzgeçten kaçtı
     || catPair(slides, captionText))
     return { ok: false, reason: "yarış kategorisi adları yazılmış (Beginner, Scaled, Advanced vb.): kategori adlarını tamamen çıkar" };
@@ -151,13 +155,14 @@ export function guardPost(post, { sourceName, now = trNow() }) {
   if (tooLong.length) return { ok: false, reason: `metin çok uzun, kısalt (yarım cümle olmasın): ${tooLong.join("; ")}` };
 
   // Kopuk cümle (silinen addan kalan ek) ve tarihi geçmiş olayın "açılıyor / yapılacak" diye yazılması (HYROX London Olympia postu, 12 Aralık)
-  const nextYear = [...`${allText} ${post.eventName ?? ""}`.matchAll(/(?<!\d)20\d\d(?!\d)/g)].some((m) => Number(m[0]) > now.getFullYear());
+  const years = [...`${allText} ${post.eventName ?? ""}`.matchAll(/(?<!\d)20\d\d(?!\d)/g)].map((m) => Number(m[0]));
+  const nextYear = years.some((x) => x > now.getFullYear());
   // Altında madde ya da metin olan slayt başlığı ":" ile bitebilir ("Kayıt bilgileri:")
   const heading = (s) => (s.title && (s.body || (s.bullets ?? []).length) ? s.title.replace(/[ \t]*[:：][ \t]*$/, "") : s.title);
   for (const t of [...slides.flatMap((s) => [s.kicker, s.label, heading(s), s.subtitle, s.body, ...(s.bullets ?? []), s.note]), captionText].filter(Boolean)) {
     const cut = brokenText(t);
     if (cut) return { ok: false, reason: `kopuk cümle ("${cut.slice(0, 80)}"): cümleyi tamamla ya da çıkar` };
-    const late = tenseIssue(t, now, { nextYear });
+    const late = tenseIssue(t, now, { nextYear, known: futureDates(allText, now) });
     if (late) return { ok: false, reason: `tarihi geçmiş olay gelecek ya da şimdiki zamanla yazılmış ("${late.slice(0, 140)}"): olay bittiyse geçmiş zamanla yaz` };
   }
 

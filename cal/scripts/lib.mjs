@@ -81,15 +81,20 @@ const STAMP = /^(\d{4}-\d{2}-\d{2})[T ](\d{2}):(\d{2})(?::\d{2}(?:\.\d+)?)?\s*(?
  * erken çıkıyordu (HYROX Melbourne postu 9-13 Aralık yerine 8-13 Aralık yazdı). Bitiş damgası da son günün ertesi gece yarısıdır.
  */
 export function localRange(start, end) {
-  const a = STAMP.exec(String(start ?? "").trim()), b = STAMP.exec(String(end ?? "").trim());
-  // UTC+1..+13'te yerel gece yarısı önceki günün 11.00-23.59'una, UTC-10..0'da aynı günün 00.00-10.59'una düşer
-  const day = (m, back = 0) => new Date(Date.parse(`${m[1]}T00:00:00Z`) + ((Number(m[2]) >= 11 ? 1 : 0) - back) * 864e5).toISOString().slice(0, 10);
-  if (!a || a[3] !== "00") return [isoDate(start), isoDate(end ?? start)];
-  const s = day(a);
+  const read = (v) => {
+    const m = STAMP.exec(String(v ?? "").trim()), t = m ? Date.parse(`${m[1]}T${m[2]}:${m[3]}:00Z`) : NaN;
+    return Number.isNaN(t) ? null : { t, min: Number(m[2]) * 60 + Number(m[3]) };
+  };
+  const a = read(start), b = read(end), ymd = (t) => new Date(t).toISOString().slice(0, 10);
+  // Yerel gece yarısının UTC saati saat farkını verir: 11.00-23.59 doğu (UTC+13'e kadar), 00.00-10.59 batı (UTC-10'a kadar)
+  const off = (x) => (x.min >= 660 ? 1440 - x.min : -x.min) * 60e3;
+  // Yaz saati geçişinde saat 1 oynar (Las Vegas 07.00 -> 06.00); bunun dışındaki saat gerçek bitiş saatidir, günü yerel saate göre bulunur
+  const gap = a && b ? Math.abs(b.min - a.min) : 0, midnight = !!a && !!b && b.min % 60 === a.min % 60 && Math.min(gap, 1440 - gap) <= 60;
+  // Buçuklu damga yalnızca doğuda ve bitişi de aynı saatteyse gece yarısıdır (Hindistan 18.30, Adelaide 14.30, Nepal 18.15); 08.30 gibi saat gerçek başlangıçtır
+  if (!a || (a.min % 60 && !([15, 30].includes(a.min % 60) && a.min >= 660 && (midnight || !b)))) return [isoDate(start), isoDate(end ?? start)];
+  const s = ymd(a.t + off(a));
   if (!b) return [s, isoDate(end) ?? s];
-  // Yaz saati geçişinde saat 1 oynar (Las Vegas 07.00 -> 06.00); bunun dışındaki saat gerçek bitiş saatidir
-  const gap = Math.abs(Number(b[2]) - Number(a[2])), midnight = b[3] === "00" && Math.min(gap, 24 - gap) <= 1;
-  const e = midnight ? day(b, 1) : b[1];
+  const e = midnight ? ymd(b.t + off(b) - 864e5) : ymd(b.t + off(a));
   return [s, e < s ? s : e];
 }
 
@@ -97,5 +102,5 @@ export function localRange(start, end) {
 export function dayIn(v, timeZone, { end = false } = {}) {
   if (!v || !/\d{2}:\d{2}/.test(String(v))) return isoDate(v);
   const t = new Date(v).getTime();
-  return Number.isNaN(t) ? undefined : new Date(t - (end ? 60e3 : 0)).toLocaleDateString("en-CA", { timeZone });
+  return Number.isNaN(t) ? undefined : new Date(t - (end ? 60e3 : 0)).toLocaleDateString("sv-SE", { timeZone });
 }

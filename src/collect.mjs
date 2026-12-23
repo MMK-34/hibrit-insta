@@ -15,7 +15,8 @@ const clean = (s = "") => decodeEntities(String(s).replace(/<[^>]+>/g, " ")).rep
 // SSRF koruması: safe-net.mjs (bağlantı anında IP denetimi, her yönlendirme adımı denetlenir, gövde ~2 MB ile sınırlı)
 async function get(url, timeout = 15000) {
   const r = await safeGet(url, { timeout, maxBytes: MAX_BYTES, headers: { "user-agent": UA, accept: "*/*" } });
-  return r?.ok ? decodeHtml(r.buf) : null;
+  if (!r?.ok || r.buf.subarray(0, 5).toString("latin1") === "%PDF-") return null;
+  return decodeHtml(r.buf);
 }
 
 const FOREIGN_KEEP = /turk|türk|istanbul|antalya|cappadocia|kapadokya|world record|world champion|marathon majors?|(berlin|london|boston|chicago|new york( city)?|nyc|tokyo|sydney) marathon|utmb|western states|ironman world|kona|olympi/i;
@@ -174,6 +175,7 @@ export async function upcomingEvents() {
     const tr = /t[uü]rk/i.test(e.country ?? "");
     // Yalnızca kesinleşmiş yarışlar (G9: "expected" kayıt yanlış ad/tarihle aday oluyordu)
     if (e.status !== "confirmed") return false;
+    if (e.stale && e.source === "hyrox" && !e.localDate) return false; // eski yöntemle yazılmış, 1 gün erken kayıt
     if (!e.city || !e.name) return false; // bozuk kayıt (G10: iF3 city undefined)
     if (/athx/i.test(e.name) && !tr) return false; // kullanıcı kuralı: yurt dışı ATHX aday olmaz
     // Kullanıcı kuralı: salon (box) içi yarışmalar ve simülasyonlar duyurulmaz (circle21.mjs:143 ile uyumlu; takvim üzerinden sızıntı engeli)

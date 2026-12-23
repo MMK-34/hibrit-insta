@@ -1,59 +1,5 @@
 [
   {
-    "at": "2026-11-23T07:46:12.886Z",
-    "title": "Kaz Dağları'nda 10. İda Ultra Maraton heyecanı: 10 ülkeden 1.540 sporcu katılacak",
-    "url": "https://hibya.com/kaz-daglarinda-10-ida-ultra-maraton-heyecani-10-ulkeden-1540-sporcu-katilacak-1102120",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "tekrar",
-        "item": "tekrar",
-        "note": "aynı etkinlik: Kar Spor İda Ultra Maraton"
-      }
-    ]
-  },
-  {
-    "at": "2026-11-23T08:46:08.078Z",
-    "title": "Yaklaşan yarış: HYROX Milan 2026 (Milan, Italy) 2026-12-03 – 2026-12-06",
-    "url": "https://hyrox.com/find-my-race/",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "claude-haiku-5-5",
-        "item": "kaynak",
-        "note": "Orijinal kaynak açılamadı (paywall/403)"
-      },
-      {
-        "model": "claude-haiku-5-5",
-        "item": "tarih",
-        "note": "Kaynak sayfaya erişilemediği için tarih doğrulanamadı."
-      },
-      {
-        "model": "claude-haiku-5-5",
-        "item": "yer",
-        "note": "Kaynak sayfaya erişilemediği için yer doğrulanamadı."
-      },
-      {
-        "model": "claude-haiku-5-5",
-        "item": "resmi_ad",
-        "note": "Kaynak sayfaya erişilemediği için resmi ad doğrulanamadı."
-      }
-    ]
-  },
-  {
-    "at": "2026-11-23T08:47:56.962Z",
-    "title": "Yaklaşan yarış: iF3 World Record Trials \"FRAN\" - LIVE EVENT (undefined, Belçika) 2026-12-03 – 2026-12-06",
-    "url": "https://circle21.events/event?competitionId=e7853b03-37f9-439f-a592-ba4dcbe803be",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "claude-haiku-5-5",
-        "item": "yer",
-        "note": "Kaynak metninde (Circle 21 sayfasında) Belçika geçtiğine dair bir ibare yer almamaktadır; bu detay kaynakta doğrulanamadı."
-      }
-    ]
-  },
-  {
     "at": "2026-11-23T09:43:32.212Z",
     "title": "@olympos.games Instagram paylaşımı: Sponsorumuz: İmmer.",
     "url": "https://www.instagram.com/p/DgE9MNwiAZL/",
@@ -4186,6 +4132,45 @@
         "model": "süzgeç",
         "item": "süzgeç",
         "note": "metin çok uzun, kısalt (yarım cümle olmasın): slayt 1 value 73>10"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-23T04:43:21.151Z",
+    "title": "https://www.instagram.com/p/Dg7OLijuFMP/?utm_source=ig_web_copy_link&knvt=NTc4MTIwNjQ2YQ==",
+    "url": "",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-23T04:44:53.648Z",
+    "title": "HYROX Targets Brisbane 2032 Through the Host City Route After IOC Snub",
+    "url": "https://www.boxrox.com/hyrox-brisbane-2032-olympics-host-city-route/",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "baslik",
+        "note": "Caption'daki 'ev sahibi şehir yolunu deniyor' ve 'Oyunlar programına ek etkinlik önerebiliyor' mekanizması okunabilir sayfada doğrulanamadı; sayfa yalnızca 'ek etkinlik için görüşme' olduğunu söylüyor. Düzeltme: mekanizma cümlesini çıkarıp 'Brisbane 2032 organizasyon komitesiyle ek etkinlik için ilk görüşmeler' ifadesinde kalmak."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-23T04:45:02.020Z",
+    "title": "Tragedy Strikes HYROX Event as Rugby Coach Dies After Taking Part With Daughter",
+    "url": "https://www.essentiallysports.com/olympics-news-rugby-news-tragedy-strikes-hyrox-event-as-rugby-coach-dies-after-taking-part-with-daughter/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false"
       }
     ]
   }

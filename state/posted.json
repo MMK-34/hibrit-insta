@@ -9200,6 +9200,58 @@
         "country": "Türkiye",
         "place": "Osmaniye"
       }
+    },
+    {
+      "day": "2026-12-23",
+      "ids": [
+        "https://www.boxrox.com/hyrox-brisbane-2032-olympics-host-city-route/",
+        "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNOTRlY0dvQmRlXzFFcXJsWVhSTExXYVZFMDJwZWpUc2I5T3JuWTlxa29TM3lhR1BKeFBkWFdNaEp4YURYYnBVOWc2ZzFQTVA1ZC1IbTRydlM4LXV0MVY3X080ZzVFRC1GRktCdVVfU1Z1M3A2am52Z2FtZGg1RVEza2ZJV1B0TDhGSTQxTHYtRUptRTBCa1ZvVWpiVGwwWk9tNnA2bWVRaFU"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-23",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOeHlxbm5CWlY4OFJ1Z3pRTTh0cE9JYWpBdmhjWU43cTE2dENFeWV2emNSdUx4ZUNyaGE1MnJzamhheE14WkVTekpOc05zemZoT3E4anp2WWhEbXBjVEZCQjY0c0s4bHQtOVRWT1RyY2hVaGg0cVRuRk05eG5pRmJsMzJsaUJ4cHpzOGhabXQybDRZV1ZVd3AwT3NWeUEwX2FvTWxicEVqZUw0bjd2UGd5bGZ3b19oOFVuWHhHcUdNNGo3cm5KTF92blVpODBBRFRXYm12SkxR"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-23",
+      "ids": [
+        "https://roxlyfe.com/hyrox-helsinki-december-2026/"
+      ],
+      "kind": "haber",
+      "photos": [
+        "event:d4be6072deb25df2"
+      ],
+      "media": "18137399833793782",
+      "permalink": "https://www.instagram.com/p/DhRzU-wjfKH/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-12-23/mxzngylj/01.jpg",
+      "title": "Moriarty Wins by Seven Seconds as Dearden Takes HYROX Helsinki Title",
+      "headline": "HYROX Helsinki'de kadınlarda birinci 7 saniye farkla belirlendi",
+      "eventName": "HYROX Helsinki",
+      "at": "2026-12-23T04:46:26.131Z",
+      "athlete": "Gabriella Moriarty",
+      "athleteIg": "getfitgabby",
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "HYROX HELSINKI",
+            "title": "HYROX Helsinki'de kadınlarda birinci 7 saniye farkla belirlendi",
+            "subtitle": "Gabriella Moriarty 1:00:20 ile kazandı, erkeklerde Jake Dearden 54:20 ile birinci oldu.",
+            "hl": "7 SANİYE"
+          }
+        ],
+        "caption": "HYROX Helsinki'de kadınlarda birinci 7 saniye farkla belirlendi\nYarış 18-20 Aralık 2026'da Helsinki'deki Messukeskus fuar ve kongre merkezinde yapıldı.\n\nKadınlarda Gabriella Moriarty 1:00:20 ile kazandı. Wall ball istasyonuna 14 saniye önde giren Moriarty'ye karşı Finlandiyalı rakibi 3:18 ile alanın en hızlı wall ball derecesini yaptı ama 1:00:27 ile ikinci oldu.\n\nErkeklerde Jake Dearden 54:20 ile ikinciye 48 saniye fark attı. Dearden, Barcelona'yı 53:35 ile kazanmış, ardından London Challenger 15 yarışını kazanarak Bangkok'a yer almıştı.\n\nÇiftlerde kadınlarda Imogen Amos ve Laura Aryeetey 56:06, erkeklerde Lukas Wrobel ve Thomas Dahl 51:57 ile birinci oldu. Erkek çiftlerde fark 1 dakika 1 saniyeydi.\n\nSiz HYROX'ta wall ball istasyonunu kaç dakikada bitiriyorsunuz?\n\nKaynak: Rox Lyfe\nGörsel: @getfitgabby\n\n#hyroxhelsinki #hyrox #hyroxturkiye #fonksiyonelantrenman #helsinki #hibritportal",
+        "srcUrls": [
+          "https://roxlyfe.com/hyrox-helsinki-december-2026/"
+        ],
+        "eventName": "HYROX Helsinki",
+        "country": "Finlandiya",
+        "place": "Helsinki"
+      }
     }
   ],
   "daily": {
@@ -9522,9 +9574,12 @@
       "summarySent": true
     },
     "2026-12-23": {
-      "drafts": 0,
-      "approved": 0,
-      "rejected": 0
+      "drafts": 4,
+      "approved": 1,
+      "rejected": 3,
+      "aiCalls": 13,
+      "usd": 0.533,
+      "rejStreak": 0
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -9556,7 +9611,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-22T18:42:39.327Z",
+  "lastRunAt": "2026-12-23T04:42:58.230Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -9624,7 +9679,9 @@
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE2NDg5NTIwODM3NzI5NTQ1MDUyMDczMzQ2NTE4MjIwOAZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE2NTAyOTY2MDA2ODM3MjQxOTc5NjM2OTkzODU3OTQ1NgZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE2NjU4MjgwODgxNjg1Njg4NTQ3Mzk5MjM0NTkxMTI5NgZDZD",
-    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE2NjU4MjgyMzE1NTMwODEzOTc4MzYxNjAxMTk2MDMyMAZDZD"
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE2NjU4MjgyMzE1NTMwODEzOTc4MzYxNjAxMTk2MDMyMAZDZD",
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE2NzIyNTMwNzA4NzcxMjY1MDAzOTUxMjMzMTcxNDU2MAZDZD",
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE2NzIyNTMyOTY3ODcwMjI0NzM0ODY1MTgxMzc2NTEyMAZDZD"
   ],
   "dmPins": {
     "1mehmetkuyucu": "1647030993575389"
@@ -9688,6 +9745,10 @@
     {
       "ev": "hyroxghent",
       "at": "2026-12-22T04:46:32.292Z"
+    },
+    {
+      "ev": "hyroxhelsinki",
+      "at": "2026-12-23T04:46:26.132Z"
     }
   ],
   "pageSeen": {

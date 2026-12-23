@@ -59,6 +59,25 @@ function changes(from, to, at) {
   return out;
 }
 
+// Ay adları (fold edilmiş): Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, İtalyanca
+const MONTHS = ["ocak?|jan(?:uar|uary|v|vier)?|ene(?:ro)?|gen(?:naio)?", "sub(?:at)?|feb(?:ruar|ruary|rero|braio)?|fev(?:r|rier)?", "mart?|march|marz|maerz|mars|marzo", "nis(?:an)?|apr(?:il|ile)?|avr(?:il)?|abr(?:il)?",
+  "may(?:is|o)?|mai|mag(?:gio)?", "haz(?:iran)?|june?|juni|juin|junio|giu(?:gno)?", "tem(?:muz)?|july?|juli|juil(?:let)?|julio|lug(?:lio)?", "agu(?:stos)?|aug(?:ust)?|aout|ago(?:sto)?", "eyl(?:ul)?|sept?(?:ember|embre|iembre)?|set(?:tembre)?",
+  "ekim?|oct(?:ober|obre|ubre)?|okt(?:ober)?|ott(?:obre)?", "kas(?:im)?|nov(?:ember|embre|iembre)?", "ara(?:lik)?|dec(?:ember|embre)?|dez(?:ember)?|dic(?:iembre|embre)?"];
+const monthNo = (w) => MONTHS.findIndex((m) => new RegExp(`^(?:${m})$`).test(fold(w))) + 1;
+/**
+ * Metindeki tarih aralıkları: "14-17 Ekim 2027", "October 14–17, 2027", "14. bis 17. Oktober", "14 Ekim 2027 - 17 Ekim 2027", "2027-10-14 - 2027-10-17" -> "14-17/10" ve
+ * yıl yazıyorsa "14-17/10/2027"; "28 Oct - 2 Nov" -> "28-2/11". Ayı yazmayan aralık (yaş, saat, km) alınmaz.
+ */
+export function dateRanges(text) {
+  let t = fold(text).replace(/[–—]/g, "-").replace(/(?<!\d)(20\d\d)-(\d\d)-(\d\d)(?!\d)/g, " $3 <$2> $1 ").replace(/(?<![\d.,:])(\d{1,2})[./](\d{1,2})(?:[./](20\d\d)|\.)(?!\d)/g, (_, d, m, y) => ` ${m > 12 ? `${m} <${d}>` : `${d} <${m}>`} ${y ?? ""} `);
+  MONTHS.forEach((m, i) => { t = t.replace(new RegExp(`(?<![a-z])(?:${m})(?![a-z])\\.?`, "g"), ` <${i + 1}> `); });
+  t = t.replace(/(?<=\d)(?:st|nd|rd|th|er)(?![a-z])|(?<![a-z])(?:(?:mon|tues?|wed(?:nes)?|thu(?:rs)?|fri|sat(?:ur)?|sun)(?:day)?|pazartesi|sali|carsamba|persembe|cuma(?:rtesi)?|pazar|de|of|the)(?![a-z])\.?|[,()]/g, " ").replace(/[ \u00a0]+/g, " ");
+  const out = new Set();
+  for (const m of t.matchAll(/(?:<(\d+)> )?(?<![\d.,:/])(\d{1,2})\.?(?: <(\d+)>)?(?: 20\d\d)? ?(?:-|(?<![a-z])(?:to|through|thru|until|till|ile|bis|al|au)(?![a-z])) ?(?:<(\d+)> )?(\d{1,2})(?![.,:/]?\d)(?=\.?(?: <(\d+)>)?(?: (20\d\d))?)/g))
+    for (const mo of m[3] ? [m[6] ?? m[3]] : m[4] ? [m[4]] : [m[1], m[6]]) if (mo) { const k = `${Number(m[2])}-${Number(m[5])}/${Number(mo)}`; out.add(k); if (m[7]) out.add(`${k}/${m[7]}`); }
+  return out;
+}
+
 /** Postun metin taşıyan tüm alanları (değiştirme ve karşılaştırma aynı listeyi kullanır). */
 const texts = (post) => [...TOP.map((k) => post[k]), ...(post.slides ?? []).flatMap((s) => [...FIELDS.map((k) => s[k]), ...(s.bullets ?? [])])].filter(Boolean).map(String);
 
@@ -95,11 +114,15 @@ export function applyEdits(post, edits, sourceText = "") {
       return { ok: false, reason: `"${find.trim()}" postta birden çok yerde farklı anlamda geçiyor` };
   }
   const hits = new Set();
-  // Tek bir günü düzelten satır ("17 Ekim" -> "16 Ekim"), o gün postta tek başına da geçiyorsa kaynakta aynen yazan aralığın ("14-17 Ekim") sonuna dokunmaz;
-  // aralık kaynakta yoksa o da yanlıştır, aynı satırla düzelir ("14-17" -> "14-16")
-  const days = sourceText.replace(/(?<!\d)20\d\d-\d\d-(\d\d)(?!\d)/g, "$1").replace(/(?<!\d)(\d{1,2})[./]\d{1,2}[./]20\d\d(?!\d)/g, "$1");
-  const inSource = (x, y) => [...days.matchAll(new RegExp(`(?<!\\d)0?${x}(?!\\d)([^\\d\\n]{0,20}(?:20\\d\\d[^\\d\\n]{0,20})?)(?<!\\d)0?${y}(?!\\d)`, "g"))].some((m) => /[-–—]|(?<!\p{L})(?:to|through|thru|until|till|ile|bis|al|au)(?!\p{L})/iu.test(m[1]));
-  const SPAN = /(?<!\p{N})(\d{1,3})(?:[ \u00a0]\p{L}+)?[ \u00a0]?[-–][ \u00a0]?$/u, alone = list.map(({ find }) => /^\p{N}/u.test(find) && texts(post).some((t) => [...t.matchAll(finder(find))].some((m) => !SPAN.test(t.slice(0, m.index)))));
+  // Tek bir günü düzelten satır ("17 Ekim" -> "16 Ekim"), o gün postta tek başına da geçiyorsa kaynağın da yazdığı aralığın ("14-17 Ekim") sonuna dokunmaz, orada yalnızca yanlış yılı
+  // düzeltir; kaynak bu aralığı yazmıyorsa o da yanlıştır, aynı satırla düzelir ("14-17" -> "14-16")
+  const ranges = dateRanges(sourceText), SPAN = /(?<![\p{N}.,:])(\d{1,2})(?:[ \u00a0]\p{L}+)?(?:[ \u00a0]20\d\d)?[ \u00a0]?[-–][ \u00a0]?$/u;
+  const alone = list.map(({ find }) => /^\p{N}/u.test(find) && texts(post).some((t) => [...t.matchAll(finder(find))].some((m) => !SPAN.test(t.slice(0, m.index)))));
+  /** a yerindeki gün kaynağın da yazdığı bir aralığın sonuysa doğrulanan bölümün ("17 Ekim", yılı da tutuyorsa "17 Ekim 2027") bittiği yer, değilse a. */
+  const sureTo = (t, a) => {
+    const from = t.slice(0, a).match(SPAN), d = from && t.slice(a).match(/^(\d{1,2})[ \u00a0](\p{L}+)(?:[ \u00a0](20\d\d))?/u), key = d && `${Number(from[1])}-${Number(d[1])}/${monthNo(d[2])}`;
+    return !key || !ranges.has(key) ? a : a + d[0].length - (d[3] && !ranges.has(`${key}/${d[3]}`) ? d[3].length : 0);
+  };
   /**
    * Bütün düzeltmeleri bir alana aynı anda uygular: her parça özgün metinde aranır, yalnızca değiştirdiği yer yazılır. Böylece bir düzeltmenin yazdığını
    * öteki bozmaz ([9 Ocak -> 8 Ocak, 10 Ocak -> 9 Ocak]). Aynı yeri başka türlü yazan iki düzeltmeden uzun parçalı olan geçerlidir.
@@ -107,19 +130,19 @@ export function applyEdits(post, edits, sourceText = "") {
   const fix = (t) => {
     if (typeof t !== "string" || !t) return t;
     const done = [], has = (x) => done.some((y) => y.s === x.s && y.e === x.e && y.t === x.t);
-    // Ad silinirken aynı ada ek söz yazan düzeltme ("HYROX Paris" silinir, "Fitness Park HYROX Paris" istenir) boşta kalan sözü eklemez
-    const orphan = (x, y) => x.s === x.e && !y.t && y.s <= x.s && x.s <= y.e && y.s < x.b && x.a < y.e;
+    // Ad silinirken ya da yerine başka söz yazılırken aynı ada ek söz yazan düzeltme ("HYROX Paris" -> "etkinlik" ile "HYROX Paris" -> "Fitness Park HYROX Paris") boşta kalan sözü eklemez
+    const orphan = (x, y) => x.s === x.e && y.s < x.b && x.a < y.e && (y.t ? y.s <= x.a && x.b <= y.e : y.s <= x.s && x.s <= y.e);
     const clash = (x) => !has(x) && done.some((y) => (x.s < y.e && y.s < x.e) || (x.s === x.e && y.s === y.e && x.s === y.s) || orphan(x, y) || orphan(y, x));
     for (const [n, { find, replace }] of list.entries()) {
       // Doğru hali metinde zaten yazan yer korunur: "Fitness Park Fitness Park HYROX Paris" olmasın
       const right = replace.includes(find) ? [...t.matchAll(finder(replace))].map((m) => [m.index, m.index + m[0].length]) : [];
       for (const m of t.matchAll(finder(find))) {
-        const a = m.index, b = a + m[0].length, from = alone[n] ? t.slice(0, a).match(SPAN) : null;
-        if (right.some(([x, y]) => a < y && b > x) || (from && inSource(Number(from[1]), parseInt(find, 10)))) continue;
+        const a = m.index, b = a + m[0].length, sure = alone[n] ? sureTo(t, a) : a;
+        if (right.some(([x, y]) => a < y && b > x)) continue;
         // Kesmeli ek yeni ada uyar; ek ayrı bir değişikliktir, uzun düzeltme eki de yazdıysa onunki kalır
         const put = withSuffix(find, replace, m[1]), suf = m[1] && put.startsWith(`${replace}'`) ? put.slice(replace.length + 1) : null;
-        const own = (suf === null ? changes(m[0], put, a) : changes(find, replace, a)).map((x) => ({ ...x, n, a, b })), tail = { s: a + find.length + 1, e: b, t: suf, n, a, b };
-        if (own.some(clash)) continue;
+        const own = (suf === null ? changes(m[0], put, a) : changes(find, replace, a)).map((x) => ({ ...x, n, a, b: a + find.length })).filter((x) => sure === a || (x.s >= sure && x.e > x.s)), tail = { s: a + find.length + 1, e: b, t: suf, n };
+        if (!own.length || own.some(clash)) continue;
         done.push(...own.filter((x) => !has(x)), ...(suf !== null && suf !== m[1] && !has(tail) && !clash(tail) ? [tail] : []));
         hits.add(n);
       }
@@ -133,7 +156,7 @@ export function applyEdits(post, edits, sourceText = "") {
     // "Paris'te" -> "Paris'ten" ile "Paris" -> "Londra" birlikte gelirse "Londra'dan". Adı ve eki aynı düzeltme yazdıysa dokunulmaz
     for (const x of done.reverse()) {
       const near = t[x.e] === "'" ? done.find((y) => y.s === x.e + 1) : null;
-      const ek = x.t && (t[x.e] !== "'" || (near && near.n !== x.n)) ? s.slice(x.end).match(/^'(\p{L}{1,7})(?!\p{L})/u) : null;
+      const ek = /[\p{L}\p{N}]$/u.test(x.t) && (t[x.e] !== "'" || (near && near.n !== x.n)) ? s.slice(x.end).match(/^'(\p{L}{1,7})(?!\p{L})/u) : null;
       if (ek) s = s.slice(0, x.end) + withSuffix(t.slice(x.s, x.e), x.t, ek[1]).slice(x.t.length) + s.slice(x.end + ek[0].length);
     }
     return s.replace(/[ \t]*\([ \t]*\)/g, "").replace(/[ \t]{2,}/g, " ").replace(/ +([.,;:!?])/g, "$1").trim();

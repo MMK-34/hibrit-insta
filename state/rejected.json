@@ -1,31 +1,5 @@
 [
   {
-    "at": "2026-11-23T09:44:06.273Z",
-    "title": "Liepa and Monopoli Win Singles as Doubles Thriller Unfolds at HYROX Rio",
-    "url": "https://roxlyfe.com/hyrox-rio-november-2026/",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "süzgeç",
-        "item": "süzgeç",
-        "note": "tarafsızlık: yargılayıcı ifade (\"rezil\")"
-      }
-    ]
-  },
-  {
-    "at": "2026-11-24T04:43:54.585Z",
-    "title": "Organizers Stand by Alex Tineo's Win in the Bariloche 12K",
-    "url": "https://marathonhandbook.com/alex-tineo-early-celebration-bariloche-utmb/",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-24T04:45:43.313Z",
     "title": "No Marathon DNA: PUMA Unveils a Race Shoe Built Only for HYROX",
     "url": "https://www.nicekicks.com/puma-hybrid-rcn-hyrox-nitro-elite-release-date/",
@@ -4171,6 +4145,57 @@
         "model": "tekrar",
         "item": "tekrar",
         "note": "aynı etkinlik: Uludağ Ultra Trail"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-23T10:43:55.510Z",
+    "title": "38 ÜLKEDEN 1700 SPORCU KONYAALTI'NDA ULTRA MARATON'DA BULUŞACAK",
+    "url": "https://www.antalyasonhaber.com/38-ulkeden-1700-sporcu-konyaaltinda-ultra-maratonda-bulusacak-371825h.htm",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "tekrar",
+        "item": "tekrar",
+        "note": "aynı etkinlik: Uluslararası Antalya Ultra Maratonu"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-23T10:45:28.773Z",
+    "title": "20 UAE hybrid fitness events in 2027 that are just like HYROX",
+    "url": "https://whatson.ae/2026/12/20-uae-hybrid-fitness-events-in-2027-that-are-just-like-hyrox/",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "kaynak",
+        "note": "Orijinal kaynak açılamadı (paywall/403)"
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "tarih",
+        "note": "araç sınırı: orijinal sayfa (whatson.ae) web_fetch kullanım hakkı bitti nedeniyle okunamadı, tarihler doğrulanamadı. Postta 9 Ocak, 15-17 Ocak, 23 Ocak, 6-7 Şubat, 20 Mart, 24 Nisan, 20 Mayıs ve 31 Ekim 2027 gibi tarihler var; kaynak doğrulanmadan yayına uygun değil."
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "yer",
+        "note": "araç sınırı: kaynak sayfa okunamadı. Emirates Palace, Kite Beach, Hudayriyat Adası, Emirates Club Stadium, Dubai Sports City, Dubai Harbour gibi mekânlar doğrulanamadı."
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "resmi_ad",
+        "note": "araç sınırı: HYBRDX, THEEB8, APEX Games, Primal Race, Turf Games ENGINE, BATTLE GLOBAL ve Arabian Warrior resmi adları kaynakta doğrulanamadı. Ayrıca Dubai Sports Council ve XDubai ifadesi de doğrulanamadı."
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "sayilar",
+        "note": "Kapak 6 hibrit yarış diyor, ama slaytlarda 11 etkinlik listeleniyor (THEEB8, HYBRDX, Arabian Warrior x3, APEX Games x2, Primal Race x2, Turf Games ENGINE, BATTLE GLOBAL). Kaynak başlığı 20 etkinlikten söz ediyor. Ayrıca 5 kişilik takım, 8 saat, 5 km, 800 m x8, 8 istasyon, 4 km ve 9 istasyon, 5-20 km gibi sayılar kaynakta doğrulanamadı. araç sınırı nedeniyle okunamadı."
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "baslik",
+        "note": "Kapak 6 yarışın tarihinin kesinleştiğini söylüyor, ama gövdede çok sayıda etkinlik 'geçici tarih' veya 'günü netleşmedi' olarak geçiyor ve 11 etkinlik var. Başlık abartılı ve yanıltıcı. Örneğin 'Tarihleri açıklandı: BAE'de 2027 hibrit yarış takvimi' gibi tarafsız bir başlık kullanılmalı."
       }
     ]
   }

@@ -34,19 +34,21 @@ function withSuffix(find, replace, suf) {
   return `${replace}'${fitSuffix(find, suf) === suf ? fitSuffix(replace, suf) : suf}`;
 }
 
+// Sayı ("51:57", "16-17"), sözcük, boşluk ve noktalama ayrı parçadır
+const PIECE = /\p{N}+(?:[.,:/–-]\p{N}+)*|\p{L}+|\s+|[^\s\p{L}\p{N}]/gu;
 /**
- * Yeni parçada hangi harfler düzeltmeyle geldi ("1"), hangileri eskisinden aynen kaldı ("0")? Sözcük sözcük karşılaştırır. Sonraki düzeltme
- * yalnızca aynen kalan yere dokunabilir: [9 Ocak -> 8 Ocak, 10 Ocak -> 9 Ocak] iki tarihi de 8 Ocak yapmaz; uzun parçanın içinde kalan yanlış ayrıntı yine düzelir.
+ * Bir düzeltmenin gerçekten değiştirdiği yerler: [{ s, e, t }] (at: parçanın metindeki yeri). Parça sayısı eşitse değişen her parça, değilse ortak baş ve
+ * son dışında kalan bölüm: "57:10 ile 2. oldu" -> "57:10 ile 3. oldu" yalnızca "2"yi değiştirir, "57:10" başka bir düzeltmeye açık kalır.
  */
-function freshMask(from, to) {
-  const a = from.match(/\S+/g) ?? [], b = [...to.matchAll(/\S+/g)], same = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
-  for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) same[i][j] = a[i] === b[j][0] ? same[i + 1][j + 1] + 1 : Math.max(same[i + 1][j], same[i][j + 1]);
-  const mask = new Array(to.length).fill("0");
-  for (let i = 0, j = 0; j < b.length;) {
-    if (i < a.length && a[i] === b[j][0]) { i++; j++; } else if (i < a.length && same[i + 1][j] >= same[i][j + 1]) i++;
-    else { mask.fill("1", b[j].index, b[j].index + b[j][0].length); j++; }
-  }
-  return mask.join("");
+function changes(from, to, at) {
+  const a = [...from.matchAll(PIECE)], b = [...to.matchAll(PIECE)], n = Math.min(a.length, b.length), same = (i, j) => a[i][0] === b[j][0];
+  if (a.length === b.length) return a.flatMap((m, i) => (same(i, i) ? [] : [{ s: at + m.index, e: at + m.index + m[0].length, t: b[i][0] }]));
+  let head = 0, tail = 0;
+  while (head < n && same(head, head)) head++;
+  while (tail < n && same(a.length - 1 - tail, b.length - 1 - tail)) tail++;
+  if (head + tail > n) { if (tail > head) head = n - tail; else tail = n - head; }
+  const pos = (L, i, t) => L[i]?.index ?? t.length;
+  return [{ s: at + pos(a, head, from), e: at + pos(a, a.length - tail, from), t: to.slice(pos(b, head, to), pos(b, b.length - tail, to)) }];
 }
 
 /** Postun metin taşıyan tüm alanları (değiştirme ve karşılaştırma aynı listeyi kullanır). */
@@ -80,27 +82,44 @@ export function applyEdits(post, edits, sourceText = "") {
     // Cümle başı büyük harfi özel ad sayılmaz; cümle içindeki büyük harfli bilinmeyen sözcük yeni bir addır
     const badName = [...replace.matchAll(/(?<=[\p{L}\p{N},;)] )\p{Lu}[\p{L}]{2,}/gu)].map((m) => m[0]).find((w) => !knownWord(fold(w)));
     if (badName) return { ok: false, reason: `düzeltme kaynakta olmayan ad ekliyor (${badName})` };
+    // Tek başına verilen sayı postta ayrı sözcüklerle geçiyorsa ("17 Ocak", "17 sporcu") hangisinin değişeceği belli değildir: tahmin edilmez, yeniden istenir
+    if (/^\s*\d{1,4}\.?\s*$/.test(find) && new Set(texts(post).flatMap((t) => [...t.matchAll(finder(find))].map((m) => fold((t.slice(m.index + m[0].length).match(/[\p{L}\p{N}]+/u) ?? [""])[0]).slice(0, 4))).filter(Boolean)).size > 1)
+      return { ok: false, reason: `"${find.trim()}" postta birden çok yerde farklı anlamda geçiyor` };
   }
   const hits = new Set();
-  /** Bütün düzeltmeleri bir alana sırayla uygular; lock: harf harf "bu metni düzeltme yazdı" işareti. */
+  /**
+   * Bütün düzeltmeleri bir alana aynı anda uygular: her parça özgün metinde aranır, yalnızca değiştirdiği yer yazılır. Böylece bir düzeltmenin yazdığını
+   * öteki bozmaz ([9 Ocak -> 8 Ocak, 10 Ocak -> 9 Ocak]). Aynı yeri başka türlü yazan iki düzeltmeden uzun parçalı olan geçerlidir.
+   */
   const fix = (t) => {
     if (typeof t !== "string" || !t) return t;
-    let s = t, lock = "0".repeat(t.length);
+    const done = [], has = (x) => done.some((y) => y.s === x.s && y.e === x.e && y.t === x.t);
+    const clash = (x) => !has(x) && done.some((y) => (x.s < y.e && y.s < x.e) || (x.s === x.e && y.s === y.e && x.s === y.s));
     for (const [n, { find, replace }] of list.entries()) {
       // Doğru hali metinde zaten yazan yer korunur: "Fitness Park Fitness Park HYROX Paris" olmasın
-      const right = replace.includes(find) ? [...s.matchAll(finder(replace))].map((m) => [m.index, m.index + m[0].length]) : [];
-      for (const m of [...s.matchAll(finder(find))].reverse()) { // sondan başa: öndeki eşleşmelerin yeri kaymaz
+      const right = replace.includes(find) ? [...t.matchAll(finder(replace))].map((m) => [m.index, m.index + m[0].length]) : [];
+      for (const m of t.matchAll(finder(find))) {
         const a = m.index, b = a + m[0].length;
-        if (lock.slice(a, b).includes("1") || right.some(([x, y]) => a < y && b > x)) continue;
-        const put = withSuffix(find, replace, m[1]);
-        // Silinen parçanın iki yanında boşluk varsa biri de gider: komşu sözcükler sonraki düzeltme için de yan yana durur
-        const end = !put && /(?:^|[ \t])$/.test(s.slice(0, a)) && /^[ \t]/.test(s.slice(b)) ? b + 1 : b;
-        s = s.slice(0, a) + put + s.slice(end);
-        lock = lock.slice(0, a) + freshMask(m[0], put) + lock.slice(end);
+        if (right.some(([x, y]) => a < y && b > x)) continue;
+        // Kesmeli ek yeni ada uyar; ek ayrı bir değişikliktir, uzun düzeltme eki de yazdıysa onunki kalır
+        const put = withSuffix(find, replace, m[1]), suf = m[1] && put.startsWith(`${replace}'`) ? put.slice(replace.length + 1) : null;
+        const own = suf === null ? changes(m[0], put, a) : changes(find, replace, a), tail = { s: a + find.length + 1, e: b, t: suf };
+        if (own.some(clash)) continue;
+        done.push(...own.filter((x) => !has(x)), ...(suf !== null && suf !== m[1] && !has(tail) && !clash(tail) ? [tail] : []));
         hits.add(n);
       }
     }
-    return s === t ? t : s.replace(/[ \t]*\([ \t]*\)/g, "").replace(/[ \t]{2,}/g, " ").replace(/ +([.,;:!?])/g, "$1").trim();
+    if (!done.length) return t;
+    done.sort((x, y) => x.s - y.s || x.e - y.e);
+    let s = "", pos = 0;
+    for (const x of done) { s += t.slice(pos, x.s) + x.t; pos = x.e; x.end = s.length; }
+    s += t.slice(pos);
+    // "HYROX Londra Elite 15'te" -> "HYROX Londra'da" ile "Londra" -> "Paris" birlikte gelirse, araya giren silinince adın ardına düşen ek de Paris'e uyar
+    for (const x of done.reverse()) {
+      const ek = x.t && x.e > x.s && t[x.e] !== "'" ? s.slice(x.end).match(/^'(\p{L}{1,7})(?!\p{L})/u) : null;
+      if (ek) s = s.slice(0, x.end) + withSuffix(t.slice(x.s, x.e), x.t, ek[1]).slice(x.t.length) + s.slice(x.end + ek[0].length);
+    }
+    return s.replace(/[ \t]*\([ \t]*\)/g, "").replace(/[ \t]{2,}/g, " ").replace(/ +([.,;:!?])/g, "$1").trim();
   };
   const out = structuredClone(post);
   for (const k of TOP) out[k] = fix(out[k]);
@@ -139,7 +158,7 @@ const REPAIR_TOOL = {
         items: {
           type: "object",
           properties: {
-            find: { type: "string", description: "Postta AYNEN geçen parça (harf, boşluk ve noktalama aynı). Aynı yanlış birden çok yerde farklı yazımla geçiyorsa her biri için ayrı satır." },
+            find: { type: "string", description: "Postta AYNEN geçen parça (harf, boşluk ve noktalama aynı). Aynı yanlış birden çok yerde farklı yazımla geçiyorsa her biri için ayrı satır. Sayıyı tek başına verme, yanındaki sözcükle ver (\"17\" değil \"17 sporcu\")." },
             replace: { type: "string", description: "Yerine gelecek metin. Parçayı tümüyle silmek için boş bırak." },
           },
           required: ["find", "replace"],

@@ -806,13 +806,15 @@ async function prepareVerified(pick, srcItems, sourceName, { cacheSystem = false
     const sourceUrls = [...srcItems.map((x) => x.url), ...(draft.evidence ?? []).map((x) => x.url)].filter((u) => /^https:\/\//.test(u ?? "")).slice(0, 6);
     // Yazar eksik bilgiyi başka sayfalardan tamamladıysa o sayfaları biz okuyup denetçiye veririz: denetçi çoğunu açamıyordu, doğru haber
     // "araç sınırı" diye düşüyordu (Athens Throwdown, 2027 World Fitness Championship). Birincil kaynak sayılmaz; ikinci denetçi yine çalışır.
-    const known = srcItems.filter((s) => s.full.length > 300).map((s) => s.url);
+    const known = srcItems.filter((s) => s.full.length > 300 && usable(s, g.post.eventName)).map((s) => s.url);
     // Resmî kaydın kendi sayfası (own) 3 sayfalık sınırdan yemez: hyrox.com açılmayınca yazarın gösterdiği öbür sayfa hiç okunmuyordu
-    const own = srcItems.filter((s) => /^(cal:|cfcourse:|c21)/.test(s.id)).flatMap((s) => [s.url, s.calSource]).filter(Boolean);
-    const cited = evidenceUrls(draft.evidence, known, 3 + own.length);
+    const own = srcItems.filter((s) => /^(cal:|cfcourse:|c21)/.test(s.id) && usable(s, g.post.eventName)).flatMap((s) => [s.url, s.calSource]).filter(Boolean);
+    const isOwn = (u) => !evidenceUrls([{ url: u }], own).length, asked = evidenceUrls(draft.evidence, known, 99);
+    const cited = [...asked.filter(isOwn), ...asked.filter((u) => !isOwn(u)).slice(0, 3)];
     const evidence = (await Promise.all(cited.map(async (url) => { const p = await articlePage(url).catch(() => null); return { url, text: p?.text ?? "", ...pageDay(p) }; })))
       .filter((x) => x.text.length >= 150)
-      .map((x) => ({ ...x, weak: true, label: `Yazarın kanıt gösterdiği sayfa (${new URL(x.url).hostname}): birincil kaynak değil; bilgi burada açıkça yazıyorsa ve sayfa etkinliğin/kurumun kendi sitesi ya da güvenilir bir yayınsa doğrulanmış say${dayNote(x)}` }));
+      .map((x) => (isOwn(x.url) ? { ...x, ref: true, label: `Resmî kaydın kendi sayfası (${new URL(x.url).hostname})${dayNote(x)}` }
+        : { ...x, weak: true, label: `Yazarın kanıt gösterdiği sayfa (${new URL(x.url).hostname}): birincil kaynak değil; bilgi burada açıkça yazıyorsa ve sayfa etkinliğin/kurumun kendi sitesi ya da güvenilir bir yayınsa doğrulanmış say${dayNote(x)}` }));
     if (evidence.length) log(`Yazarın kanıt sayfaları denetçi için okundu: ${evidence.length}`);
     // Açılamayan kaynakların (Instagram paylaşımı) metni doğrulayıcıya güvenilmez kaynak metni olarak verilir
     // Doğrulanmamış hesabın metni birincil kanıt sayılmaz: iddialar bağımsız kaynakla (circle21 kaydı ya da web) teyit edilmeli
@@ -824,7 +826,7 @@ async function prepareVerified(pick, srcItems, sourceName, { cacheSystem = false
       // Görev metinleri (dm: okur ihbarı, stat:, fu:) kaynak DEĞİLDİR: ihbarın kendi cümlesi "kaynak metni" diye verilince iddia kendi kendini doğruluyordu.
       ...srcItems.filter((s) => !/^(ig:|dm-ig:|dm:|stat:|fu:|c21)/.test(s.id) && s.full.length > 300).map((s) => ({ label: `Kaynak metni (${s.source})${dayNote(s)}`, url: s.url, text: s.full })),
       // circle21 kayıt sayfası tarayıcıda çizildiği için denetçi açamıyor: organizatörün kendi girdiği kayıt metni birincil kaynak olarak verilir
-      ...srcItems.filter((s) => s.id.startsWith("c21") && usable(s, g.post.eventName)).map((s) => ({ label: "circle21 resmî kayıt sayfası (organizatörün kendi girdiği kayıt ve açıklama; birincil kaynak)", url: s.url, text: s.full })),
+      ...srcItems.filter((s) => s.id.startsWith("c21") && usable(s, g.post.eventName)).map((s) => ({ label: "circle21 resmî kayıt sayfası (organizatörün kendi girdiği kayıt ve açıklama; birincil kaynak)", url: s.url, text: s.full, ref: s.id.startsWith("c21ref:") })),
       // Yarış takvimi kaydı: organizatörün resmî etkinlik sayfasındaki yapılandırılmış veriden (JSON-LD) otomatik çekildi; birincil kaynak.
       // hyrox.com GitHub'dan 403 veriyor; denetçi sayfayı açamadığı için her gün 3-4 taslak boşa gidiyordu (2026-11-23).
       ...srcItems.filter((s) => s.id.startsWith("cal:")).map((s) => ({ label: `Hibrit Portal yarış takvimi kaydı (sonuç/kayıt sitesinden otomatik çekildi${s.calSource ? `: ${s.calSource}` : ""}; güvenilir ama hatasız değil: ad, tarih, şehir ve ülke kendi içinde tutarsızsa ya da posttaki bilgi bu kayıtta yoksa fail)`, url: s.calSource || s.url, text: s.snippet })),
@@ -1219,6 +1221,7 @@ async function auditRecentPosts() {
         await notify(`⚠️ Yayın sonrası denetim bir hata buldu; post otomatik silinemedi (izin yok). Lütfen elle sil:\n${p.headline ?? p.title}\n${p.permalink}\n\n${list}`);
       }
     } else log(`Denetim: ${r.verdict} — ${p.headline ?? p.title}`);
+    p.text ??= postText(p.audit); // aynı konudaki yeni haber bu metinle karşılaştırılır (nearText)
     delete p.audit;
     saveState();
   }

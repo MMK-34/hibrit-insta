@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-24T04:45:43.313Z",
-    "title": "No Marathon DNA: PUMA Unveils a Race Shoe Built Only for HYROX",
-    "url": "https://www.nicekicks.com/puma-hybrid-rcn-hyrox-nitro-elite-release-date/",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "claude-haiku-5-5",
-        "item": "kaynak_satiri",
-        "note": "Postun asıl kaynağı Samsun'daki VU BOX etkinliği (circle21) olmasına rağmen kaynak olarak spor ayakkabı haberi veren 'Nice Kicks' gösterilmiş."
-      }
-    ]
-  },
-  {
     "at": "2026-11-24T04:47:07.935Z",
     "title": "Mat Fraser Commits to the 2027 Leadville 100 Ultramarathon",
     "url": "https://thebarbellspin.com/fitness/mat-fraser-commits-to-the-2027-leadville-100-ultramarathon/",
@@ -4196,6 +4183,74 @@
         "model": "claude-haiku-5-5",
         "item": "baslik",
         "note": "Kapak 6 yarışın tarihinin kesinleştiğini söylüyor, ama gövdede çok sayıda etkinlik 'geçici tarih' veya 'günü netleşmedi' olarak geçiyor ve 11 etkinlik var. Başlık abartılı ve yanıltıcı. Örneğin 'Tarihleri açıklandı: BAE'de 2027 hibrit yarış takvimi' gibi tarafsız bir başlık kullanılmalı."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-23T12:45:41.603Z",
+    "title": "@athensthrowdown Instagram paylaşımı: As a 2027 World Fitness Project Qualifying Event ATD 2027 offers direct qualification spots to the 2027 World Fitness Championship:",
+    "url": "https://www.instagram.com/p/DhQbp1qDWfk/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "kaynak",
+        "note": "Orijinal kaynak açılamadı (paywall/403)"
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "tarih",
+        "note": "Araç sınırı: kaynak metni boş ve orijinal URL'ler açılamadı (web_fetch kullanım hakkı bitti). Finaller 16-18 Nisan 2027, ön eleme 11 Ocak, son gün 26 Ocak, kayıt 14 Kasım 2026 ve saat dönüşümü (ET ise TR-8 kuralı, 'Türkiye saatiyle' notu) doğrulanamadı. Doğrulanana kadar fail."
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "yer",
+        "note": "Araç sınırı: Tae Kwon Do Stadium, Atina kaynakta doğrulanamadı; fail kalır."
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "resmi_ad",
+        "note": "Post içinde tutarsızlık var: slaytta '2027 World Fitness Series', caption'da 'World Fitness Project sezonu' yazıyor. Hangisinin resmi ad olduğu kaynakta doğrulanamadı. Ayrıca 'Athens Throwdown 2027' edisyon adı da kaynakla teyit edilemedi."
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "sayilar",
+        "note": "Araç sınırı: 640 finalist, 1.536 toplam sporcu ve 10'dan fazla kontenjan kaynakta doğrulanamadı. Özellikle 640 hem kapakta hem caption'da geçiyor ve 1.536 ile tutarlılığı teyit edilemedi."
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "item": "baslik",
+        "note": "Kapak başlığı '640 bireysel sporcu finale çağrılacak' ve 'World Fitness Championship'e doğrudan kontenjan' iddiaları kaynakla doğrulanamadı; abartılı olabilir. Sayılar ve sezon adı teyit edilene kadar yayınlanmamalı."
+      },
+      {
+        "model": "claude-opus-5-5",
+        "item": "kaynak",
+        "note": "Orijinal kaynak açılamadı (paywall/403)"
+      },
+      {
+        "model": "claude-opus-5-5",
+        "item": "tarih",
+        "note": "Araç sınırı: Instagram bağlantısı açılamadı (url_not_allowed). Kaynak metni boştu. athensthrowdown.com sayfaları da araç kullanım hakkı bittiği için okunamadı. Okunabilen hiçbir kaynakta şu tarih ve saatler doğrulanamadı: 16-18 Nisan 2027 finalleri, 11 Ocak 2027 saat 10.00, 26 Ocak/27 Ocak 00.59 ve 14 Kasım 2026. Türkiye saatine çevirinin doğruluğu da kontrol edilemedi."
+      },
+      {
+        "model": "claude-opus-5-5",
+        "item": "yer",
+        "note": "Araç sınırı: Kaynaklar okunamadı. Tae Kwon Do Stadium, Atina bilgisi doğrulanamadı."
+      },
+      {
+        "model": "claude-opus-5-5",
+        "item": "resmi_ad",
+        "note": "Araç sınırı: Athens Throwdown 2027, World Fitness Project, World Fitness Series ve World Fitness Championship adlarının resmî yazımı hiçbir okunabilir kaynakta doğrulanamadı. Postta hem 'World Fitness Series' hem 'World Fitness Project' geçiyor, bu tutarsızlık kontrol edilmeli."
+      },
+      {
+        "model": "claude-opus-5-5",
+        "item": "sayilar",
+        "note": "Araç sınırı: 640 bireysel finalist, toplam 1.536 sporcu, 2 workout ve 10'dan fazla kontenjan bilgileri hiçbir okunabilir kaynakta doğrulanamadı."
+      },
+      {
+        "model": "claude-opus-5-5",
+        "item": "baslik",
+        "note": "Başlığın dili tarafsız. Ancak başlıktaki '640 bireysel sporcu finale çağrılacak' iddiası araç sınırı nedeniyle hiçbir kaynakta doğrulanamadı."
       }
     ]
   }

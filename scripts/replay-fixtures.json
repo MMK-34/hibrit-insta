@@ -18,15 +18,23 @@
       }
     ],
     "caption": "HYROX İstanbul 14 Kasım 2026'da yapılacak.\n\n8 km koşu ve 8 istasyondan oluşan yarış için kayıtlar açıldı.\n\nSiz de katılacak mısınız? Birlikte yarışmak istediğin arkadaşına gönder.",
-    "hashtags": ["#hyrox", "#hyroxistanbul", "#crossfit"],
+    "hashtags": [
+      "#hyrox",
+      "#hyroxistanbul",
+      "#crossfit"
+    ],
     "eventName": "HYROX Istanbul",
     "officialSite": "https://hyrox.com",
     "officialInstagram": "@hyroxworld",
     "country": "Türkiye",
     "place": "İstanbul",
-    "imageQueries": ["hyrox sled push", "functional fitness race"]
+    "imageQueries": [
+      "hyrox sled push",
+      "functional fitness race"
+    ]
   },
   "sourceName": "HYROX resmi sitesi",
+  "now": "2026-10-01T12:00:00",
   "cases": [
     {
       "id": "clean-basic",
@@ -89,12 +97,19 @@
           }
         ],
         "caption": "Resmî kayıtlar hâlâ açık, kâr amacı gütmeyen koşu etkinliği.",
-        "hashtags": ["#hyrox", "#resmîduyuru", "#hâlâdevam"]
+        "hashtags": [
+          "#hyrox",
+          "#resmîduyuru",
+          "#h\u00e2l\u00e2devam"
+        ]
       },
       "checks": {
         "noHatChars": true,
         "titleEquals": "HYROX İstanbul kayıtları hala devam ediyor",
-        "captionIncludes": ["#resmiduyuru", "#haladevam"]
+        "captionIncludes": [
+          "#resmiduyuru",
+          "#haladevam"
+        ]
       }
     },
     {
@@ -127,7 +142,7 @@
         ]
       },
       "checks": {
-        "hlEquals": "2026 KAYITLARI"
+        "hlEquals": "2026 kayıtları"
       }
     },
     {
@@ -144,7 +159,7 @@
         ]
       },
       "checks": {
-        "hlEquals": "EURASİA THROWDOWN 2026"
+        "hlEquals": "Eurasia Throwdown 2026"
       }
     },
     {
@@ -169,11 +184,23 @@
       "description": "Yasaklı genel etiketler (#spor, #fitness vb.) elenmeli ve #hibritportal otomatik eklenmeli",
       "expectOk": true,
       "override": {
-        "hashtags": ["#spor", "#motivasyon", "#fitness", "#hyrox"]
+        "hashtags": [
+          "#spor",
+          "#motivasyon",
+          "#fitness",
+          "#hyrox"
+        ]
       },
       "checks": {
-        "captionIncludes": ["#hyrox", "#hibritportal"],
-        "captionExcludes": ["#spor", "#motivasyon", "#fitness"]
+        "captionIncludes": [
+          "#hyrox",
+          "#hibritportal"
+        ],
+        "captionExcludes": [
+          "#spor",
+          "#motivasyon",
+          "#fitness"
+        ]
       }
     },
     {
@@ -194,48 +221,68 @@
       }
     },
     {
-      "id": "fail-number-word-iki",
-      "description": "Rakam kuralı: 'iki' yazıyla yazılırsa reddedilmeli",
-      "expectOk": false,
-      "expectReason": "sayı yazıyla yazılmış",
+      "id": "fix-number-word-iki",
+      "description": "Rakam kuralı: 'iki': kendiliğinden rakama çevrilmeli",
+      "expectOk": true,
       "override": {
         "caption": "HYROX yarışında iki antrenman etabı değiştirildi."
+      },
+      "checks": {
+        "captionIncludes": [
+          "2 antrenman etabı"
+        ]
       }
     },
     {
-      "id": "fail-number-word-alti",
-      "description": "Rakam kuralı: 'peynir altı suyu' dışındaki 'altı' yakalanmalı",
-      "expectOk": false,
-      "expectReason": "sayı yazıyla yazılmış",
+      "id": "fix-number-word-alti",
+      "description": "Rakam kuralı: 'peynir altı suyu' dışındaki 'altı': kendiliğinden rakama çevrilmeli",
+      "expectOk": true,
       "override": {
         "caption": "CrossFit finalinde altı sporcu yarıştı."
+      },
+      "checks": {
+        "captionIncludes": [
+          "6 sporcu"
+        ]
       }
     },
     {
-      "id": "fail-number-word-on-sporcu",
-      "description": "Rakam kuralı: 'on sporcu' yazıyla yazılırsa yakalanmalı",
-      "expectOk": false,
-      "expectReason": "sayı yazıyla yazılmış",
+      "id": "fix-number-word-on-sporcu",
+      "description": "Rakam kuralı: 'on sporcu': kendiliğinden rakama çevrilmeli",
+      "expectOk": true,
       "override": {
         "caption": "CrossFit yarı finalinde on sporcu podyum için yarıştı."
+      },
+      "checks": {
+        "captionIncludes": [
+          "10 sporcu"
+        ]
       }
     },
     {
-      "id": "fail-number-word-yuz-metre",
-      "description": "Rakam kuralı: 'yüz metre' yazıyla yazılırsa yakalanmalı",
-      "expectOk": false,
-      "expectReason": "sayı yazıyla yazılmış",
+      "id": "fix-number-word-yuz-metre",
+      "description": "Rakam kuralı: 'yüz metre': kendiliğinden rakama çevrilmeli",
+      "expectOk": true,
       "override": {
         "caption": "Antrenman yüz metre sled push ile başlıyor."
+      },
+      "checks": {
+        "captionIncludes": [
+          "100 metre sled push"
+        ]
       }
     },
     {
-      "id": "fail-number-word-bin-kosucu",
-      "description": "Rakam kuralı: 'bin koşucu' yazıyla yazılırsa yakalanmalı",
-      "expectOk": false,
-      "expectReason": "sayı yazıyla yazılmış",
+      "id": "fix-number-word-bin-kosucu",
+      "description": "Rakam kuralı: 'bin koşucu': kendiliğinden rakama çevrilmeli",
+      "expectOk": true,
       "override": {
         "caption": "İstanbul Maratonu etabında bin koşucu start aldı."
+      },
+      "checks": {
+        "captionIncludes": [
+          "1.000 koşucu"
+        ]
       }
     },
     {
@@ -407,8 +454,12 @@
       "sourceName": "BARBEND.COM",
       "expectOk": true,
       "checks": {
-        "captionIncludes": ["Kaynak: Barbend"],
-        "captionExcludes": ["BARBEND.COM"]
+        "captionIncludes": [
+          "Kaynak: Barbend"
+        ],
+        "captionExcludes": [
+          "BARBEND.COM"
+        ]
       }
     },
     {
@@ -417,8 +468,12 @@
       "sourceName": "365sport.vn",
       "expectOk": true,
       "checks": {
-        "captionIncludes": ["Kaynak: 365sport"],
-        "captionExcludes": ["365sport.vn"]
+        "captionIncludes": [
+          "Kaynak: 365sport"
+        ],
+        "captionExcludes": [
+          "365sport.vn"
+        ]
       }
     },
     {
@@ -427,8 +482,12 @@
       "sourceName": "@olympos.games Instagram",
       "expectOk": true,
       "checks": {
-        "captionIncludes": ["Kaynak: Olympos Instagram"],
-        "captionExcludes": ["olympos.games"]
+        "captionIncludes": [
+          "Kaynak: Olympos Instagram"
+        ],
+        "captionExcludes": [
+          "olympos.games"
+        ]
       }
     },
     {
@@ -446,6 +505,154 @@
       "expectOk": true,
       "override": {
         "caption": "HYROX yarışında elit sporcular ve amatör koşucular aynı parkurda ter döktü."
+      }
+    },
+    {
+      "id": "fail-number-word-left",
+      "description": "Rakama çevrilemeyen sayı deyimi ('dört gözle') yayınlanmamalı",
+      "expectOk": false,
+      "expectReason": "sayı yazıyla yazılmış",
+      "override": {
+        "caption": "HYROX yarışı dört gözle bekleniyor."
+      }
+    },
+    {
+      "id": "fail-category-iki-seviye",
+      "description": "'iki seviyede' rakama çevrilip kategori süzgecinden kaçmamalı",
+      "expectOk": false,
+      "expectReason": "kategori/seviye adı yazılmış",
+      "override": {
+        "caption": "HYROX yarışında kayıtlar iki seviyede açıldı."
+      }
+    },
+    {
+      "id": "clean-event-name-number",
+      "description": "Etkinlik adındaki sayı sözcüğü ('Yedi Tepe') korunmalı, metindeki sayı çevrilmeli",
+      "expectOk": true,
+      "override": {
+        "eventName": "Yedi Tepe Koşusu",
+        "slides": [
+          {
+            "type": "cover",
+            "title": "Yedi Tepe Koşusu kayıtları açıldı"
+          }
+        ],
+        "caption": "Yedi Tepe Koşusu kayıtları açıldı. Yarışta yedi parkur var."
+      },
+      "checks": {
+        "titleEquals": "Yedi Tepe Koşusu kayıtları açıldı",
+        "captionIncludes": [
+          "Yarışta 7 parkur var."
+        ]
+      }
+    },
+    {
+      "id": "fix-url-suffix",
+      "description": "Silinen adresin eki ortada kalmamalı ('ayrıntılar 'da.')",
+      "expectOk": true,
+      "override": {
+        "caption": "HYROX İstanbul kayıtları açıldı. Ayrıntılar hyroxturkiye.com'da. Kayıtlar runtalya.com adresinden alınıyor."
+      },
+      "checks": {
+        "captionIncludes": [
+          "Ayrıntılar internet sitesinde.",
+          "Kayıtlar internet sitesinden alınıyor."
+        ],
+        "captionExcludes": [
+          "hyroxturkiye",
+          "runtalya",
+          "'da."
+        ]
+      }
+    },
+    {
+      "id": "fail-orphan-suffix",
+      "description": "Kopuk ek içeren cümle yayınlanmamalı",
+      "expectOk": false,
+      "expectReason": "kopuk cümle",
+      "override": {
+        "caption": "HYROX İstanbul kayıtları açıldı, ayrıntılar 'da."
+      }
+    },
+    {
+      "id": "clean-cover-unused-value",
+      "description": "Kapakta çizilmeyen alan (value) taslağı reddettirmemeli",
+      "expectOk": true,
+      "override": {
+        "slides": [
+          {
+            "type": "cover",
+            "title": "HYROX İstanbul kayıtları açıldı",
+            "value": "73 ülkeden 10 binden fazla sporcu",
+            "label": "Sporcu"
+          }
+        ]
+      },
+      "checks": {
+        "titleEquals": "HYROX İstanbul kayıtları açıldı"
+      }
+    },
+    {
+      "id": "clean-cover-moved-first",
+      "description": "Kapak var ama sırası yanlışsa öne alınmalı",
+      "expectOk": true,
+      "override": {
+        "slides": [
+          {
+            "type": "text",
+            "title": "Yarış bilgileri",
+            "body": "8 km koşu ve 8 istasyon var."
+          },
+          {
+            "type": "cover",
+            "title": "HYROX İstanbul kayıtları açıldı"
+          }
+        ]
+      },
+      "checks": {
+        "titleEquals": "HYROX İstanbul kayıtları açıldı"
+      }
+    },
+    {
+      "id": "fail-past-event-future-tense",
+      "description": "Tarihi geçmiş olay gelecek zamanla yazılmamalı",
+      "now": "2026-12-12T09:00:00",
+      "expectOk": false,
+      "expectReason": "tarihi geçmiş olay",
+      "override": {
+        "slides": [
+          {
+            "type": "cover",
+            "title": "HYROX London Olympia 11 Aralık'ta açılıyor"
+          }
+        ],
+        "caption": "HYROX London Olympia başladı."
+      }
+    },
+    {
+      "id": "clean-past-event-past-tense",
+      "description": "Tarihi geçmiş olay geçmiş zamanla yazılınca geçmeli",
+      "now": "2026-12-12T09:00:00",
+      "expectOk": true,
+      "override": {
+        "slides": [
+          {
+            "type": "cover",
+            "title": "HYROX London Olympia 11 Aralık'ta başladı"
+          }
+        ],
+        "caption": "HYROX London Olympia 11 Aralık'ta başladı, 13 Aralık'ta sona erecek."
+      }
+    },
+    {
+      "id": "clean-sourcename-publisher",
+      "description": "Alan adından türeyen yayıncı adı doğru yazılmalı",
+      "sourceName": "thebarbellspin.com",
+      "expectOk": true,
+      "checks": {
+        "captionIncludes": [
+          "Kaynak: The Barbell Spin"
+        ]
       }
     }
   ]

@@ -6,14 +6,19 @@ import crypto from "node:crypto";
 import "dotenv/config";
 import fs from "node:fs";
 import path from "node:path";
-import { collect, articleText, upcomingEvents, resolveNewsUrl, courseCandidates } from "./collect.mjs";
+import { collect, articleText, articlePage, upcomingEvents, resolveNewsUrl, courseCandidates } from "./collect.mjs";
+import { NEAR, offAudience, offAudienceSource } from "./audience.mjs";
+import { bestText, dropCategories, evidenceUrls, staleReason } from "./sources.mjs";
+import { junkReason, markMust, missedMust, mustCover, overduePicks, raiseMust, trackMust } from "./news-watch.mjs";
+import { repairPost } from "./repair.mjs";
+import { prettySource } from "./text-fix.mjs";
 import { safeGet } from "./safe-net.mjs";
 import { findImages } from "./images.mjs";
 import { eventPhotos, screenPhotos, personPhotos } from "./event-photos.mjs";
 import { pageWatchCandidates } from "./page-watch.mjs";
 import { circle21Candidates, circle21Reference, circle21Events, circle21ById, c21Handle, c21Text, c21Facts } from "./circle21.mjs";
 import { igWatchCandidates, verifiedEventHandle, IG_WATCH_TR } from "./ig-watch.mjs";
-import { selectNews, precheckPost, writePost, reviewPost, creditProbe, isCreditError, spend, useGemini, calls, callsLeft, BudgetError, usingGemini, monthUsd, readReelSpend } from "./plan.mjs";
+import { selectNews, precheckPost, writePost, reviewPost, creditProbe, isCreditError, spend, useGemini, calls, callsLeft, BudgetError, isAiOutage, usingGemini, monthUsd, readReelSpend } from "./plan.mjs";
 import { renderPost, renderStory, renderCountdown, renderSpecial } from "./render.mjs";
 import { upcomingSpecial, specialContent } from "./special-days.mjs";
 import { dmTips, dmCategory } from "./dm.mjs";
@@ -24,9 +29,9 @@ import { auditPublished, MODEL as AUDIT_MODEL_2 } from "./audit.mjs";
 import { designCheck } from "./design-check.mjs";
 import { notify, push } from "./notify.mjs";
 import { collectInsights, weeklySummary } from "./insights.mjs";
-import { guardPost, TR_PLACE } from "./guard.mjs";
+import { guardPost } from "./guard.mjs";
 import { INTRO_IMAGES, INTRO_CAPTION } from "./intro.mjs";
-import { verifyGate, logRejected, failText } from "./verify.mjs";
+import { verifyGate, logRejected, failText, fixableFails } from "./verify.mjs";
 import { scheduleFollowups, dueFollowup, markFollowup, followupInput, loadFollowups, norm, shortRaceSame } from "./followups.mjs";
 import { evKey, sameEventMatch } from "./event-match.mjs";
 import { loadStock, saveStock } from "./stock.mjs";
@@ -120,19 +125,21 @@ spend.onAdd = () => { state.daily[today].usd = Math.round(spend.usd * 1000) / 10
 calls.n = 0;
 calls.limit = Math.max(0, Math.min(POSTING.aiCallsPerRun ?? 25, (POSTING.aiCallsPerDay ?? 120) - (state.daily[today].aiCalls ?? 0)));
 calls.onAdd = () => { state.daily[today].aiCalls = (state.daily[today].aiCalls ?? 0) + 1; };
-/** Geçici yapay zekâ engeli (Gemini yoğun, çağrı/harcama tavanı): haber elenmiş sayılmaz, sonraki çalışmada yeniden denenir. */
-const isTransientAi = (e) => e instanceof BudgetError || /Gemini yanıt vermedi|AI_GECICI/.test(String(e?.message ?? e));
+/** Geçici yapay zeka engeli (Claude ya da Gemini kesintisi, çağrı/harcama tavanı): haber elenmiş sayılmaz, sonraki çalışmada yeniden denenir. */
+const isTransientAi = (e) => e instanceof BudgetError || isAiOutage(e) || /Gemini yanıt vermedi|AI_GECICI/.test(String(e?.message ?? e));
 
 const budgetLeft = () => Date.now() - START < BUDGET_MS;
-// Taslak hakkı güne yayılır (G11: 20 hak öğlen bitiyor, akşam haberleri kaçıyordu): 13:00'e kadar %40, 18:00'e kadar %70, sonra tamamı
-const draftCapNow = () => Math.ceil(MAX_DRAFTS_PER_DAY * (hour < 13 ? 0.4 : hour < 18 ? 0.7 : 1));
+// Taslak hakkı güne yayılır (G11: 20 hak öğlen bitiyor, akşam haberleri kaçıyordu): 13:00'e kadar %60, 18:00'e kadar %85, sonra tamamı
+// (2026-12-23: %40/%70 idi; sabah dolunca öğlene kadar hiçbir habere bakılmıyordu. Günlük harcama tavanı değişmedi.)
+const draftCapNow = () => Math.ceil(MAX_DRAFTS_PER_DAY * (hour < 13 ? 0.6 : hour < 18 ? 0.85 : 1));
 // Ret freni (kullanıcı kararı 2026-12-21: "salak gibi harcamasın"): gün içinde taslaklar üst üste elenirse otomatik taslak durur.
 // Art arda 5 taslak elenince o gün yeni otomatik taslak yazılmaz; bir onay sayacı sıfırlar (DM ihbarı bu frene takılmaz).
-const wasteBrake = () => (state.daily[today]?.rejStreak ?? 0) >= 5;
+// Önemli haber (news-watch.mjs) frene 8. rette takılır: camianın beklediği duyuru sabahki birkaç ret yüzünden kaçmasın.
+const wasteBrake = (must = false) => (state.daily[today]?.rejStreak ?? 0) >= (must ? 8 : 5);
 let wasteLogged = false;
-const draftCapReached = () => {
-  if (wasteBrake()) { if (!wasteLogged) { wasteLogged = true; log(`Ret freni: art arda ${state.daily[today]?.rejStreak ?? 0} taslak elendi; bugün otomatik taslak durdu (DM hariç).`); } return true; }
-  return (state.daily[today]?.drafts ?? 0) >= draftCapNow();
+const draftCapReached = (must = false) => {
+  if (wasteBrake(must)) { if (!wasteLogged) { wasteLogged = true; log(`Ret freni: art arda ${state.daily[today]?.rejStreak ?? 0} taslak elendi; bugün otomatik taslak durdu (DM${must ? "" : " ve önemli haber"} hariç).`); } return true; }
+  return (state.daily[today]?.drafts ?? 0) >= (must ? MAX_DRAFTS_PER_DAY : draftCapNow());
 };
 // Hesap sahibinin DM ihbarı saat dilimine takılmaz (kullanıcı kararı 2026-12-19: sabah dilimi dolunca DM öğleden sonraya kalıyordu);
 // günün toplam taslak hakkı yine geçerli
@@ -142,6 +149,21 @@ const draftCapDayReached = () => (state.daily[today]?.drafts ?? 0) >= MAX_DRAFTS
 // DM ayrıca günlük taslak tavanını 2 taslak aşabilir. Harcama tavanı (dailyUsd, monthlyUsd) DM için de geçerlidir.
 const DM_RESERVE_USD = 0.8, DM_EXTRA_DRAFTS = 2;
 const newsBudgetLeft = () => !Number.isFinite(spend.limit) || spend.usd < spend.limit - DM_RESERVE_USD;
+
+/**
+ * Geçici engelle (yapay zeka hatası, tasarım denetimi yapılamadı, yayın penceresi kapandı) yarım kalan haber sonraki çalışmada baştan yazılır.
+ * Hata kalıcıysa bu her saat bir taslak parası demekti: aynı haber en çok `max` kez yeniden denenir. Döner: bir deneme hakkı daha var mı?
+ */
+function retryLeft(id, max = 1) {
+  const old = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
+  state.retries = Object.fromEntries(Object.entries(state.retries ?? {}).filter(([, v]) => v.day >= old));
+  const n = (state.retries[id]?.n ?? 0) + 1;
+  state.retries[id] = { n, day: today };
+  saveState();
+  return n <= max;
+}
+
+const PAID_USD = 0.02; // bundan az harcayan yarım deneme (seçim, ön eleme) yeniden deneme hakkı yemez
 
 /** JSON kuyruk dosyalarını kesinti/SIGTERM bozulmasına karşı atomik (.tmp + rename) yazar (G18). */
 function writeJsonAtomic(filePath, data) {
@@ -354,7 +376,7 @@ async function main() {
   if (isMorningBlocked()) return log("Anma günü: özel post paylaşılmadan öğlene kadar başka post atılmaz.");
   try { if (await publishDmTip()) { published = true; publishedCount++; } } catch (e) { if (isCreditError(e)) throw e; log("DM ihbarı hatası:", String(e.message).slice(0, 200)); }
   // Gemini modunda web araması yok: istatistik taslağı, web serisi ve takip postu kaynak bulamayıp taslak yakıyordu (G11)
-  if (!usingGemini()) try { await draftStatForApproval(); } catch (e) { if (isCreditError(e)) throw e; log("İstatistik taslağı hatası:", String(e.message).slice(0, 200)); }
+  if (POSTING.weeklyStat && !usingGemini()) try { await draftStatForApproval(); } catch (e) { if (isCreditError(e)) throw e; log("İstatistik taslağı hatası:", String(e.message).slice(0, 200)); }
   // Tekrarlayan seriler (hafta sonu yarışları, Türk sporcuların haftası, aylık takvim): günde bir kez, sabah 9'dan sonra
   if (SERIES_FORCE || (budgetLeft() && !draftCapReached() && newsBudgetLeft() && todayCount < MAX_PER_DAY)) {
     try {
@@ -376,7 +398,7 @@ async function main() {
   const threshold = FORCE ? 1 : (todayCount === 0 && (isMorning || isLast)) ? Math.min(6, POSTING.minScore) : POSTING.minScore;
 
   // Haber seçimi hata verirse de takip/stok yedekleri çalışsın
-  let items = [], picks = [];
+  let items = [], picks = [], recentTitles = [];
   try {
     const { items: news, report } = await collect();
     items = [...news, ...(await upcomingEvents()), ...(await courseCandidates()), ...(await circle21Candidates().catch(() => []))];
@@ -397,7 +419,7 @@ async function main() {
     const seenNorm = new Set(stateTitles.map(norm));
     const igExtra = igTitles.filter((t) => { const k = norm(t); if (!k || seenNorm.has(k)) return false; seenNorm.add(k); return true; });
     if (igExtra.length) log(`IG'de state dışı ${igExtra.length} paylaşım başlığı tekrar önlemeye eklendi.`);
-    const recentTitles = [...stateTitles, ...igExtra];
+    recentTitles = [...stateTitles, ...igExtra];
     let fuKeys = new Set();
     try { fuKeys = new Set(loadFollowups().map((f) => f.key)); } catch (e) { log("Takip listesi okunamadı:", e.message); }
     const recentNorm = recentTitles.map(norm);
@@ -409,9 +431,24 @@ async function main() {
       if (dup) log("Takvim adayı zaten işlendi, atlandı:", i.eventName);
       return !dup;
     });
-    if (draftCapReached()) log(`Taslak hakkı şimdilik dolu (${state.daily[today]?.drafts ?? 0}/${draftCapNow()}, gün toplamı ${MAX_DRAFTS_PER_DAY}), yeni taslak yok.`);
+    // Ücretsiz eleme (ölüm/kaza, seminer duyurusu) ve önemli haber takibi (news-watch.mjs)
+    state.watch ??= {};
+    items = items.filter((i) => !junkReason(i) && !(state.watch[i.id]?.next > Date.now()));
+    for (const i of items) { const m = mustCover(i); if (m) i.must = m; }
+    const capped = draftCapReached();
+    if (capped && draftCapReached(true)) log(`Taslak hakkı şimdilik dolu (${state.daily[today]?.drafts ?? 0}/${draftCapNow()}, gün toplamı ${MAX_DRAFTS_PER_DAY}), yeni taslak yok.`);
     else if (!newsBudgetLeft()) log(`Günlük bütçenin son ${DM_RESERVE_USD} USD'si DM ihbarlarına ayrıldı, haber seçimi yapılmadı.`);
-    else picks = await selectNews(items, { limit: 4, postedIds, recentTitles }); // 6 -> 4: zayıf 5.-6. adaylara pahalı yazım gitmesin (2026-12-20)
+    else {
+      // Saat dilimi hakkı ya da ret freni doluysa yalnızca önemli haberlere bakılır
+      const pool = items.filter((i) => !postedIds.has(i.id) && (!capped || i.must));
+      if (capped) log(`Taslak hakkı şimdilik dolu; yalnızca önemli haberlere bakılıyor (${pool.length}).`);
+      trackMust(state.watch, pool);
+      if (pool.length) picks = raiseMust(await selectNews(pool, { limit: 4, postedIds, recentTitles }), pool, POSTING.minScore); // 6 -> 4: zayıf 5.-6. adaylara pahalı yazım gitmesin (2026-12-20)
+      const late = overduePicks(state.watch, pool, picks, { score: POSTING.minScore, isDup: alreadyCovered });
+      if (late.length) { log("Önemli haber takibi, seçilmeden bekleyen aday eklendi:", late.map((p) => state.watch[p.ids[0]]?.t).join(" | ")); picks.push(...late); }
+      picks.sort((a, b) => b.score - a.score || Number(!!b.must) - Number(!!a.must)); // eşit puanda önemli haber öne geçer
+      saveState();
+    }
     log("Seçim:", picks.map((p) => `${p.score}/${p.kind}/${p.format}/${p.category}`).join(" "));
     if (picks.length) {
       const names = picks.slice(0, 6).map((p) => { const it = items.find((i) => i.id === p.ids?.[0]); return `• (${p.score}/10) ${String(it?.title ?? "?").slice(0, 90)}`; }).join("\n");
@@ -441,10 +478,11 @@ async function main() {
     // Uzun süren çalışmada 22:30 TR penceresi kapandıysa yeni haber işleme (G18)
     if (!DRY && !FORCE && !inPublishWindow()) { log("Yayın penceresi kapandı (07:00-22:30 TR), yeni haber işlenmiyor."); break; }
     if (!budgetLeft()) { log("Zaman bütçesi doldu, yeni haber işlenmiyor."); break; }
-    if (draftCapReached()) { log(`Taslak hakkı şimdilik dolu (${state.daily[today]?.drafts ?? 0}/${draftCapNow()}, gün toplamı ${MAX_DRAFTS_PER_DAY}).`); break; }
+    if (draftCapReached(!!pick.must)) { log(`Taslak hakkı şimdilik dolu (${state.daily[today]?.drafts ?? 0}/${draftCapNow()}, gün toplamı ${MAX_DRAFTS_PER_DAY}).`); if (pick.must) break; continue; }
     if (!newsBudgetLeft()) { log(`Günlük bütçenin son ${DM_RESERVE_USD} USD'si DM ihbarlarına ayrıldı, yeni haber taslağı yok.`); break; }
-    // Bir haber en az ~5 çağrı ister (yazım, 2 doğrulama, foto, tasarım); yetmiyorsa yarım iş yapma
-    if (callsLeft() < 5) { log(`Yapay zekâ çağrı tavanına yaklaşıldı (${calls.n}/${calls.limit}), kalan haberler sonraki çalışmaya.`); break; }
+    // Bir haber 5-12 çağrı ister (ön eleme, yazım, düzeltme, doğrulama, foto, tasarım); yetmiyorsa yarım iş yapma: yarım kalan taslağın parası boşa gider
+    if (callsLeft() < 10) { log(`Yapay zeka çağrı tavanına yaklaşıldı (${calls.n}/${calls.limit}), kalan haberler sonraki çalışmaya.`); break; }
+    const spentBefore = spend.usd;
     try {
       const isInfo = pick.kind === "bilgi" || pick.kind === "arastirma";
       if (isInfo && (!(POSTING.maxInfoPerDay > 0) || (infoToday >= (POSTING.maxInfoPerDay ?? 4) && !FORCE))) { log("Bugünkü bilgi/araştırma kotası dolu, atlandı."); continue; }
@@ -453,12 +491,43 @@ async function main() {
       const srcItems = (pick.ids ?? []).map((id) => items.find((i) => i.id === id)).filter(Boolean).slice(0, 3);
       if (!srcItems.length) continue;
       const dupPre = recentSameEvent({ eventName: srcItems[0].eventName, text: srcItems.map((x) => x.title).join(" "), category: pick.category });
-      if (dupPre) { log(`Aynı etkinlik yakın zamanda paylaşıldı (${dupPre.eventName}), çağrı harcanmadan atlandı:`, String(srcItems[0].title ?? "").slice(0, 80)); postedIds.add(srcItems[0].id); state.posts.push({ day: today, ids: pick.ids, skipped: "tekrar" }); saveState(); continue; }
+      // Yazıma gitmeden elenen haber: para harcanmaz, bir daha aday olmaz; önemliyse gerekçesi gün sonu özetine yazılır
+      const skipFree = (why, st = "elendi") => {
+        log(`Çağrı harcanmadan atlandı (${why}):`, String(srcItems[0].title ?? "").slice(0, 80));
+        postedIds.add(srcItems[0].id); state.posts.push({ day: today, ids: pick.ids, skipped: why.slice(0, 80) });
+        state.daily[today].free = (state.daily[today].free ?? 0) + 1;
+        markMust(state.watch ?? {}, pick.ids, st, why); saveState();
+      };
+      if (dupPre) { skipFree(`aynı etkinlik yakın zamanda paylaşıldı: ${dupPre.eventName}`, "tekrar"); continue; }
       // Gemini modunda web araması yok: tek dayanağı (küratörlü olmayan) Instagram gönderisi olan haber bağımsız kaynakla
       // teyit edilemez, doğrulamadan hiç geçmez. Taslak hakkı ve çağrı yakmadan atla; tüketme (Claude dönünce yeniden aday olur).
       if (usingGemini() && srcItems.every((s) => /^(ig:|dm-ig:)/.test(s.id) && !s.curated)) { log("Gemini modu: yalnızca Instagram kaynaklı, teyit edilemez; atlandı:", String(srcItems[0].title ?? "").slice(0, 80)); continue; }
       // Google News bağlantısı yayıncının asıl adresine çözülür (yazar tam metni okur, doğrulayıcı sayfayı açabilir); id değişmez (tekrar önleme)
-      for (const s of srcItems) if (!s.id.startsWith("cal:") && !s.id.startsWith("cfcourse:") && !s.id.startsWith("c21") && !s.id.startsWith("ig:")) { s.url = await resolveNewsUrl(s.url); s.text = await articleText(s.url); }
+      const stale = [], webItems = srcItems.filter((s) => !/^(cal:|cfcourse:|c21|ig:)/.test(s.id));
+      for (const s of webItems) {
+        const viaGoogle = /^https:\/\/news\.google\./.test(s.url ?? "");
+        s.url = await resolveNewsUrl(s.url);
+        const page = await articlePage(s.url);
+        s.text = bestText(page.text, s.feedText);
+        // Google Haberler eski yazıyı yeni gibi verebiliyor: sayfanın kendi tarihine bakılır (doğrudan akışlarda tarih zaten güvenilir)
+        const old = viaGoogle ? staleReason(page, pick.kind) : "";
+        if (old) stale.push(old);
+      }
+      if (stale.length && stale.length === srcItems.length) { skipFree(stale[0]); continue; }
+      // Kitle kuralı yazımdan ÖNCE, kaynak metnine uygulanır. Türkiye'deki kayıtlar ve organizatörler muaf.
+      const trSource = srcItems.some((s) => /^(cal:|cfcourse:|c21|page:)/.test(s.id) || (s.id.startsWith("ig:") && IG_WATCH_TR.includes(s.handle)) || /^https?:\/\/[^/]+\.(org|gov|bel|edu)\.tr\//.test(`${s.url ?? ""}/`));
+      const offSrc = trSource ? "" : offAudienceSource(pick, srcItems);
+      if (offSrc) { skipFree(offSrc); continue; }
+      // Hiç metin okunamadıysa yazar da denetçi de sayfayı göremiyor: önemli haber 2 kez, 2'şer saat ücretsiz bekletilir (site o an kapalı olabilir),
+      // sonra yazara gider; diğerlerinde yalnızca çok yüksek puanlı habere para harcanır
+      const noText = !srcItems.some((s) => /^(cal:|cfcourse:|c21|ig:)/.test(s.id) || `${s.text ?? ""}${s.snippet ?? ""}`.replace(/\s+/g, " ").length >= 280);
+      const w = pick.must ? state.watch?.[srcItems[0].id] : null;
+      if (noText && w && (w.wait ?? 0) < 2) {
+        w.wait = (w.wait ?? 0) + 1; w.next = Date.now() + 2 * 36e5; saveState();
+        log("Önemli haber: kaynak şu an okunamıyor, 2 saat sonra yeniden denenecek:", String(srcItems[0].title ?? "").slice(0, 80));
+        continue;
+      }
+      if (noText && !pick.must && pick.score < 8) { skipFree("kaynak metni okunamadı"); continue; }
       // Kaynak adı: takvim kayıtlarında organizatör sitesi (circle21/TAF kayıtları kendi platform adıyla yazılır; doğrulayıcı URL ile eşleşsin, G17)
       // Takvim kaydı: alan adı yazılmaz (guard link sayar); etkinliğin resmî sitesi olarak belirtilir
       const calSourceName = (s) => (s.id.startsWith("cal:circle21") || /circle21\.events/i.test(s.url ?? "")) ? "circle21 resmî kayıt sayfası"
@@ -470,18 +539,22 @@ async function main() {
       // Ön eleme: Haiku açıkça yazılamayacak adayı eler; taslak hakkı ve pahalı yazım harcanmaz (kullanıcı kararı 2026-12-20).
       // Yapılandırılmış takvim/kayıt kaynakları (cal, c21, cfcourse) ve dry çalışma muaf. Hata olursa aday geçer.
       if (!DRY && !srcItems.every((s) => /^(cal:|c21|cfcourse:)/.test(s.id))) {
-        const pre = await precheckPost(pick, srcItems).catch((e) => { if (isCreditError(e)) throw e; log("Ön eleme hatası (aday geçti):", String(e?.message ?? e).slice(0, 160)); return { ok: true }; });
+        const pre = await precheckPost(pick, srcItems, { recentTitles, must: pick.must }).catch((e) => { if (isCreditError(e)) throw e; log("Ön eleme hatası (aday geçti):", String(e?.message ?? e).slice(0, 160)); return { ok: true }; });
         if (!pre.ok) {
           log(`Ön elemede kaldı (${pre.reason || "neden yok"}):`, String(srcItems[0].title ?? "").slice(0, 80));
           state.daily[today].prechecked = (state.daily[today].prechecked ?? 0) + 1;
           logRejected({ title: srcItems[0].title, url: srcItems[0].url, kind: pick.kind, fails: [{ model: "ön eleme", item: "ön eleme", note: pre.reason || "yazılamaz" }] });
+          markMust(state.watch ?? {}, pick.ids, "elendi", `ön eleme: ${pre.reason}`);
           postedIds.add(srcItems[0].id); state.posts.push({ day: today, ids: pick.ids, skipped: "ön eleme" }); saveState();
           continue;
         }
       }
-      const ready = await prepareVerified(pick, srcItems, sourceName);
+      // Bu çalışmada bir taslak daha yazılabilecekse uzun kural metni önbelleğe alınır (ikinci taslağın giriş ücreti düşer)
+      const more = picks.slice(picks.indexOf(pick) + 1).some((p) => p.score >= threshold);
+      const ready = await prepareVerified(pick, srcItems, sourceName, { cacheSystem: more });
       processed++;
       if (!ready) {
+        markMust(state.watch ?? {}, pick.ids, "elendi", lastReject.map((f) => `${f.item}: ${f.note}`).join(" | "));
         state.posts.push({ day: today, ids: pick.ids, skipped: "doğrulama" }); postedIds.add(srcItems[0].id); saveState();
         if (DRY && processed >= DRY_COUNT) break;
         continue;
@@ -490,12 +563,18 @@ async function main() {
       const important = pick.score >= 9 || (/^türkiye$/i.test(String(ready.post.country ?? "").trim()) && ["crossfit", "hyrox", "fonksiyonel"].includes(pick.category) && ["duyuru", "haber"].includes(pick.kind));
       const res = await renderAndPublish(ready, { category: pick.category, sourceName: ready.sourceName ?? sourceName, ids: pick.ids, kind: pick.kind, title: srcItems[0].title, srcUrls: srcItems.map((x) => x.url), important });
       if (DRY) { if (processed >= DRY_COUNT) break; continue; }
+      if (!res) {
+        // Çizim/fotoğraf aşamasında kalan haber her saat baştan yazılıp para harcatmasın; geçici engelde (denetim yapılamadı, pencere kapandı) bir kez daha denenir
+        const id = srcItems[0].id;
+        if (lastBlock !== "geçici" || !retryLeft(id)) { postedIds.add(id); state.posts.push({ day: today, ids: pick.ids, skipped: "tasarım" }); markMust(state.watch ?? {}, pick.ids, "elendi", "görsel tasarım denetiminden geçmedi"); saveState(); }
+      }
       if (res) {
+        markMust(state.watch ?? {}, pick.ids, "yayında");
         published = true;
         publishedCount++;
         if (isInfo) infoToday++; // aynı çalışmada ikinci bilgi/araştırma postu kotayı aşmasın
         // Duyuruysa takip serisini planla (+4 gün geçmiş edisyonlar, +9 gün geçmiş antrenmanlar)
-        if (pick.kind === "duyuru" && ready.post.eventName && !ONE_POST_CATS.has(pick.category)) {
+        if (POSTING.maxTakipPerDay > 0 && pick.kind === "duyuru" && ready.post.eventName && !ONE_POST_CATS.has(pick.category)) {
           try {
             const n = scheduleFollowups({ eventName: ready.post.eventName, officialSite: ready.post.officialSite, category: pick.category }, today);
             if (n) log(`Takip serisi planlandı: ${ready.post.eventName} (${n} post)`);
@@ -509,13 +588,20 @@ async function main() {
       if (isTransientAi(e)) {
         // Yarım kalan taslak günlük taslak tavanından düşülür (haber sonraki çalışmada yeniden yazılır)
         if (state.daily[today]?.drafts > 0) state.daily[today].drafts--;
-        log("Yapay zekâ geçici olarak kullanılamıyor, haber sonraki çalışmaya kaldı:", String(e.message).slice(0, 200));
+        // Para harcanmadan kesildiyse (kesinti yazımdan önce) deneme sayılmaz: uzun bir kesinti haberi düşürmesin
+        const id = pick.ids?.[0];
+        if (!DRY && id && spend.usd - spentBefore > PAID_USD && !retryLeft(id)) {
+          postedIds.add(id); state.posts.push({ day: today, ids: pick.ids, skipped: "geçici hata tekrarlandı" });
+          markMust(state.watch ?? {}, pick.ids, "elendi", "yapay zeka hatası tekrarlandı"); saveState();
+          log("Yapay zeka hatası aynı haberde tekrarlandı, haber bırakıldı:", String(e.message).slice(0, 200));
+        } else log("Yapay zeka geçici olarak kullanılamıyor, haber sonraki çalışmaya kaldı:", String(e.message).slice(0, 200));
         break;
       }
       // Tek haberdeki hata çalışmayı durdurmaz: kaydedilir, sıradakine geçilir
       console.error(e);
       log("Haber işlenirken hata:", e.message);
       if (!DRY) state.posts.push({ day: today, ids: pick.ids ?? [], skipped: "hata", err: String(e.message).slice(0, 300), at: new Date().toISOString() });
+      markMust(state.watch ?? {}, pick.ids, "elendi", `işlenirken hata: ${e.message}`);
       for (const id of pick.ids ?? []) postedIds.add(id);
       saveState();
       await notify(`⚠️ Hibrit Portal: bir haber işlenemedi, sıradakine geçildi:\n${String(e.message).slice(0, 500)}`);
@@ -523,25 +609,22 @@ async function main() {
   }
 
   // Haber çıkmadıysa: vadesi gelen takip postu; o da yoksa günün son çalışmasında stoktan sıradaki hazır post
-  if (!published && todayCount < MAX_PER_DAY && !usingGemini()) published = await publishFollowup();
+  if (POSTING.maxTakipPerDay > 0 && !published && todayCount < MAX_PER_DAY && !usingGemini()) published = await publishFollowup();
   if (!published && ((isLast && todayCount === 0) || STOCK)) await publishStock();
 }
 
 /**
- * Yaz -> editör -> süzgeç -> foto -> iki bağımsız doğrulayıcı. Doğrulama düşerse gerekçesiyle BİR kez yeniden yazılır.
- * İkinci deneme de geçmezse null döner ve gerekçe state/rejected.json'a yazılır.
+ * Yaz -> süzgeç -> bağımsız doğrulayıcı -> foto. Süzgecin ya da doğrulayıcının bulduğu küçük sorun ucuz modelle düzeltilip baştan denetlenir;
+ * haber baştan yazılmaz. Yine geçmezse null döner ve gerekçe state/rejected.json'a yazılır.
  */
-// Kaynak metinlerden yarış kategorisi cümleleri çıkarılır: yazar kategori adı yazmasın (kural: kategori yazılmaz)
-// Pro/Open/Doubles/Relay burada YOK (Antigravity incelemesi): kaynakta cümleyi bütünüyle silip sonuç/rekor bilgisini kaybettiriyordu; yazıdaki kategori adı guard.mjs'te yakalanır
-const CAT_WORDS = /\b(Beginner|Scaled|Intermediate|Advanced|Elite|Elit|RX|Masters?|Teens?|Hybrid)\b/;
-const dropCategories = (txt) => String(txt ?? "").split(/(?<=[.!?])\s+/).filter((s) => !(/kategori|divizyon|division|categor/i.test(s) && CAT_WORDS.test(s))).join(" ");
-
 // Koşu, trail/ultra, su ve bisiklet yarışları: yarış başına tek post (İda Ultra "doga" kategorisinde iki kez çıktı, 2026-11-22)
 const ONE_POST_CATS = new Set(["kosu", "doga", "su", "bisiklet"]);
 // dm=true: DM ihbarı (sonuç/kazanan başlıkları hariç). Aynı etkinliğin 14 gün içindeki tek postu bile tekrar sayılır
 // (2026-11-28: Varna kayıt tarihi 24 Kas'ta çıkmıştı, DM'den 28 Kas'ta yeniden yayınlandı).
 const RESULT_RE = /sonuç|kazan|birinci|kürsü|şampiyon|derece|rekor|podyum/i;
 let lastDup = null; // prepareVerified'ın son tekrar atlaması (DM bildirimini "doğrulanamadı"dan ayırmak için)
+let lastReject = []; // prepareVerified'ın son ret gerekçeleri
+let lastBlock = ""; // renderAndPublish yayınlamadıysa: "geçici" ya da "kalıcı"
 function recentSameEvent({ eventName = "", text = "", category = "", followup = false, dm = false }) {
   const one = ONE_POST_CATS.has(category) || dm;
   const days = ONE_POST_CATS.has(category) ? 30 : dm ? 14 : followup ? 0 : 2;
@@ -577,9 +660,6 @@ function recentSameStory(headline, eventName = "", athlete = "") {
   }) ?? null;
 }
 
-// Kullanıcı kuralı (2026-11-22): sayfa, Türkiye'de yaşayanların katılabileceği/gidebileceği CrossFit, HYROX, ATHX ve koşu yarışları için.
-// Uzak ülkelerin yerel yarış/hikâye haberleri (ABD, Hindistan, Güney Afrika...) Türk sporcu yoksa ve çok önemli değilse elenir.
-const NEAR = /^(türkiye|kktc|kıbrıs|yunanistan|bulgaristan|arnavutluk|sırbistan|romanya|gürcistan|azerbaycan|karadağ|kuzey makedonya|bosna hersek|hırvatistan|slovenya|macaristan|polonya|çekya|slovakya|avusturya|almanya|fransa|italya|ispanya|portekiz|hollanda|belçika|isviçre|birleşik krallık|ingiltere|irlanda|danimarka|isveç|norveç|finlandiya|birleşik arap emirlikleri|bae|katar|suudi arabistan|mısır|ürdün|lübnan)$/i;
 // Kullanıcı kuralı: bilgi/araştırma postu YALNIZCA resmî sayfa ya da yayımlanmış araştırmaya dayanır.
 // Kaynaklardan (haber + yazarın kanıt adresleri) en az biri bu listedeki bir alan adında olmalı; dergi/yaşam sitesi tek başına yetmez
 // (2026-11-22: Women's Health'teki bir ünlü yazısından "araştırmalar gösteriyor" diyen kettlebell postu çıktı).
@@ -588,35 +668,17 @@ function infoSourceOk(urls) {
   return urls.some((u) => { try { return TRUSTED_INFO.test(new URL(u).hostname.replace(/^www\./, "")); } catch { return false; } });
 }
 
-const TR_HOMETOWN = /(^|[^\p{L}])(istanbul|izmir|antalya|ankara|bursa|bodrum|mersin|adana|eskişehir|kocaeli|konya|kayseri|gaziantep|samsun|trabzon|muğla|denizli|aydın|kuşadası|kapaklı|tekirdağ|edirne|çanakkale|sakarya|balıkesir|manisa|malatya|erzurum|diyarbakır|hatay|ordu|rize|sivas)l[ıiuü](?=$|[^\p{L}]|lar|ler)/u;
-function offAudience(post, pick) {
-  if (!["haber", "hikaye", "duyuru"].includes(pick.kind) || (pick.score >= 9 && pick.kind !== "hikaye")) return ""; // hikâyede yüksek puan muafiyeti yok
-  // toLocaleLowerCase("tr"): JS /i bayrağı "İ" ile "i"yi eşleştirmez (İspanya, İtalya eleniyordu)
-  // HIKAYE incelemesi (Antigravity 30 Kas): harf duyarsız; "Türkiye'ye/nin", "Türkiye adına/şampiyonu/rekoru", "ay-yıldızlı" da Türk bağı.
-  // Yalın "Türkiye'de(ki)" sayılmaz (yabancı haberde "Türkiye'deki okurlar" cümlesi sızmasın).
-  const trText = `${post.caption ?? ""} ${post.slides?.[0]?.title ?? ""}`.toLocaleLowerCase("tr");
-  const country = String(post.country ?? "").trim().toLocaleLowerCase("tr"),
-    turk = /(^|[^\p{L}])(türk(?!iye)|türkiye'(den|yi|ye|nin|li)|türkiye (adına|şampiyon|rekor|temsil)|milli (sporcu|takım|atlet)|ay-?yıldızlı)/u.test(trText);
-  if (turk || /^(türkiye|turkey|kktc|kıbrıs)$/.test(country)) return "";
-  // Ülke boş ama yer Türkiye'de (ör. country "", place "İzmir") → Türkiye içi
-  if (!country && TR_PLACE.test(String(post.place ?? "").toLocaleLowerCase("tr"))) return "";
-  // Hemşehrilik: "Bodrumlu", "İzmirli sporcu" (Türk basını sporcusunu çoğu kez "Türk" demeden anlatır)
-  if (TR_HOMETOWN.test(trText)) return "";
-  // Kullanıcı kuralı (2026-11-22, ikinci açıklama): CrossFit/HYROX/ATHX/hibrit fitness haberleri dünyanın her yerinden kapsamda
-  // (ABD'deki CrossFit gündemi, Avrupa ve Balkan yarışları, kamuya mal olmuş ünlü sporcular). Uzak ülke süzgeci yalnızca diğer branşlara uygulanır.
-  // Hikâye (duygusal/başarı) postu yalnızca Türk sporcu ya da Türkiye bağı varsa; CrossFit/HYROX istisnası buna uygulanmaz
-  // (kullanıcı 2026-11-29: "Kai Michelle HYROX Dallas" hikâyesini sildi, "Türklere uygun değil")
-  if (pick.kind === "hikaye") return "yurt dışı hikâye, Türk sporcu yok";
-  if (["crossfit", "hyrox", "fonksiyonel"].includes(pick.category)) return "";
-  // Dünya maraton majorları (kullanıcı kuralı: büyük ve popüler koşular kapsamda) istisna
-  const major = /(berlin|londra|london|boston|chicago|new york|tokyo|sidney|sydney) (maratonu|marathon)/i.test(`${post.eventName ?? ""} ${post.slides?.[0]?.title ?? ""}`);
-  if (["kosu", "doga", "su", "bisiklet"].includes(pick.category) && !major) return "yurt dışı koşu/dayanıklılık haberi, Türk sporcu yok";
-  if (country && !major && !NEAR.test(country)) return `uzak ülke (${country}), Türkiye'den gidilmesi zor`;
-  return "";
+/** Düzeltme çağrısı hatası: kredi/bütçe engeli yukarı taşınır, diğerleri "düzeltilemedi" sayılır (post yayınlanmaz). */
+const repairErr = (e) => { if (isCreditError(e) || isTransientAi(e)) throw e; return { post: null, reason: String(e?.message ?? e).slice(0, 160) }; };
+/** Başlığı son 14 günde paylaşılan bir haberle örtüşüyor mu (önemli haber takibi aynı haberi ikinci kez öne almasın)? */
+function alreadyCovered(item) {
+  if (recentSameEvent({ eventName: item.eventName, text: item.title })) return true;
+  return state.posts.some((p) => p.media && Date.now() - Date.parse(p.at ?? 0) < 14 * 864e5 && Math.max(titleSim(item.title, p.title), titleSim(item.title, p.headline)) >= 0.6);
 }
 
-async function prepareVerified(pick, srcItems, sourceName) {
-  srcItems = srcItems.map((s) => ({ ...s, text: dropCategories(s.text), snippet: dropCategories(s.snippet) }));
+async function prepareVerified(pick, srcItems, sourceName, { cacheSystem = false } = {}) {
+  // full: denetçi ve düzeltici metnin tamamını görür; yazara yarış kategorisi cümleleri çıkarılmış hali gider
+  srcItems = srcItems.map((s) => ({ ...s, full: String(s.text ?? ""), text: dropCategories(s.text), snippet: dropCategories(s.snippet) }));
   bump("drafts");
   saveState(); // günlük taslak tavanı süreç kesilse de doğru sayılsın
   let feedback = "", lastFails = [];
@@ -625,32 +687,48 @@ async function prepareVerified(pick, srcItems, sourceName) {
     : await circle21Reference(srcItems.map((s) => `${s.title} ${s.text || s.snippet || ""}`).join(" ")).catch(() => null);
   if (c21) {
     log("circle21 resmî kaydı eşleşti:", c21.event.name);
-    srcItems = [...srcItems, { id: `c21ref:${c21.event.id}`, images: c21.event.images, logo: c21.event.logo, facts: c21.facts, handle: c21.handle, url: c21.event.url, title: `Resmî kayıt: ${c21.event.name}`, source: "circle21 resmî kayıt sayfası", text: dropCategories(c21.text) }];
+    srcItems = [...srcItems, { id: `c21ref:${c21.event.id}`, images: c21.event.images, logo: c21.event.logo, facts: c21.facts, handle: c21.handle, url: c21.event.url, title: `Resmî kayıt: ${c21.event.name}`, source: "circle21 resmî kayıt sayfası", full: String(c21.text ?? ""), text: dropCategories(c21.text) }];
   }
   // Bulanık eşleşen circle21 kaydı (c21ref) başka bir yarışa ait olabilir (denetim 2026-11-22: Strava haberine salon logosu geldi):
   // yalnızca yazarın etkinlik adı kaydın adıyla eşleşirse haberin kendi kaydı sayılır. Doğrudan circle21 kaynağı (c21:) her zaman geçerli.
   const c21Ok = (s, eventName) => s.id.startsWith("c21:") || (s.id.startsWith("c21ref:") && logoSourceMatches(eventName, s.title, C21_GENERIC));
   let ownC21 = srcItems.find((s) => s.id.startsWith("c21:")) ?? null;
+  const usable = (s, eventName) => !s.id.startsWith("c21ref:") || c21Ok(s, eventName);
+  // Düzeltici yalnızca gerçek kaynak metnini görür (okur ihbarı ve görev metinleri kaynak değildir)
+  const repairSources = (eventName, extra = []) => [...srcItems.filter((s) => !/^(dm|stat|fu):/.test(s.id) && usable(s, eventName)).map((s) => ({ source: s.source, text: s.full || s.snippet })), ...extra.map((x) => ({ source: x.url, text: x.text }))];
+  // Koşu/doğa/su/bisiklet: kısa post, en çok 3 slayt (kapak + 1 bilgi + son); kural yalnızca prompt'ta kalmasın (denetim 2026-11-22)
+  const trimSlides = (post) => {
+    if (!ONE_POST_CATS.has(pick.category) || post.slides.length <= 3) return post;
+    const end = post.slides.find((s, i) => i > 0 && s.type === "end");
+    post.slides = [post.slides[0], ...post.slides.slice(1).filter((s) => s !== end).slice(0, end ? 1 : 2), ...(end ? [end] : [])];
+    return post;
+  };
   for (let attempt = 1; attempt <= 2; attempt++) {
-    const draft = await writePost(pick, srcItems, feedback);
+    let draft = await writePost(pick, srcItems, feedback, { cacheSystem });
     if (attempt === 1) await push(`Postu hazırlıyorum: ${String(srcItems[0].title).slice(0, 120)}`, { title: "Yazılıyor" });
-    if (!draft.factsOk) { log("Kaynak yetersiz:", srcItems[0].title); lastFails = [{ model: "yazar", item: "kaynak", note: "factsOk=false" }]; break; }
-    const rev = { approve: true }; // editör adımı kaldırıldı (maliyet): yazım -> süzgeç -> doğrulama
-    if (!rev.approve) { log("Editör reddetti:", (rev.issues ?? []).join(" | ").slice(0, 400)); lastFails = (rev.issues ?? []).map((n) => ({ model: "editör", item: "editör", note: n })); feedback = failText(lastFails); continue; }
-    // Editör yalnızca metin alanlarını düzeltebilir; resmî site/Instagram (dış adres) yazarın alanı olarak kalır
-    if (rev.fixed?.slides?.length && rev.fixed.caption) {
-      const { slides, caption, hashtags, imageQueries, eventName } = rev.fixed;
-      Object.assign(draft, { slides, caption, ...(hashtags ? { hashtags } : {}), ...(imageQueries ? { imageQueries } : {}), ...(eventName ? { eventName } : {}) });
+    if (!draft.factsOk) {
+      const why = String(draft.factsNote ?? "").trim().slice(0, 200);
+      log("Kaynak yetersiz:", srcItems[0].title, why ? `(${why})` : "");
+      lastFails = [{ model: "yazar", item: "kaynak", note: `factsOk=false${why ? `: ${why}` : ""}` }]; break;
     }
     // Takip postlarında kaynak adı, yazarın dayandığı ana kaynaktır
     const srcName = /^(fu|stat|dm):/.test(srcItems[0].id) && draft.primarySource ? draft.primarySource : sourceName;
-    const g = guardPost(draft, { sourceName: srcName });
-    if (!g.ok) { log("Süzgeçten geçmedi:", g.reason); lastFails = [{ model: "süzgeç", item: "süzgeç", note: g.reason }]; feedback = failText(lastFails); continue; }
-    // Koşu/doğa/su/bisiklet: kısa post, en çok 3 slayt (kapak + 1 bilgi + son); kural yalnızca prompt'ta kalmasın (denetim 2026-11-22)
-    if (ONE_POST_CATS.has(pick.category) && g.post.slides.length > 3) {
-      const end = g.post.slides.find((s, i) => i > 0 && s.type === "end");
-      g.post.slides = [g.post.slides[0], ...g.post.slides.slice(1).filter((s) => s !== end).slice(0, end ? 1 : 2), ...(end ? [end] : [])];
+    let g = guardPost(draft, { sourceName: srcName });
+    // Süzgece takılan metin baştan yazılmaz: ucuz model yalnızca takılan yeri düzeltir (en çok 2 tur), sonuç yine süzgeçten geçer
+    for (let k = 0; k < 2 && !g.ok && !g.hard; k++) {
+      log("Süzgece takıldı, küçük düzeltme deneniyor:", g.reason);
+      const fixed = await repairPost(draft, [g.reason], repairSources(draft.eventName)).catch(repairErr);
+      if (!fixed.post) { log("Düzeltilemedi:", fixed.reason); break; }
+      draft = fixed.post;
+      g = guardPost(draft, { sourceName: srcName });
     }
+    if (!g.ok) {
+      log("Süzgeçten geçmedi:", g.reason);
+      lastFails = [{ model: "süzgeç", item: "süzgeç", note: g.reason }]; feedback = failText(lastFails);
+      if (g.structure) continue; // yalnızca yapısı bozuk taslak (kapak yok) bir kez baştan yazılır
+      break;
+    }
+    trimSlides(g.post);
     // DM ihbarında aynı etkinliğe 14 gün pencere; sonuç/kazanan gibi yeni gelişme başlıkları bu sıkı pencereden muaf (Antigravity incelemesi)
     const dmStrict = /^dm/.test(srcItems[0].id) && !RESULT_RE.test(String(g.post.slides[0]?.title ?? ""));
     const dupEv = recentSameEvent({ eventName: g.post.eventName, category: pick.category, followup: /^fu:/.test(srcItems[0].id), dm: dmStrict });
@@ -662,35 +740,60 @@ async function prepareVerified(pick, srcItems, sourceName) {
       lastFails = [{ model: "kaynak", item: "kaynak", note: "bilgi/araştırma postu resmî ya da bilimsel kaynağa dayanmıyor" }]; break;
     }
     ownC21 = srcItems.find((s) => s.id.startsWith("c21") && c21Ok(s, g.post.eventName)) ?? null;
-    const usable = (s) => !s.id.startsWith("c21ref:") || c21Ok(s, g.post.eventName);
     // Güvenilir referans: yalnızca kodun biçimlediği yapılandırılmış alanlar (serbest metin yazara kaynak olarak gider, burada yok)
     const referenceData = ownC21?.facts ? `circle21 resmî kayıt platformu, yapılandırılmış alanlar (ad, tarihler, kayıt dönemi, ücret, yer):\n${ownC21.facts}` : "";
-    const off = offAudience(g.post, pick);
+    let off = offAudience(g.post, pick);
     if (off) { log(`Kitle dışı (${off}), atlandı.`); lastFails = [{ model: "kitle", item: "kitle", note: off }]; break; }
     const sourceUrls = [...srcItems.map((x) => x.url), ...(draft.evidence ?? []).map((x) => x.url)].filter((u) => /^https:\/\//.test(u ?? "")).slice(0, 6);
+    // Yazar eksik bilgiyi başka sayfalardan tamamladıysa o sayfaları biz okuyup denetçiye veririz: denetçi çoğunu açamıyordu, doğru haber
+    // "araç sınırı" diye düşüyordu (Athens Throwdown, 2027 World Fitness Championship). Birincil kaynak sayılmaz; ikinci denetçi yine çalışır.
+    const known = srcItems.filter((s) => s.full.length > 300).map((s) => s.url);
+    const evidence = (await Promise.all(evidenceUrls(draft.evidence, known).map(async (url) => ({ url, text: (await articlePage(url).catch(() => null))?.text ?? "" }))))
+      .filter((x) => x.text.length >= 150)
+      .map((x) => ({ ...x, weak: true, label: `Yazarın kanıt gösterdiği sayfa (${new URL(x.url).hostname}): birincil kaynak değil; bilgi burada açıkça yazıyorsa ve sayfa etkinliğin/kurumun kendi sitesi ya da güvenilir bir yayınsa doğrulanmış say` }));
+    if (evidence.length) log(`Yazarın kanıt sayfaları denetçi için okundu: ${evidence.length}`);
     // Açılamayan kaynakların (Instagram paylaşımı) metni doğrulayıcıya güvenilmez kaynak metni olarak verilir
     // Doğrulanmamış hesabın metni birincil kanıt sayılmaz: iddialar bağımsız kaynakla (circle21 kaydı ya da web) teyit edilmeli
     const sourceTexts = [
-      ...srcItems.filter((s) => s.id.startsWith("ig:")).map((s) => ({ label: s.curated ? s.source : `${s.source}: BİRİNCİL KANIT DEĞİL, her iddiayı bağımsız bir kaynakla teyit et; teyit edilemeyen iddia fail`, url: s.url, text: s.text })),
+      ...srcItems.filter((s) => s.id.startsWith("ig:")).map((s) => ({ label: s.curated ? `${s.source}; organizatörün kendi açıklaması, birincil kaynak` : `${s.source}: BİRİNCİL KANIT DEĞİL, her iddiayı bağımsız bir kaynakla teyit et; teyit edilemeyen iddia fail`, url: s.url, text: s.full, official: !!s.curated })),
       // DM ile gelen Instagram gönderisi: doğrulayıcı sayfayı açamıyor (403); gönderinin açıklaması verilir (güvenilmez, bağımsız teyit gerekir)
-      ...srcItems.filter((s) => s.id.startsWith("dm-ig:")).map((s) => ({ label: `Hesap sahibinin DM ile ilettiği Instagram gönderisi (${s.source}): posttaki iddia bu açıklamada açıkça yazıyorsa VE post onu bu hesaba atfediyorsa (ör. "@hesap paylaşımına göre") geçerli; atıfsız kesin gerçek gibi yazılmış rekor/derece iddiası fail; açıklamada olmayan her iddia bağımsız kaynakla teyit edilmeli, teyit edilemeyen iddia fail`, url: s.url, text: s.text })),
+      ...srcItems.filter((s) => s.id.startsWith("dm-ig:")).map((s) => ({ label: `Hesap sahibinin DM ile ilettiği Instagram gönderisi (${s.source}): posttaki iddia bu açıklamada açıkça yazıyorsa VE post onu bu hesaba atfediyorsa (ör. "@hesap paylaşımına göre") geçerli; atıfsız kesin gerçek gibi yazılmış rekor/derece iddiası fail; açıklamada olmayan her iddia bağımsız kaynakla teyit edilmeli, teyit edilemeyen iddia fail`, url: s.url, text: s.full, dm: true })),
+      // Takip edilen haber sitesinden alınan metin: denetçi postu bununla karşılaştırır (web araması gerekmez).
+      // Görev metinleri (dm: okur ihbarı, stat:, fu:) kaynak DEĞİLDİR: ihbarın kendi cümlesi "kaynak metni" diye verilince iddia kendi kendini doğruluyordu.
+      ...srcItems.filter((s) => !/^(ig:|dm-ig:|dm:|stat:|fu:|c21)/.test(s.id) && s.full.length > 300).map((s) => ({ label: `Kaynak metni (${s.source})`, url: s.url, text: s.full })),
       // circle21 kayıt sayfası tarayıcıda çizildiği için denetçi açamıyor: organizatörün kendi girdiği kayıt metni birincil kaynak olarak verilir
-      // Takip edilen haber sitesinden alınan metin: denetçi postu bununla karşılaştırır (web araması gerekmez)
-      ...srcItems.filter((s) => !/^(ig:|dm-ig:|c21)/.test(s.id) && String(s.text ?? "").length > 300).map((s) => ({ label: `Kaynak metni (${s.source})`, url: s.url, text: s.text })),
-      ...srcItems.filter((s) => s.id.startsWith("c21") && usable(s)).map((s) => ({ label: "circle21 resmî kayıt sayfası (organizatörün kendi girdiği kayıt ve açıklama; birincil kaynak)", url: s.url, text: s.text })),
+      ...srcItems.filter((s) => s.id.startsWith("c21") && usable(s, g.post.eventName)).map((s) => ({ label: "circle21 resmî kayıt sayfası (organizatörün kendi girdiği kayıt ve açıklama; birincil kaynak)", url: s.url, text: s.full })),
       // Yarış takvimi kaydı: organizatörün resmî etkinlik sayfasındaki yapılandırılmış veriden (JSON-LD) otomatik çekildi; birincil kaynak.
       // hyrox.com GitHub'dan 403 veriyor; denetçi sayfayı açamadığı için her gün 3-4 taslak boşa gidiyordu (2026-11-23).
       ...srcItems.filter((s) => s.id.startsWith("cal:")).map((s) => ({ label: `Hibrit Portal yarış takvimi kaydı (sonuç/kayıt sitesinden otomatik çekildi${s.calSource ? `: ${s.calSource}` : ""}; güvenilir ama hatasız değil: ad, tarih, şehir ve ülke kendi içinde tutarsızsa ya da posttaki bilgi bu kayıtta yoksa fail)`, url: s.calSource || s.url, text: s.snippet })),
+      ...evidence,
     ];
     // Kaynak yalnızca circle21 ya da yarış takvimi ise "sayfa açılamadı" kuralı uygulanmaz (veri resmî kaynaktan otomatik geldi)
     const referenceIsSource = (!!ownC21 || srcItems.some((s) => s.id.startsWith("cal:"))) && srcItems.every((s) => /^(c21|cal:)/.test(s.id));
     // Kullanıcı kuralı (2026-11-17): önce metin doğrulanır, fotoğraf araması ve görsel denetimi yalnızca onaylanan habere yapılır
     // (elenen habere görsel çağrısı harcanmaz). Fotoğrafın konuya uygunluğunu görsel denetim (screenPhotos) ve tasarım denetimi yapar.
-    const gate = await verifyGate(g.post, { sourceUrls, photos: [], sourceName: srcName, referenceData, sourceTexts, referenceIsSource, skipItems: ["gorsel"] });
-    // Doğrulayıcı API hatası (Gemini yoğun vb.) haberi elemez: sonraki çalışmada yeniden denenir
-    if (!gate.ok && gate.fails.length && gate.fails.every((f) => f.item === "hata")) throw new Error(`AI_GECICI: doğrulayıcı yanıt vermedi (${String(gate.fails[0]?.note ?? "").slice(0, 160)})`);
+    let gate, fixes = 0, prevFails = [];
+    for (;;) {
+      gate = await verifyGate(g.post, { sourceUrls, photos: [], sourceName: srcName, referenceData, sourceTexts, referenceIsSource, skipItems: ["gorsel"], previousFails: prevFails });
+      // Doğrulayıcı API hatası (Gemini yoğun vb.) haberi elemez: sonraki çalışmada yeniden denenir
+      if (!gate.ok && gate.fails.length && gate.fails.every((f) => f.item === "hata")) throw new Error(`AI_GECICI: doğrulayıcı yanıt vermedi (${String(gate.fails[0]?.note ?? "").slice(0, 160)})`);
+      // Denetçi birkaç ayrıntıda yanlış bulduysa haber çöpe gitmez: ayrıntı düzeltilir ya da çıkarılır, post baştan denetlenir (en çok 2 kez)
+      if (gate.ok || fixes >= 2 || !fixableFails(gate.fails)) break;
+      fixes++;
+      const base = { ...draft, slides: g.post.slides, caption: g.post.caption.replace(/\n+Kaynak:[\s\S]*$/, "") };
+      const fixed = await repairPost(base, gate.fails.map((f) => `${f.item}: ${f.note}`), repairSources(g.post.eventName, evidence)).catch(repairErr);
+      if (!fixed.post) { log("Denetçi notu düzeltilemedi:", fixed.reason); break; }
+      const g2 = guardPost(fixed.post, { sourceName: srcName });
+      if (!g2.ok) { log("Düzeltilen metin süzgeçten geçmedi:", g2.reason); break; }
+      log(`Denetçinin bulduğu sorun düzeltildi, yeniden denetleniyor: ${gate.fails.map((f) => f.item).join(", ")} (${fixed.reason})`);
+      prevFails = [...prevFails, ...gate.fails]; draft = fixed.post; g = g2; trimSlides(g.post);
+    }
+    if (gate.ok && fixes) {
+      off = offAudience(g.post, pick);
+      if (off) { log(`Kitle dışı (${off}), atlandı.`); lastFails = [{ model: "kitle", item: "kitle", note: off }]; break; }
+    }
     if (gate.ok) {
-      log(`Doğrulama geçti (deneme ${attempt}).`);
+      log(`Doğrulama geçti (deneme ${attempt}${fixes ? `, ${fixes} düzeltme` : ""}).`);
       // Görselsiz post yok: konuya uygun foto bulunamazsa paylaşılmaz.
       // Önce etkinliğin kendi fotoğrafı (resmî site, resmî Instagram, kaynak haber); eksik kalırsa görsel denetimden geçen stok foto
       const topic = [g.post.eventName, srcItems[0].title, g.post.slides[0]?.title].filter(Boolean).join(" | ");
@@ -700,15 +803,19 @@ async function prepareVerified(pick, srcItems, sourceName) {
       // Organizatör hesabı yalnızca kaydın yapılandırılmış instagram alanından (doğrulanmış kullanıcı adı)
       if (!g.post.officialInstagram && ownC21?.handle) g.post.officialInstagram = ownC21.handle;
       // Doğrudan gelen görsellerde kaynak etiketi taşınır: IG gönderisine @handle, yalnızca circle21 kaydına "circle21 resmi kayıt" (G18)
-      const directImages = srcItems.filter(usable).flatMap((s) => {
+      const directImages = srcItems.filter((s) => usable(s, g.post.eventName)).flatMap((s) => {
         const from = /^(ig|dm-ig):/.test(s.id ?? "") && s.handle ? `@${String(s.handle).replace(/^@/, "")}`
           : s.id?.startsWith("c21") ? "circle21 resmi kayıt"
           : (() => { try { return new URL(s.url ?? "").hostname.replace(/^www\./, ""); } catch { return ""; } })();
-        return (s.images ?? []).map((img) => (typeof img === "string" ? { url: img, from } : { url: img?.url, from: img?.from ?? from }));
+        // Hesap sahibinin DM'den ilettiği gönderinin görseli etkinliğin kendi fotoğrafı sayılır (kullanıcı kararı 2026-12-21). İzlenen organizatörün
+        // haberin kendisi olan paylaşımı da aynıdır. İkisi de görsel denetimden geçmek zorunda (afiş/yazı yığını kullanılmaz).
+        const own = /^dm-ig:/.test(s.id ?? "") || (/^ig:/.test(s.id ?? "") && !!s.curated);
+        return (s.images ?? []).map((img) => (typeof img === "string" ? { url: img, from, own } : { url: img?.url, from: img?.from ?? from, own }));
       });
-      const photos = await pickPhotos({ post: g.post, pages: [g.post.officialSite, ...srcItems.map((x) => x.url), ...(draft.evidence ?? []).map((x) => x.url)], topic, want: Math.min(g.post.slides.length, 7), category: pick.category, kind: pick.kind, images: directImages });
-      if (!photos.length) { log(`Foto bulunamadı (kategori ${pick.category}, sorgular: ${(g.post.imageQueries ?? []).join(" | ")}).`); lastFails = [{ model: "foto", item: "gorsel", note: "foto yok" }]; break; }
-      await push(`İki doğrulayıcı da onayladı, görseller hazırlanıyor: ${String(g.post.slides[0]?.title ?? "").slice(0, 120)}`, { title: "Doğrulandı" });
+      const ownAccount = igSrc?.curated ? igSrc.handle : "";
+      const photos = await pickPhotos({ post: g.post, pages: [g.post.officialSite, ...srcItems.map((x) => x.url), ...(draft.evidence ?? []).map((x) => x.url)], topic, want: Math.min(g.post.slides.length, 7), category: pick.category, kind: pick.kind, images: directImages, ownAccount });
+      if (!photos.length) { log(`Foto bulunamadı (kategori ${pick.category}, sorgular: ${(g.post.imageQueries ?? []).join(" | ")}).`); lastFails = [{ model: "foto", item: "gorsel", note: "metin doğrulandı ama habere ait uygun fotoğraf bulunamadı" }]; break; }
+      await push(`Doğrulama geçti, görseller hazırlanıyor: ${String(g.post.slides[0]?.title ?? "").slice(0, 120)}`, { title: "Doğrulandı" });
       bump("approved");
       return { post: g.post, photos, sourceName: srcName };
     }
@@ -718,6 +825,7 @@ async function prepareVerified(pick, srcItems, sourceName) {
     await push(`Doğrulamadan geçmedi: ${String(srcItems[0].title).slice(0, 100)}\nNeden: ${feedback.replace(/\s+/g, " ").slice(0, 300)}`, { title: "Doğrulama" });
     break; // maliyet: doğrulamadan geçmeyen haber yeniden yazılmaz, sıradaki habere geçilir
   }
+  lastReject = lastFails;
   bump("rejected");
   logRejected({ title: srcItems[0].title, url: srcItems[0].url, kind: pick.kind, fails: lastFails });
   await push(`Paylaşılmadı: ${String(srcItems[0].title).slice(0, 120)}\nNeden: ${lastFails.map((f) => f.note).join(" | ").replace(/\s+/g, " ").slice(0, 300)}`, { title: "Elendi" });
@@ -792,18 +900,18 @@ async function repostOne(spec) {
   if (res) log("Yeniden paylaşıldı:", res.permalink ?? res.id);
 }
 
-async function pickPhotos({ post, pages, topic, want, category, kind = "", images = [] }) {
+async function pickPhotos({ post, pages, topic, want, category, kind = "", images = [], ownAccount = "" }) {
   // Haber tek bir sporcunun başarısıysa (kullanıcı kuralı): kapakta o sporcunun fotoğrafı olur
   let person = [];
   if (post.athleteName) {
     person = await personPhotos({ name: post.athleteName, instagram: post.athleteInstagram, pages, topic: `${post.athleteName} | ${topic}`, n: Math.min(2, want), usedIds: usedPhotos })
-      .catch((e) => { if (isCreditError(e)) throw e; log("Sporcu fotoğrafı hatası:", String(e?.message ?? e).slice(0, 160)); return []; });
+      .catch((e) => { if (isCreditError(e) || isTransientAi(e)) throw e; log("Sporcu fotoğrafı hatası:", String(e?.message ?? e).slice(0, 160)); return []; });
     if (person.length) log(`Sporcu fotoğrafı: ${person.length} (${post.athleteName}; ${[...new Set(person.map((p) => p.source))].join(", ")})`);
     else log(`Sporcunun fotoğrafı bulunamadı (${post.athleteName}); etkinlik/konu fotoğrafı kullanılacak.`);
     if (person.length >= want) return person;
     for (const p of person) usedPhotos.add(p.id);
   }
-  const rest = await pickEventPhotos({ post, pages, topic, want: want - person.length, category, kind, images, noStock: !!post.athleteName });
+  const rest = await pickEventPhotos({ post, pages, topic, want: want - person.length, category, kind, images, ownAccount, noStock: !!post.athleteName });
   if (post.athleteName && !person.length && !rest.length) log(`Sporcu haberi için ne sporcunun ne etkinliğin fotoğrafı bulundu; stok fotoğrafla paylaşılmaz (${post.athleteName}).`);
   return [...person, ...rest];
 }
@@ -819,12 +927,12 @@ function photoRuleOk(post, photos, kind = "") {
   return "";
 }
 
-async function pickEventPhotos({ post, pages, topic, want, category, kind = "", images = [], noStock = false }) {
+async function pickEventPhotos({ post, pages, topic, want, category, kind = "", images = [], ownAccount = "", noStock = false }) {
   // Belirli bir olaya bağlı olmayan bilgi/araştırma postlarında kaynak haber sayfasının rastgele kapak fotoğrafı (ör. ünlü portresi)
   // etkinlik görseli diye çekilmez; doğrudan konuya uygun stok/kütüphane fotoğrafı aranır (denetim G4/G8).
   const isEventlessInfo = ["bilgi", "arastirma", "stok"].includes(kind) && !post.eventName && !post.athleteName;
-  const ev = isEventlessInfo ? [] : await eventPhotos({ pages, instagram: post.officialInstagram, topic, n: want, eventName: post.eventName, images, usedIds: usedPhotos })
-    .catch((e) => { if (isCreditError(e)) throw e; log("Etkinlik fotoğrafı hatası:", String(e?.message ?? e).slice(0, 160)); return []; });
+  const ev = isEventlessInfo ? [] : await eventPhotos({ pages, instagram: post.officialInstagram, topic, n: want, eventName: post.eventName, images, ownAccount, usedIds: usedPhotos })
+    .catch((e) => { if (isCreditError(e) || isTransientAi(e)) throw e; log("Etkinlik fotoğrafı hatası:", String(e?.message ?? e).slice(0, 160)); return []; });
   if (ev.length) log(`Etkinlik fotoğrafı: ${ev.length} (${[...new Set(ev.map((p) => p.source))].join(", ")})`);
   // Kullanıcı kuralı (2026-11-22, kesin): belirli bir olay/etkinlik anlatılıyorsa YALNIZCA o olayın kendi görüntüleri kullanılır
   // ("oradaki görüntüleri getireceksin, başka görüntü getirmeyeceksin"). Stok ile tamamlanmaz; az fotoğraf slaytlarda sırayla tekrar eder.
@@ -864,6 +972,7 @@ const countdownToday = () => Object.values(state.countdowns ?? {}).filter((t) =>
 function storySlotLeft() { return state.posts.filter((p) => p.day === today && p.story).length + countdownToday() < (POSTING.maxStoriesPerDay ?? 2); }
 
 async function renderAndPublish({ post, photos }, { category, sourceName, ids, kind, title, srcUrls = [], onPublished = null, hold = false, important = false }) {
+  lastBlock = "kalıcı";
   const bad = photoRuleOk(post, photos, kind);
   if (bad) {
     log("Fotoğraf kuralı: yayınlanmadı:", bad);
@@ -888,6 +997,7 @@ async function renderAndPublish({ post, photos }, { category, sourceName, ids, k
   const dtopic = [post.athleteName ? `Haberin kahramanı sporcu: ${post.athleteName}` : "", post.eventName ? `Etkinlik: ${post.eventName}` : "", [post.country, post.place].filter(Boolean).join(" / "), post.slides[0]?.title].filter(Boolean).join(" | ");
   const dc = await designCheck(files, { topic: dtopic });
   if (dc.failed) {
+    lastBlock = "geçici";
     log("Tasarım denetimi yapılamadı, post yayınlanmadı (sonraki çalışmada yeniden denenir).");
     await push(`Tasarım denetimi yapılamadı, post bekletildi: ${String(post.slides[0]?.title ?? "").slice(0, 100)}`, { title: "Tasarım" });
     return null;
@@ -915,6 +1025,7 @@ async function renderAndPublish({ post, photos }, { category, sourceName, ids, k
     const dc2 = await designCheck(files, { topic: dtopic });
     brandSeen = !!dc2.brand;
     if (dc2.failed || !dc2.ok) {
+      if (dc2.failed) lastBlock = "geçici";
       const why = dc2.failed ? "tasarım denetimi yapılamadı" : dc2.issues.map((i) => `slayt ${i.slide}: ${i.problem}`).join(" | ");
       log("Tasarım denetimi ikinci kez geçmedi, yayınlanmadı:", why);
       await push(`Tasarım denetimi geçmedi, post paylaşılmadı: ${String(post.slides[0]?.title ?? "").slice(0, 100)}\nNeden: ${why.slice(0, 300)}`, { title: "Tasarım" });
@@ -926,9 +1037,9 @@ async function renderAndPublish({ post, photos }, { category, sourceName, ids, k
   // Yalnızca sabit sağlayıcı adı yazılır (fotoğrafçı adı dış kaynaktan gelir, caption'a girmez; görselde kalır)
   // Foto kredisi yazılmaz: yalnızca atıf gerektirmeyen fotoğraflar kullanılır (Pexels lisansı, Openverse'te CC0 / kamu malı)
   // Etkinliğin kendi fotoğrafı kullanıldıysa kaynağı açıklamada belirtilir (görselde yazı yok)
-  // Kredi: şapkasız ve alan adı olmadan (denetim 2026-11-22: "circle21 resmî kayıt", "gaziantep.bel.tr" caption'a girdi)
-  const credit = (x) => String(x ?? "").replace(/[âÂîÎûÛ]/g, (c) => ({ "â": "a", "Â": "A", "î": "i", "Î": "İ", "û": "u", "Û": "U" })[c])
-    .replace(/^(?:https?:\/\/)?(?:www\.)?([\p{L}\p{N}-]+)(?:\.[\p{L}\p{N}-]+)+\S*$/u, (_, h) => h.charAt(0).toUpperCase() + h.slice(1)).trim();
+  // Kredi: şapkasız ve alan adı olmadan (denetim 2026-11-22: "circle21 resmî kayıt", "gaziantep.bel.tr" caption'a girdi); bilinen yayınlar kendi adıyla ("The Barbell Spin")
+  const credit = (x) => prettySource(String(x ?? "").replace(/[\u00e2\u00c2îÎûÛ]/g, (c) => ({ "\u00e2": "a", "\u00c2": "A", "î": "i", "Î": "İ", "û": "u", "Û": "U" })[c])
+    .replace(/^(?:https?:\/\/)?(?:www\.)?([\p{L}\p{N}-]+)(?:\.[\p{L}\p{N}-]+)+\S*$/u, (_, h) => h.charAt(0).toUpperCase() + h.slice(1)).trim());
   const evSrc = [...new Set(photos.filter((p) => String(p.id).startsWith("event:")).map((p) => credit(p.source)).filter(Boolean))];
   let caption = evSrc.length && /Kaynak:[^\n]*/.test(post.caption) ? post.caption.replace(/(Kaynak:[^\n]*)/, `$1\nGörsel: ${evSrc.join(", ")}`) : post.caption;
   // Kullanıcı kuralı (2026-11-10): görselde ticari marka belirgin görünüyorsa açıklamaya "Reklam / Tanıtım" yazılır
@@ -951,7 +1062,7 @@ async function renderAndPublish({ post, photos }, { category, sourceName, ids, k
   const COLLAB_ON = false;
   const collaborators = COLLAB_ON && evHandle && IG_WATCH_TR.includes(evHandle) && Date.now() - lastInvite > 30 * 864e5 ? [evHandle] : [];
   // Uzun süren yazım/doğrulama sonrası yayın penceresi kapandıysa 22:30 TR dışında paylaşma (G18)
-  if (!FORCE && !inPublishWindow()) { log("Yayın penceresi kapandı (07:00-22:30 TR), post yayınlanmadı."); return null; }
+  if (!FORCE && !inPublishWindow()) { lastBlock = "geçici"; log("Yayın penceresi kapandı (07:00-22:30 TR), post yayınlanmadı."); return null; }
   const res = await publish(urls, caption, { collaborators });
   if (collaborators.length) { state.collabInvites[evHandle] = new Date().toISOString(); log("Collab daveti gönderildi:", `@${evHandle}`); }
   todayCount++; // günlük sınır aynı çalışmadaki yayınları da saysın (denetim G1: DM/seri/ana döngü birlikte 10u aşabiliyordu)
@@ -1228,6 +1339,7 @@ async function publishDmTip() {
   // Taslak tavanı doluysa DM'yi tüketmeden sonraki çalışmaya bırak (G18)
   if ((state.daily[today]?.drafts ?? 0) >= MAX_DRAFTS_PER_DAY + DM_EXTRA_DRAFTS) { log(`Günlük taslak tavanı dolu (${MAX_DRAFTS_PER_DAY}+${DM_EXTRA_DRAFTS}), DM ihbarı beklemede.`); return false; }
   if (spend.usd >= spend.limit) { log("Günlük API bütçesi dolu, DM ihbarı beklemede."); return false; }
+  if (callsLeft() < 10) { log(`Yapay zeka çağrı tavanına yaklaşıldı (${calls.n}/${calls.limit}), DM ihbarı beklemede.`); return false; }
   state.dmSeen ??= [];
   state.dmPins ??= {};
   const { tips, error } = await dmTips(new Set(state.dmSeen), state.dmPins);
@@ -1290,9 +1402,14 @@ async function publishDmTip() {
   const pick = { ids: items.map((i) => i.id), score: 10, category, kind, format: "carousel", why: "DM konu önerisi" };
   lastDup = null;
   let ready;
+  const spentBefore = spend.usd;
   try { ready = await prepareVerified(pick, items, items[1]?.source ?? "Organizatörün resmî sitesi"); }
   catch (e) {
     // Bütçe/çağrı tavanı ya da geçici yapay zekâ kesintisi: ihbar kaybolmasın, sonraki çalışmada yeniden denensin
+    if (isTransientAi(e) && spend.usd - spentBefore > PAID_USD && !retryLeft(`dm:${tip.id}`, 2)) {
+      await push(`DM'deki konu 3 denemede de tamamlanamadı (yapay zeka hatası), bırakıldı: ${tip.text.slice(0, 140)}`, { title: "DM ihbarı", level: "warn" });
+      return false;
+    }
     if (isTransientAi(e)) { const ids = new Set(tip.ids ?? [tip.id]); state.dmSeen = state.dmSeen.filter((x) => !ids.has(x)); saveState(); log("DM ihbarı geçici engel nedeniyle bekletildi:", String(e.message).slice(0, 120)); return false; }
     // Güvenlik filtresi reddi çoğu zaman yanlış alarm: DM'yi bir kez sonraki çalışmaya bırak, ikinci retde kullanıcıya bildir
     if (/Claude reddetti/.test(String(e?.message ?? ""))) {
@@ -1310,7 +1427,7 @@ async function publishDmTip() {
     throw e;
   }
   if (!ready && lastDup) { await push(`DM'deki konu yakın zamanda zaten paylaşıldı, tekrar yapılmadı: ${String(lastDup.headline ?? lastDup.title ?? "").slice(0, 120)}`, { title: "DM ihbarı", level: "ok", click: lastDup.permalink ?? "" }); return false; }
-  if (!ready) { await push(`DM'deki konu doğrulanamadı, paylaşılmadı: ${tip.text.slice(0, 140)}`, { title: "DM ihbarı", level: "warn" }); return false; }
+  if (!ready) { await push(`DM'deki konu paylaşılamadı: ${tip.text.slice(0, 140)}\nNeden: ${lastReject.map((f) => f.note).join(" | ").replace(/\s+/g, " ").slice(0, 300) || "doğrulanamadı"}`, { title: "DM ihbarı", level: "warn" }); return false; }
   const res = await renderAndPublish(ready, { category, sourceName: ready.sourceName, ids: pick.ids, kind, title: ready.post.slides[0]?.title, srcUrls: items.map((i) => i.url).filter(Boolean) });
   if (res && ["bilgi", "arastirma"].includes(kind)) infoToday++; // bilgi kotası güncellenir (G18)
   return !!res;
@@ -1545,10 +1662,13 @@ try {
       for (const k of new Set((x.fails ?? []).map((f) => f?.item).filter(Boolean))) whyCounts[k] = (whyCounts[k] ?? 0) + 1;
     }
     const whyDist = Object.entries(whyCounts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "tr")).slice(0, 6).map(([k, n]) => `${k}: ${n}`).join(", ");
+    // Önemli haber takibi: son 24 saatte temel kaynaklarda çıkıp yayınlanamayanlar, gerekçesiyle
+    const missed = missedMust(state.watch ?? {});
     const msg = [
-      `📊 Günlük özet ${today}: ${done.length} paylaşım, ${d.drafts} taslak, ${d.approved} onay, ${d.rejected} red.`,
+      `📊 Günlük özet ${today}: ${done.length} paylaşım, ${d.drafts} taslak, ${d.approved} onay, ${d.rejected} red${d.free ? `, ${d.free} haber para harcanmadan elendi` : ""}. Harcama ${(d.usd ?? 0).toFixed(2)} USD.`,
       whyDist ? `Eleme nedenleri: ${whyDist}` : "",
       done.length ? "\nPaylaşılanlar:\n" + done.map((p) => `- ${p.headline ?? p.title ?? p.kind} (${p.kind}) ${p.permalink ?? ""}`).join("\n") : "\nBugün paylaşım yok.",
+      missed.length ? `\nKaçan önemli haberler (${missed.length}):\n` + missed.slice(0, 8).map((x) => `- ${x.title.slice(0, 100)}: ${x.why.slice(0, 120)}`).join("\n") : "",
       rej.length ? "\nElenen taslaklar:\n" + rej.slice(-8).map((x) => `- ${String(x.title ?? "").slice(0, 90)}: ${(x.fails ?? []).slice(0, 2).map((f) => `${f.item}`).join(", ")}`).join("\n") : "",
     ].filter(Boolean).join("\n");
     log(msg);

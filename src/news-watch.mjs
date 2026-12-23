@@ -1,0 +1,85 @@
+// Önemli haber takibi (kullanıcı 2026-12-23: "hiçbir haberi kaçırmayalım, gerekirse sistem oluştur").
+// Camianın takip ettiği resmî gelişmeler (CrossFit Games/Open/yarı finaller, HYROX, World Fitness Project, büyük throwdown'lar: tarih, bilet, kayıt,
+// eleme, kural, sonuç) temel kaynaklarda çıkınca burada izlenir. Seçici düşük puan verirse taban puan uygulanır; birkaç çalışma boyunca hiç
+// seçilmezse aday olarak öne alınır; yine de çıkmazsa gerekçesiyle gün sonu özetine yazılır. Yapay zeka çağrısı yapmaz, kayıt state.watch içindedir.
+import { igHasDate } from "./ig-watch.mjs";
+
+const TOPIC = /\bcrossfit\b[^.]{0,40}\b(games|open|quarter-?finals?|semi-?finals?|season|rulebook)\b|\b(quarter|semi)-?finals?\b|\bhyrox\b|\bworld fitness (project|championships?|series)\b|\bwfp\b|\bwfc\b|rogue invitational|wodapalooza|\bwza\b|throwdown|\bathx\b|\bdeka\b|masters fitness (championship|collective)|mayhem (classic|madness)|copa sur|syndicate crown|torian pro|\btfx\b|mad fitness/i;
+const ACTION = /\b(dates?|schedule|calendar|tickets?|registrations?|host(s|ed)?|host city|venue|location|headed to|heads to|moves? to|returns? to|comes? to|coming to|heading to|expands?|adds?|added|new (race|city|event|format|division|rules?)|rulebook|rule changes?|format|qualif\w*|roster|line-?up|field|results?|winners?|wins?|won|crowned|rankings?|leaderboard|records?|announce[sd]?|announcement|unveil\w*|reveal\w*|confirm\w*|launch(es|ed)?|cancel\w*|postpone\w*|bans?|banned|prize|olympics?)\b/i;
+const NOISE = /\b(how to(?! (qualify|register|enter|get tickets|buy tickets))|how i|tips|guide|training plan|program(me)?s?|training (for|tips|block)|best (shoes|gear|supplements?)|shoes?|review(ed|s)?|deals?|discounts?|(?<!on )sale|coupon|podcast|opinion|why (you|i|we)|my (first|race)|i (ran|tried|did|learned)|beginner'?s?|nutrition|diet|supplements?|recipes?|mobility|injur\w*|die[sd]?|death|dead|tragedy|tragic|killed|arrest\w*|lawsuits?|sued|sponsor\w*|partnership|partners with|net worth|wife|husband|girlfriend|boyfriend|vs\.? )\b/i;
+
+// Yazıma hiç gitmeyecek konular, yapay zekaya sorulmadan elenir. Türkçede \b çalışmaz (ş, ğ, ı): harf sınırı elle yazılır.
+const JUNK = [
+  [/\b(tragedy|tragic|dies|died|death|dead|killed|fatal|funeral|obituary)\b|(?<!\p{L})(öldü|ölüm\p{L}*|hayatını kaybet\p{L}*|vefat\p{L}*|cenaze\p{L}*|kazada|kaza geçir\p{L}*)(?!\p{L})/iu, "ölüm/kaza haberi"],
+  [/otel rezervasyon|konaklama duyuru|vize seminer|gelişim seminer|hakem semineri|antrenör semineri/iu, "seminer/konaklama duyurusu"],
+];
+export function junkReason(item) {
+  const t = String(item.title ?? "");
+  // Rekor "ölü" gibi mecazlar değil, yalnızca başlık: gövdede geçen tek sözcük haberi elemesin
+  return (JUNK.find(([re]) => re.test(t)) ?? [])[1] ?? "";
+}
+
+/** Temel kaynaktaki (config core) ya da izlenen resmî hesaptaki önemli gelişme mi? Gerekçe metni ya da "". */
+export function mustCover(item) {
+  const t = String(item.title ?? "").replace(/^@\S+ Instagram paylaşımı:\s*/, "");
+  if (item.curated) {
+    // Organizatör paylaşımlarının çoğu tekrar ve geri sayım: yalnızca konusu (kayıt, eleme, bilet, yer, sonuç) VE açık tarihi olan paylaşım önemli sayılır
+    const c = `${t}\n${item.text ?? ""}`;
+    return /\b(registrations?|register|qualif\w*|results?|tickets?|venue|save the date|announce[sd]?|champions?|rulebook)\b|kayıt|kayit|ön eleme|sonuç|açıkland|bilet/iu.test(c) && igHasDate(c) ? "organizatör duyurusu" : "";
+  }
+  if (!item.core || NOISE.test(t) || /\?\s*$/.test(t)) return "";
+  const topic = t.match(TOPIC);
+  return topic && ACTION.test(t) ? `resmî gelişme: ${topic[0].toLowerCase().slice(0, 40)}` : "";
+}
+
+const DAY = 864e5;
+/** Önemli adayları kayda geçirir ve kaç seçim turunda göründüğünü sayar. 10 günden eski kayıt silinir. */
+export function trackMust(watch, items, now = Date.now()) {
+  for (const [id, w] of Object.entries(watch)) if (now - Date.parse(w.last ?? 0) > 10 * DAY) delete watch[id];
+  for (const i of items) {
+    if (!i.must) continue;
+    const w = (watch[i.id] ??= { t: String(i.title ?? "").slice(0, 160), u: String(i.url ?? "").slice(0, 300), first: new Date(now).toISOString(), n: 0, st: "", why: "" });
+    w.n++; w.last = new Date(now).toISOString();
+  }
+  return watch;
+}
+
+/** Sonucu yazar: "yayında", "elendi", "tekrar", "bekliyor". Kayıtta olmayan haber için bir şey yapmaz. */
+export function markMust(watch, ids, st, why = "") {
+  for (const id of ids ?? []) if (watch[id]) { watch[id].st = st; watch[id].why = String(why).replace(/\s+/g, " ").slice(0, 200); }
+}
+
+/** Seçici önemli habere 5-6 verdiyse eşik puanına çıkarılır (ön eleme, süzgeç ve denetçi yine çalışır). */
+export function raiseMust(picks, items, floor) {
+  for (const p of picks) {
+    const it = items.find((i) => (p.ids ?? []).includes(i.id) && i.must);
+    if (!it) continue;
+    p.must = it.must;
+    if (p.score >= 5 && p.score < floor) { p.was = p.score; p.score = floor; }
+  }
+  return picks;
+}
+
+const guessKind = (t) => (/\b(dates?|schedule|tickets?|registrations?|venue|headed to|qualif\w*|coming to|comes to|adds?|new (race|city|event))\b/i.test(t) && !/\b(results?|wins?|won|winners?|crowned|rankings?)\b/i.test(t) ? "duyuru" : "haber");
+const guessCategory = (t, cat) => (/hyrox/i.test(t) ? "hyrox" : /\bathx\b|\bdeka\b|spartan/i.test(t) ? "fonksiyonel" : /crossfit|semi-?final|quarter-?final|throwdown|world fitness|\bwf[pc]\b|rogue|wodapalooza|\bwza\b|mayhem|copa sur|games/i.test(t) ? "crossfit" : cat || "genel");
+/**
+ * En az `minRuns` seçim turunda görünüp hiç seçilmeyen önemli haber aday olarak eklenir (yalnızca temel haber siteleri; organizatör
+ * hesapları aynı çağrıyı her gün yinelediği için dahil değil). Zaten sonuçlanan ya da benzeri paylaşılan haber eklenmez.
+ */
+export function overduePicks(watch, items, picks, { minRuns = 3, max = 1, score = 7, isDup = () => false } = {}) {
+  const chosen = new Set(picks.flatMap((p) => p.ids ?? [])), out = [];
+  for (const i of items) {
+    if (out.length >= max) break;
+    const w = watch[i.id];
+    if (!i.must || i.curated || !w || w.st || w.n < minRuns || chosen.has(i.id)) continue;
+    if (isDup(i)) { markMust(watch, [i.id], "tekrar", "benzeri daha önce paylaşıldı"); continue; }
+    out.push({ ids: [i.id], score, category: guessCategory(i.title, i.feedCat), kind: guessKind(i.title), format: "carousel", why: "önemli haber takibi: seçilmeden bekliyordu", must: i.must });
+  }
+  return out;
+}
+
+/** Son `hours` saatte ilk kez görülüp yayınlanmayan önemli haberler, gerekçesiyle (gün sonu özeti). */
+export function missedMust(watch, now = Date.now(), hours = 24) {
+  return Object.values(watch).filter((w) => now - Date.parse(w.first ?? 0) <= hours * 36e5 && !["yayında", "tekrar"].includes(w.st))
+    .map((w) => ({ title: w.t, url: w.u, why: w.why || (w.st === "elendi" ? "elendi" : "seçilmedi (puanı düşük ya da sırada)") }));
+}

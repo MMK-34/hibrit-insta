@@ -432,6 +432,136 @@ try {
       throw new Error(`boş country Türkiye ATHX geçmeliydi: ${JSON.stringify(rAthxTr)}`);
     }
   });
+
+  // 14) Küçük metin düzeltmesi (repair.mjs): yalnızca kaynakta/postta olan bilgiyle değiştirir, yarım düzeltme bırakmaz
+  await check("repair.mjs applyEdits", async () => {
+    const { applyEdits } = mods.get("repair.mjs");
+    const post = {
+      caption: "HYROX Helsinki sonuçları belli oldu. Dearden 57:10 ile kazandı.", eventName: "HYROX Helsinki", country: "Finlandiya", place: "Helsinki",
+      slides: [{ type: "cover", title: "HYROX Helsinki'de Dearden kazandı", hl: "Dearden" }, { type: "text", title: "Yarış", body: "Dearden 57:10 ile kazandı.", bullets: ["2. sırada Moriarty var"] }, { type: "end", title: "Sizce?" }],
+    };
+    const src = "Moriarty wins by seven seconds as Dearden takes the HYROX Helsinki title in 57:17 in January.";
+    const ok = applyEdits(post, [{ find: "57:10", replace: "57:17" }], src);
+    if (!ok.ok || !ok.post.caption.includes("57:17") || !ok.post.slides[1].body.includes("57:17") || post.caption.includes("57:17")) throw new Error(`sayı düzeltmesi: ${JSON.stringify(ok).slice(0, 200)}`);
+    if (!applyEdits(post, [{ find: "2. sırada Moriarty var", replace: "Fark 7 saniye oldu" }], src).ok) throw new Error("yazıyla verilen sayı (seven) kabul edilmeliydi");
+    const bad = [
+      [[{ find: "57:10", replace: "56:01" }], "sayı"], [[{ find: "Dearden 57:10 ile kazandı.", replace: "Yarışı Hunter McIntyre kazandı." }], "ad"],
+      [[{ find: "belli oldu", replace: "@hyroxworld sayfasında" }], "adres"], [[{ find: "Postta olmayan parça", replace: "x" }], "bulunamadı"], [[], "boş"],
+      [[{ find: post.caption, replace: "" }], "boş kaldı"], [[{ find: "57:10", replace: "57:17" }, { find: "Helsinki", replace: "Tampere şehri 2031" }], "sayı"],
+    ];
+    for (const [ed, why] of bad) { const r = applyEdits(post, ed, src); if (r.ok || !r.reason.includes(why)) throw new Error(`reddedilmeliydi (${why}): ${JSON.stringify(r).slice(0, 160)}`); }
+    // Parça sözcüğün ya da sayının ortasında değiştirilmez; ardındaki ek yeni ada uyar
+    const p2 = { caption: "Yarış 15 Ocak 2015'te Miami'de yapıldı. Final 2027'de.", slides: [{ type: "cover", title: "MİAMİ'DE YARIŞ" }] };
+    const r2 = applyEdits(p2, [{ find: "15", replace: "16" }, { find: "Miami", replace: "Orlando" }, { find: "2027", replace: "2026" }, { find: "MİAMİ", replace: "ORLANDO" }], "16 Orlando 2026");
+    if (r2.post?.caption !== "Yarış 16 Ocak 2015'te Orlando'da yapıldı. Final 2026'da." || r2.post.slides[0].title !== "ORLANDO'DA YARIŞ") throw new Error(`sınır/ek: ${JSON.stringify(r2).slice(0, 220)}`);
+    const drop = applyEdits(post, [{ find: "Dearden 57:10 ile kazandı.", replace: "" }, { find: "2. sırada Moriarty var", replace: "" }], src);
+    if (drop.ok !== true || drop.post.slides.length !== 2) throw new Error(`içi boşalan slayt atılmalıydı: ${JSON.stringify(drop).slice(0, 200)}`);
+  });
+
+  // 15) Denetçi sonucu: düzeltilebilir / düzeltilemez ayrımı (verify.mjs)
+  await check("verify.mjs fixableFails", async () => {
+    const v = mods.get("verify.mjs"), f = (item, note = "yanlış") => ({ model: "x", item, note });
+    if (!v.fixableFails([f("tarih"), f("dil")])) throw new Error("tarih/dil düzeltilebilir olmalı");
+    for (const bad of [[], [f("kaynak", "kaynak açılamadı")], [f("tarih"), f("hata")], [f("tarih", "Madde denetlenmedi")]]) if (v.fixableFails(bad)) throw new Error(`düzeltilebilir sayılmamalı: ${JSON.stringify(bad)}`);
+  });
+
+  // 16) Kaynak metni hazırlığı (sources.mjs + article.mjs)
+  await check("sources.mjs kategori temizliği, eski haber, kanıt sayfası", async () => {
+    const { dropCategories, bestText, staleReason, evidenceUrls } = mods.get("sources.mjs");
+    // Noktasız Instagram açıklaması tümüyle silinmemeli (Athens Throwdown 2027 haberi böyle kayboldu)
+    const ig = "ATHENS THROWDOWN 2027\nOnline Qualifier: 11-25 January\nFinals 16-18 April 2027 in Athens\nElite Division, RX Division, Scaled Division\nRegister now";
+    const d = dropCategories(ig);
+    if (!/16-18 April 2027/.test(d) || !/11-25 January/.test(d)) throw new Error(`tarih satırları silindi: ${d}`);
+    if (dropCategories("Yarış 5 Mayıs'ta. Kategoriler: Elite, RX ve Masters. Kayıtlar 1 Mart'ta açılacak. Parkur sahilde kurulacak ve ulaşım ücretsiz olacak.").includes("Masters")) throw new Error("kategori cümlesi kaldı");
+    const one = "Elite Division final April 2027 Athens";
+    if (dropCategories(one) !== one) throw new Error("tek cümlelik metin boşaltıldı");
+    if (bestText("", "a".repeat(900)).length !== 900 || bestText("b".repeat(500), "a".repeat(900))[0] !== "b") throw new Error("bestText");
+    const now = Date.parse("2026-12-23T09:00:00Z");
+    const st = [[{ published: "2026-08-23T10:00:00Z" }, "haber", true], [{ published: "2026-12-22T10:00:00Z" }, "haber", false], [{ published: "" }, "haber", false],
+      [{ published: "2026-12-01T10:00:00Z" }, "duyuru", false], [{ published: "2025-10-13T10:00:00Z", modified: "2026-12-16T10:00:00Z" }, "duyuru", false], [{ published: "2025-10-13T10:00:00Z" }, "duyuru", true]];
+    for (const [p, k, want] of st) if (!!staleReason(p, k, now) !== want) throw new Error(`staleReason ${JSON.stringify(p)} ${k}`);
+    const ev = evidenceUrls([{ url: "https://a.com/x" }, { url: "https://b.com/y/" }, { url: "https://b.com/y" }, { url: "https://www.instagram.com/p/abc/" }, { url: "http://c.com/z" }, { url: "" }], ["https://www.a.com/x/"]);
+    if (JSON.stringify(ev) !== JSON.stringify(["https://b.com/y/"])) throw new Error(`evidenceUrls: ${JSON.stringify(ev)}`);
+    const { pageText } = await import("../src/article.mjs");
+    const html = `<html><body><nav>Menü</nav><article><p>${"Yarış 5 Mayıs 2027 tarihinde Antalya sahilinde başlayacak. ".repeat(6)}</p></article><footer>Çerez politikası</footer></body></html>`;
+    if (!/5 Mayıs 2027/.test(pageText(html)) || /Çerez/.test(pageText(html))) throw new Error("pageText");
+  });
+
+  // 17) Kitle kuralı: ücretli yazımdan önce kaynak metnine uygulanan hali (audience.mjs)
+  await check("audience.mjs offAudienceSource + isMajorRun", async () => {
+    const { offAudienceSource, isMajorRun } = mods.get("audience.mjs");
+    const long = " The runners completed the local course in heavy rain and the organisers thanked every volunteer.".repeat(5);
+    const cases = [
+      [{ kind: "haber", category: "kosu", score: 7 }, `County half marathon draws record crowd.${long}`, true],
+      [{ kind: "haber", category: "kosu", score: 7 }, `County half marathon won by Turkish runner Aras Kaya.${long}`, false],
+      [{ kind: "haber", category: "kosu", score: 7 }, `BMW Berlin-Marathon 2027 registration opens.${long}`, false],
+      [{ kind: "haber", category: "kosu", score: 7 }, "Kısa özet", false],
+      [{ kind: "haber", category: "crossfit", score: 7 }, `Local throwdown results.${long}`, false],
+      [{ kind: "hikaye", category: "crossfit", score: 9 }, `He lost his leg and still trains.${long}`, true],
+      [{ kind: "haber", category: "su", score: 7 }, `Istanbul Bosphorus swim opens entries.${long}`, false],
+      [{ kind: "haber", category: "kosu", score: 9 }, `New world record in the mile.${long}`, false],
+    ];
+    for (const [pick, text, want] of cases) if (!!offAudienceSource(pick, [{ title: text.slice(0, 60), text }]) !== want) throw new Error(`${pick.kind}/${pick.category}: ${text.slice(0, 50)} != ${want}`);
+    const major = [["BMW Berlin-Marathon", true], ["New York City Marathon", true], ["Londra Maratonu'nda", true], ["2027 London Marathon", true], ["Yarı maraton dünya rekoru kırıldı", true], ["Worcester City Marathon", false], ["İzmir Yarı Maratonu", false]];
+    for (const [t, want] of major) if (isMajorRun(t) !== want) throw new Error(`isMajorRun ${t} != ${want}`);
+  });
+
+  // 21) Yapay zeka kesintisi haberi düşürmez, istek hatası ve kredi hatası kesinti sayılmaz
+  await check("plan.mjs isAiOutage", async () => {
+    const { isAiOutage, BudgetError } = mods.get("plan.mjs"), { default: A } = await import("@anthropic-ai/sdk");
+    const err = (status, type, message) => A.APIError.generate(status, { type: "error", error: { type, message } }, undefined, new Headers());
+    for (const x of [err(529, "overloaded_error", "Overloaded"), err(500, "api_error", "x"), err(429, "rate_limit_error", "x"), new A.APIConnectionError({ message: "Connection error." }), new A.APIConnectionTimeoutError()]) if (!isAiOutage(x)) throw new Error(`kesinti sayılmadı: ${x.message}`);
+    for (const x of [err(400, "invalid_request_error", "bad"), err(401, "authentication_error", "x"), err(400, "invalid_request_error", "Your credit balance is too low"), err(429, "rate_limit_error", "You have reached your usage limit"), new Error("x"), new BudgetError("x")]) if (isAiOutage(x)) throw new Error(`kesinti sayıldı: ${x.message}`);
+  });
+
+  // 18) Önemli haber takibi (news-watch.mjs)
+  await check("news-watch.mjs önemli haber takibi", async () => {
+    const n = mods.get("news-watch.mjs"), core = (title) => ({ id: title, title, core: true, url: "https://ornek.com/a" });
+    const yes = ["2027 World Fitness Championship Headed to ESPN Wide World of Sports in Orlando", "2026 World Fitness Project Season Results", "2027 CrossFit Games Rulebook Released: Fixed Prize Purse, Pairs Division, and Key Dates",
+      "How to Qualify for the 2027 Far East Throwdown: New 3-Stage Path for Individuals", "2027 CrossFit Games Tickets Go on Sale in January", "HYROX Targets Brisbane 2032 Through the Host City Route After IOC Snub", "Driscoll Defends Title as Eybergen Wins Women's Pro at HYROX Vancouver"];
+    const no = ["How to Train for Your First HYROX", "5 Fantastic Benefits of The Bus Driver Exercise", "HYROX Shoes on Sale: Best Deals", "Why I Quit CrossFit After My First Open", "Will HYROX Be an Olympic Sport?", "CrossFit Games Athlete Injured in Training"];
+    for (const t of yes) if (!n.mustCover(core(t))) throw new Error(`önemli sayılmadı: ${t}`);
+    for (const t of no) if (n.mustCover(core(t))) throw new Error(`önemli sayıldı: ${t}`);
+    if (n.mustCover({ ...core(yes[0]), core: false })) throw new Error("temel kaynak olmayan haber önemli sayıldı");
+    const ig = (text) => ({ id: "ig:1", title: `@hesap Instagram paylaşımı: ${text.split("\n")[0]}`, text, curated: true });
+    for (const t of ["ATHENS THROWDOWN 2027\nOnline Qualifier 11-25 January 2027\nRegistration is now open", "Kayıtlar 5 Ocak'ta açılıyor", "Final results\nSaturday, December 19"]) if (!n.mustCover(ig(t))) throw new Error(`organizatör duyurusu önemli sayılmadı: ${t}`);
+    for (const t of ["3 days to go, are you ready?", "Registration is open, link in bio", "Harika bir gündü, 19 Aralık'tan kareler", "Podium moments from the 2026 season"]) if (n.mustCover(ig(t))) throw new Error(`organizatör paylaşımı önemli sayıldı: ${t}`);
+    for (const [t, want] of [["Tragedy Strikes HYROX Event as Coach Dies", true], ["Maratonda kazada hayatını kaybetti", true], ["Antrenör Vize Semineri duyurusu", true], ["Ravera üst üste 5. kez kazandı", false], ["CrossFit Games'te kazanan isimler", false], ["Deadline approaching for entries", false]]) if (!!n.junkReason({ title: t }) !== want) throw new Error(`junkReason ${t} != ${want}`);
+    const now = Date.parse("2026-12-23T09:00:00Z"), items = [{ ...core(yes[0]), must: "x" }, { ...core(yes[3]), must: "x" }, core(no[0])], watch = {};
+    for (let k = 0; k < 2; k++) { n.trackMust(watch, items, now + k * 36e5); if (n.overduePicks(watch, items, []).length) throw new Error("3 turdan önce öne alındı"); }
+    n.trackMust(watch, items, now + 2 * 36e5);
+    const late = n.overduePicks(watch, items, []);
+    if (late.length !== 1 || late[0].kind !== "duyuru" || late[0].category !== "crossfit" || late[0].score !== 7) throw new Error(`overduePicks: ${JSON.stringify(late)}`);
+    if (n.overduePicks(watch, items, [], { isDup: () => true }).length) throw new Error("tekrar öne alındı");
+    if (n.overduePicks(watch, items, []).length) throw new Error("sonuçlanan haber yeniden öne alındı");
+    if (n.missedMust(watch, now + 3 * 36e5).length !== 0) throw new Error("tekrar olan haber kaçan sayıldı");
+    n.markMust(watch, [items[0].id], "elendi", "kaynak: açılamadı");
+    if (n.missedMust(watch, now + 3 * 36e5)[0]?.why !== "kaynak: açılamadı") throw new Error("kaçan haber gerekçesi");
+    const picks = [{ ids: [items[0].id], score: 6 }, { ids: [items[1].id], score: 4 }, { ids: [items[2].id], score: 6 }];
+    n.raiseMust(picks, items, 7);
+    if (picks.map((p) => p.score).join() !== "7,4,6") throw new Error(`raiseMust: ${picks.map((p) => p.score)}`);
+    n.trackMust(watch, [], now + 11 * 864e5);
+    if (Object.keys(watch).length) throw new Error("eski kayıt silinmedi");
+  });
+
+  // 19) Kapak yazısı: İngilizce adlarda noktalı büyük İ yok, Türkçe ekte var (render.mjs)
+  await check("render.mjs trUpper", async () => {
+    const { trUpper } = mods.get("render.mjs");
+    const cases = [["CrossFit'in 2027 takvimi", "CROSSFIT'İN 2027 TAKVİMİ"], ["Semifinals: Italian Showdown", "SEMIFINALS: ITALIAN SHOWDOWN"], ["HYROX'un ilk yarışı", "HYROX'UN İLK YARIŞI"], ["Ultra-Trail Cappadocia", "ULTRA-TRAIL CAPPADOCIA"], ["Berlin'de kayıtlar açıldı", "BERLİN'DE KAYITLAR AÇILDI"], ["Fikowski’nin derecesi", "FIKOWSKI’NİN DERECESİ"]];
+    for (const [a, want] of cases) if (trUpper(a) !== want) throw new Error(`${a} -> ${trUpper(a)} (beklenen ${want})`);
+  });
+
+  // 20) Sayfası sunucuya açılmayan yayın (403): metin kendi haber akışından alınır (collect.mjs)
+  await check("collect.mjs articlePage akış yedeği", async () => {
+    if (!mockAgent) throw new Error("sahte ağ kurulmadı");
+    const body = "Dünya şampiyonası Orlando'da yapılacak ve biletler ocakta satışa çıkacak. ".repeat(12);
+    const site = mockAgent.get("https://thebarbellspin.com");
+    site.intercept({ path: "/haber-1/", method: "GET" }).reply(403, "Forbidden", { headers: { "content-type": "text/html" } }).persist();
+    site.intercept({ path: "/feed/", method: "GET" }).reply(200, `<?xml version="1.0"?><rss xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><item><title>Haber</title><link>https://thebarbellspin.com/haber-1/</link><content:encoded><![CDATA[<p>${body}</p>]]></content:encoded></item></channel></rss>`, { headers: { "content-type": "application/rss+xml" } }).persist();
+    const { articlePage } = mods.get("collect.mjs");
+    const p = await articlePage("https://thebarbellspin.com/haber-1/?utm=x");
+    if (!/Orlando/.test(p.text)) throw new Error(`akış metni alınamadı: ${JSON.stringify(p).slice(0, 160)}`);
+  });
 } finally {
   if (safeNetMod && origDispatch) safeNetMod.SAFE_AGENT.dispatch = origDispatch;
   globalThis.fetch = origFetch;

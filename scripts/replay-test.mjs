@@ -45,7 +45,8 @@ function checkPostOutput(res, checks = {}) {
 for (const tc of fixtures.cases) {
   const input = structuredClone(fixtures.basePost);
   Object.assign(input, tc.override ?? {});
-  const res = guardPost(input, { sourceName: tc.sourceName ?? fixtures.sourceName });
+  // Saat sabit: tarih kuralları ("tarihi geçmiş olay") gerçek güne göre sonuç değiştirmesin
+  const res = guardPost(input, { sourceName: tc.sourceName ?? fixtures.sourceName, now: new Date(tc.now ?? fixtures.now) });
 
   const reasons = [];
   if (Boolean(res.ok) !== Boolean(tc.expectOk)) {

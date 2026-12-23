@@ -43,17 +43,20 @@ function wordNumbers(t, ours = false) {
 const digitsOf = (x) => x.replace(/\D/g, "").replace(/^0+(?=\d)/, "");
 const numTokens = (t) => (String(t ?? "").match(/\d+(?:[.,:]\d+)*/g) ?? []).map(digitsOf);
 // Süre iki türlü yazılabilir: "1:12" ile "1 dakika 12 saniye", "1:02:14" ile "1 saat 2 dakika 14 saniye". Bütünü karşılaştırılır, parçaları tek başına bilinen sayı sayılmaz
-const DURATION = /(?<![\d.,:])(\d+)\s?(?:(?:saat|dakika)\p{L}*|(?:sa|dk|hours?|hrs?|h|minutes?|mins?|m)(?!\p{L}))\.?,?\s?(?:ve\s|and\s)?(\d{1,2})\s?(?:(?:dakika|saniye)\p{L}*|(?:dk|sn|minutes?|mins?|m|seconds?|secs?|s)(?!\p{L}))(?:\.?,?\s?(?:ve\s|and\s)?(\d{1,2})\s?(?:saniye\p{L}*|(?:sn|seconds?|secs?|s)(?!\p{L})))?/giu;
-const durNum = ([, a, b, c]) => digitsOf(`${a}${b.padStart(2, "0")}${c ? c.padStart(2, "0") : ""}`);
+const [HR, MIN, SEC, JOIN] = [String.raw`\s?(?:saat\p{L}*|(?:sa|hours?|hrs?|h)(?!\p{L}))`, String.raw`\s?(?:dakika\p{L}*|(?:dk|minutes?|mins?|m)(?!\p{L}))`, String.raw`\s?(?:saniye\p{L}*|(?:sn|seconds?|secs?|s)(?!\p{L}))`, String.raw`\.?,?\s?(?:ve\s|and\s)?`];
+// Saat + dakika (+ saniye) ya da dakika + saniye: "400 m, 1 dakika 12 saniye" tek süre sanılmaz
+const DURATION = new RegExp(String.raw`(?<![\d.,:])(\d+)(?:${HR}${JOIN}(\d{1,2})${MIN}(?:${JOIN}(\d{1,2})${SEC})?|${MIN}${JOIN}(\d{1,2})${SEC})`, "giu");
+const durNum = ([, a, b, c, d]) => digitsOf(`${a}${(b ?? d).padStart(2, "0")}${c ? c.padStart(2, "0") : ""}`);
+const plainI = (t) => String(t ?? "").replace(/İ/g, "i"); // "BİN", "DAKİKA": düzenli ifadede /i bayrağı İ ile i harfini eşlemez
 /** Metinde geçen ya da ondan doğrudan çıkan sayılar (noktasız yazımla). */
-function knownNumbers(t, own) {
-  const nums = new Set(numTokens(t));
+function knownNumbers(text, own) {
+  const t = plainI(text), nums = new Set(numTokens(t));
   // "2,5 bin", "40K", "1.5 million"; tam sayılı "2 bin" wordNumbers'ta
   const rest = t.replace(/(?<![\d.,:])(\d+)(?:[.,](\d{1,2}))?\s?(bin|thousand|k|milyon|million)(?!\p{L})/giu, (m, a, b, u) => { const k = /^m/i.test(u) ? 1e6 : 1e3; if (b || !/^(?:bin|thousand)$/i.test(u)) nums.add(String(Math.round(Number(`${a}.${b ?? 0}`) * k))); return b ? " " : m; });
   for (const n of [...wordNumbers(rest), ...wordNumbers(own, true)]) nums.add(String(n));
   // Noktalı/eğik çizgili tarih: "15.12.2026" biliniyorsa "15 Aralık 2026" yazılabilir
   for (const m of t.matchAll(/(?<!\d)(\d{1,2})[./](\d{1,2})[./](\d{4})(?!\d)/g)) for (const x of m.slice(1)) nums.add(digitsOf(x));
-  for (const m of t.matchAll(DURATION)) nums.add(durNum(m)).add(durNum([m[0], m[1], m[2]]));
+  for (const m of t.matchAll(DURATION)) nums.add(durNum(m)).add(durNum([m[0], m[1], m[2] ?? m[4]]));
   for (const m of t.matchAll(/(?<![\d.,:])(\d+:\d{2}):\d{2}(?!\d)/g)) nums.add(digitsOf(m[1])); // 1:18:05 -> "1 saat 18 dakika"
   // "57:17.4" -> 57:17, "10.0 km" -> 10 km, "6:30 p.m." -> 18.30
   for (const m of t.matchAll(/(?<![\d.,:])(\d+(?::\d{2})+)[.,]\d{1,3}(?!\d)|(?<![\d.,:])(\d+)[.,]0(?!\d)/g)) nums.add(digitsOf(m[1] ?? m[2]));
@@ -121,10 +124,10 @@ export function applyLines(post, lines, sourceText = "") {
   for (const [no, text] of put) {
     const was = old[no - 1].text;
     if ((text.match(/https?:|www\.|@/gi) ?? []).length > (was.match(/https?:|www\.|@/gi) ?? []).length) return { ok: false, reason: "düzeltme adres ya da hesap adı ekliyor" };
-    const badNum = numTokens(local(text.replace(DURATION, (...m) => (nums.has(durNum(m)) ? " " : m[0])))).find((n) => !nums.has(n));
+    const badNum = numTokens(local(plainI(text).replace(DURATION, (...m) => (nums.has(durNum(m)) ? " " : m[0])))).find((n) => !nums.has(n));
     if (badNum) return { ok: false, reason: `düzeltme kaynakta olmayan sayı ekliyor (${badNum})` };
     // Cümle başı büyük harfi özel ad sayılmaz; cümle içindeki büyük harfli bilinmeyen sözcük yeni bir addır. Tümü büyük harfli satırda ("KADRO DEĞİŞTİ") ad ayırt edilemez, denetçiye kalır
-    const badName = /\p{Ll}/u.test(text) && [...text.matchAll(/(?<=[\p{L}\p{N},;)] )\p{Lu}[\p{L}]{2,}/gu)].map((m) => m[0]).find((w) => !knownWord(fold(w)));
+    const badName = /\p{Ll}/u.test(text) && [...text.matchAll(/(?<=[\p{L}\p{N},;)] )\p{Lu}\p{L}{2,}\p{N}*/gu)].map((m) => m[0]).find((w) => !knownWord(fold(w)) && !knownWord(fold(w.replace(/\p{N}+$/u, "")))); // "RAX7" bütün olarak da tanınır
     if (badName) return { ok: false, reason: `düzeltme kaynakta olmayan ad ekliyor (${badName})` };
     const had = words(was); for (const w of words(text)) { const i = had.indexOf(w); if (i < 0) fresh++; else had.splice(i, 1); }
   }

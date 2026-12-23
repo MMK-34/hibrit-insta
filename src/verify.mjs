@@ -79,15 +79,17 @@ async function verifyOnce(model, payload, budget = {}, haveSource = false) {
 }
 
 /** Birincil metin: takip edilen haber sayfası, resmî kayıt ya da izlenen organizatörün kendi paylaşımı. */
-const primaryTexts = (sourceTexts) => sourceTexts.filter((s) => !s.weak && !/BİRİNCİL KANIT DEĞİL/.test(String(s.label ?? "")));
+const notPrimary = (s) => !!s.weak || /BİRİNCİL KANIT DEĞİL/.test(String(s.label ?? ""));
+const primaryTexts = (sourceTexts) => sourceTexts.filter((s) => !notPrimary(s));
 /**
  * Tek denetçi yeter mi? İkinci (pahalı) denetçi yalnızca birincil kaynak metni olmayan zayıf haberlerde (Instagram/DM ihbarı, kısa özet) çalışır
  * (kullanıcı kararı 2026-11-22). Yazar başka sayfalardan bilgi eklediyse (weak) birincil metin uzun da olsa ikinci denetçi bakar.
  * DM'den gelen Instagram gönderisi hangi hesabın olursa olsun gelebilir: uzun da olsa tek başına yetmez.
  */
 export function strongSource(sourceTexts = [], { referenceData = "", referenceIsSource = false, unread = false } = {}) {
-  // Resmî kayıt tek başına yeter; yazar bizim de açamadığımız bir sayfayı kanıt gösterdiyse ikinci denetçi bakar
-  if ((referenceIsSource || referenceData) && !unread) return true;
+  // Haberin kaynağı resmi kaydın kendisiyse yeter. Kayıt yalnızca ek bilgiyse (ad, tarih, yer) DM ihbarındaki, doğrulanmamış hesaptaki ya da yazarın
+  // bulduğu sayfadaki derece ve sonucu doğrulamaz: ikinci denetçi bakar. Yazar bizim de açamadığımız bir sayfayı kanıt gösterdiyse yine bakar.
+  if ((referenceIsSource || (referenceData && !sourceTexts.some((s) => s.dm || notPrimary(s)))) && !unread) return true;
   if (unread || sourceTexts.some((s) => s.weak)) return false;
   return primaryTexts(sourceTexts).some((s) => (!s.dm && String(s.text ?? "").length > 300) || (s.official && String(s.text ?? "").trim().length >= 80));
 }

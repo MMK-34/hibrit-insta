@@ -30,7 +30,7 @@ const GENERIC_TAGS = new Set(["#spor", "#sport", "#motivasyon", "#motivation", "
 const FIELDS = ["kicker", "title", "subtitle", "body", "label", "value"];
 // Kullanıcı kuralı: şapkalı harf yok (hâlâ -> hala, resmî -> resmi)
 const HAT = { "â": "a", "Â": "A", "î": "i", "Î": "İ", "û": "u", "Û": "U" };
-const plain = (t = "") => String(t).normalize("NFKC").replace(/[\u00e2\u00c2îÎûÛ]/g, (c) => HAT[c]).replace(/[’‘]/g, "'").replace(/\s*—\s*/g, ", ").replace(/–/g, "-");
+const plain = (t = "") => String(t).normalize("NFKC").replace(/[\uE000-\uF8FF]/g, "").replace(/[\u00e2\u00c2îÎûÛ]/g, (c) => HAT[c]).replace(/[’‘]/g, "'").replace(/\s*—\s*/g, ", ").replace(/–/g, "-");
 const clean = (t = "") => plain(t).replace(URL_RE, "").replace(MENTION_RE, "$1").replace(/[ \t]{2,}/g, " ").trim();
 const trNow = () => new Date(new Date().toLocaleString("en-US", { timeZone: POSTING.timezone }));
 

@@ -74,7 +74,7 @@ function toEvent(d) {
     fee: d.entry_fee_value ? `${Number(d.entry_fee_value)} ${d.entry_fee_currency ?? ""}`.trim() : "",
     address: strip(d.competition_address), instagram: d.instagram ?? "", website: d.website ?? "",
     organizer: strip(d.organized_by).slice(0, 400), info: strip(d.info).slice(0, 2500),
-    published: d.published_at ?? d.created_at, onsite: !!d.onsite, country: d.country, tz: d.timezone && okZone(d.timezone) ? d.timezone : undefined,
+    published: d.published_at ?? d.created_at, onsite: !!d.onsite, country: d.country, tz: d.timezone && !/^(?:etc\/)?(?:utc|gmt)/i.test(d.timezone) && okZone(d.timezone) ? d.timezone : undefined, // UTC: seçilmemiş alan, ülkenin saati geçerli
     // Yarış logosu: önce özgün yükleme (media/logo), yoksa küçük önizleme
     logo: (d.media ?? []).find((m) => m.collection_name === "logo")?.original_url || d.logo || "",
     // Organizatörün yüklediği kapak/galeri görselleri (etkinlik fotoğrafı adayı; görsel denetimden geçer)

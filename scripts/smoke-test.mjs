@@ -487,7 +487,12 @@ try {
     for (const [cap, ed, want] of [["Yarış 9 Ocak'ta başlıyor, 10 Ocak'ta bitiyor.", [["9 Ocak", "8 Ocak"], ["10 Ocak", "9 Ocak"]], "Yarış 8 Ocak'ta başlıyor, 9 Ocak'ta bitiyor."], ["Yarış 16 Ocak'ta başlıyor, 17 Ocak'ta bitiyor.", [["16 Ocak", "17 Ocak"], ["17 Ocak", "18 Ocak"]], "Yarış 17 Ocak'ta başlıyor, 18 Ocak'ta bitiyor."],
       ["Birinci 51:57, ikinci 56:06 ile bitirdi.", [["51:57", "56:06"], ["56:06", "51:57"]], "Birinci 56:06, ikinci 51:57 ile bitirdi."], ["57:10 ile 2. oldu. Derecesi 57:10.", [["57:10", "57:01"], ["57:10 ile 2. oldu", "57:10 ile 3. oldu"]], "57:01 ile 3. oldu. Derecesi 57:01."]])
       if (one(cap, ed.map(([find, replace]) => ({ find, replace })), `${cap} ${ed.flat().join(" ")}`) !== want) throw new Error(`zincir düzeltme: ${one(cap, ed.map(([find, replace]) => ({ find, replace })), ed.flat().join(" "))}`);
-    if (one("Yarış \uE000 başladı.", [{ find: "başladı", replace: "bitti" }], "bitti") !== "metinde özel işaret var") throw new Error("özel işaretli metin düzeltildi");
+    // Uzun parçanın içinde aynen kalan yer kısa düzeltmeye açıktır, düzeltmenin yazdığı yer kapalıdır; sayı ve saatin ortasına dokunulmaz
+    for (const [cap, ed, want] of [["HYROX London Elite 15 12 Aralık'ta yapılacak. HYROX London Elite 15 biletleri satışta.", [["HYROX London Elite 15 12 Aralık'ta", "HYROX London Elite 15 13 Aralık'ta"], ["Elite 15", ""]], "HYROX London 13 Aralık'ta yapılacak. HYROX London biletleri satışta."],
+      ["Yarış 9 Ocak'ta başlıyor, 10 Ocak'ta bitiyor. Kayıtlar 9 Ocak'ta kapanıyor.", [["9 Ocak'ta başlıyor, 10 Ocak'ta bitiyor", "7 Ocak'ta başlıyor, 9 Ocak'ta bitiyor"], ["9 Ocak", "8 Ocak"]], "Yarış 7 Ocak'ta başlıyor, 9 Ocak'ta bitiyor. Kayıtlar 8 Ocak'ta kapanıyor."],
+      ["15150 m parkurda 15 istasyon var.", [["15", "150"]], "15150 m parkurda 150 istasyon var."], ["Yayın 20.00'de başlıyor. 20 sporcu yarışacak.", [[".00'de", ".30'da"], ["20", "25"]], "Yayın 20.30'da başlıyor. 25 sporcu yarışacak."],
+      ["Yarış 9 Ocak'ta başlıyor, 10 Ocak'ta bitiyor.", [["9 Ocak'ta başlıyor", "8 Ocak'ta başlıyor"], ["başlıyor, 10", "başlıyor, 9"]], "Yarış 8 Ocak'ta başlıyor, 9 Ocak'ta bitiyor."]])
+      if (one(cap, ed.map(([find, replace]) => ({ find, replace })), `${cap} ${ed.flat().join(" ")}`) !== want) throw new Error(`iç içe düzeltme: ${one(cap, ed.map(([find, replace]) => ({ find, replace })), `${cap} ${ed.flat().join(" ")}`)}`);
     for (const [cap, find, replace, s, want] of cases) { const r = applyEdits({ caption: cap, slides: [{ type: "cover", title: "HYROX" }] }, [{ find, replace }], s); if (r.ok ? r.post.caption !== want : !r.reason.includes(want)) throw new Error(`${cap} [${find} -> ${replace}]: ${r.post?.caption ?? r.reason}`); }
     const tags = applyEdits({ ...p2, athleteName: "Miami Koşucusu", hashtags: ["#hyroxmiami", "#hyrox"] }, [{ find: "Miami", replace: "Orlando" }, { find: "MİAMİ", replace: "ORLANDO" }], "Orlando");
     if (tags.post?.hashtags.join() !== "#hyrox" || tags.post.athleteName !== "Orlando Koşucusu") throw new Error(`etiket/sporcu adı: ${JSON.stringify(tags).slice(0, 200)}`);
@@ -501,7 +506,9 @@ try {
     // Tek denetçi yalnızca birincil metin elimizdeyken; yazarın bulduğu sayfa ya da DM gönderisi varsa ikinci denetçi de bakar
     const long = { label: "Kaynak metni", text: "a".repeat(400) }, weak = { label: "kanıt", text: "a".repeat(900), weak: true };
     for (const [list, opt, want] of [[[long], {}, true], [[long, weak], {}, false], [[weak], {}, false], [[{ ...long, dm: true }], {}, false], [[{ text: "a".repeat(100), official: true }], {}, true], [[{ text: "a".repeat(100) }], {}, false],
-      [[{ ...long, label: "@x: BİRİNCİL KANIT DEĞİL" }], {}, false], [[long], { unread: true }, false], [[weak], { referenceIsSource: true }, true], [[], { referenceData: "x" }, true], [[weak], { referenceIsSource: true, unread: true }, false], [[], { referenceData: "x", unread: true }, false]]) if (v.strongSource(list, opt) !== want) throw new Error(`strongSource ${JSON.stringify(list).slice(0, 80)} != ${want}`);
+      [[{ ...long, label: "@x: BİRİNCİL KANIT DEĞİL" }], {}, false], [[long], { unread: true }, false], [[weak], { referenceIsSource: true }, true], [[], { referenceData: "x" }, true], [[weak], { referenceIsSource: true, unread: true }, false], [[], { referenceData: "x", unread: true }, false],
+      // Kayıt eşleşmesi DM ihbarını, doğrulanmamış hesabı ya da yazarın bulduğu sayfayı tek denetçilik yapmaz
+      [[{ ...long, dm: true }], { referenceData: "x" }, false], [[{ ...long, label: "@x: BİRİNCİL KANIT DEĞİL" }], { referenceData: "x" }, false], [[long, weak], { referenceData: "x" }, false], [[{ text: "a".repeat(100) }], { referenceData: "x" }, true]]) if (v.strongSource(list, opt) !== want) throw new Error(`strongSource ${JSON.stringify(list).slice(0, 80)} != ${want}`);
   });
 
   // 16) Kaynak metni hazırlığı (sources.mjs + article.mjs)
@@ -510,6 +517,7 @@ try {
     // Tarihsiz sayfa yalnızca eski sayfayla aynı haberse düşer; ilgisizse kalır ve uyarı alır. Instagram kaynağı ve tarihli taze sayfa adayı korur
     const sk = (...L) => { const items = L.map(([title, x = {}]) => ({ title, ...x })), sim = (a, b) => Number(a.split(" ")[0] === b.split(" ")[0]); return [allStale(items, { sim, day: () => "28 Kasım 2026" }), items.map((s) => (s.doubt ? "u" : "-")).join("")].join(" "); }, eski = { stale: true, published: "2026-11-28" }, tarihsiz = { undated: true };
     for (const [L, want] of [[[["Antalya", tarihsiz], ["Kadın", eski]], "false u-"], [[["Antalya x", tarihsiz], ["Antalya y", eski]], "true --"], [[["Kadın", eski]], "true -"], [[["Antalya", tarihsiz]], "false -"], [[["Antalya x"], ["Antalya y", eski]], "false --"], [[["Antalya x", tarihsiz], ["Antalya y", eski], ["@hesap"]], "false u--"]]) if (sk(...L) !== want) throw new Error(`eski kaynak ${JSON.stringify(L)}: ${sk(...L)}`);
+    for (const [k, want] of [[0.5, false], [0.6, true]]) if (allStale([{ title: "HYROX Vancouver", ...tarihsiz }, { title: "HYROX Helsinki", ...eski }], { sim: () => k }) !== want) throw new Error(`eski kaynak eşiği ${k}`);
     // Noktasız Instagram açıklaması tümüyle silinmemeli (Athens Throwdown 2027 haberi böyle kayboldu)
     const ig = "ATHENS THROWDOWN 2027\nOnline Qualifier: 11-25 January\nFinals 16-18 April 2027 in Athens\nElite Division, RX Division, Scaled Division\nRegister now";
     const d = dropCategories(ig);
@@ -524,6 +532,7 @@ try {
     for (const [p, k, want] of st) if (!!staleReason(p, k, now) !== want) throw new Error(`staleReason ${JSON.stringify(p)} ${k}`);
     const ev = evidenceUrls([{ url: "https://a.com/x" }, { url: "https://b.com/y/" }, { url: "https://b.com/y" }, { url: "https://www.instagram.com/p/abc/" }, { url: "http://c.com/z" }, { url: "" }], ["https://www.a.com/x/"]);
     if (JSON.stringify(ev) !== JSON.stringify(["https://b.com/y/"])) throw new Error(`evidenceUrls: ${JSON.stringify(ev)}`);
+    if (evidenceUrls(["h", "i", "a", "b", "c", "d"].map((x) => ({ url: `https://${x}.com/` })), [], 5).length !== 5) throw new Error("evidenceUrls sınırı");
     const { pageText } = await import("../src/article.mjs");
     const html = `<html><body><nav>Menü</nav><article><p>${"Yarış 5 Mayıs 2027 tarihinde Antalya sahilinde başlayacak. ".repeat(8)}</p></article><footer>Çerez politikası</footer></body></html>`;
     if (!/5 Mayıs 2027/.test(pageText(html)) || /Çerez/.test(pageText(html))) throw new Error("pageText");
@@ -567,7 +576,7 @@ try {
       ["yirmi altını var", "20 altını var"], ["yüzde elli arttı", "yüzde 50 arttı"], ["altı-sekiz sporcu", "6-8 sporcu"], ["On/on beş dakika", "10/15 dakika"], ["iki-iki buçuk saat", "2-2,5 saat"], ["altı, yedi ve sekiz Mart", "6, 7 ve 8 Mart"], ["altı sporcu yarıştı", "6 sporcu yarıştı"], ["Yirmi altıncı sırada", "26. sırada"], ["Elli Türk sporcu yarışacak", "50 Türk sporcu yarışacak"], ["On altıncı edisyon", "16. edisyon"], ["İki yüzü aşkın sporcu", "200'ü aşkın sporcu"],
       ["Beş yüzün üzerinde koşucu", "500'ün üzerinde koşucu"], ["Altı ya da yedi sporcu", "6 ya da 7 sporcu"], ["Altı ila sekiz hafta", "6 ila 8 hafta"], ["Yüz, iki yüz ve üç yüz metre", "100, 200 ve 300 metre"], ["Bisiklete bin ve on kilometre koş", "Bisiklete bin ve 10 kilometre koş"],
       ["Bisiklete bin, iki bin metre kürek çek", "Bisiklete bin, 2000 metre kürek çek"], ["İki CrossFit Games şampiyonu buluştu", "2 CrossFit Games şampiyonu buluştu"], ["Elli amatör sporcu yarıştı", "50 amatör sporcu yarıştı"], ["Parkurda 8 km ve altı istasyon var", "Parkurda 8 km ve 6 istasyon var"], ["Madalyonun iki yüzü bulunuyor", "Madalyonun 2 yüzü bulunuyor"],
-      ...["3:00 altı maraton koştu", "16 yaş ve altı takım yarışı var", "10 km ve altı yarışlar", "4 ve altı kişilik takımlar", "Elli öndeki yarışmacıyı geçti", "Elli HYROX Londra'yı kazandı", "Üç Deniz Ultra 5 Mayıs'ta"].map(same), ...["Önce yüz ve bir tur koş", "Bisiklete bin ve bir tur at"].map(same),
+      ...["3:00 altı maraton koştu", "16 yaş ve altı takım yarışı var", "10 km ve altı yarışlar", "10 km ve altı şehir koşusu", "21 km ve altı etap yarışı", "5 km ve altı ülke rekoru", "18 ve altı salon yarışı", "2 saat ve altı hafta sonu koşusu", "4 ve altı kişilik takımlar", "Elli öndeki yarışmacıyı geçti", "Elli HYROX Londra'yı kazandı", "Üç Deniz Ultra 5 Mayıs'ta"].map(same), ...["Önce yüz ve bir tur koş", "Bisiklete bin ve bir tur at"].map(same),
       ...["40 dk altı koşanlar", "10K altı yarışlar", "Diz altı kayışlar", "30 saniye ceza yedi ve elendi", "On the road serisi", "18 yaş ve altı sporcular", "3:00 altı koşanlar", "İlk yüz yüze yarış", "Elli Stenfors kazandı", "Dokuz Eylül Üniversitesi parkuru", "Flex Add-On bileti", "5 bin 10K koşucusu"].map(same)];
     for (const [a, want] of nums) { const r = fixNumbers(a); if (r.text !== want || r.left.length) throw new Error(`sayı: ${a} -> ${JSON.stringify(r)} (beklenen ${want})`); }
     for (const a of ["yirmi altının sahibi", "Seyirciler dört gözle bekliyor", "Yirmi beşinciliği kazandı", "On altıncısı düzenlendi"]) if (!fixNumbers(a).left.length) throw new Error(`belirsiz sayı bildirilmedi: ${a}`);
@@ -579,7 +588,7 @@ try {
     if (!brokenText("Yarış ayın 'sinde başlıyor.") || !brokenText("Kayıtlar 'dan alınıyor.") || brokenText("Yarış ayın 5'inde, 'Pro' yok.")) throw new Error("öksüz ek");
     const now = new Date(2026, 11, 23);
     for (const [t, late, opt] of [["Yarış 5 Aralık'ta koşulacak.", true], ["Kayıtlar 20 Kasım'da açılacak.", true], ["Kayıtlar 20 Kasım'da açılacak.", false, { nextYear: true }], ["Yarış 18 Aralık'ta koşulacak.", true, { nextYear: true }], ["Koşu bandı yarışı 5 Aralık'ta yapılacak.", true], ["Ordu'da yarış 5 Aralık'ta yapılacak.", true],
-      ["5 Aralık'ta bacaklar için antrenman önerisi", false], ["5 Aralık'ta yapıldığı duyurulan yarışın sonuçları açıklanacak.", false], ["5 Aralık'ta birinci çıkan sporcu finalde yarışacak.", false], ["5 Aralık'ta yapılacak olan yarış", true], ["5 Aralık'ta yapılması planlanan yarış için kayıtlar sürüyor.", true], ["İtalyan sporcu 5 Aralık'ta yarışacak.", true], ["Kayıtlar 1 Aralık'tan itibaren alınıyor.", false], ["Yarış 5 Aralık'ta koşuldu.", false], ["20 Aralık'taki finalin kazananı belli olacak.", true], ["20 Aralık'taki finalin kazananı Barselona'da yarışacak.", false], ["20 Aralık'taki yarışın sonuçları 5 Ocak 2027'de açıklanacak.", false]])
+      ["5 Aralık'ta bacaklar için antrenman önerisi", false], ["5 Aralık'ta yapıldığı duyurulan yarışın sonuçları açıklanacak.", false], ["5 Aralık'ta birinci çıkan sporcu finalde yarışacak.", false], ["5 Aralık'ta yapılacak olan yarış", true], ["5 Aralık'ta yapılması planlanan yarış için kayıtlar sürüyor.", true], ["İtalyan sporcu 5 Aralık'ta yarışacak.", true], ["Kayıtlar 1 Aralık'tan itibaren alınıyor.", false], ["Yarış 5 Aralık'ta koşuldu.", false], ["20 Aralık'taki finalin kazananı belli olacak.", true], ["20 Aralık'taki finalin kazananı bu akşam belli olacak.", true], ["20 Aralık'taki finalin kazananı belirlenecek.", true], ["20 Aralık'taki finalin kazananı Barselona'da yarışacak.", false], ["20 Aralık'taki yarışın sonuçları 5 Ocak 2027'de açıklanacak.", false]])
       if (!!tenseIssue(t, now, opt) !== late) throw new Error(`zaman: ${t} -> ${!late}`);
     const ocak = new Date(2027, 0, 12);
     for (const [t, late] of [["Şampiyona 10-12 Aralık'ta yapılacak.", false], ["Yarış 9 Ocak'ta koşulacak.", true], ["Yarış 12 Ocak'ta koşulacak.", false], ["Yarış 12 Ocak 2027'de koşulacak.", false], ["Yarış 11 Ocak 2027'de koşulacak.", true]]) if (!!tenseIssue(t, ocak) !== late) throw new Error(`ocak ayında zaman: ${t}`);
@@ -745,6 +754,12 @@ try {
       const r = await f();
       if (!/<onceki_gonderi gün=.{1,3}5 Aralık 2026/.test(istem) || !/Jacquelot/.test(istem) || /Kaynak: X/.test(istem) || (r.ok ?? r.factsOk) !== false) throw new Error(`${ad}: benzer gönderi istemde yok ya da yanıt okunmadı: ${JSON.stringify(r).slice(0, 120)}`);
     }
+    // Elle hazırlanan gönderinin metni "text" alanındadır; uzun metnin sonu da görünür, metni olmayan açıkça söylenir
+    const oncekiyle = async (p) => { aiAnswer = (b) => { istem = JSON.stringify(b.messages); return sse({ fact: "", ok: false, reason: "zaten paylaşıldı" }); }; await precheckPost({ kind: "haber", category: "hyrox", score: 7 }, src, { near: [p] }); return istem; };
+    if (!/SONUNDA/.test(await oncekiyle({ title: "a", at: "2026-12-05T10:00:00Z", text: `${"uzun metin ".repeat(120)}SONUNDA` })) || !/elimizde yok/.test(await oncekiyle({ title: "a", at: "2026-12-05T10:00:00Z" }))) throw new Error("önceki gönderinin metni");
+    // "Zaten paylaşıldı" denen önemli haber kaçan sayılmaz, özette ayrıca görünür
+    const w5 = {}; n.trackMust(w5, items.slice(0, 2), now); n.markMust(w5, [items[0].id], "tekrar", "ön eleme: zaten paylaşıldı", now); n.markMust(w5, [items[1].id], "tekrar", "aynı etkinlik yakın zamanda paylaşıldı: X", now);
+    if (n.repeatedMust(w5, now).length !== 1 || n.missedMust(w5, now).length || n.repeatedMust(w5, now + 25 * 36e5).length) throw new Error("repeatedMust");
     // Dün görülüp bugün elenen haber bugünün özetinde görünür
     const w4 = {}; n.trackMust(w4, [items[0]], now - 28 * 36e5); n.markMust(w4, [items[0].id], "elendi", "tarih", now);
     if (n.missedMust(w4, now)[0]?.why !== "tarih") throw new Error("ertesi gün elenen haber özette yok");

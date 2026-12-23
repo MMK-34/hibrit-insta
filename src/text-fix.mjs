@@ -25,8 +25,9 @@ const NUMBERY_BEFORE = new Set(["ilk", "son", "toplam", "tam", "yaklaşık", "y�
 // "23 yaş altı", "3 saat altı", "40 dk altı", "su altı", "diz altı": sayı değil, "altında"
 const UNDER_BEFORE = /^(?:(?:k|dk|sn|sa)$|yaş|saat|dakika|saniye|kilometre|km|metre|su|deniz|yer|ayak|çatı|gün|kilo|kg|ton|sıfır|peynir|baraj|eşi[kğ]|paralel|sınır|limit|diz|bile[kğ]|rekor|hedef|ortalama|süre|bar$)/u;
 // "18 yaş ve altı", "3:00 altı", "18 ve altı": sayı değil, "altında"
-// "8 km koşu ve altı istasyon", "10 km ve altı istasyon": bağlaçtan sonra "altında" anlamına gelemeyecek söz varsa sayıdır ("18 yaş ve altı", "3:00 altı maraton" değil)
-const SIX_AFTER = /^(?:istasyon|hareket|tekrar|tur(?!nuva)|ülke|şehir|şehr|salon|madalya|etap|etab|gün|hafta)(?!l[ae]r)/u, SIX_BEFORE = /(?<!yaş)[ \u00a0]+(?:ve|veya|ya[ \u00a0]+da)[ \u00a0]+$/iu;
+// "8 km ve altı istasyon": ölçüden sonra "ve altı" yalnızca "altında" anlamına gelemeyecek sözle sayıdır. "10 km ve altı şehir koşusu", "5 km ve altı ülke rekoru"
+// iki türlü de okunur: yanlış sayı yazmaktansa olduğu gibi kalır
+const SIX_AFTER = /^(?:istasyon|tekrar)(?!l[ae]r)/u, SIX_BEFORE = /(?<!yaş)[ \u00a0]+ve[ \u00a0]+$/iu;
 const UNDER_NUM = /(?:\d|(?<!\p{L})(?:yaş|saat|dakika|dk|saniye|sn|kilometre|km|k|metre|m|kilo|kg))[ \u00a0]+(?:(?:ve|veya|ya[ \u00a0]+da)[ \u00a0]+)?$/iu;
 // "ceza yedi", "jel yedi": yemek fiili
 const EATEN = /^(?:ceza|fark|darbe|yumru[kğ]|tekme|kart|gol|jel|makarna|muz|yeme[kğ]|kahvaltı|pilav|şeker)/u;
@@ -348,7 +349,7 @@ const PAST_PART = /(?:[ıiuü]l|[aeıiuü]n|[şyç])[ae]n$|[dt][ıiuü]ğ[ıiuü
 const NOT_VERB = new Set(["kendi", "efendi", "kaydı", "kilidi", "cildi", "soyadı", "üstü", "hattı", "testi", "postu", "dostu", "yurdu", "ordu", "pisti", "bandı", "standı", "haydi", "gümüş", "geçmiş", "dolmuş",
   "bayan", "yunan", "italyan", "ilan", "beyan", "planlanan", "beklenen", "öngörülen", "hedeflenen", "bacak", "gelecek", "yiyecek", "içecek", "giyecek"]);
 const notVerb = (x) => NOT_VERB.has(x) || NOT_VERB.has(x.replace(/l[ae]r(?:[ıiae]|[ıi]n|d[ae]n?)?$/u, ""));
-const REFERS = new RegExp(`(?:${MONTHS.join("|")})(?:[ \\u00a0]+20\\d\\d)?'[dt][ae]ki[ \\u00a0]+(?:[^ .!?]+[ \\u00a0]+){0,5}?(?:sonra(?!\\p{L})|ardından|(?:derece|duyuru|açıklama)s[ıiuü]|paylaşımı|[^ .!?]*[ıiuü]n[ \\u00a0]+(?:sonuç|kazanan|puan|galib)(?![^ .!?]*[ \\u00a0]+belli))`, "u");
+const REFERS = new RegExp(`(?:${MONTHS.join("|")})(?:[ \\u00a0]+20\\d\\d)?'[dt][ae]ki[ \\u00a0]+(?:[^ .!?]+[ \\u00a0]+){0,5}?(?:sonra(?!\\p{L})|ardından|(?:derece|duyuru|açıklama)s[ıiuü]|paylaşımı|[^ .!?]*[ıiuü]n[ \\u00a0]+(?:sonuç|kazanan|puan|galib)(?!.*(?<!\\p{L})(?:belli|belirlen|netleş)))`, "u");
 const sentences = (t) => String(t ?? "").split(/\n+|(?<=[^\d\s][.!?…])\s+|(?<=\d{4}[.!?])\s+(?=\p{Lu})/u).filter((x) => x.trim());
 const dayNo = (y, m, d) => Math.round(Date.UTC(y, m, d) / 864e5);
 

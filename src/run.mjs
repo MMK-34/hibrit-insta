@@ -9,7 +9,7 @@ import path from "node:path";
 import { collect, articleText, articlePage, upcomingEvents, resolveNewsUrl, courseCandidates } from "./collect.mjs";
 import { NEAR, offAudience, offAudienceSource } from "./audience.mjs";
 import { allStale, bestText, dropCategories, evidenceUrls, staleReason } from "./sources.mjs";
-import { coveredBy, junkReason, markMust, missedMust, mustCover, nearPosts, overduePicks, raiseMust, trackMust } from "./news-watch.mjs";
+import { coveredBy, junkReason, markMust, missedMust, mustCover, nearPosts, repeatedMust, overduePicks, raiseMust, trackMust } from "./news-watch.mjs";
 import { repairPost } from "./repair.mjs";
 import { prettySource } from "./text-fix.mjs";
 import { safeGet } from "./safe-net.mjs";
@@ -101,10 +101,12 @@ let takipToday = todayPosts.filter((p) => p.kind === "takip").length;
 
 // Günlük özet sayaçları: taslak / onay / red
 state.daily ??= {};
-function bump(k) {
+/** Elle hazırlanan ve onaylanan gönderinin metni: sonraki haber bununla karşılaştırılır (botun kendi yazdıklarında audit.caption vardır). */
+const postText = (item) => String(item.caption ?? "").slice(0, 1600) || undefined;
+function bump(k, { streak = true } = {}) {
   state.daily[today] ??= { drafts: 0, approved: 0, rejected: 0 }; state.daily[today][k]++;
-  // Art arda ret sayacı (ret freni): onay gelince sıfırlanır
-  if (k === "rejected") state.daily[today].rejStreak = (state.daily[today].rejStreak ?? 0) + 1;
+  // Art arda ret sayacı (ret freni): onay gelince sıfırlanır; zaten paylaşılmış haber (streak=false) kalite sorunu değildir, freni doldurmaz
+  if (k === "rejected" && streak) state.daily[today].rejStreak = (state.daily[today].rejStreak ?? 0) + 1;
   if (k === "approved") state.daily[today].rejStreak = 0;
 }
 // Günlük API harcaması (USD): her Claude çağrısı sayaca eklenir, tavan aşılınca o gün yeni ücretli çağrı yapılmaz
@@ -285,7 +287,7 @@ async function publishManualQueue(quiet = false) {
   }
   todayCount++;
   if (["bilgi", "arastirma"].includes(item.kind)) infoToday++;
-  state.posts.push({ day: today, ids: [`manual:${item.id}`], kind: item.kind ?? "haber", athlete: item.athlete || undefined, photos: Array.isArray(item.photos) ? item.photos.map(String).slice(0, 10) : [], media: res.id, permalink: res.permalink, cover: item.urls[0], title: item.title, headline: item.title, eventName: quiet ? undefined : item.eventName, at: new Date().toISOString(), manual: true });
+  state.posts.push({ day: today, ids: [`manual:${item.id}`], kind: item.kind ?? "haber", athlete: item.athlete || undefined, photos: Array.isArray(item.photos) ? item.photos.map(String).slice(0, 10) : [], media: res.id, permalink: res.permalink, cover: item.urls[0], title: item.title, headline: item.title, eventName: quiet ? undefined : item.eventName, text: postText(item), at: new Date().toISOString(), manual: true });
   saveState();
   log("Hazır post yayında:", res.permalink);
   if (POSTING.stories && item.story && item.storyOk && storySlotLeft()) await publishStory(item.story).then((st) => { const rec = state.posts.find((p) => p.media === res.id); if (rec) rec.story = st.id; saveState(); }).catch((e) => log("Hikâye paylaşılamadı:", String(e.message).slice(0, 120)));
@@ -515,19 +517,21 @@ async function main() {
     // Bir haber 5-14 çağrı ister (ön eleme, yazım, düzeltme, doğrulama, foto, tasarım); yetmiyorsa yarım iş yapma: yarım kalan taslağın parası boşa gider
     if (callsLeft() < CALLS_PER_NEWS) { log(`Yapay zeka çağrı tavanına yaklaşıldı (${calls.n}/${calls.limit}), kalan haberler sonraki çalışmaya.`); break; }
     const spentBefore = spend.usd, draftsBefore = state.daily[today]?.drafts ?? 0;
+    // Elenen seçimin bütün kaynakları işlenmiş sayılır: aynı haber bu çalışmadaki başka bir seçimde ikinci kez para harcatmasın
+    const markDone = () => { for (const id of pick.ids ?? []) postedIds.add(id); };
     wroteDraft = false;
     try {
       const isInfo = pick.kind === "bilgi" || pick.kind === "arastirma";
       if (isInfo && (!(POSTING.maxInfoPerDay > 0) || (infoToday >= (POSTING.maxInfoPerDay ?? 4) && !FORCE))) { log("Bugünkü bilgi/araştırma kotası dolu, atlandı."); continue; }
       const need = isInfo && !FORCE ? Math.min(threshold, 5) : threshold;
       if (pick.score < need) { log(`Eşik altı (${pick.kind} ${pick.score} < ${need}), bekleniyor.`); continue; }
-      const srcItems = (pick.ids ?? []).map((id) => items.find((i) => i.id === id)).filter(Boolean).slice(0, 3);
-      if (!srcItems.length) continue;
+      const srcItems = (pick.ids ?? []).map((id) => items.find((i) => i.id === id)).filter(Boolean).slice(0, 3).map((x) => ({ ...x })); // kopya: aynı kaynak ikinci bir seçimde de geçebilir, orada baştan değerlendirilir
+      if (!srcItems.length || srcItems.every((s) => postedIds.has(s.id))) continue;
       const dupPre = recentSameEvent({ eventName: srcItems[0].eventName, text: srcItems.map((x) => x.title).join(" "), category: pick.category });
       // Yazıma gitmeden elenen haber: para harcanmaz, bir daha aday olmaz; önemliyse gerekçesi gün sonu özetine yazılır
       const skipFree = (why, st = "elendi") => {
         log(`Çağrı harcanmadan atlandı (${why}):`, String(srcItems[0].title ?? "").slice(0, 80));
-        postedIds.add(srcItems[0].id); state.posts.push({ day: today, ids: pick.ids, skipped: why.slice(0, 80) });
+        markDone(); state.posts.push({ day: today, ids: pick.ids, skipped: why.slice(0, 80) });
         state.daily[today].free = (state.daily[today].free ?? 0) + 1;
         markMust(state.watch ?? {}, pick.ids, st, why); saveState();
       };
@@ -554,7 +558,7 @@ async function main() {
         s.undated = viaGoogle && !page.published;
         if (old) { stale.push(old); s.stale = true; }
       }
-      if (allStale(srcItems, { sim: titleSim, day: pubDay })) { skipFree(stale[0]); continue; }
+      if (allStale(srcItems, { sim: titleSim, day: pubDay })) { skipFree(stale[0] ?? "eski haber"); continue; }
       for (let i = srcItems.length - 1; i >= 0; i--) if (srcItems[i].stale) srcItems.splice(i, 1);
       for (const s of srcItems) Object.assign(s, s.id.startsWith("ig:") ? { day: pubDay(s.date) } : pageDay(s));
       // Kitle kuralı yazımdan ÖNCE, kaynak metnine uygulanır. Türkiye'deki kayıtlar ve organizatörler muaf.
@@ -591,8 +595,8 @@ async function main() {
           log(`Ön elemede kaldı (${pre.reason || "neden yok"}):`, String(srcItems[0].title ?? "").slice(0, 80));
           state.daily[today].prechecked = (state.daily[today].prechecked ?? 0) + 1;
           logRejected({ title: srcItems[0].title, url: srcItems[0].url, kind: pick.kind, fails: [{ model: "ön eleme", item: "ön eleme", note: pre.reason || "yazılamaz" }] });
-          markMust(state.watch ?? {}, pick.ids, "elendi", `ön eleme: ${pre.reason}`);
-          postedIds.add(srcItems[0].id); state.posts.push({ day: today, ids: pick.ids, skipped: "ön eleme" }); saveState();
+          markMust(state.watch ?? {}, pick.ids, /zaten paylaş/i.test(pre.reason ?? "") ? "tekrar" : "elendi", `ön eleme: ${pre.reason}`);
+          markDone(); state.posts.push({ day: today, ids: pick.ids, skipped: "ön eleme" }); saveState();
           continue;
         }
       }
@@ -603,8 +607,8 @@ async function main() {
       const ready = await prepareVerified(pick, srcItems, sourceName, { cacheSystem: useCache, near, onWritten: () => { if (useCache) cachedAt = Date.now(); } });
       processed++;
       if (!ready) {
-        markMust(state.watch ?? {}, pick.ids, "elendi", lastReject.map((f) => `${f.item}: ${f.note}`).join(" | "));
-        state.posts.push({ day: today, ids: pick.ids, skipped: "doğrulama" }); postedIds.add(srcItems[0].id); saveState();
+        markMust(state.watch ?? {}, pick.ids, onlyRepeat(lastReject) ? "tekrar" : "elendi", lastReject.map((f) => `${f.item}: ${f.note}`).join(" | "));
+        state.posts.push({ day: today, ids: pick.ids, skipped: "doğrulama" }); markDone(); saveState();
         if (DRY && processed >= DRY_COUNT) break;
         continue;
       }
@@ -615,7 +619,7 @@ async function main() {
       if (!res) {
         // Çizim/fotoğraf aşamasında kalan haber her saat baştan yazılıp para harcatmasın; geçici engelde (denetim yapılamadı, pencere kapandı) bir kez daha denenir
         const id = srcItems[0].id;
-        if (lastBlock !== "geçici" || !retryLeft(id)) { postedIds.add(id); state.posts.push({ day: today, ids: pick.ids, skipped: "tasarım" }); markMust(state.watch ?? {}, pick.ids, "elendi", "görsel tasarım denetiminden geçmedi"); saveState(); }
+        if (lastBlock !== "geçici" || !retryLeft(id)) { markDone(); state.posts.push({ day: today, ids: pick.ids, skipped: "tasarım" }); markMust(state.watch ?? {}, pick.ids, "elendi", "görsel tasarım denetiminden geçmedi"); saveState(); }
       }
       if (res) {
         markMust(state.watch ?? {}, pick.ids, "yayında");
@@ -639,7 +643,7 @@ async function main() {
         if (!paid) undoDraft(draftsBefore);
         // Para harcanmadan kesildiyse (kesinti yazımdan önce) deneme sayılmaz: uzun bir kesinti haberi düşürmesin
         if (!DRY && id && paid && !retryLeft(id)) {
-          postedIds.add(id); state.posts.push({ day: today, ids: pick.ids, skipped: "geçici hata tekrarlandı" });
+          markDone(); state.posts.push({ day: today, ids: pick.ids, skipped: "geçici hata tekrarlandı" });
           markMust(state.watch ?? {}, pick.ids, "elendi", "yapay zeka hatası tekrarlandı"); saveState();
           log("Yapay zeka hatası aynı haberde tekrarlandı, haber bırakıldı:", String(e.message).slice(0, 200));
         } else log("Yapay zeka geçici olarak kullanılamıyor, haber sonraki çalışmaya kaldı:", String(e.message).slice(0, 200));
@@ -650,7 +654,7 @@ async function main() {
       log("Haber işlenirken hata:", e.message);
       if (!DRY) state.posts.push({ day: today, ids: pick.ids ?? [], skipped: "hata", err: String(e.message).slice(0, 300), at: new Date().toISOString() });
       markMust(state.watch ?? {}, pick.ids, "elendi", `işlenirken hata: ${e.message}`);
-      for (const id of pick.ids ?? []) postedIds.add(id);
+      markDone();
       saveState();
       await notify(`⚠️ Hibrit Portal: bir haber işlenemedi, sıradakine geçildi:\n${String(e.message).slice(0, 500)}`);
     }
@@ -679,6 +683,7 @@ const ONE_POST_CATS = new Set(["kosu", "doga", "su", "bisiklet"]);
 const RESULT_RE = /sonuç|kazan|birinci|kürsü|şampiyon|derece|rekor|podyum/i;
 let lastDup = null; // prepareVerified'ın son tekrar atlaması (DM bildirimini "doğrulanamadı"dan ayırmak için)
 let lastReject = []; // prepareVerified'ın son ret gerekçeleri
+const onlyRepeat = (fails) => fails.length > 0 && fails.every((f) => f.item === "tekrar");
 let lastBlock = ""; // renderAndPublish yayınlamadıysa: "geçici" ya da "kalıcı"
 function recentSameEvent({ eventName = "", text = "", category = "", followup = false, dm = false }) {
   const one = ONE_POST_CATS.has(category) || dm;
@@ -802,7 +807,9 @@ async function prepareVerified(pick, srcItems, sourceName, { cacheSystem = false
     // Yazar eksik bilgiyi başka sayfalardan tamamladıysa o sayfaları biz okuyup denetçiye veririz: denetçi çoğunu açamıyordu, doğru haber
     // "araç sınırı" diye düşüyordu (Athens Throwdown, 2027 World Fitness Championship). Birincil kaynak sayılmaz; ikinci denetçi yine çalışır.
     const known = srcItems.filter((s) => s.full.length > 300).map((s) => s.url);
-    const cited = evidenceUrls(draft.evidence, known);
+    // Resmî kaydın kendi sayfası (own) 3 sayfalık sınırdan yemez: hyrox.com açılmayınca yazarın gösterdiği öbür sayfa hiç okunmuyordu
+    const own = srcItems.filter((s) => /^(cal:|cfcourse:|c21)/.test(s.id)).flatMap((s) => [s.url, s.calSource]).filter(Boolean);
+    const cited = evidenceUrls(draft.evidence, known, 3 + own.length);
     const evidence = (await Promise.all(cited.map(async (url) => { const p = await articlePage(url).catch(() => null); return { url, text: p?.text ?? "", ...pageDay(p) }; })))
       .filter((x) => x.text.length >= 150)
       .map((x) => ({ ...x, weak: true, label: `Yazarın kanıt gösterdiği sayfa (${new URL(x.url).hostname}): birincil kaynak değil; bilgi burada açıkça yazıyorsa ve sayfa etkinliğin/kurumun kendi sitesi ya da güvenilir bir yayınsa doğrulanmış say${dayNote(x)}` }));
@@ -829,7 +836,6 @@ async function prepareVerified(pick, srcItems, sourceName, { cacheSystem = false
     // Kullanıcı kuralı (2026-11-17): önce metin doğrulanır, fotoğraf araması ve görsel denetimi yalnızca onaylanan habere yapılır
     // (elenen habere görsel çağrısı harcanmaz). Fotoğrafın konuya uygunluğunu görsel denetim (screenPhotos) ve tasarım denetimi yapar.
     // Yazarın kanıt gösterip bizim de açamadığımız sayfa; resmî kaydın kendi sayfası (hyrox.com bize 403 veriyor) sayılmaz, metni zaten elimizde
-    const own = srcItems.filter((s) => /^(cal:|cfcourse:|c21)/.test(s.id)).flatMap((s) => [s.url, s.calSource]).filter(Boolean);
     const unread = evidenceUrls(draft.evidence, [...known, ...own]).some((u) => !evidence.some((x) => x.url === u));
     let gate, fixes = 0, prevFails = [];
     for (;;) {
@@ -886,7 +892,7 @@ async function prepareVerified(pick, srcItems, sourceName, { cacheSystem = false
     break; // maliyet: doğrulamadan geçmeyen haber yeniden yazılmaz, sıradaki habere geçilir
   }
   lastReject = lastFails;
-  bump("rejected");
+  bump("rejected", { streak: !onlyRepeat(lastFails) });
   logRejected({ title: srcItems[0].title, url: srcItems[0].url, kind: pick.kind, fails: lastFails });
   await push(`Paylaşılmadı: ${String(srcItems[0].title).slice(0, 120)}\nNeden: ${lastFails.map((f) => f.note).join(" | ").replace(/\s+/g, " ").slice(0, 300)}`, { title: "Elendi" });
   return null;
@@ -1331,7 +1337,7 @@ async function processApprovals() {
         const res = item.video ? await publishReel(item.video, item.caption, item.cover ?? "") : await publish(item.urls, item.caption);
         if (item.video) state.reelsDone = [...(state.reelsDone ?? []), code].slice(-50);
         todayCount++;
-        state.posts.push({ day: today, ids: item.ids, kind: item.kind, photos: item.photos, media: res.id, permalink: res.permalink, cover: item.cover ?? item.urls?.[0] ?? item.video, title: item.title, headline: item.headline, eventName: item.eventName, approved: code, at: new Date().toISOString() });
+        state.posts.push({ day: today, ids: item.ids, kind: item.kind, photos: item.photos, media: res.id, permalink: res.permalink, cover: item.cover ?? item.urls?.[0] ?? item.video, title: item.title, headline: item.headline, eventName: item.eventName, text: postText(item), approved: code, at: new Date().toISOString() });
         saveState();
         log("Onaylı post yayında:", res.permalink);
         await notify(`✅ Onayladığın ${item.video ? "Reels" : "post"} paylaşıldı (${code})\n${res.permalink}`);
@@ -1353,7 +1359,7 @@ async function processApprovals() {
       const res = item.video ? await publishReel(item.video, item.caption, item.cover ?? "") : await publish(item.urls, item.caption);
       if (item.video) state.reelsDone = [...(state.reelsDone ?? []), code].slice(-50);
       todayCount++;
-      state.posts.push({ day: today, ids: item.ids, kind: item.kind, photos: item.photos, media: res.id, permalink: res.permalink, cover: item.cover ?? item.urls?.[0] ?? item.video, title: item.title, headline: item.headline, eventName: item.eventName, approved: code, at: new Date().toISOString() });
+      state.posts.push({ day: today, ids: item.ids, kind: item.kind, photos: item.photos, media: res.id, permalink: res.permalink, cover: item.cover ?? item.urls?.[0] ?? item.video, title: item.title, headline: item.headline, eventName: item.eventName, text: postText(item), approved: code, at: new Date().toISOString() });
       saveState();
       log("Onaylı zamanlı post yayında:", res.permalink);
       await notify(`✅ Onayladığın ${item.video ? "Reels" : "post"} paylaşıldı (${code})\n${res.permalink}`);
@@ -1738,12 +1744,13 @@ try {
     }
     const whyDist = Object.entries(whyCounts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "tr")).slice(0, 6).map(([k, n]) => `${k}: ${n}`).join(", ");
     // Önemli haber takibi: son 24 saatte temel kaynaklarda çıkıp yayınlanamayanlar, gerekçesiyle
-    const missed = missedMust(state.watch ?? {});
+    const missed = missedMust(state.watch ?? {}), again = repeatedMust(state.watch ?? {});
     const msg = [
       `📊 Günlük özet ${today}: ${done.length} paylaşım, ${d.drafts} taslak, ${d.approved} onay, ${d.rejected} red${d.free ? `, ${d.free} haber para harcanmadan elendi` : ""}. Harcama ${(d.usd ?? 0).toFixed(2)} USD.`,
       whyDist ? `Eleme nedenleri: ${whyDist}` : "",
       done.length ? "\nPaylaşılanlar:\n" + done.map((p) => `- ${p.headline ?? p.title ?? p.kind} (${p.kind}) ${p.permalink ?? ""}`).join("\n") : "\nBugün paylaşım yok.",
       missed.length ? `\nKaçan önemli haberler (${missed.length}):\n` + missed.slice(0, 8).map((x) => `- ${x.title.slice(0, 100)}: ${x.why.slice(0, 120)}`).join("\n") : "",
+      again.length ? `\nYeni bilgi bulunmadığı için yazılmayan önemli haberler (${again.length}):\n` + again.slice(0, 8).map((t) => `- ${t.slice(0, 110)}`).join("\n") : "",
       rej.length ? "\nElenen taslaklar:\n" + rej.slice(-8).map((x) => `- ${String(x.title ?? "").slice(0, 90)}: ${(x.fails ?? []).slice(0, 2).map((f) => `${f.item}`).join(", ")}`).join("\n") : "",
     ].filter(Boolean).join("\n");
     log(msg);

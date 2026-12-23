@@ -113,6 +113,9 @@ export function nearPosts(items, posts, { sim, same = () => false }, now = Date.
     .filter((x) => x.s >= 0.5).sort((a, b) => b.s - a.s || Date.parse(b.p.at) - Date.parse(a.p.at)).slice(0, max).map((x) => x.p);
 }
 
+/** Son `hours` saatte ön elemenin ya da yazarın "zaten paylaşıldı" dediği önemli haberler: karar yapay zekanın, özet bu yüzden ayrıca gösterir. */
+export const repeatedMust = (watch, now = Date.now(), hours = 24) => Object.values(watch).filter((w) => w.st === "tekrar" && /zaten paylaş/i.test(w.why ?? "") && now - Date.parse(w.at ?? 0) <= hours * 36e5).map((w) => w.t);
+
 /** Son `hours` saatte ilk kez görülen ya da sonuçlanan (ertesi gün elenen), yayınlanmamış önemli haberler, gerekçesiyle (gün sonu özeti). */
 export function missedMust(watch, now = Date.now(), hours = 24) {
   return Object.values(watch).filter((w) => now - Date.parse(w.at ?? w.first ?? 0) <= hours * 36e5 && !["yayında", "tekrar"].includes(w.st))

@@ -17,7 +17,7 @@ export const decodeEntities = (s = "") => String(s)
   .replace(/&#x([0-9a-f]{1,6});?/gi, (_, h) => point(parseInt(h, 16)))
   .replace(/&#(\d{1,7});?/g, (_, d) => point(Number(d)))
   .replace(/&([a-z]{2,8});/gi, (_, n) => NAMED[n] ?? NAMED[n.toLowerCase()] ?? " ")
-  .replace(/[\u200B-\u200D\u2060\uFEFF\u00AD]/g, "");
+  .replace(/[\u200B-\u200D\u2060\uFEFF\u00AD]/g, "").replace(/[\uE000-\uF8FF]/g, " "); // ikinci aralık: sitelerin simge yazı tipleri
 
 /** Sayfa baytları -> metin. UTF-8 değilse (eski Türkçe haber siteleri: iso-8859-9 / windows-1254) doğru kodlamayla okur. */
 export function decodeHtml(buf) {

@@ -393,7 +393,7 @@ export async function selectNews(items, { limit, postedIds, recentTitles = [] })
 }
 
 /** Aynı etkinliği ya da benzer haberi anlatan önceki gönderilerimiz (nearPosts): yalnızca karşılaştırma verisi. */
-const nearText = (near, esc) => near.map((p) => `<onceki_gonderi gün="${pubDay(p.day ?? p.at)}">\nbaşlık: ${esc(p.headline || p.title)}\nmetin: ${esc(String(p.audit?.caption ?? "").replace(/\n+(?:Yarışın Instagram hesabı|Kaynak):[\s\S]*$/, "").replace(/\s+/g, " ").slice(0, 700)) || "(yok)"}\n</onceki_gonderi>`).join("\n");
+const nearText = (near, esc) => near.map((p) => `<onceki_gonderi gün="${pubDay(p.day ?? p.at)}">\nbaşlık: ${esc(p.headline || p.title)}\nmetin: ${esc(String(p.audit?.caption ?? p.text ?? "").replace(/\n+(?:Yarışın Instagram hesabı|Kaynak):[\s\S]*$/, "").replace(/\s+/g, " ").slice(0, 1600)) || "(elimizde yok, yalnızca başlığa göre karşılaştır)"}\n</onceki_gonderi>`).join("\n");
 
 // Ön eleme (kullanıcı kararı 2026-12-20): pahalı yazım (Opus + web araması) yalnızca yayınlanabilecek habere harcansın.
 // 2026-12-20 günü 8 taslağa $2 harcandı, hiç post çıkmadı: yazar "kaynak yetersiz" dedi, kitle süzgeci yazımdan SONRA eledi.

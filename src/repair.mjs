@@ -9,7 +9,6 @@ const FIELDS = ["kicker", "title", "subtitle", "hl", "body", "label", "value"];
 const TOP = ["caption", "eventName", "athleteName", "country", "place"];
 const MAX_EDITS = 12, MAX_CHARS = 1200;
 
-const PUA = /[\uE000-\uF8FF]/;
 const fold = (t) => String(t ?? "").toLocaleLowerCase("tr").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i");
 const WORD_NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12,
   iki: 2, uc: 3, dort: 4, bes: 5, alti: 6, yedi: 7, sekiz: 8, dokuz: 9,
@@ -35,6 +34,21 @@ function withSuffix(find, replace, suf) {
   return `${replace}'${fitSuffix(find, suf) === suf ? fitSuffix(replace, suf) : suf}`;
 }
 
+/**
+ * Yeni parçada hangi harfler düzeltmeyle geldi ("1"), hangileri eskisinden aynen kaldı ("0")? Sözcük sözcük karşılaştırır. Sonraki düzeltme
+ * yalnızca aynen kalan yere dokunabilir: [9 Ocak -> 8 Ocak, 10 Ocak -> 9 Ocak] iki tarihi de 8 Ocak yapmaz; uzun parçanın içinde kalan yanlış ayrıntı yine düzelir.
+ */
+function freshMask(from, to) {
+  const a = from.match(/\S+/g) ?? [], b = [...to.matchAll(/\S+/g)], same = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) same[i][j] = a[i] === b[j][0] ? same[i + 1][j + 1] + 1 : Math.max(same[i + 1][j], same[i][j + 1]);
+  const mask = new Array(to.length).fill("0");
+  for (let i = 0, j = 0; j < b.length;) {
+    if (i < a.length && a[i] === b[j][0]) { i++; j++; } else if (i < a.length && same[i + 1][j] >= same[i][j + 1]) i++;
+    else { mask.fill("1", b[j].index, b[j].index + b[j][0].length); j++; }
+  }
+  return mask.join("");
+}
+
 /** Postun metin taşıyan tüm alanları (değiştirme ve karşılaştırma aynı listeyi kullanır). */
 const texts = (post) => [...TOP.map((k) => post[k]), ...(post.slides ?? []).flatMap((s) => [...FIELDS.map((k) => s[k]), ...(s.bullets ?? [])])].filter(Boolean).map(String);
 
@@ -48,7 +62,6 @@ export function applyEdits(post, edits, sourceText = "") {
   // Uzun parça önce: "57:10" düzeltilince "57:10 ile 2. oldu" bulunamıyordu
   if ((Array.isArray(edits) ? edits : []).some((x) => String(x?.find ?? "").trim().length === 1 && x.find !== x.replace)) return { ok: false, reason: "aranan parça çok kısa (yarım düzeltme olur)" };
   list.sort((a, b) => b.find.length - a.find.length);
-  if (texts(post).some((t) => PUA.test(t))) return { ok: false, reason: "metinde özel işaret var" };
   if (list.length > MAX_EDITS || list.reduce((n, x) => n + x.replace.length, 0) > MAX_CHARS) return { ok: false, reason: "düzeltme çok büyük (yeniden yazım sayılır)" };
   const known = `${texts(post).join("\n")}\n${sourceText}`;
   const nums = new Set(numTokens(known)), words = new Set(fold(known).split(/[^a-z0-9]+/).filter((w) => w.length >= 3));
@@ -58,14 +71,6 @@ export function applyEdits(post, edits, sourceText = "") {
   // Noktalı/eğik çizgili tarih: "15.12.2026" biliniyorsa "15 Aralık 2026" yazılabilir
   for (const m of known.matchAll(/(?<!\d)(\d{1,2})[./](\d{1,2})[./](\d{4})(?!\d)/g)) for (const x of m.slice(1)) nums.add(x.replace(/^0+(?=\d)/, ""));
   const knownWord = (w) => words.has(w) || CALENDAR.has(w) || [...words].some((k) => (k.length >= 4 && w.startsWith(k)) || (w.length >= 6 && k.startsWith(w.slice(0, 5))));
-  // Uzun parçanın yeni metninde aynen kalan kısa parça da düzelir
-  for (const [i, a] of list.entries()) for (const b of list.slice(i + 1)) if (finder(b.find).test(a.find) && finder(b.find).test(a.replace) && !a.replace.includes(b.replace)) a.replace = a.replace.replace(finder(b.find), (_, suf) => withSuffix(b.find, b.replace, suf));
-  const out = structuredClone(post);
-  let applied = 0;
-  // Yazılan metin tek özel işaretle tutulur, sonraki düzeltme onu yeniden değiştirmez: [9 Ocak -> 8 Ocak, 10 Ocak -> 9 Ocak] "8 Ocak'ta başlıyor, 8 Ocak'ta bitiyor" yapıyordu
-  const done = [], hold = (t) => String.fromCharCode(0xE000 + done.push(t) - 1);
-  const open = (t) => (typeof t === "string" && PUA.test(t) ? t.replace(/[\uE000-\uF8FF]/g, (c) => done[c.charCodeAt(0) - 0xE000]).replace(/[ \t]*\([ \t]*\)/g, "").replace(/[ \t]{2,}/g, " ").replace(/ +([.,;:!?])/g, "$1").trim() : t);
-  const gone = new Set();
   for (const { find, replace } of list) {
     if (/https?:|www\.|@/i.test(replace)) return { ok: false, reason: "düzeltme adres ya da hesap adı ekliyor" };
     // Türkiye saatine çevrilen saat kaynakta yazmaz; "Türkiye saatiyle" geçen metinde kabul edilir (çeviriyi denetçi hesaplar)
@@ -75,22 +80,39 @@ export function applyEdits(post, edits, sourceText = "") {
     // Cümle başı büyük harfi özel ad sayılmaz; cümle içindeki büyük harfli bilinmeyen sözcük yeni bir addır
     const badName = [...replace.matchAll(/(?<=[\p{L}\p{N},;)] )\p{Lu}[\p{L}]{2,}/gu)].map((m) => m[0]).find((w) => !knownWord(fold(w)));
     if (badName) return { ok: false, reason: `düzeltme kaynakta olmayan ad ekliyor (${badName})` };
-    let hit = false;
-    const re = finder(find);
-    // Doğru hali metinde zaten yazan yer korunur: "Fitness Park Fitness Park HYROX Paris" olmasın
-    const sub = (t) => (typeof t !== "string" ? t : (replace.includes(find) ? t.replaceAll(replace, (m) => hold(m)) : t).replace(re, (_, suf) => { hit = true; return hold(withSuffix(find, replace, suf)); }));
-    for (const k of TOP) out[k] = sub(out[k]);
-    out.slides = (out.slides ?? []).map((s) => {
-      const o = { ...s };
-      for (const k of FIELDS) if (o[k]) o[k] = sub(o[k]);
-      if (o.bullets) o.bullets = o.bullets.map(sub).filter(Boolean);
-      return o;
-    });
-    if (hit) { applied++; for (const w of fold(find).split(/[^a-z0-9]+/)) if (w.length >= 4) gone.add(w); }
   }
+  const hits = new Set();
+  /** Bütün düzeltmeleri bir alana sırayla uygular; lock: harf harf "bu metni düzeltme yazdı" işareti. */
+  const fix = (t) => {
+    if (typeof t !== "string" || !t) return t;
+    let s = t, lock = "0".repeat(t.length);
+    for (const [n, { find, replace }] of list.entries()) {
+      // Doğru hali metinde zaten yazan yer korunur: "Fitness Park Fitness Park HYROX Paris" olmasın
+      const right = replace.includes(find) ? [...s.matchAll(finder(replace))].map((m) => [m.index, m.index + m[0].length]) : [];
+      for (const m of [...s.matchAll(finder(find))].reverse()) { // sondan başa: öndeki eşleşmelerin yeri kaymaz
+        const a = m.index, b = a + m[0].length;
+        if (lock.slice(a, b).includes("1") || right.some(([x, y]) => a < y && b > x)) continue;
+        const put = withSuffix(find, replace, m[1]);
+        // Silinen parçanın iki yanında boşluk varsa biri de gider: komşu sözcükler sonraki düzeltme için de yan yana durur
+        const end = !put && /(?:^|[ \t])$/.test(s.slice(0, a)) && /^[ \t]/.test(s.slice(b)) ? b + 1 : b;
+        s = s.slice(0, a) + put + s.slice(end);
+        lock = lock.slice(0, a) + freshMask(m[0], put) + lock.slice(end);
+        hits.add(n);
+      }
+    }
+    return s === t ? t : s.replace(/[ \t]*\([ \t]*\)/g, "").replace(/[ \t]{2,}/g, " ").replace(/ +([.,;:!?])/g, "$1").trim();
+  };
+  const out = structuredClone(post);
+  for (const k of TOP) out[k] = fix(out[k]);
+  out.slides = (out.slides ?? []).map((s) => {
+    const o = { ...s };
+    for (const k of FIELDS) if (o[k]) o[k] = fix(o[k]);
+    if (o.bullets) o.bullets = o.bullets.map(fix).filter(Boolean);
+    return o;
+  });
+  const applied = hits.size;
   if (!applied) return { ok: false, reason: "düzeltilecek parça postta bulunamadı" };
-  for (const k of TOP) out[k] = open(out[k]);
-  out.slides = out.slides.map((s) => { const o = { ...s }; for (const k of FIELDS) if (o[k]) o[k] = open(o[k]); if (o.bullets) o.bullets = o.bullets.map(open).filter(Boolean); return o; });
+  const gone = new Set([...hits].flatMap((n) => fold(list[n].find).split(/[^a-z0-9]+/).filter((w) => w.length >= 4)));
   // Düzeltilen yanlış ad etikette de kalmasın (#hyroxmiami): metinde artık geçmeyen sözcüğü taşıyan etiket atılır
   const now = fold(texts(out).join("\n"));
   if (Array.isArray(out.hashtags)) out.hashtags = out.hashtags.filter((h) => ![...gone].some((w) => !now.includes(w) && fold(h).includes(w)));

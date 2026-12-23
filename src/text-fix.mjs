@@ -286,23 +286,6 @@ function tidy(t) {
     .split("\n").map((l) => l.replace(/[ \t]+$/, "")).filter((l) => !/^[ \t]*[-•.,;:]+[ \t]*$/.test(l)).join("\n").replace(/\n{3,}/g, "\n\n").trim();
 }
 
-// Kesmeli ekin uyumu: ad ya da sayı değişince ek de uyar ("Miami'de" -> "Orlando'da", "2027'de" -> "2026'da")
-const DIGIT_NAME = ["sıfır", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz"], TEN_NAME = ["", "on", "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan"];
-const spoken = (w) => {
-  const d = (String(w).match(/(\d{1,2})[.:]00$/) ?? String(w).match(/(\d+)$/))?.[1];
-  if (!d) return lower(w);
-  return /000$/.test(d) ? "bin" : /\d00$/.test(d) ? "yüz" : /[1-9]0$/.test(d) ? TEN_NAME[Number(d.at(-2))] : DIGIT_NAME[Number(d.at(-1))];
-};
-export function fitSuffix(word, suf) {
-  const w = spoken(word), v = (w.match(/[aeıioöuü]/g) ?? []).pop(), s = lower(suf);
-  if (!v) return suf;
-  const y = /[aeıioöuü]$/.test(w), A = "aıou".includes(v) ? "a" : "e", I = { a: "ı", ı: "ı", e: "i", i: "i", o: "u", u: "u", ö: "ü", ü: "ü" }[v], D = /[fstkçşhpx]$/.test(w) ? "t" : "d";
-  const m = s.match(/^[dt][ae](n|ki)?$/);
-  const form = m ? `${D}${A}${m[1] ?? ""}` : /^n?[ıiuü]n$/.test(s) ? `${y ? "n" : ""}${I}n` : /^y?[ae]$/.test(s) ? `${y ? "y" : ""}${A}` : /^y?[ıiuü]$/.test(s) ? `${y ? "y" : ""}${I}` : /^y?l[ae]$/.test(s) ? `${y ? "y" : ""}l${A}` : /^l[ıiuü]k$/.test(s) ? `l${I}k` : /^s[ıiuü]$/.test(s) ? `${y ? "s" : ""}${I}` : /^s?[ıiuü]nd[ae](?:n|ki)?$/.test(s) ? `${y ? "s" : ""}${I}nd${A}${(s.match(/(?:n|ki)$/) ?? [""])[0]}`
-    : /^s?[ıiuü]n(?:[ae]|[ıiuü]n?)$/.test(s) ? `${y ? "s" : ""}${I}n${/[ae]$/.test(s) ? A : I}${s.endsWith("n") ? "n" : ""}` : s;
-  return form === s ? suf : isUpper(suf) ? form.toLocaleUpperCase("tr") : form;
-}
-
 /** Önünde sözcük kalmamış kesmeli ek (" 'da") ya da içeriği silinmiş "Kayıt:" satırı: bozuk cümle örneği, yoksa "". */
 export function brokenText(text) {
   const t = String(text ?? "");

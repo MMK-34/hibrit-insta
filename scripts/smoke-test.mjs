@@ -444,108 +444,52 @@ try {
     }
   });
 
-  // 14) Küçük metin düzeltmesi (repair.mjs): yalnızca kaynakta/postta olan bilgiyle değiştirir, yarım düzeltme bırakmaz
-  await check("repair.mjs applyEdits", async () => {
-    const { applyEdits } = mods.get("repair.mjs");
+  // 14) Küçük metin düzeltmesi (repair.mjs): model sorunlu satırın düzeltilmiş halini tam yazar, kod yalnızca o satırı değiştirir ve kaynakta/postta olmayan bilgiyi reddeder
+  await check("repair.mjs applyLines", async () => {
+    const { applyLines, repairPrompt, repairPost } = mods.get("repair.mjs");
     const post = {
-      caption: "HYROX Helsinki sonuçları belli oldu. Dearden 57:10 ile kazandı.", eventName: "HYROX Helsinki", country: "Finlandiya", place: "Helsinki",
-      slides: [{ type: "cover", title: "HYROX Helsinki'de Dearden kazandı", hl: "Dearden" }, { type: "text", title: "Yarış", body: "Dearden 57:10 ile kazandı.", bullets: ["2. sırada Moriarty var"] }, { type: "end", title: "Sizce?" }],
+      caption: "HYROX Helsinki sonuçları belli oldu.\n\nDearden 57:10 ile kazandı. Yarış 17-20 Aralık'ta yapıldı.\n\nGeçen yıl 17 sporcu yarışmıştı.", eventName: "HYROX Helsinki", country: "Finlandiya", place: "Helsinki", hashtags: ["#hyroxhelsinki", "#hyrox"],
+      slides: [{ type: "cover", kicker: "", title: "HYROX Helsinki'de Dearden kazandı", hl: "Dearden" }, { type: "text", title: "Yarış", body: "Dearden 57:10 ile kazandı.", bullets: ["2. sırada Moriarty var", "Final 20 Aralık'ta"] }, { type: "stat", value: "57:10", label: "Dearden'in derecesi" }, { type: "end", title: "Sizce?" }],
     };
-    const src = "Moriarty wins by seven seconds as Dearden takes the HYROX Helsinki title in 57:17 in January.";
-    const ok = applyEdits(post, [{ find: "57:10", replace: "57:17" }], src);
-    if (!ok.ok || !ok.post.caption.includes("57:17") || !ok.post.slides[1].body.includes("57:17") || post.caption.includes("57:17")) throw new Error(`sayı düzeltmesi: ${JSON.stringify(ok).slice(0, 200)}`);
-    if (!applyEdits(post, [{ find: "2. sırada Moriarty var", replace: "Fark 7 saniye oldu" }], src).ok) throw new Error("yazıyla verilen sayı (seven) kabul edilmeliydi");
-    const bad = [
-      [[{ find: "57:10", replace: "56:01" }], "sayı"], [[{ find: "Dearden 57:10 ile kazandı.", replace: "Yarışı Hunter McIntyre kazandı." }], "ad"],
-      [[{ find: "belli oldu", replace: "@hyroxworld sayfasında" }], "adres"], [[{ find: "Postta olmayan parça", replace: "x" }], "bulunamadı"], [[], "boş"],
-      [[{ find: post.caption, replace: "" }], "boş kaldı"], [[{ find: "57:10", replace: "57:17" }, { find: "Helsinki", replace: "Tampere şehri 2031" }], "sayı"],
-    ];
-    for (const [ed, why] of bad) { const r = applyEdits(post, ed, src); if (r.ok || !r.reason.includes(why)) throw new Error(`reddedilmeliydi (${why}): ${JSON.stringify(r).slice(0, 160)}`); }
-    // Parça sözcüğün ya da sayının ortasında değiştirilmez; ardındaki ek yeni ada uyar
-    const p2 = { caption: "Yarış 15 Ocak 2015'te Miami'de yapıldı. Final 2027'de.", slides: [{ type: "cover", title: "MİAMİ'DE YARIŞ" }] };
-    const r2 = applyEdits(p2, [{ find: "15", replace: "16" }, { find: "Miami", replace: "Orlando" }, { find: "2027", replace: "2026" }, { find: "MİAMİ", replace: "ORLANDO" }], "16 Orlando 2026");
-    if (r2.post?.caption !== "Yarış 16 Ocak 2015'te Orlando'da yapıldı. Final 2026'da." || r2.post.slides[0].title !== "ORLANDO'DA YARIŞ") throw new Error(`sınır/ek: ${JSON.stringify(r2).slice(0, 220)}`);
-    const big = applyEdits(post, [{ find: "belli oldu", replace: "belli oldu ".repeat(200) }], src);
-    if (big.ok || !big.reason.includes("büyük")) throw new Error("çok büyük düzeltme kabul edildi");
-    const drop = applyEdits(post, [{ find: "Dearden 57:10 ile kazandı.", replace: "" }, { find: "2. sırada Moriarty var", replace: "" }], src);
-    // Kısa parça uzununu bozmaz; tek harflik parça kabul edilmez; içi boşalan ayraç silinir
-    const one = (caption, edits, s) => { const r = applyEdits({ caption, slides: [{ type: "cover", title: "HYROX" }] }, edits, s); return r.post?.caption ?? r.reason; };
-    if (one("Dearden 57:10 ile 2. oldu.", [{ find: "57:10", replace: "57:17" }, { find: "57:10 ile 2. oldu", replace: "57:17 ile 1. oldu" }], "57:17 first") !== "Dearden 57:17 ile 1. oldu.") throw new Error("uzun parça önce uygulanmadı");
-    if (!/kısa/.test(one("Yarış a grubunda.", [{ find: "a", replace: "b" }, { find: "Yarış", replace: "Koşu" }], "")) || one("Yarış Orlando'da (7 Mart) yapıldı.", [{ find: "7 Mart", replace: "" }], "") !== "Yarış Orlando'da yapıldı.") throw new Error("kısa parça ya da boş ayraç");
-    if (drop.ok !== true || drop.post.slides.length !== 2) throw new Error(`içi boşalan slayt atılmalıydı: ${JSON.stringify(drop).slice(0, 200)}`);
-    // [açıklama, aranan, yeni, kaynak, beklenen açıklama ya da ret gerekçesi]
-    const cases = [
-      ["Yarış ayın 20'sinde başlıyor.", "20", "15", "15", "Yarış ayın 15'inde başlıyor."], ["Ayın 15'inden sonra kayıt yok.", "15", "20", "20", "Ayın 20'sinden sonra kayıt yok."], ["Ayın 15'indeki yarış dolu.", "15", "20", "20", "Ayın 20'sindeki yarış dolu."], ["Kayıtlar ayın 20'sine kadar açık.", "20", "15", "15", "Kayıtlar ayın 15'ine kadar açık."],
-      ["Yarış Miami'de koşulacak.", "Yarış Miami", "", "", "koşulacak."], ["Yarış Miami'de koşulacak.", "Miami", "Florida eyaletinde", "Florida", "Yarış Florida eyaletinde koşulacak."],
-      ["Program açıklandı, Pro yok.", "Pro", "", "", "Program açıklandı, yok."], ["Yarış London'da koşuldu.", "London", "Londra", "", "Yarış Londra'da koşuldu."],
-      ["Yayın Türkiye saatiyle 20.00'de başlıyor.", "20.00", "23.00", "12:00 PT", "Yayın Türkiye saatiyle 23.00'te başlıyor."], ["Yayın 20.00'de başlıyor.", "20.00", "23.00", "12:00 PT", "sayı"],
-      ["Yarış 14 Ocak 2027'de.", "14 Ocak 2027", "15 Aralık 2026", "Tarih: 15.12.2026", "Yarış 15 Aralık 2026'da."],
-      ["180 kg'la rekor kırdı.", "180 kg", "186 kg", "186 kg", "186 kg'la rekor kırdı."], ["10 km'lik parkur.", "10 km", "15 km", "15 km", "15 km'lik parkur."], ["MİAMİ'DE YARIŞ", "MİAMİ", "ORLANDO'DA", "Orlando", "ORLANDO'DA YARIŞ"],
-      ["Fitness Park HYROX Paris 8 Ocak'ta. HYROX Paris'te 2 salon var.", "HYROX Paris", "Fitness Park HYROX Paris", "Fitness Park", "Fitness Park HYROX Paris 8 Ocak'ta. Fitness Park HYROX Paris'te 2 salon var."],
-    ];
-    // Bir düzeltmenin yazdığı metni sonraki düzeltme değiştirmez: kaydırılan tarihler ve yer değiştiren dereceler tek değere düşüyordu
-    for (const [cap, ed, want] of [["Yarış 9 Ocak'ta başlıyor, 10 Ocak'ta bitiyor.", [["9 Ocak", "8 Ocak"], ["10 Ocak", "9 Ocak"]], "Yarış 8 Ocak'ta başlıyor, 9 Ocak'ta bitiyor."], ["Yarış 16 Ocak'ta başlıyor, 17 Ocak'ta bitiyor.", [["16 Ocak", "17 Ocak"], ["17 Ocak", "18 Ocak"]], "Yarış 17 Ocak'ta başlıyor, 18 Ocak'ta bitiyor."],
-      ["Birinci 51:57, ikinci 56:06 ile bitirdi.", [["51:57", "56:06"], ["56:06", "51:57"]], "Birinci 56:06, ikinci 51:57 ile bitirdi."], ["57:10 ile 2. oldu. Derecesi 57:10.", [["57:10", "57:01"], ["57:10 ile 2. oldu", "57:10 ile 3. oldu"]], "57:01 ile 3. oldu. Derecesi 57:01."]])
-      if (one(cap, ed.map(([find, replace]) => ({ find, replace })), `${cap} ${ed.flat().join(" ")}`) !== want) throw new Error(`zincir düzeltme: ${one(cap, ed.map(([find, replace]) => ({ find, replace })), ed.flat().join(" "))}`);
-    // Uzun parçanın içinde aynen kalan yer kısa düzeltmeye açıktır, düzeltmenin yazdığı yer kapalıdır; sayı ve saatin ortasına dokunulmaz
-    for (const [cap, ed, want] of [["HYROX London Elite 15 12 Aralık'ta yapılacak. HYROX London Elite 15 biletleri satışta.", [["HYROX London Elite 15 12 Aralık'ta", "HYROX London Elite 15 13 Aralık'ta"], ["Elite 15", ""]], "HYROX London 13 Aralık'ta yapılacak. HYROX London biletleri satışta."],
-      ["Yarış 9 Ocak'ta başlıyor, 10 Ocak'ta bitiyor. Kayıtlar 9 Ocak'ta kapanıyor.", [["9 Ocak'ta başlıyor, 10 Ocak'ta bitiyor", "7 Ocak'ta başlıyor, 9 Ocak'ta bitiyor"], ["9 Ocak", "8 Ocak"]], "Yarış 7 Ocak'ta başlıyor, 9 Ocak'ta bitiyor. Kayıtlar 8 Ocak'ta kapanıyor."],
-      ["15150 m parkurda 15 istasyon var.", [["15", "150"]], "15150 m parkurda 150 istasyon var."], ["Yayın 20.00'de başlıyor. 20 sporcu yarışacak.", [[".00'de", ".30'da"], ["20", "25"]], "Yayın 20.30'da başlıyor. 25 sporcu yarışacak."],
-      ["Yarış 9 Ocak'ta başlıyor, 10 Ocak'ta bitiyor.", [["9 Ocak'ta başlıyor", "8 Ocak'ta başlıyor"], ["başlıyor, 10", "başlıyor, 9"]], "Yarış 8 Ocak'ta başlıyor, 9 Ocak'ta bitiyor."]])
-      if (one(cap, ed.map(([find, replace]) => ({ find, replace })), `${cap} ${ed.flat().join(" ")}`) !== want) throw new Error(`iç içe düzeltme: ${one(cap, ed.map(([find, replace]) => ({ find, replace })), `${cap} ${ed.flat().join(" ")}`)}`);
-    // Yer değiştiren sayı ya da ad düzeltmenin yazdığı metindir, kısa düzeltme onu bozmaz; eki ya da virgülü değişen ad ise kısa düzeltmeye açıktır
-    for (const [cap, ed, want] of [["Yarış 16 ve 17 Ocak'ta. 17 sporcu katılacak.", [["16 ve 17", "17 ve 18"], ["17 sporcu", "20 sporcu"]], "Yarış 17 ve 18 Ocak'ta. 20 sporcu katılacak."], ["Dereceler 51:57 ve 56:06 oldu. 56:06 rekor.", [["51:57 ve 56:06", "56:06 ve 51:57"], ["56:06", "51:57"]], "Dereceler 56:06 ve 51:57 oldu. 51:57 rekor."],
-      ["Finalde Ravera, Dearden'i geçti. Dearden kazandı.", [["Ravera, Dearden'i", "Dearden, Ravera'yı"], ["Dearden", "Ravera"]], "Finalde Dearden, Ravera'yı geçti. Ravera kazandı."], ["Can 2. oldu. Can ilk kez yarıştı.", [["Can 2. oldu", "Fransız Can 2. oldu"], ["Can", "Jean"]], "Fransız Jean 2. oldu. Jean ilk kez yarıştı."],
-      ["HYROX Londra Elite 15'te yarışacak. Londra parkuru düz.", [["HYROX Londra Elite 15", "HYROX Londra"], ["Londra", "Viyana"]], "HYROX Viyana'da yarışacak. Viyana parkuru düz."], ["HYROX Londra, 12 Aralık'ta. Londra parkuru düz.", [["HYROX Londra, 12 Aralık", "HYROX Londra 13 Aralık"], ["Londra", "Viyana"]], "HYROX Viyana 13 Aralık'ta. Viyana parkuru düz."],
-      // Düzeltmeler özgün metne göre birlikte uygulanır: cümle ve içindeki sayı ayrı ayrı istenince "17 ve 17 Ocak" olmaz, üst üste binen parçalar yarım kalmaz
-      ["Yarış 15 ve 16 Ocak'ta.", [["Yarış 15 ve 16 Ocak'ta", "Yarış 16 ve 17 Ocak'ta"], ["16", "17"]], "Yarış 16 ve 17 Ocak'ta."], ["Etap 15, 16 ve 17 Şubat'ta.", [["15, 16", "14, 16"], ["16 ve 17", "15 ve 17"], ["17 Şubat", "16 Şubat"]], "Etap 14, 15 ve 16 Şubat'ta."],
-      ["HYROX Londra Elite 15'te yarışacak.", [["HYROX Londra Elite 15", "HYROX Londra"], ["Londra", "Paris"]], "HYROX Paris'te yarışacak."], ["Can 57:10 ile kazandı.", [["Can 57:10 ile kazandı", "Can 57:12 ile kazandı"], ["57:10", "57:15"]], "Can 57:12 ile kazandı."],
-      // Uzun düzeltme söz ekleyip çıkarsa da değiştirmediği yer başka düzeltmeye açıktır; aralığın iki ucu ayrı değişebilir; yer değiştiren ad bölünme yeri olmaz
-      ["Can 57:10 ile 2. oldu. Derecesi 57:10.", [["Can 57:10 ile 2. oldu", "Fransız Can 57:10 ile 3. oldu"], ["57:10", "57:01"]], "Fransız Can 57:01 ile 3. oldu. Derecesi 57:01."], ["Yarış 16-17 Ocak'ta.", [["Yarış 16-17 Ocak", "Yarış 16-18 Ocak"], ["16", "15"]], "Yarış 15-18 Ocak'ta."],
-      ["Can ve Ali finalde.", [["Can ve Ali finalde", "Ali ve arkadaşı Can finalde"], ["Can", "Ali"]], "Ali ve arkadaşı Can finalde."],
-      // Silinen ada söz ekleyen düzeltme boşta söz bırakmaz; ek, sonunda ardına düştüğü ada uyar
-      ["HYROX Paris 8 Ocak'ta.", [["HYROX Paris 8 Ocak'ta", "8 Ocak'ta"], ["HYROX Paris", "Fitness Park HYROX Paris"]], "8 Ocak'ta."], ["HYROX Londra Elite 15'te yarışacak.", [["HYROX Londra Elite 15", "HYROX Londra"], ["HYROX Londra", "HYROX Londra 2027"]], "HYROX Londra 2027'de yarışacak."],
-      ["Yarış Paris'te başlıyor.", [["Paris'te başlıyor", "Paris'ten geçiyor"], ["Paris", "Londra"]], "Yarış Londra'dan geçiyor."], ["Finale 'rahatça' çıktı.", [["Finale ", ""]], "'rahatça' çıktı."],
-      // Tek günü düzelten satır, o gün tek başına da geçiyorsa kaynakta yazan aralığın sonuna dokunmaz; yalnızca aralıkta geçiyorsa değiştirir
-      ["Yarış 14-17 Ekim 2027'de. Çocuk koşusu 17 Ekim 2027'de.", [["17 Ekim 2027", "16 Ekim 2027"]], "Yarış 14-17 Ekim 2027'de. Çocuk koşusu 16 Ekim 2027'de."], ["Yarış 14-17 Ekim 2027'de.", [["17 Ekim 2027", "16 Ekim 2027"]], "Yarış 14-16 Ekim 2027'de."],
-      // Tek başına verilen sayı iki ayrı anlamda geçiyorsa tahmin edilmez; aynı anlamdaysa değişir
-      ["Yarış 17 Ocak'ta. 17 sporcu katılacak.", [["17", "20"]], '"17" postta birden çok yerde farklı anlamda geçiyor'], ["Yarış 3. istasyonda bitti, Can 3. oldu.", [["3.", "2."]], '"3." postta birden çok yerde farklı anlamda geçiyor'], ["17 sporcu geldi. Finale 17 sporcudan 5'i kaldı.", [["17", "20"]], "20 sporcu geldi. Finale 20 sporcudan 5'i kaldı."],
-      // Eklemenin ardındaki tırnak ek değildir, tırnaklı sözcük silinmez; adı değişen yere eski adın ek sözü yapışmaz
-      ["HYROX 'yeni' kuralları duyurdu.", [["HYROX 'yeni' kuralları", "HYROX 2027 'yeni' kuralları"], ["yeni", "eski"]], "HYROX 2027 'eski' kuralları duyurdu."], ["Yarış HYROX Paris 8 Ocak'ta.", [["HYROX Paris 8 Ocak'ta", "etkinlik 8 Ocak'ta"], ["HYROX Paris", "Fitness Park HYROX Paris"]], "Yarış etkinlik 8 Ocak'ta."]])
-      if (one(cap, ed.map(([find, replace]) => ({ find, replace })), `${cap} ${ed.flat().join(" ")}`) !== want) throw new Error(`yer değiştiren parça: ${one(cap, ed.map(([find, replace]) => ({ find, replace })), `${cap} ${ed.flat().join(" ")}`)}`);
-    // Aralığın sonu kaynağa göre: kaynak aynı aralığı yazıyorsa (ISO, İngilizce ya da iki aya yayılan biçimde de) korunur, yazmıyorsa o da yanlıştır ve birlikte düzelir.
-    // Yanlış yıl her durumda düzelir; saat, ondalık sayı, yaş, başka ayın aralığı ve yan yana yazılan iki gün aralık sayılmaz
-    for (const [cap, [find, replace], src, want] of [["Yarış 14-17 Ekim 2027'de. Çocuk koşusu 17 Ekim 2027'de.", ["17 Ekim 2027", "16 Ekim 2027"], "Yarış 14-16 Ekim 2027, çocuk koşusu 16 Ekim", "Yarış 14-16 Ekim 2027'de. Çocuk koşusu 16 Ekim 2027'de."],
-      ["Yarış 14-17 Ekim'de. Çocuk koşusu 17 Ekim'de.", ["17 Ekim", "16 Ekim"], "Tarih: 2027-10-14 - 2027-10-17. Kids run 16 Oct", "Yarış 14-17 Ekim'de. Çocuk koşusu 16 Ekim'de."], ["Yarış 14-17 Ekim'de. Çocuk koşusu 17 Ekim'de.", ["17 Ekim", "16 Ekim"], "October 14 to October 17, 2027. Kids run October 16", "Yarış 14-17 Ekim'de. Çocuk koşusu 16 Ekim'de."],
-      ["Yarış 28 Ekim - 2 Kasım'da. Final 2 Kasım'da.", ["2 Kasım", "1 Kasım"], "28 October - 2 November, final 1 November", "Yarış 28 Ekim - 2 Kasım'da. Final 1 Kasım'da."], ["Yarış 14-17 Ekim'de. Çocuk koşusu 17 Ekim'de.", ["17 Ekim", "16 Ekim"], "14 km koşusuna 17 sporcu geldi, 16 Ekim", "Yarış 14-16 Ekim'de. Çocuk koşusu 16 Ekim'de."],
-      ["Yarış 14-17 Ekim 2026'da. Final 17 Ekim 2026'da.", ["17 Ekim 2026", "17 Ekim 2027"], "October 14-17, 2027. Final 17 October 2027", "Yarış 14-17 Ekim 2027'de. Final 17 Ekim 2027'de."], ["Yarış 14-17 Ekim 2026'da. Final 17 Ekim 2026'da.", ["17 Ekim 2026", "16 Ekim 2027"], "October 14-17, 2027. Final 16 October 2027", "Yarış 14-17 Ekim 2027'de. Final 16 Ekim 2027'de."],
-      ["Yarış 14-17 Ekim 2027'de. Geçen yılın finali 17 Ekim 2027'de yapıldı.", ["17 Ekim 2027", "17 Ekim 2026"], "October 14-17, 2027. Last year's final: 17 October 2026", "Yarış 14-17 Ekim 2027'de. Geçen yılın finali 17 Ekim 2026'da yapıldı."],
-      ["Yarış 14-17 Ekim'de. Final 17 Ekim'de.", ["17 Ekim", "17 Kasım"], "14-17 November, final 17 November", "Yarış 14-17 Kasım'da. Final 17 Kasım'da."], ["Yarış 14-17 Ekim'de. Final 17 Ekim'de.", ["17 Ekim", "17 Kasım"], "14-17 October, final 17 November", "Yarış 14-17 Ekim'de. Final 17 Kasım'da."],
-      ["Yarış 15.30-17.30 arası. Ödül töreni 17.30'da.", ["17.30", "17.45"], "15:30-17:45, awards 17:45", "Yarış 15.30-17.45 arası. Ödül töreni 17.45'te."], ["Parkur 2,5-3,5 km. Uzun tur 3,5 km.", ["3,5 km", "3,8 km"], "2.5-3.8 km, long lap 3.8 km", "Parkur 2,5-3,8 km. Uzun tur 3,8 km."],
-      ["Final 14-17 Ekim'de. Çocuk koşusu 17 Ekim'de.", ["17 Ekim", "16 Ekim"], "Ages 14-17. Qualifier 14-17 September. 14 sporcu ile 17 gönüllü. Final 14-16 October, kids 16 October", "Final 14-16 Ekim'de. Çocuk koşusu 16 Ekim'de."],
-      ["Yarış 14-17 Ekim'de. Çocuk koşusu 17 Ekim'de.", ["17 Ekim", "16 Ekim"], "14-17 October. 14 Oct - opening, 16 Oct - kids run", "Yarış 14-17 Ekim'de. Çocuk koşusu 16 Ekim'de."],
-      // Tek günü düzelten satırın eki, cümle devamı ve yıl silmesi doğrulanan aralığa işlenmez; günü değiştirmeyen satır olduğu gibi uygulanır
-      ["Yarış 14-17 Ocak'ta. Final 17 Ocak'ta.", ["17 Ocak'ta", "16 Ekim'de"], "14-17 January. Final 16 October", "Yarış 14-17 Ocak'ta. Final 16 Ekim'de."], ["Yarış 14-17 Ekim'de yapılacak. Çocuk koşusu 17 Ekim'de yapılacak.", ["17 Ekim'de yapılacak", "16 Ekim'e ertelendi"], "14-17 October. Kids run postponed to 16 October", "Yarış 14-17 Ekim'de yapılacak. Çocuk koşusu 16 Ekim'e ertelendi."],
-      ["Yarış 14-17 Ekim'de Bursa'da. Final 17 Ekim'de Bursa'da.", ["17 Ekim'de Bursa'da", "17 Ekim'de Ankara'da"], "14-17 October, Ankara", "Yarış 14-17 Ekim'de Ankara'da. Final 17 Ekim'de Ankara'da."], ["Yarış 14-17 Ekim 2026'da. Final 17 Ekim 2026'da.", ["17 Ekim 2026", "16 Ekim"], "14-17 October 2027. Final 16 October", "Yarış 14-17 Ekim 2027'de. Final 16 Ekim'de."],
-      // Kaynak aralığın yılını yazmıyorsa posttaki yıl yalnızca kaynakta hiç geçmiyorsa düzelir
-      ["Yarış 14-17 Ekim 2027'de. Geçen yılın finali 17 Ekim 2027'de yapıldı.", ["17 Ekim 2027", "17 Ekim 2026"], "The 2027 Championship runs 14-17 October. Last year's final: 17 October 2026", "Yarış 14-17 Ekim 2027'de. Geçen yılın finali 17 Ekim 2026'da yapıldı."], ["Yarış 14-17 Ekim 2026'da. Final 17 Ekim 2026'da.", ["17 Ekim 2026", "17 Ekim 2027"], "Race 14-17 October. Final 17 October 2027", "Yarış 14-17 Ekim 2027'de. Final 17 Ekim 2027'de."],
-      ["Yarış 14-17 Mayıs'ta. Çocuk koşusu 17 Mayıs'ta.", ["17 Mayıs", "16 Mayıs"], "Ages 14-17 may register. Race 14-16 May, kids 16 May", "Yarış 14-16 Mayıs'ta. Çocuk koşusu 16 Mayıs'ta."], ["Yarış 9-14 Ekim'de. Final 14 Ekim'de.", ["14 Ekim", "13 Ekim"], "10/09/2027 - 10/14/2027. Final 10/13/2027", "Yarış 9-14 Ekim'de. Final 13 Ekim'de."],
-      ["Yarış 12-13 Haziran'da. Çocuk koşusu 13 Haziran'da.", ["13 Haziran", "12 Haziran"], "El 12 y 13 de junio de 2027. Niños 12 de junio", "Yarış 12-13 Haziran'da. Çocuk koşusu 12 Haziran'da."]])
-      if (one(cap, [{ find, replace }], src) !== want) throw new Error(`aralığın sonu: ${one(cap, [{ find, replace }], src)} (beklenen ${want})`);
-    if (one("Kayıtlar 25 Kasım 00.03'te açılıyor.", [{ find: "00.03", replace: "00.00" }], "00.00") !== "Kayıtlar 25 Kasım 00.00'da açılıyor.") throw new Error("00.00 saatinin eki");
-    // Kaynaktaki tarih aralığı 9 dilde ve sayfalarda görülen biçimlerde okunur; ayı yazmayan aralık alınmaz
-    for (const [t, want] of [["5-6 Aralık 2026", "5-6/12 5-6/12/2026"], ["9–10 Kasım", "9-10/11"], ["26 Şub – 16 Mar 2026", "26-16/3 26-16/3/2026"], ["30 Nisan-1 Mayıs 2027", "30-1/5 30-1/5/2027"], ["14 Ekim 2027 - 17 Ekim 2027", "14-17/10 14-17/10/2027"],
-      ["from 18 to 20 December 2026", "18-20/12 18-20/12/2026"], ["March 8–17, 2027", "8-17/3 8-17/3/2027"], ["July 29-Aug. 1", "29-1/8"], ["March 15 through Monday, March 22.", "15-22/3"], ["June 4th to 6th, 2027", "4-6/6 4-6/6/2027"], ["16 au 30 novembre 2026", "16-30/11 16-30/11/2026"], ["1er au 11 novembre", "1-11/11"],
-      ["1. Februar – 21. Februar 2027", "1-21/2 1-21/2/2027"], ["Vom 19. bis 20. Juni 2027", "19-20/6 19-20/6/2027"], ["17. Dec. 2026 – 20. Dec. 2026", "17-20/12 17-20/12/2026"], ["del 29 de julio al 1 de agosto de 2027", "29-1/8 29-1/8/2027"], ["dal 4 al 6 dicembre", "4-6/12"], ["2027-01-28 - 2027-01-31", "28-31/1 28-31/1/2027"],
-      ["26.3.2027 - 14.5.2027", "26-14/5 26-14/5/2027"], ["14.–17.10.2027", "14-17/10 14-17/10/2027"], ["10/14/2027 - 10/17/2027", "14-17/10 14-17/10/2027"], ["17, 18 and 19 September 2027", "17-19/9 17-19/9/2027"], ["14-15-16 Mayıs 2027", "14-16/5 14-16/5/2027"], ["9 ve 10 Kasım'da", "9-10/11"], ["between 14 and 17 October 2027", "14-17/10 14-17/10/2027"], ["vom 14. bis zum 17. Oktober", "14-17/10"], ["du vendredi 14 au dimanche 17 octobre 2027", "14-17/10 14-17/10/2027"],
-      ["dal 9 all'11 ottobre", "9-11/10"], ["14 ila 17 Ekim 2027", "14-17/10 14-17/10/2027"], ["14 Ekim'den 17 Ekim'e kadar", "14-17/10"], ["14 Ekim 2027 Perşembe - 17 Ekim 2027 Pazar", "14-17/10 14-17/10/2027"], ["2027-10-14T09:00:00Z - 2027-10-17T18:00:00Z", "14-17/10 14-17/10/2027"], ["10/04/2027 - 10/06/2027", "10-10/6 10-10/6/2027 4-6/10 4-6/10/2027"],
-      ["14.10 - 17.10.2027", "14-17/10 14-17/10/2027"], ["28 Aralık 2026 - 3 Ocak", "28-3/1 28-3/1/2027"], ["October 14-17, November 20-22", "14-17/10 20-22/11"], ["from December 19, 2026, through January 3, 2027", "19-3/1 19-3/1/2027"], ["Thursday, June 17, until Monday, June 21", "17-21/6"], ["14-17 Eylül, 20-22 Kasım", "14-17/9 20-22/11"], ["14 gen - 17 gen 2027", "14-17/1 14-17/1/2027"], ["1st, 8th, 15th and 22nd Jan", ""], ["5 Ekim, 6 sporcu", ""], ["14 Ekim, 10-12 km (14-17 yaş)", ""],
-      ["3 set 8-12 tekrar, ara 2-3 dk", ""], ["14-17 kas grubu", ""], ["ages 14-17 may register", ""], ["Two years ago, 14-17 runners", ""], ["Yaş 14-17", ""], ["Saat 15.30-17.30, 14 Ekim", ""], ["10-12 km", ""], ["14 Ekim: açılış, 16 Ekim: final", ""]]) {
-      const got = [...mods.get("repair.mjs").dateRanges(t)].sort().join(" "); if (got !== want) throw new Error(`tarih aralığı "${t}": ${got || "yok"} (beklenen ${want || "yok"})`);
+    const src = "Moriarty wins by seven seconds as Dearden takes the HYROX Helsinki title in 57:17. The race ran 17-20 December, final on 19 December. Published 21.12.2026";
+    // İstemdeki numara ile kodun yazdığı satır aynıdır; boş alan ve boş paragraf numara almaz
+    const rows = (p) => repairPrompt(p, ["tarih: x"], [{ source: "Kaynak", text: src }]).user.split("metin):\n")[1].split("\n\nSORUNLAR:")[0].split("\n").map((l) => l.match(/^(\d+) \| ([^|]+) \| (.*)$/));
+    const T = rows(post), no = (where, part = "") => { const x = T.find((r) => r[2] === where && r[3].includes(part)); if (!x) throw new Error(`istemde satır yok: ${where} ${part}`); return Number(x[1]); };
+    if (T.some((r, i) => !r || Number(r[1]) !== i + 1) || T.length !== 15 || T.some((r) => !r[3].trim())) throw new Error(`istem satırları: ${JSON.stringify(T).slice(0, 300)}`);
+    const flat = (p) => rows(p).map((r) => r[3]);
+    for (const [, n, , text] of T) {
+      const r = applyLines(post, [{ no: Number(n), text: `${text} 2` }], "2"), F = r.ok ? flat(r.post) : [];
+      if (!r.ok || r.applied !== 1 || F.length !== T.length || F.some((t, i) => t !== (i + 1 === Number(n) ? `${text} 2` : T[i][3]))) throw new Error(`${n}. satır yalnız kendi yerine yazılmalı: ${JSON.stringify(r).slice(0, 200)}`);
     }
-    for (const [cap, find, replace, s, want] of cases) { const r = applyEdits({ caption: cap, slides: [{ type: "cover", title: "HYROX" }] }, [{ find, replace }], s); if (r.ok ? r.post.caption !== want : !r.reason.includes(want)) throw new Error(`${cap} [${find} -> ${replace}]: ${r.post?.caption ?? r.reason}`); }
-    const tags = applyEdits({ ...p2, athleteName: "Miami Koşucusu", hashtags: ["#hyroxmiami", "#hyrox"] }, [{ find: "Miami", replace: "Orlando" }, { find: "MİAMİ", replace: "ORLANDO" }], "Orlando");
-    if (tags.post?.hashtags.join() !== "#hyrox" || tags.post.athleteName !== "Orlando Koşucusu") throw new Error(`etiket/sporcu adı: ${JSON.stringify(tags).slice(0, 200)}`);
+    const one = (lines, s = src, p = post) => applyLines(p, lines, s);
+    // Aynı yanlış birkaç satırda: hepsi birlikte düzelir; doğru aralık ("17-20 Aralık") ve başka anlamdaki "17 sporcu" yerinde kalır, özgün post değişmez
+    const ok = one([{ no: no("açıklama", "57:10"), text: "Dearden 57:17 ile kazandı. Yarış 17-20 Aralık'ta yapıldı." }, { no: no("slayt 2 body"), text: "Dearden 57:17 ile kazandı." }, { no: no("slayt 3 value"), text: "57:17" }, { no: no("slayt 2 madde 2"), text: "Final 19 Aralık'ta" }]);
+    if (!ok.ok || ok.applied !== 4 || JSON.stringify(flat(ok.post)).includes("57:10") || !ok.post.caption.includes("17-20 Aralık'ta") || !ok.post.caption.includes("17 sporcu") || ok.post.slides[1].bullets[1] !== "Final 19 Aralık'ta" || post.caption.includes("57:17") || post.slides[1].bullets[1] !== "Final 20 Aralık'ta") throw new Error(`çok satırlı düzeltme: ${JSON.stringify(ok).slice(0, 300)}`);
+    // Reddedilenler: kaynakta olmayan sayı/ad, adres ya da hesap, olmayan satır, aynı satırın iki hali, değişmeyen satır, yeniden yazım, boş kalan başlık/açıklama
+    const b = no("slayt 2 body"), cap = T.filter((r) => r[2] === "açıklama").map((r) => ({ no: Number(r[1]), text: "" }));
+    for (const [lines, why] of [[[{ no: b, text: "Dearden 56:01 ile kazandı." }], "sayı"], [[{ no: b, text: "Yarışı 57:17 ile Hunter McIntyre kazandı." }], "ad"], [[{ no: b, text: "Dearden kazandı, ayrıntı @hyroxworld hesabında." }], "adres"], [[{ no: b, text: "Dearden kazandı: www.hyrox.com" }], "adres"],
+      [[{ no: 99, text: "x" }], "satır yok"], [[{ no: 0, text: "x" }], "satır yok"], [[{ text: "x" }], "satır yok"], [[{ no: b }], "metni yok"], [[{ no: b, text: "Dearden kazandı." }, { no: b, text: "Dearden 57:17 ile kazandı." }], "2 ayrı"], [[], "değişen satır yok"], [null, "değişen satır yok"], [[{ no: b, text: " Dearden 57:10 ile kazandı. " }], "değişen satır yok"],
+      [[{ no: b, text: "yarış bitti ".repeat(60) }], "büyük"], [[{ no: no("slayt 1 (kapak) title"), text: "" }], "boş kaldı"], [cap, "boş kaldı"], [[{ no: b, text: "Dearden 57:17 ile kazandı." }, { no: no("slayt 3 value"), text: "56:59" }], "sayı"]]) { const r = one(lines); if (r.ok || !r.reason.includes(why)) throw new Error(`reddedilmeliydi (${why}): ${JSON.stringify(r).slice(0, 200)}`); }
+    // Kabul edilenler: yazıyla verilen sayı (seven), noktalı tarih (21.12.2026), çeviriyle gelen şehir ve ülke adı, postta geçen ad, tümü büyük harfli satır
+    for (const text of ["Fark 7 saniye oldu.", "Haber 21 Aralık 2026 tarihli.", "Yarış Londra ile aynı hafta yapıldı.", "Moriarty ile Dearden yarıştı.", "Yarışı Danimarkalı ve İngiliz sporcular izledi.", "SIRALAMA DEĞİŞTİ"]) if (!one([{ no: b, text }]).ok) throw new Error(`kabul edilmeliydi: ${text} (${one([{ no: b, text }]).reason})`);
+    if (!one([{ no: b, text: "Yarışı Thomas Strøier kazandı." }], "Der Däne Thomas Strøier gewann").ok) throw new Error("Strøier kaynakta geçiyor");
+    // Türkiye saatine çevrilen saat kaynakta yazmaz: yalnızca "Türkiye saatiyle" geçen postta kabul edilir
+    const clock = { slides: [{ type: "cover", title: "Kayıtlar 20.00'de açılıyor" }], caption: "Kayıtlar 7 Ocak'ta Türkiye saatiyle 20.00'de açılıyor." }, saat = [{ no: 1, text: "Kayıtlar 23.00'te açılıyor" }, { no: 2, text: "Kayıtlar 7 Ocak'ta Türkiye saatiyle 23.00'te açılıyor." }];
+    if (!one(saat, "12:00 PT", clock).ok || one([{ no: 1, text: "Kayıtlar 23.00'te açılıyor" }], "12:00 PT", { ...clock, caption: "Kayıtlar 7 Ocak'ta açılıyor." }).ok) throw new Error("Türkiye saati");
+    // Silme: madde ve paragraf iz bırakmadan kalkar, içi boşalan slayt atılır, etkinlik adı boşaltılamaz
+    const del = one([{ no: no("slayt 2 madde 1"), text: "" }, { no: no("açıklama", "57:10"), text: "" }, { no: no("etkinlik adı"), text: "" }]);
+    if (del.post?.caption !== "HYROX Helsinki sonuçları belli oldu.\n\nGeçen yıl 17 sporcu yarışmıştı." || del.post.slides[1].bullets.join() !== "Final 20 Aralık'ta" || del.post.eventName !== "HYROX Helsinki") throw new Error(`silme: ${JSON.stringify(del).slice(0, 300)}`);
+    const empty = one(["slayt 2 body", "slayt 2 madde 1", "slayt 2 madde 2"].map((w) => ({ no: no(w), text: "" }))); if (empty.post?.slides.length !== 3 || empty.post.slides[1].type !== "stat") throw new Error(`içi boşalan slayt atılmalıydı: ${JSON.stringify(empty).slice(0, 200)}`);
+    if (one([{ no: 3, text: "" }], "", { slides: [{ type: "cover", title: "Program" }], caption: "• Koşu\n• Yüzme\n• Bisiklet" }).post?.caption !== "• Koşu\n• Bisiklet") throw new Error("listeden silinen satır boşluk bırakmamalı");
+    // Metinde artık geçmeyen yanlış ad etikette de kalmaz; satırın başındaki numara metne karışmaz; "<" işareti geri gelir
+    const mia = { slides: [{ type: "cover", title: "HYROX Miami başladı" }], caption: "HYROX Miami başladı.", eventName: "HYROX Miami", hashtags: ["#hyroxmiami", "#hyrox"] }, orl = one([{ no: 1, text: "1 | slayt 1 (kapak) title | HYROX Orlando başladı" }, { no: 2, text: "HYROX Orlando başladı." }, { no: 3, text: "HYROX Orlando" }], "HYROX Orlando", mia);
+    if (orl.post?.hashtags.join() !== "#hyrox" || orl.post.slides[0].title !== "HYROX Orlando başladı" || orl.post.eventName !== "HYROX Orlando") throw new Error(`etiket ya da satır başı: ${JSON.stringify(orl).slice(0, 250)}`);
+    if (one([{ no: 2, text: "Süre ‹ 60 dakika olmalı." }], "60", { slides: [{ type: "cover", title: "Kural" }], caption: "Süre < 50 dakika olmalı." }).post?.caption !== "Süre < 60 dakika olmalı.") throw new Error("\"<\" işareti");
+    // Reddedilen düzeltme gerekçesiyle bir kez daha istenir; denetçinin notundaki değer bilinen sayılır, ret gerekçesindeki sayılmaz
+    const sor = async (issues, ...cevap) => { const istek = []; aiAnswer = (body) => { istek.push(JSON.stringify(body.messages)); return sse({ canFix: true, why: "x", lines: cevap[Math.min(istek.length, cevap.length) - 1] }); }; const r = await repairPost(post, issues, [{ source: "Kaynak", text: src }]); return { ...r, istek }; };
+    const s1 = await sor(["sayilar: süre 57:17"], [{ no: b, text: "Dearden 56:01 ile kazandı." }], [{ no: b, text: "Dearden 57:17 ile kazandı." }]), s2 = await sor(["sayilar: süre yanlış"], [{ no: b, text: "Dearden 56:01 ile kazandı." }]), s3 = await sor(["tarih: Türkiye saatiyle 22 Aralık eder"], [{ no: b, text: "Sonuçlar 22 Aralık'ta kesinleşti." }]);
+    if (s1.post?.slides[1].body !== "Dearden 57:17 ile kazandı." || s1.istek.length !== 2 || !s1.istek[1].includes("uygulanamadı") || !s1.istek[1].includes("5601")) throw new Error(`gerekçeli ikinci deneme: ${JSON.stringify(s1).slice(0, 200)}`);
+    if (s2.post || s2.istek.length !== 2 || !s2.reason.includes("5601") || s3.istek.length !== 1 || s3.post?.slides[1].body !== "Sonuçlar 22 Aralık'ta kesinleşti.") throw new Error(`ikinci ret ya da nottaki değer: ${JSON.stringify([s2.reason, s2.istek.length, s3.reason])}`);
   });
 
   // 15) Denetçi sonucu: düzeltilebilir / düzeltilemez ayrımı (verify.mjs)

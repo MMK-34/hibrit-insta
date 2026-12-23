@@ -74,22 +74,29 @@ export async function collect() {
       }
     })(),
   ]);
-  // Aynı başlığı farklı kaynaklardan tekilleştir
-  const seen = new Set();
-  const uniq = out.filter((x) => {
+  return { items: uniqueNews(out), report };
+}
+
+/**
+ * Aynı başlığı farklı kaynaklardan tekilleştirir. Google News kopyası ağ sırasına göre önce gelebiliyor: temel kaynağın (core) ve tam metinli akışın
+ * kopyası öne alınır ki önemli haber işareti ve makale metni kaybolmasın.
+ */
+export function uniqueNews(list) {
+  const seen = new Map();
+  return [...list].sort((a, b) => Number(!!b.core) - Number(!!a.core) || Number(!!b.feedText) - Number(!!a.feedText)).filter((x) => {
     // Yabancı dergi süzgeci tekilleştirmeden önce: elenen aday başlığı "görüldü" sayılıp başka geçerli kaynağı engellemesin (Codex incelemesi)
     // Ham metin (/i: "Istanbul", "IRONMAN") ve tr küçük harf ("İstanbul" -> "istanbul") birlikte denenir (Antigravity incelemesi)
     const fk = `${x.title} ${x.snippet}`;
     if (x.foreign && !FOREIGN_KEEP.test(fk) && !FOREIGN_KEEP.test(fk.toLocaleLowerCase("tr"))) return false;
     const k = x.title.toLowerCase().replace(/[^a-z0-9ğüşıöç]/g, "").slice(0, 60);
-    if (seen.has(k) || seen.has(x.id)) return false;
-    seen.add(k); seen.add(x.id);
+    const kept = seen.get(k) ?? seen.get(x.id);
+    if (kept) { if (x.feedText && !kept.feedText) kept.feedText = x.feedText; return false; }
+    seen.set(k, x); seen.set(x.id, x);
     // Yabancı koşu/triatlon dergileri (foreign: true): Türk bağı ya da dünya çapında büyük etkinlik yoksa aday olmaz.
     // Bu akışlar günde onlarca ABD/İngiltere kişisel hikâyesi getiriyor, seçim listesini dolduruyor ve sonra eleniyordu (Antigravity önerisi, 2026-12-20).
     // Kullanıcı kuralı: yurt dışı ATHX haberleri aday bile olmaz (API harcanmasın)
     return !isForeignAthx(`${x.title} ${x.snippet}`);
   }).sort((a, b) => b.date.localeCompare(a.date));
-  return { items: uniq, report };
 }
 
 /** Seçilen haberin makale metni (özet doğruluğu için). Google News linkleri yönlendirmeli; olmazsa snippet kullanılır. */

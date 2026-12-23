@@ -164,6 +164,10 @@ function retryLeft(id, max = 1) {
 }
 
 const PAID_USD = 0.02; // bundan az harcayan yarım deneme (seçim, ön eleme) yeniden deneme hakkı yemez
+let wroteDraft = false; // son prepareVerified çağrısında yazar taslak döndürdü mü?
+/** Yarım kalan deneme emek harcadı mı? Ücretsiz Gemini modunda harcama hep 0'dır, orada yazılmış taslağa bakılır (yoksa aynı haber her saat baştan yazılırdı). */
+const draftPaid = (spentBefore) => spend.usd - spentBefore > PAID_USD || (usingGemini() && wroteDraft);
+const CALLS_PER_NEWS = 14; // bir haberin en çok kaç yapay zeka çağrısı istediği (kalan hak bundan azsa başlanmaz)
 
 /** JSON kuyruk dosyalarını kesinti/SIGTERM bozulmasına karşı atomik (.tmp + rename) yazar (G18). */
 function writeJsonAtomic(filePath, data) {
@@ -374,7 +378,12 @@ async function main() {
   try { await processApprovals(); } catch (e) { if (isCreditError(e)) throw e; log("Onay kontrolü hatası:", String(e.message).slice(0, 200)); }
   try { await draftSpecialDay(); } catch (e) { log("Özel gün taslağı hatası:", String(e.message).slice(0, 200)); }
   if (isMorningBlocked()) return log("Anma günü: özel post paylaşılmadan öğlene kadar başka post atılmaz.");
-  try { if (await publishDmTip()) { published = true; publishedCount++; } } catch (e) { if (isCreditError(e)) throw e; log("DM ihbarı hatası:", String(e.message).slice(0, 200)); }
+  try { if (await publishDmTip()) { published = true; publishedCount++; } } catch (e) {
+    if (isCreditError(e)) throw e;
+    log("DM ihbarı hatası:", String(e.message).slice(0, 200));
+    // Sessizce kaybolmasın. Kendiliğinden yeniden denenmez: yayın yanıtı kaybolduysa aynı post ikinci kez çıkabilir
+    await push(`DM'deki konu işlenirken hata oldu, paylaşılamadı: ${String(e.message).slice(0, 160)}\nYeniden denemek için aynı mesajı tekrar gönder.`, { title: "DM ihbarı", level: "warn" });
+  }
   // Gemini modunda web araması yok: istatistik taslağı, web serisi ve takip postu kaynak bulamayıp taslak yakıyordu (G11)
   if (POSTING.weeklyStat && !usingGemini()) try { await draftStatForApproval(); } catch (e) { if (isCreditError(e)) throw e; log("İstatistik taslağı hatası:", String(e.message).slice(0, 200)); }
   // Tekrarlayan seriler (hafta sonu yarışları, Türk sporcuların haftası, aylık takvim): günde bir kez, sabah 9'dan sonra
@@ -436,11 +445,16 @@ async function main() {
     items = items.filter((i) => !junkReason(i) && !(state.watch[i.id]?.next > Date.now()));
     for (const i of items) { const m = mustCover(i); if (m) i.must = m; }
     const capped = draftCapReached();
-    if (capped && draftCapReached(true)) log(`Taslak hakkı şimdilik dolu (${state.daily[today]?.drafts ?? 0}/${draftCapNow()}, gün toplamı ${MAX_DRAFTS_PER_DAY}), yeni taslak yok.`);
-    else if (!newsBudgetLeft()) log(`Günlük bütçenin son ${DM_RESERVE_USD} USD'si DM ihbarlarına ayrıldı, haber seçimi yapılmadı.`);
-    else {
+    // Sonuçlanmış önemli haber (yayında, elendi, tekrar) yeniden aday olmaz
+    const open = items.filter((i) => !postedIds.has(i.id) && !["yayında", "elendi", "tekrar"].includes(state.watch[i.id]?.st));
+    // Bu çalışmada zaten yazılamayacaksa ücretli seçim yapılmaz; önemli haber yine kayda geçer (gün sonu özetinde gerekçesiyle görünür)
+    const blocked = !DRY && (publishedCount >= PER_RUN || todayCount >= MAX_PER_DAY) ? ["yayın kotası doluydu", `Yayın kotası dolu (çalışma ${publishedCount}/${PER_RUN}, gün ${todayCount}/${MAX_PER_DAY}), haber seçimi yapılmadı.`]
+      : capped && draftCapReached(true) ? ["taslak hakkı doluydu", `Taslak hakkı şimdilik dolu (${state.daily[today]?.drafts ?? 0}/${draftCapNow()}, gün toplamı ${MAX_DRAFTS_PER_DAY}), yeni taslak yok.`]
+      : !newsBudgetLeft() ? ["günlük bütçe doluydu", `Günlük bütçenin son ${DM_RESERVE_USD} USD'si DM ihbarlarına ayrıldı, haber seçimi yapılmadı.`]
+      : callsLeft() <= CALLS_PER_NEWS ? ["çağrı tavanı doluydu", `Yapay zeka çağrı tavanına yaklaşıldı (${calls.n}/${calls.limit}), haber seçimi yapılmadı.`] : null;
+    if (blocked) { log(blocked[1]); trackMust(state.watch, open, Date.now(), { count: false, why: `${blocked[0]}, sıra gelmedi` }); saveState(); } else {
       // Saat dilimi hakkı ya da ret freni doluysa yalnızca önemli haberlere bakılır
-      const pool = items.filter((i) => !postedIds.has(i.id) && (!capped || i.must));
+      const pool = open.filter((i) => !capped || i.must);
       if (capped) log(`Taslak hakkı şimdilik dolu; yalnızca önemli haberlere bakılıyor (${pool.length}).`);
       trackMust(state.watch, pool);
       if (pool.length) picks = raiseMust(await selectNews(pool, { limit: 4, postedIds, recentTitles }), pool, POSTING.minScore); // 6 -> 4: zayıf 5.-6. adaylara pahalı yazım gitmesin (2026-12-20)
@@ -472,6 +486,7 @@ async function main() {
     }
   }
 
+  let cachedAt = 0; // yazım kurallarının önbelleğe son yazıldığı an
   for (const pick of picks) {
     // DM veya seri postu çalışma kotasını doldurduysa yeni haber işleme (G18)
     if (!DRY && (publishedCount >= PER_RUN || todayCount >= MAX_PER_DAY)) { log(`Yayın kotası dolu (çalışma ${publishedCount}/${PER_RUN}, gün ${todayCount}/${MAX_PER_DAY}).`); break; }
@@ -480,9 +495,10 @@ async function main() {
     if (!budgetLeft()) { log("Zaman bütçesi doldu, yeni haber işlenmiyor."); break; }
     if (draftCapReached(!!pick.must)) { log(`Taslak hakkı şimdilik dolu (${state.daily[today]?.drafts ?? 0}/${draftCapNow()}, gün toplamı ${MAX_DRAFTS_PER_DAY}).`); if (pick.must) break; continue; }
     if (!newsBudgetLeft()) { log(`Günlük bütçenin son ${DM_RESERVE_USD} USD'si DM ihbarlarına ayrıldı, yeni haber taslağı yok.`); break; }
-    // Bir haber 5-12 çağrı ister (ön eleme, yazım, düzeltme, doğrulama, foto, tasarım); yetmiyorsa yarım iş yapma: yarım kalan taslağın parası boşa gider
-    if (callsLeft() < 10) { log(`Yapay zeka çağrı tavanına yaklaşıldı (${calls.n}/${calls.limit}), kalan haberler sonraki çalışmaya.`); break; }
-    const spentBefore = spend.usd;
+    // Bir haber 5-14 çağrı ister (ön eleme, yazım, düzeltme, doğrulama, foto, tasarım); yetmiyorsa yarım iş yapma: yarım kalan taslağın parası boşa gider
+    if (callsLeft() < CALLS_PER_NEWS) { log(`Yapay zeka çağrı tavanına yaklaşıldı (${calls.n}/${calls.limit}), kalan haberler sonraki çalışmaya.`); break; }
+    const spentBefore = spend.usd, draftsBefore = state.daily[today]?.drafts ?? 0;
+    wroteDraft = false;
     try {
       const isInfo = pick.kind === "bilgi" || pick.kind === "arastirma";
       if (isInfo && (!(POSTING.maxInfoPerDay > 0) || (infoToday >= (POSTING.maxInfoPerDay ?? 4) && !FORCE))) { log("Bugünkü bilgi/araştırma kotası dolu, atlandı."); continue; }
@@ -521,7 +537,7 @@ async function main() {
       // Hiç metin okunamadıysa yazar da denetçi de sayfayı göremiyor: önemli haber 2 kez, 2'şer saat ücretsiz bekletilir (site o an kapalı olabilir),
       // sonra yazara gider; diğerlerinde yalnızca çok yüksek puanlı habere para harcanır
       const noText = !srcItems.some((s) => /^(cal:|cfcourse:|c21|ig:)/.test(s.id) || `${s.text ?? ""}${s.snippet ?? ""}`.replace(/\s+/g, " ").length >= 280);
-      const w = pick.must ? state.watch?.[srcItems[0].id] : null;
+      const w = pick.must ? srcItems.map((s) => state.watch?.[s.id]).find(Boolean) : null;
       if (noText && w && (w.wait ?? 0) < 2) {
         w.wait = (w.wait ?? 0) + 1; w.next = Date.now() + 2 * 36e5; saveState();
         log("Önemli haber: kaynak şu an okunamıyor, 2 saat sonra yeniden denenecek:", String(srcItems[0].title ?? "").slice(0, 80));
@@ -551,7 +567,9 @@ async function main() {
       }
       // Bu çalışmada bir taslak daha yazılabilecekse uzun kural metni önbelleğe alınır (ikinci taslağın giriş ücreti düşer)
       const more = picks.slice(picks.indexOf(pick) + 1).some((p) => p.score >= threshold);
-      const ready = await prepareVerified(pick, srcItems, sourceName, { cacheSystem: more });
+      // Önbellek 5 dakika yaşar: az önce yazıldıysa son aday da ondan okur
+      const useCache = more || Date.now() - cachedAt < 4.5 * 60e3;
+      const ready = await prepareVerified(pick, srcItems, sourceName, { cacheSystem: useCache, onWritten: () => { if (useCache) cachedAt = Date.now(); } });
       processed++;
       if (!ready) {
         markMust(state.watch ?? {}, pick.ids, "elendi", lastReject.map((f) => `${f.item}: ${f.note}`).join(" | "));
@@ -586,11 +604,11 @@ async function main() {
     } catch (e) {
     if (isCreditError(e)) throw e; // kredi bitti: üst seviyede duraklat
       if (isTransientAi(e)) {
-        // Yarım kalan taslak günlük taslak tavanından düşülür (haber sonraki çalışmada yeniden yazılır)
-        if (state.daily[today]?.drafts > 0) state.daily[today].drafts--;
+        const id = pick.ids?.[0], paid = draftPaid(spentBefore);
+        // Parası ödenmemiş yarım taslak günlük taslak tavanından düşülür (haber sonraki çalışmada yeniden yazılır); ödenen taslak sayılı kalır
+        if (!paid && state.daily[today]) state.daily[today].drafts = Math.min(state.daily[today].drafts ?? 0, draftsBefore);
         // Para harcanmadan kesildiyse (kesinti yazımdan önce) deneme sayılmaz: uzun bir kesinti haberi düşürmesin
-        const id = pick.ids?.[0];
-        if (!DRY && id && spend.usd - spentBefore > PAID_USD && !retryLeft(id)) {
+        if (!DRY && id && paid && !retryLeft(id)) {
           postedIds.add(id); state.posts.push({ day: today, ids: pick.ids, skipped: "geçici hata tekrarlandı" });
           markMust(state.watch ?? {}, pick.ids, "elendi", "yapay zeka hatası tekrarlandı"); saveState();
           log("Yapay zeka hatası aynı haberde tekrarlandı, haber bırakıldı:", String(e.message).slice(0, 200));
@@ -676,7 +694,7 @@ function alreadyCovered(item) {
   return state.posts.some((p) => p.media && Date.now() - Date.parse(p.at ?? 0) < 14 * 864e5 && Math.max(titleSim(item.title, p.title), titleSim(item.title, p.headline)) >= 0.6);
 }
 
-async function prepareVerified(pick, srcItems, sourceName, { cacheSystem = false } = {}) {
+async function prepareVerified(pick, srcItems, sourceName, { cacheSystem = false, onWritten = null } = {}) {
   // full: denetçi ve düzeltici metnin tamamını görür; yazara yarış kategorisi cümleleri çıkarılmış hali gider
   srcItems = srcItems.map((s) => ({ ...s, full: String(s.text ?? ""), text: dropCategories(s.text), snippet: dropCategories(s.snippet) }));
   bump("drafts");
@@ -705,6 +723,7 @@ async function prepareVerified(pick, srcItems, sourceName, { cacheSystem = false
   };
   for (let attempt = 1; attempt <= 2; attempt++) {
     let draft = await writePost(pick, srcItems, feedback, { cacheSystem });
+    wroteDraft = true; onWritten?.();
     if (attempt === 1) await push(`Postu hazırlıyorum: ${String(srcItems[0].title).slice(0, 120)}`, { title: "Yazılıyor" });
     if (!draft.factsOk) {
       const why = String(draft.factsNote ?? "").trim().slice(0, 200);
@@ -780,7 +799,8 @@ async function prepareVerified(pick, srcItems, sourceName, { cacheSystem = false
       // Denetçi birkaç ayrıntıda yanlış bulduysa haber çöpe gitmez: ayrıntı düzeltilir ya da çıkarılır, post baştan denetlenir (en çok 2 kez)
       if (gate.ok || fixes >= 2 || !fixableFails(gate.fails)) break;
       fixes++;
-      const base = { ...draft, slides: g.post.slides, caption: g.post.caption.replace(/\n+Kaynak:[\s\S]*$/, "") };
+      // Denetçinin gördüğü (süzgeçten geçmiş) metin düzeltilir; etiketler taslaktakiler
+      const base = { ...draft, ...g.post, caption: g.post.caption.replace(/\n+Kaynak:[\s\S]*$/, ""), hashtags: draft.hashtags };
       const fixed = await repairPost(base, gate.fails.map((f) => `${f.item}: ${f.note}`), repairSources(g.post.eventName, evidence)).catch(repairErr);
       if (!fixed.post) { log("Denetçi notu düzeltilemedi:", fixed.reason); break; }
       const g2 = guardPost(fixed.post, { sourceName: srcName });
@@ -1019,7 +1039,11 @@ async function renderAndPublish({ post, photos }, { category, sourceName, ids, k
       }
       photos = [...keep, ...fresh];
       const badAfter = photoRuleOk(post, photos, kind);
-      if (badAfter) { log("Tasarım sonrası fotoğraf kuralı:", badAfter); return null; }
+      if (badAfter) {
+        log("Tasarım sonrası fotoğraf kuralı:", badAfter);
+        await push(`Fotoğraf kuralı nedeniyle paylaşılmadı: ${String(post.slides[0]?.title ?? "").slice(0, 100)}\nNeden: ${badAfter}`, { title: "Fotoğraf" });
+        return null;
+      }
     }
     files = await renderPost({ ...post, photos, eventLogo: logoUse, category, source: sourceName, dateLabel }, outDir);
     const dc2 = await designCheck(files, { topic: dtopic });
@@ -1339,7 +1363,7 @@ async function publishDmTip() {
   // Taslak tavanı doluysa DM'yi tüketmeden sonraki çalışmaya bırak (G18)
   if ((state.daily[today]?.drafts ?? 0) >= MAX_DRAFTS_PER_DAY + DM_EXTRA_DRAFTS) { log(`Günlük taslak tavanı dolu (${MAX_DRAFTS_PER_DAY}+${DM_EXTRA_DRAFTS}), DM ihbarı beklemede.`); return false; }
   if (spend.usd >= spend.limit) { log("Günlük API bütçesi dolu, DM ihbarı beklemede."); return false; }
-  if (callsLeft() < 10) { log(`Yapay zeka çağrı tavanına yaklaşıldı (${calls.n}/${calls.limit}), DM ihbarı beklemede.`); return false; }
+  if (callsLeft() < CALLS_PER_NEWS) { log(`Yapay zeka çağrı tavanına yaklaşıldı (${calls.n}/${calls.limit}), DM ihbarı beklemede.`); return false; }
   state.dmSeen ??= [];
   state.dmPins ??= {};
   const { tips, error } = await dmTips(new Set(state.dmSeen), state.dmPins);
@@ -1403,22 +1427,25 @@ async function publishDmTip() {
   lastDup = null;
   let ready;
   const spentBefore = spend.usd;
+  wroteDraft = false;
+  // İhbarı "okunmadı" yapar: sonraki çalışmada yeniden denenir
+  const keepTip = () => { const ids = new Set(tip.ids ?? [tip.id]); state.dmSeen = state.dmSeen.filter((x) => !ids.has(x)); saveState(); };
   try { ready = await prepareVerified(pick, items, items[1]?.source ?? "Organizatörün resmî sitesi"); }
   catch (e) {
+    if (isCreditError(e)) { keepTip(); throw e; } // kredi yüklenince denenir
     // Bütçe/çağrı tavanı ya da geçici yapay zekâ kesintisi: ihbar kaybolmasın, sonraki çalışmada yeniden denensin
-    if (isTransientAi(e) && spend.usd - spentBefore > PAID_USD && !retryLeft(`dm:${tip.id}`, 2)) {
+    if (isTransientAi(e) && draftPaid(spentBefore) && !retryLeft(`dm:${tip.id}`, 2)) {
       await push(`DM'deki konu 3 denemede de tamamlanamadı (yapay zeka hatası), bırakıldı: ${tip.text.slice(0, 140)}`, { title: "DM ihbarı", level: "warn" });
       return false;
     }
-    if (isTransientAi(e)) { const ids = new Set(tip.ids ?? [tip.id]); state.dmSeen = state.dmSeen.filter((x) => !ids.has(x)); saveState(); log("DM ihbarı geçici engel nedeniyle bekletildi:", String(e.message).slice(0, 120)); return false; }
+    if (isTransientAi(e)) { keepTip(); log("DM ihbarı geçici engel nedeniyle bekletildi:", String(e.message).slice(0, 120)); return false; }
     // Güvenlik filtresi reddi çoğu zaman yanlış alarm: DM'yi bir kez sonraki çalışmaya bırak, ikinci retde kullanıcıya bildir
     if (/Claude reddetti/.test(String(e?.message ?? ""))) {
       const ids = tip.ids ?? [tip.id];
       state.dmRefused ??= [];
       if (!ids.some((x) => state.dmRefused.includes(x))) {
         state.dmRefused = [...state.dmRefused, ...ids].slice(-50);
-        const idSet = new Set(ids); state.dmSeen = state.dmSeen.filter((x) => !idSet.has(x));
-        saveState(); log("DM ihbarı güvenlik filtresine takıldı, sonraki çalışmada bir kez daha denenecek:", String(e.message).slice(0, 120));
+        keepTip(); log("DM ihbarı güvenlik filtresine takıldı, sonraki çalışmada bir kez daha denenecek:", String(e.message).slice(0, 120));
         return false;
       }
       await push(`DM'deki konu 2 denemede de yazılamadı (yapay zeka güvenlik filtresi): ${String(tip.text ?? "").slice(0, 120)}`, { title: "DM ihbarı", level: "warn" });
@@ -1428,8 +1455,13 @@ async function publishDmTip() {
   }
   if (!ready && lastDup) { await push(`DM'deki konu yakın zamanda zaten paylaşıldı, tekrar yapılmadı: ${String(lastDup.headline ?? lastDup.title ?? "").slice(0, 120)}`, { title: "DM ihbarı", level: "ok", click: lastDup.permalink ?? "" }); return false; }
   if (!ready) { await push(`DM'deki konu paylaşılamadı: ${tip.text.slice(0, 140)}\nNeden: ${lastReject.map((f) => f.note).join(" | ").replace(/\s+/g, " ").slice(0, 300) || "doğrulanamadı"}`, { title: "DM ihbarı", level: "warn" }); return false; }
-  const res = await renderAndPublish(ready, { category, sourceName: ready.sourceName, ids: pick.ids, kind, title: ready.post.slides[0]?.title, srcUrls: items.map((i) => i.url).filter(Boolean) });
+  const res = await renderAndPublish(ready, { category, sourceName: ready.sourceName, ids: pick.ids, kind, title: ready.post.slides[0]?.title, srcUrls: items.map((i) => i.url).filter(Boolean) })
+    .catch((e) => { if (isCreditError(e)) keepTip(); throw e; });
   if (res && ["bilgi", "arastirma"].includes(kind)) infoToday++; // bilgi kotası güncellenir (G18)
+  // Doğrulanmış ihbar geçici engelle (tasarım denetimi yapılamadı, pencere kapandı) kaybolmasın: en çok 2 kez yeniden denenir
+  if (!res && lastBlock === "geçici") {
+    if (retryLeft(`dm:${tip.id}`, 2)) { keepTip(); log("DM ihbarı yayın adımında geçici engele takıldı, sonraki çalışmada yeniden denenecek."); } else await push(`DM'deki konu 3 denemede de yayınlanamadı (tasarım denetimi yapılamadı ya da yayın saati bitti), bırakıldı: ${tip.text.slice(0, 140)}`, { title: "DM ihbarı", level: "warn" });
+  }
   return !!res;
 }
 

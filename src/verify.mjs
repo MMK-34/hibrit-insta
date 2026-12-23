@@ -78,6 +78,19 @@ async function verifyOnce(model, payload, budget = {}, haveSource = false) {
   return { model, ok: fails.length === 0, fails, secondSource: res.secondSource, checks };
 }
 
+/** Birincil metin: takip edilen haber sayfası, resmî kayıt ya da izlenen organizatörün kendi paylaşımı. */
+const primaryTexts = (sourceTexts) => sourceTexts.filter((s) => !s.weak && !/BİRİNCİL KANIT DEĞİL/.test(String(s.label ?? "")));
+/**
+ * Tek denetçi yeter mi? İkinci (pahalı) denetçi yalnızca birincil kaynak metni olmayan zayıf haberlerde (Instagram/DM ihbarı, kısa özet) çalışır
+ * (kullanıcı kararı 2026-11-22). Yazar başka sayfalardan bilgi eklediyse (weak) birincil metin uzun da olsa ikinci denetçi bakar.
+ * DM'den gelen Instagram gönderisi hangi hesabın olursa olsun gelebilir: uzun da olsa tek başına yetmez.
+ */
+export function strongSource(sourceTexts = [], { referenceData = "", referenceIsSource = false } = {}) {
+  if (referenceIsSource || referenceData) return true;
+  if (sourceTexts.some((s) => s.weak)) return false;
+  return primaryTexts(sourceTexts).some((s) => (!s.dm && String(s.text ?? "").length > 300) || (s.official && String(s.text ?? "").trim().length >= 80));
+}
+
 /**
  * post: guard'dan geçmiş post; sourceUrls: orijinal kaynak URL'leri; photos: [{alt, license, credit}]
  * sourceTexts: [{ label, url, text, official?, weak?, dm? }] official: izlenen organizatörün kendi paylaşımı; weak: yazarın bulduğu sayfa (birincil sayılmaz);
@@ -93,9 +106,7 @@ export async function verifyGate(post, { sourceUrls, photos, sourceName, referen
 ${e(referenceData)}
 
 ` : "";
-  // Birincil metin: takip edilen haber sayfası, resmî kayıt ya da izlenen organizatörün kendi paylaşımı
-  const primary = sourceTexts.filter((s) => !s.weak && !/BİRİNCİL KANIT DEĞİL/.test(String(s.label ?? "")));
-  const haveText = primary.some((s) => String(s.text ?? "").trim().length >= 80);
+  const haveText = primaryTexts(sourceTexts).some((s) => String(s.text ?? "").trim().length >= 80);
   const prev = previousFails.length ? `ÖNCEKİ DENETİMDE BULUNAN SORUNLAR (post bunlar için düzeltildi; her birinin postun TAMAMINDA gerçekten giderildiğini kontrol et, kalan varsa ilgili maddeye fail ver):
 ${previousFails.map((f) => `- ${e(f.item)}: ${e(String(f.note ?? "").slice(0, 400))}`).join("\n")}
 
@@ -119,15 +130,9 @@ ${rowEvidence.map((r) => `- ${e(r.claim)} → ${e(r.url)}`).join("\n")}` : ""}
 FOTOĞRAFLAR:
 ${(photos ?? []).map((p, i) => `${i + 1}. açıklama: ${e(p.alt || "?")} | lisans: ${e(p.license || "?")} | ${e(p.credit || "")}`).join("\n") || "(yok)"}`;
 
-  // Sade akış (kullanıcı kararı 2026-11-22): tek denetçi. İkinci denetçi yalnızca birincil kaynak metni olmayan zayıf haberlerde
-  // (Instagram/DM ihbarı, kısa özet) çalışır; resmî kaynak metni elimizdeyken aynı işi iki kez yaptırmak token israfıydı.
-  // İzlenen organizatörün kısa paylaşımı da yeter; ama yazar başka sayfalardan bilgi eklediyse ikinci denetçi yine çalışır.
-  // DM'den gelen Instagram gönderisi hangi hesabın olursa olsun gelebilir: uzun da olsa tek başına yetmez, ikinci denetçi bakar.
-  const strong = referenceIsSource || !!referenceData || primary.some((s) => !s.dm && String(s.text ?? "").length > 300)
-    || (primary.some((s) => s.official && String(s.text ?? "").trim().length >= 80) && !sourceTexts.some((s) => s.weak));
-  const models = strong ? [MODEL] : [MODEL, MODEL_WRITE];
+  const models = strongSource(sourceTexts, { referenceData, referenceIsSource }) ? [MODEL] : [MODEL, MODEL_WRITE];
   // Elimizde hiç metin yoksa denetçi sayfaları kendisi açar: 1 hak yetmiyor, 5 doğru haber "araç sınırı" diye düşmüştü (18-23 Aralık)
-  const b = { ...budget, webFetch: budget.webFetch ?? (sourceTexts.length ? 1 : 3) };
+  const b = { ...budget, webFetch: budget.webFetch ?? (haveText ? 1 : 3) };
   // Sırayla: ucuz denetçi reddettiyse pahalı denetçiye gidilmez
   const skip = new Set(skipItems.filter((k) => k !== "hata"));
   const results = [];

@@ -151,10 +151,13 @@ export function guardPost(post, { sourceName, now = trNow() }) {
   if (tooLong.length) return { ok: false, reason: `metin çok uzun, kısalt (yarım cümle olmasın): ${tooLong.join("; ")}` };
 
   // Kopuk cümle (silinen addan kalan ek) ve tarihi geçmiş olayın "açılıyor / yapılacak" diye yazılması (HYROX London Olympia postu, 12 Aralık)
-  for (const t of [...slides.flatMap((s) => [s.kicker, s.label, s.title, s.subtitle, s.body, ...(s.bullets ?? []), s.note]), captionText].filter(Boolean)) {
+  const nextYear = [...`${allText} ${post.eventName ?? ""}`.matchAll(/(?<!\d)20\d\d(?!\d)/g)].some((m) => Number(m[0]) > now.getFullYear());
+  // Altında madde ya da metin olan slayt başlığı ":" ile bitebilir ("Kayıt bilgileri:")
+  const heading = (s) => (s.title && (s.body || (s.bullets ?? []).length) ? s.title.replace(/[ \t]*[:：][ \t]*$/, "") : s.title);
+  for (const t of [...slides.flatMap((s) => [s.kicker, s.label, heading(s), s.subtitle, s.body, ...(s.bullets ?? []), s.note]), captionText].filter(Boolean)) {
     const cut = brokenText(t);
     if (cut) return { ok: false, reason: `kopuk cümle ("${cut.slice(0, 80)}"): cümleyi tamamla ya da çıkar` };
-    const late = tenseIssue(t, now);
+    const late = tenseIssue(t, now, { nextYear });
     if (late) return { ok: false, reason: `tarihi geçmiş olay gelecek ya da şimdiki zamanla yazılmış ("${late.slice(0, 140)}"): olay bittiyse geçmiş zamanla yaz` };
   }
 

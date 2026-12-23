@@ -14,11 +14,15 @@ const TEN = new Map([["on", 10], ["yirmi", 20], ["otuz", 30], ["kırk", 40], ["e
 const isNum = (w) => UNIT.has(w) || TEN.has(w) || w === "yüz" || w === "bin";
 // Eşsesliler: altı (alt), yedi (yemek), on, yüz (surat, yüzmek), bin (binmek). Yalnızca sayı bağlamında çevrilir.
 const AMBIGUOUS = new Set(["altı", "yedi", "on", "yüz", "bin"]);
-const COUNTED = /^(?:sporcu|koşucu|yarışmacı|yarışçı|atlet|kişi|takım|ekip|çift|ülke|şehir|şehr|ilçe|kıta|gün(?!eş)|hafta|yıl|sezon|saat|dakika|saniye|salise|kilometre|metre|santim|kilo|gram|litre|kalori|tekrar|kez|kere|defa|tur|set|seri|raunt|raund|round|istasyon|etap|etab|parkur|bölüm|hareket|antrenman|seans|ders|yarış|maraton|etkinlik|organizasyon|turnuva|madalya|kupa|rekor|derece|puan|sıra|basamak|katılımcı|kadın|erkek|çocuk|genç|gönüllü|hakem|antrenör|uzman|salon|kulüp|kulüb|merkez|nokta|adım|başlık|başlığ|madde|soru|kural|kategori|sınıf|grup|grub|branş|farklı|ayrı|yeni|büyük|küçük|kısa|uzun|ana|türk|yabancı|yerli|milli|bölgesel|ulusal|uluslararası|wod|workout|event|kontenjan|bilet|kota|finalist|şampiyon|dünya|avrupa|burpee|wall|squat|lunge|pull|push|box|deadlift|thruster|snatch|clean|barfiks|şınav|mekik|yaş)|^(?:ay(?:lık|da|dan|ı|a|ın|dır)?|il(?:de|den)?|mil|km|m|kg)$/u;
+const COUNTED = /^(?:sporcu|koşucu|yarışmacı|yarışçı|atlet|kişi|takım|ekip|çift|ülke|şehir|şehr|ilçe|kıta|gün(?!eş)|hafta|yıl|sezon|saat|dakika|saniye|salise|kilometre|metre|santim|kilo|gram|litre|kalori|tekrar|kez|kere|defa|tur|set|seri|raunt|raund|round|istasyon|etap|etab|parkur|bölüm|hareket|antrenman|seans|ders|yarış|maraton|etkinlik|organizasyon|turnuva|madalya|kupa|rekor|derece|puan|sıra|basamak|katılımcı|kadın|erkek|çocuk|genç|gönüllü|hakem|antrenör|uzman|salon|kulüp|kulüb|merkez|nokta|adım|başlık|başlığ|madde|soru|kural|kategori|sınıf|grup|grub|branş|farklı|ayrı|yeni|büyük|küçük|kısa|uzun|ana|türk|yabancı|yerli|milli|bölgesel|ulusal|uluslararası|wod|workout|event|kontenjan|bilet|kota|finalist|şampiyon|dünya|avrupa|burpee|wall|squat|lunge|pull|push|box|deadlift|thruster|snatch|clean|barfiks|şınav|mekik|yaş)|^(?:ay(?:lık|da|dan|ı|a|ın|dır)?|il(?:de|den)?|mil|km|m|kg|altın(?:ı|la)?|gümüş(?:ü|le)?|bronz(?:u|la)?)$/u;
 const PERSON = /^(?:sporcu|koşucu|yarışmacı|yarışçı|atlet|kişi|katılımcı|gönüllü|seyirci|izleyici|taraftar|öğrenci|çocuk|genç|kadın|erkek|üye|bisikletçi|yüzücü)/u;
 const NUMBERY_BEFORE = new Set(["ilk", "son", "toplam", "tam", "yaklaşık", "yüzde", "iyi", "artı"]);
-// "23 yaş altı", "3 saat altı", "su altı": sayı değil, "altında"
-const UNDER_BEFORE = /^(?:yaş|saat|dakika|saniye|kilometre|km|metre|su|deniz|yer|ayak|çatı|gün|kilo|kg|ton|sıfır|peynir|baraj)/u;
+// "23 yaş altı", "3 saat altı", "40 dk altı", "su altı", "diz altı": sayı değil, "altında"
+const UNDER_BEFORE = /^(?:(?:k|dk|sn|sa)$|yaş|saat|dakika|saniye|kilometre|km|metre|su|deniz|yer|ayak|çatı|gün|kilo|kg|ton|sıfır|peynir|baraj|eşi[kğ]|paralel|sınır|limit|diz|bile[kğ]|rekor|hedef|ortalama|süre|bar$)/u;
+// "ceza yedi", "jel yedi": yemek fiili
+const EATEN = /^(?:ceza|fark|darbe|yumru[kğ]|tekme|kart|gol|jel|makarna|muz|yeme[kğ]|kahvaltı|pilav|şeker)/u;
+// İngilizce "on" ("On the Road", "on demand")
+const EN_AFTER_ON = /^(?:the|a|an|my|your|our|his|her|its|their|this|that|demand|top|track|fire|tour|road|air|deck|site|ice|sale)$/;
 const DISTRIBUTIVE = /^(?:birer|ikişer|üçer|dörder|beşer|altışar|yedişer|sekizer|dokuzar|onar|yirmişer|otuzar|kırkar|ellişer|altmışar|yetmişer|seksener|doksanar|yüzer|biner)$/u;
 const INFLECTION = /^(?:[nys]?[ıiuü](?:n|n[ıiuü]n?|nd[ae]n?)?|y?[ae]|[dt][ae]n?)$/u;
 const ORDINAL = /^[ıiuü]?nc[ıiuü]$/u;
@@ -44,14 +48,20 @@ function readNumber(w, i) {
   return { v: a.v * 1000 + (b?.v ?? 0), j: b?.j ?? a.j + 1 };
 }
 
-/** "yüzden", "bine", "ikisi", "ikinci" -> { stem, suf }; sayı sözcüğü değilse null */
+const BACK = /[aıou]/, VOWEL = /[aeıioöuü]/g;
+/** "yüzden", "bine", "ikisi", "ikinci" -> { stem, suf }; sayı sözcüğü değilse null. Ünlü uyumu aranır: "bina" bin+a değildir. */
 function inflected(w) {
   for (const stem of [...UNIT.keys(), ...TEN.keys(), "yüz", "bin"]) {
     const forms = stem === "dört" ? ["dört", "dörd"] : [stem];
     for (const f of forms) {
       if (!w.startsWith(f) || w.length === f.length) continue;
-      const suf = w.slice(f.length);
-      if (INFLECTION.test(suf) || ORDINAL.test(suf)) return { stem, suf };
+      const suf = w.slice(f.length), ord = ORDINAL.test(suf);
+      if (!ord && !INFLECTION.test(suf)) continue;
+      const back = BACK.test(f.match(VOWEL).at(-1));
+      if ((suf.match(VOWEL) ?? []).some((c) => BACK.test(c) !== back)) continue;
+      // "madalyonun iki yüzü": yüzey anlamındaki yüz; 200'ü değil
+      if (stem === "yüz" && !ord && suf.startsWith("ü")) continue;
+      return { stem, suf };
     }
   }
   return null;
@@ -91,14 +101,32 @@ export function fixNumbers(text, keep = "") {
     const next = adj(n - 1) ? tok[n] : null, next2 = next && adj(n) ? tok[n + 1] : null;
     const prev = k > 0 && adj(k - 1) ? tok[k - 1].w : "";
     const first = run[0], begins = atStart(src.slice(0, first.s));
+    // "altı-sekiz sporcu", "on/on beş dakika": iki yanı da sayı olan aralık birlikte çevrilir ("altı-8" kalmasın)
+    const sep = n < tok.length && isNum(tok[n].w) && !kept(tok[n]) ? src.slice(tok[n - 1].e, tok[n].s).match(/^[ \u00a0]*([-/])[ \u00a0]*$/)?.[1] : "";
+    if (sep) {
+      let n2 = n + 1;
+      while (n2 < tok.length && adj(n2 - 1) && isNum(tok[n2].w) && !kept(tok[n2])) n2++;
+      const w2 = tok.slice(n, n2).map((t) => t.w), a = readNumber(words, 0), b = readNumber(w2, 0), nx = adj(n2 - 1) ? tok[n2] : null;
+      if (a?.j === words.length && b?.j === w2.length) {
+        const half = nx?.w === "buçuk", p = !!nx && PERSON.test(nx.w);
+        put(first.s, half ? nx.e : tok[n2 - 1].e, `${fmt(a.v, p)}${sep}${fmt(b.v, p)}${half ? ",5" : ""}`);
+        k = half ? n2 + 1 : n2;
+        continue;
+      }
+    }
     k = n;
     // Cümle ortasında büyük harfle başlayıp büyük harfle süren sayı özel addır ("Üç Deniz Ultra", "On" markası)
     if (!begins && isCapital(first.raw) && ((next && isCapital(next.raw)) || (first.w === "on" && run.length === 1))) continue;
     if (first.w === "on" && run.length === 1 && isCapital(first.raw) && next && /^(?:koşu|spor|ayakkabı|running|sponsor|ekib|marka)/u.test(next.w)) continue;
+    if (first.w === "on" && run.length === 1 && next && EN_AFTER_ON.test(next.w)) continue;
     if (next && DISTRIBUTIVE.test(next.w)) { left.push(`${first.raw} ${next.raw}`); continue; }
+    // "yirmi altını" 20 altın mı 26 mı belli değil: tahmin edilmez, cümle değişmeli
+    if (next && /^altın(?:ı|ın)$/.test(next.w) && (TEN.has(words.at(-1)) || words.at(-1) === "yüz" || words.at(-1) === "bin") && !(next2 && /^(?:bul|al|var|kazan)/u.test(next2.w))) { left.push(`${run.at(-1).raw} ${next.raw}`); continue; }
     const person = [next, next2].some((t) => t && PERSON.test(t.w));
     // "iki yüzden fazla" -> 200'den fazla, "yirmi ikinci" -> 22.
-    const inf = next && !kept(next) ? inflected(next.w) : null;
+    // "yüzde" ardından sayı gelirse yüzde oranıdır; "altını" sayı değil altın madalyadır
+    const pct = next?.w === "yüzde" && /^[ \u00a0]*(?:\d|\p{L})/u.test(src.slice(next.e)) && (/^[ \u00a0]*\d/.test(src.slice(next.e)) || (next2 && isNum(next2.w)));
+    const inf = next && !kept(next) && !pct && !/^altın/.test(next.w) ? inflected(next.w) : null;
     if (inf) {
       const all = [...words, inf.stem], r = readNumber(all, 0);
       if (r && r.j === all.length && r.v > 1) {
@@ -126,7 +154,10 @@ export function fixNumbers(text, keep = "") {
         const nx = last ? next : run[it.b];
         const pv = it.a > 0 ? words[it.a - 1] : prev;
         if (one === "altı" && UNDER_BEFORE.test(pv)) continue;
-        if (!(nx && COUNTED.test(nx.w)) && !NUMBERY_BEFORE.has(pv)) {
+        if (one === "yedi" && EATEN.test(pv)) continue;
+        // "altı, yedi ve sekiz": virgülden ya da bağlaçtan sonra da sayı geliyorsa sayıdır
+        const listed = last && ((nx && /^(?:ve|veya|ile|ya)$/.test(nx.w) && next2 && isNum(next2.w)) || (n < tok.length && isNum(tok[n].w) && /^,[ \u00a0]*$/.test(src.slice(tok[n - 1].e, tok[n].s))));
+        if (!(nx && COUNTED.test(nx.w)) && !NUMBERY_BEFORE.has(pv) && !listed) {
           // Sayı mı değil mi belli olmayan "altı", "yedi", "on" + sözcük: süzgece bildirilir; tek başına kalan "yüz", "bin", "yedi." serbest
           if (nx && ["altı", "yedi", "on"].includes(one) && !/^(?:binlerce|milyonlarca|suyu)$/.test(nx.w)) left.push(`${one} ${nx.w}`);
           continue;
@@ -146,11 +177,12 @@ const CASE = [[/^[dt][ae]$/, "nde"], [/^[dt][ae]n$/, "nden"], [/^n?[ıiuü]n$/, 
 const caseOf = (suf) => (CASE.find(([re]) => re.test(lower(suf))) ?? [])[1];
 const HARD = { nde: "nda", nden: "ndan", nin: "nın", ne: "na", ni: "nı", yle: "yla", ndeki: "ndaki" };
 const POSSESSED = /(sitesi|adresi|sayfası|platformu|portalı|hesabı|profili)[ \t]+(?:olan[ \t]+)?$/iu;
-const addCase = (noun, c) => noun + (/[ıau]$/iu.test(noun) ? HARD[c] ?? "" : c);
+const addCase = (noun, c) => noun + (/u$/iu.test(noun) ? (HARD[c] ?? "").replace(/ı/g, "u") : /[ıa]$/iu.test(noun) ? HARD[c] ?? "" : c);
+const plainCase = (c) => c.replace(/[ıuü]/g, "i").replace(/a/g, "e");
 
 /** Metindeki adresleri "internet sitesi" sözüne çevirir; ekini ve ardından gelen "adresinden" gibi sözü uyumlu yazar. */
 export function neutralUrls(text, urlRe) {
-  const src = String(text ?? "").replace(/(?<![\w.+-])[\w.+-]+@[\w-]+(?:\.[\w-]+)+(?:'\p{L}{1,5})?/gu, "e-posta");
+  const src = String(text ?? "").replace(/(?<![\w.+-])[\w.+-]+@[\w-]+(?:\.[\w-]+)+(?:'(\p{L}{1,5})(?!\p{L}))?/gu, (_, suf) => (suf ? `e-posta ${addCase("adresi", caseOf(suf) ?? "")}` : "e-posta"));
   const re = new RegExp(urlRe.source, urlRe.flags.includes("g") ? urlRe.flags : `${urlRe.flags}g`);
   let out = "", pos = 0, hit = false, m;
   while ((m = re.exec(src))) {
@@ -165,13 +197,14 @@ export function neutralUrls(text, urlRe) {
     const paren = before.match(/[ \t]*[([][ \t]*(?:[\p{L} ]{0,30}:[ \t]*)?$/u);
     const noun = rest.match(/^[ \t]+(adres|site|sayfa|platform|portal|sistem|uygulama)(\p{L}*)/iu);
     const poss = before.match(POSSESSED);
-    const label = before.match(/(?:^|(?<=[.!?\n]))[ \t]*[-•]?[ \t]*([^.!?:\n]{0,40}):[ \t]*$/u);
+    // "Kayıt: site.com" (ardından cümle sürmüyorsa); "Not: site.com yeni tarihi açıkladı" cümledir, etiketi silinmez
+    const label = /^[ \t]*(?:[.,;!?)\n]|$)/.test(rest) ? before.match(/(?:^|(?<=[.!?\n]))[ \t]*[-•]?[ \t]*([^.!?:\n]{0,40}):[ \t]*$/u) : null;
     if (paren && /^[ \t]*[)\]]/.test(rest)) { before = before.slice(0, paren.index); rest = rest.replace(/^[ \t]*[)\]]/, ""); } else if (noun) {
       const isAdr = /^adres$/i.test(noun[1]), form = lower(noun[2]);
-      const c = (form.match(/^(?:s?[ıiuü])?(n[dt][ae]n|n[dt][ae]ki|n[dt][ae]|n[ıi]n|n[ae]|n[ıi]|yl[ae])$/u) ?? [])[1];
-      if (poss) { before = before.slice(0, poss.index) + (c ? addCase(poss[1], c.replace(/ı/g, "i").replace(/a/g, "e")) : poss[1]); rest = rest.slice(noun[0].length); } else {
+      const c = (form.match(/^(?:s?[ıiuü])?(n[dt][ae]n|n[dt][ae]ki|n[dt][ae]|n[ıiuü]n|n[ae]|n[ıiuü]|yl[ae])$/u) ?? [])[1];
+      if (poss) { before = before.slice(0, poss.index) + (c ? addCase(poss[1], plainCase(c)) : poss[1]); rest = rest.slice(noun[0].length); } else {
         put = /(?:internet|web)[ \t]+$/iu.test(before) ? "" : "internet ";
-        if (isAdr) { put += c ? addCase("sitesi", c.replace(/ı/g, "i").replace(/a/g, "e")) : "sitesi"; rest = rest.slice(noun[0].length); } else rest = rest.replace(/^[ \t]+/, "");
+        if (isAdr) { put += c ? addCase("sitesi", plainCase(c)) : "sitesi"; rest = rest.slice(noun[0].length); } else rest = rest.replace(/^[ \t]+/, "");
       }
     } else if (/^[ \t]+(?:üzerinden|aracılığıyla|yoluyla|vasıtasıyla|kanalıyla)(?!\p{L})/iu.test(rest)) put = poss ? "" : "internet sitesi";
     else if (suf) {
@@ -235,7 +268,8 @@ export function brokenText(text) {
   const t = String(text ?? "");
   const orphan = t.match(/(?:^|[\s(])'(?:[dt][ae]n?|[dt][ae]ki|n?[ıiuü]n|y?[ae]|y?[ıiuü]|y?l[ae])(?!\p{L})[^\n]{0,30}/u);
   if (orphan) return orphan[0].trim();
-  const label = t.match(/(?:^|\n)[ \t]*[-•]?[ \t]*((?:kayıt|başvuru|bilet|detay|ayrıntı|bilgi|site|web|adres|internet)[\p{L} ]{0,24}:)[ \t]*(?=\n[ \t]*\n|$)/iu);
+  // "Kayıt bilgileri:" altında liste varsa geçerli başlıktır
+  const label = t.match(/(?:^|\n)[ \t]*[-•]?[ \t]*((?:kayıt|başvuru|bilet|detay|ayrıntı|bilgi|site|web|adres|internet)[\p{L} ]{0,24}:)[ \t]*(?=\n[ \t]*\n(?!\s*[-•\d])|$)/iu);
   return label ? label[1].trim() : "";
 }
 
@@ -274,13 +308,19 @@ const DATE_RE = new RegExp(`(?<![\\d.:,])(\\d{1,2})(?:[ \\u00a0]*-[ \\u00a0]*(\\
 const FUTURE = /(?:acak|ecek)(?:lar|ler|t[ıi]r|lard[ıi]r|lerd[ıi]r)?$/u;
 const NOW_VERB = /(?:ıyor|iyor|uyor|üyor)(?:lar|ler)?$/u;
 const PAST_VERB = /^\p{L}*(?:(?:[aeıioöuü][lnr]|[şzyğ]|[ıiuü]|l[ae]|n[ae])d[ıiuü]|(?:[şçkps]|[aeiu]t)t[ıiuü]|m[ıiuü]ş(?:t[ıiuü]r?)?)(?:lar|ler|k)?$/u;
-const PAST_PART = /(?:[ıiuü]l|[aeıiuü]n|[şyç])[ae]n$|^(?:biten|eren|giden|gelen|kıran)$/u;
-const NOT_VERB = new Set(["kendi", "efendi", "kaydı", "soyadı", "üstü", "hattı", "testi", "postu", "dostu", "yurdu", "bayan", "bacak", "gelecek", "yiyecek", "içecek", "giyecek"]);
+const PAST_PART = /(?:[ıiuü]l|[aeıiuü]n|[şyç])[ae]n$|[dt][ıiuü]ğ[ıiuü](?:n[ıiuü]?|n[ıiuü]n|nd[ae]n?)?$|^(?:biten|bitiren|eren|giden|gelen|kıran|çıkan|yapan|alan|olan|veren|geçen|tutan|süren)$/u;
+// Fiile benzeyen adlar; "planlanan, beklenen" geçmiş değil ileri tarih anlatır
+const NOT_VERB = new Set(["kendi", "efendi", "kaydı", "kilidi", "cildi", "soyadı", "üstü", "hattı", "testi", "postu", "dostu", "yurdu", "ordu", "pisti", "bandı", "standı", "haydi", "gümüş", "geçmiş", "dolmuş",
+  "bayan", "yunan", "italyan", "ilan", "beyan", "planlanan", "beklenen", "öngörülen", "hedeflenen", "bacak", "gelecek", "yiyecek", "içecek", "giyecek"]);
+const notVerb = (x) => NOT_VERB.has(x) || NOT_VERB.has(x.replace(/l[ae]r(?:[ıiae]|[ıi]n|d[ae]n?)?$/u, ""));
 const sentences = (t) => String(t ?? "").split(/\n+|(?<=[^\d\s][.!?…])\s+|(?<=\d{4}[.!?])\s+(?=\p{Lu})/u).filter((x) => x.trim());
 const dayNo = (y, m, d) => Math.round(Date.UTC(y, m, d) / 864e5);
 
-/** Bir cümledeki tarihlerin hepsi geçmişteyse ama fiil gelecek ya da şimdiki zamansa o cümleyi döner; sorun yoksa "". now: TR yerel Date. */
-export function tenseIssue(text, now = new Date()) {
+/**
+ * Bir cümledeki tarihlerin hepsi geçmişteyse ama fiil gelecek ya da şimdiki zamansa o cümleyi döner; sorun yoksa "". now: TR yerel Date.
+ * nextYear: post gelecek yılı anlatıyor; yılsız "20 Kasım" büyük olasılıkla gelecek yılındır, yalnızca son 10 gün geçmiş sayılır.
+ */
+export function tenseIssue(text, now = new Date(), { nextYear = false } = {}) {
   const today = dayNo(now.getFullYear(), now.getMonth(), now.getDate());
   for (const s of sentences(text)) {
     const low = lower(s);
@@ -291,15 +331,16 @@ export function tenseIssue(text, now = new Date()) {
       if (m[4]) { if (dayNo(Number(m[4]), mo, d) < today) past++; continue; }
       // Yıl yazılmamışsa en yakın yıl; 45 günden eski ise belirsiz sayılır (gelecek yılki tarih olabilir)
       const y = now.getFullYear(), near = [y - 1, y, y + 1].map((x) => dayNo(x, mo, d) - today).sort((a, b) => Math.abs(a) - Math.abs(b))[0];
-      if (near < 0 && near >= -45) past++;
+      if (near < 0 && near >= (nextYear ? -10 : -45)) past++;
     }
     if (!n || past < n) continue;
     // Yalnızca ay adı ya da gelecek yıl geçiyorsa ("5 Aralık tarihli duyuruya göre yarış nisanda / 2027'de yapılacak") fiil o tarihe aittir
     const other = low.replace(DATE_RE, " ");
     if (new RegExp(`(?<!\\p{L})(?:${MONTHS.join("|")}|göre|tarihli|itibarıyla|itibariyle)(?!\\p{L})`, "u").test(other)) continue;
     if ([...other.matchAll(/(20\d\d)(?:'[dt][ae]|\s+(?:yıl|sezon)ında|\s+(?:yıl|sezon)unda)/gu)].some((m) => Number(m[1]) > now.getFullYear())) continue;
-    const w = (low.match(/\p{L}+/gu) ?? []).filter((x) => !NOT_VERB.has(x));
-    if (w.some((x) => x.length > 3 && (PAST_VERB.test(x) || PAST_PART.test(x)))) continue;
+    const w = (low.match(/\p{L}+/gu) ?? []).filter((x) => !notVerb(x));
+    // "yapılacak olan" gelecek anlatır
+    if (w.some((x, i) => x.length > 3 && (PAST_VERB.test(x) || (PAST_PART.test(x) && !(/^(?:olan|alan)$/.test(x) && /(?:acak|ecek|acağı|eceği)$/.test(w[i - 1] ?? "")))))) continue;
     const future = w.some((x) => FUTURE.test(x)), current = w.some((x) => NOW_VERB.test(x)) || /kadar\s+açık(?!\p{L})/u.test(low);
     // "1 Aralık'tan itibaren alınıyor" doğru kullanımdır
     if (future || (current && !/(?<!\p{L})(?:itibaren|beri|bu yana)(?!\p{L})/u.test(low))) return s.trim();

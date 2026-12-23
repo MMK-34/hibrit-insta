@@ -328,6 +328,10 @@ export async function eventPhotos({ pages = [], instagram = "", topic = "", n = 
       || (/circle21/i.test(url) ? "circle21 resmi kayıt" : (() => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return ""; } })());
     cands.push({ url, from, own: typeof item === "object" && item?.own === true });
   }
+  // Organizatörün kendi hesabındaki kareler haber sayfalarından önce gelir (sayfalar 8 adaylık yeri doldurunca hiç denenmiyordu);
+  // hesap afişlerle doluysa sayfalara da yer kalsın diye önce en çok 4'ü
+  const fromIg = instagram ? await instagramMedia(instagram, eventName, ownAccount) : [];
+  cands.push(...fromIg.slice(0, 4));
   // Kaynak sayfalarına ek olarak etkinlik adıyla çıkan diğer haberler (daha çok fotoğraf adayı)
   const extra = await newsPages(eventName), extraSet = new Set(extra.filter((u) => !pages.includes(u)));
   pages = [...pages, ...extra];
@@ -347,7 +351,7 @@ export async function eventPhotos({ pages = [], instagram = "", topic = "", n = 
     for (const url of pageImages(html, page).slice(0, 5)) cands.push({ url, from: host });
     if (seenPage.size >= 8) break;
   }
-  if (instagram) cands.push(...await instagramMedia(instagram, eventName, ownAccount));
+  cands.push(...fromIg.slice(4));
   const got = [];
   const seenHash = new Set();
   const seenA = [];
@@ -360,11 +364,12 @@ export async function eventPhotos({ pages = [], instagram = "", topic = "", n = 
     // Çok küçük ya da aşırı yatay (şerit/banner) görsel kırpılınca bozulur
     if ((m.width ?? 0) < 700 || (m.height ?? 0) < 450 || (m.width ?? 1) / (m.height ?? 1) > 2.2) continue;
     const hash = crypto.createHash("sha1").update(buf).digest("hex").slice(0, 16);
-    if (seenHash.has(hash) || usedIds.has(`event:${hash}`)) continue;
-    seenHash.add(hash);
-    // Aynı fotoğrafın farklı sitelerdeki kopyaları (farklı boyut/sıkıştırma) bir kez kullanılır
+    if (usedIds.has(`event:${hash}`)) continue;
+    // Aynı fotoğrafın farklı sitelerdeki kopyaları (farklı boyut/sıkıştırma) bir kez kullanılır; kopya organizatörün kendi paylaşımındaysa kare onundur
     const ah = await aHash(buf);
-    if (seenA.some((x) => ham(x, ah) <= 8)) continue;
+    const same = seenHash.has(hash) ? got.find((x) => x.id === `event:${hash}`) : got[seenA.findIndex((x) => ham(x, ah) <= 8)];
+    if (same) { if (c.own) same.own = true; continue; }
+    seenHash.add(hash);
     seenA.push(ah);
     got.push({ id: `event:${hash}`, buf, alt: "", source: c.from, license: `Etkinlik görseli (${c.from})`, credit: `Görsel: ${c.from}`, own: !!c.own });
   }

@@ -169,7 +169,8 @@ export const isCreditError = (e) => e instanceof CreditError || /credit balance 
  * Claude tarafındaki kısa süreli kesinti: aşırı yük (529), sunucu hatası, hız sınırı, bağlantı kopması. Bu çağrılar ücretlendirilmez.
  * Haber ya da DM bu yüzden kaybolmasın: run.mjs sonraki çalışmada yeniden dener (en çok 1-2 kez).
  */
-export const isAiOutage = (e) => e instanceof Anthropic.APIError && !isCreditError(e) && (!e.status || [408, 409, 429].includes(e.status) || e.status >= 500);
+export const isAiOutage = (e) => (e instanceof Anthropic.APIError && !isCreditError(e) && (!e.status || [408, 409, 429].includes(e.status) || e.status >= 500))
+  || /^Gemini yanıt vermedi/.test(String(e?.message ?? "")); // yedek sağlayıcının yoğunluğu da kesintidir
 
 /** Kredi yoklaması: en ucuz çağrı (1 token). Kredi yoksa CreditError fırlatır. */
 export async function creditProbe() {

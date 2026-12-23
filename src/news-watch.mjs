@@ -14,9 +14,10 @@ const JUNK = [
   [/otel rezervasyon|konaklama duyuru|vize seminer|gelişim seminer|hakem semineri|antrenör semineri/iu, "seminer/konaklama duyurusu"],
 ];
 export function junkReason(item) {
-  const t = String(item.title ?? "");
+  // Büyük harfli Türkçe başlık da yakalansın: JS'in harf duyarsız araması "I" ile "ı"yı, "İ" ile "i"yi eşleştirmez
+  const t = String(item.title ?? ""), low = t.toLocaleLowerCase("tr");
   // Rekor "ölü" gibi mecazlar değil, yalnızca başlık: gövdede geçen tek sözcük haberi elemesin
-  return (JUNK.find(([re]) => re.test(t)) ?? [])[1] ?? "";
+  return (JUNK.find(([re]) => re.test(t) || re.test(low)) ?? [])[1] ?? "";
 }
 
 /** Temel kaynaktaki (config core) ya da izlenen resmî hesaptaki önemli gelişme mi? Gerekçe metni ya da "". */
@@ -24,7 +25,7 @@ export function mustCover(item) {
   const t = String(item.title ?? "").replace(/^@\S+ Instagram paylaşımı:\s*/, "");
   if (item.curated) {
     // Organizatör paylaşımlarının çoğu tekrar ve geri sayım: yalnızca konusu (kayıt, eleme, bilet, yer, sonuç) VE açık tarihi olan paylaşım önemli sayılır
-    const c = `${t}\n${item.text ?? ""}`;
+    const raw = `${t}\n${item.text ?? ""}`, c = `${raw}\n${raw.toLocaleLowerCase("tr")}`;
     return /\b(registrations?|register|qualif\w*|results?|tickets?|venue|save the date|announce[sd]?|champions?|rulebook)\b|kayıt|kayit|ön eleme|sonuç|açıkland|bilet/iu.test(c) && igHasDate(c) ? "organizatör duyurusu" : "";
   }
   if (!item.core || NOISE.test(t) || /\?\s*$/.test(t)) return "";
@@ -33,13 +34,18 @@ export function mustCover(item) {
 }
 
 const DAY = 864e5;
-/** Önemli adayları kayda geçirir ve kaç seçim turunda göründüğünü sayar. 10 günden eski kayıt silinir. */
-export function trackMust(watch, items, now = Date.now()) {
+/**
+ * Önemli adayları kayda geçirir ve kaç seçim turunda göründüğünü sayar. 10 günden eski kayıt silinir.
+ * count=false: bu çalışmada seçim yapılmadı (kota, bütçe); tur sayılmaz, haber hiç sıraya girmediyse gerekçesi (why) yazılır.
+ */
+export function trackMust(watch, items, now = Date.now(), { count = true, why = "" } = {}) {
   for (const [id, w] of Object.entries(watch)) if (now - Date.parse(w.last ?? 0) > 10 * DAY) delete watch[id];
   for (const i of items) {
     if (!i.must) continue;
     const w = (watch[i.id] ??= { t: String(i.title ?? "").slice(0, 160), u: String(i.url ?? "").slice(0, 300), first: new Date(now).toISOString(), n: 0, st: "", why: "" });
-    w.n++; w.last = new Date(now).toISOString();
+    if (!w.n && !w.st) w.why = count ? "" : why;
+    if (count) w.n++;
+    w.last = new Date(now).toISOString();
   }
   return watch;
 }

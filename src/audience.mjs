@@ -11,7 +11,7 @@ const fold = (t) => String(t ?? "").toLocaleLowerCase("tr").normalize("NFKD").re
 /** Dünya maraton majorları ("BMW Berlin-Marathon", "New York City Marathon", "Londra Maratonu'nda") ve maraton/yarı maraton dünya rekoru. */
 export function isMajorRun(text) {
   const t = fold(text);
-  return /(berlin|londra|london|boston|chicago|sikago|new york|tokyo|sidney|sydney)[\s-]+((city|20\d\d)[\s-]+)?(maraton|marathon)/.test(t)
+  return /(berlin|londra|london|boston|chicago|sikago|new york|nyc|tokyo|sidney|sydney)[\s-]+((city|20\d\d)[\s-]+)?(maraton|marathon)/.test(t) || /(maraton|marathon)\s+major/.test(t)
     || (/dunya rekoru|world record/.test(t) && /maraton|marathon/.test(t));
 }
 
@@ -42,6 +42,13 @@ export function offAudience(post, pick) {
   return "";
 }
 
+// Türkiye'deki iller ve yarış yerleri (harfleri sadeleştirilmiş). Başka anlamı olanlar yok: batman, van, muş, ağrı, kaş (kas), side, kemer.
+const TR_TOWNS = new RegExp(`(^|[^a-z])(${("adana adiyaman afyon afyonkarahisar amasya ankara antalya artvin aydin balikesir bilecik bingol bitlis bolu burdur bursa canakkale cankiri corum denizli diyarbakir edirne elazig erzincan erzurum eskisehir "
+  + "gaziantep giresun gumushane hakkari hatay isparta mersin istanbul izmir kars kastamonu kayseri kirklareli kirsehir kocaeli konya kutahya malatya manisa kahramanmaras mardin mugla nevsehir nigde ordu rize sakarya samsun siirt sinop sivas "
+  + "tekirdag tokat trabzon tunceli sanliurfa usak yozgat zonguldak aksaray bayburt karaman kirikkale sirnak bartin ardahan igdir yalova karabuk kilis osmaniye duzce "
+  + "iznik sapanca gelibolu gallipoli cesme alacati assos datca erciyes gokceada bozcaada ayvalik urla didim bergama efes ephesus pamukkale abant sarikamis goreme urgup bogazici bosphorus bodrum fethiye marmaris alanya kusadasi cappadocia kapadokya "
+  + "uludag kackar kackarlar lycian likya olympos olimpos cirali gocek dalyan akyaka gokova seferihisar edremit gemlik mudanya agva kilyos latmos geyikbayiri aladaglar munzur salda egirdir").split(" ").join("|")}|ida ultra|kaz daglari|belgrad ormani)(?![a-z])`);
+
 /**
  * Aynı kuralın ücretsiz ön hali: kaynak metninde Türkiye ile hiçbir bağ yoksa yazım parası harcanmaz (18-23 Aralık'ta 4 taslak yazıldıktan SONRA elendi).
  * offAudience'tan daha hoşgörülüdür: metinde Türkiye, Türk ya da bir Türk şehri geçmesi yeter. Metin okunamadıysa karar vermez.
@@ -54,7 +61,7 @@ export function offAudienceSource(pick, srcItems) {
   const t = fold(raw);
   if (/(^|[^a-z])(turk(?!s and|menistan)|kktc|kibris|milli (sporcu|takim|atlet)|ay-?yildizli)/.test(t)) return "";
   if (TR_PLACE.test(raw.toLocaleLowerCase("tr")) || TR_PLACE.test(raw.toLowerCase()) || TR_HOMETOWN.test(raw.toLocaleLowerCase("tr"))) return "";
-  if (/(^|[^a-z])(istanbul|izmir|antalya|ankara|bodrum|cappadocia|kapadokya|uludag|kackar|lycian|likya|gallipoli|canakkale|kusadasi|bosphorus|fethiye|marmaris|alanya)/.test(t)) return "";
+  if (TR_TOWNS.test(t)) return "";
   if (pick.kind !== "hikaye" && isMajorRun(raw)) return "";
   return pick.kind === "hikaye" ? "yurt dışı hikaye, metinde Türkiye bağı yok" : "yurt dışı koşu/dayanıklılık haberi, metinde Türkiye bağı yok";
 }

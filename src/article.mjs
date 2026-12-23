@@ -25,21 +25,51 @@ export function decodeHtml(buf) {
   const head = buf.subarray(0, 4096).toString("latin1");
   const named = (head.match(/<meta[^>]+charset\s*=\s*["']?\s*([\w-]+)/i) ?? head.match(/<\?xml[^>]+encoding\s*=\s*["']([\w-]+)/i) ?? [])[1] ?? "";
   if (named && !/^utf-?8$/i.test(named)) { try { return new TextDecoder(named).decode(buf); } catch { /* bilinmeyen kodlama adı */ } }
-  const utf = buf.toString("utf8"), broken = (utf.match(/\uFFFD/g) ?? []).length;
-  return broken <= 20 && broken * 2000 < utf.length ? utf : new TextDecoder("windows-1254").decode(buf);
+  // Birkaç baytı bozuk UTF-8 sayfa UTF-8 kalır: geçerli çok baytlı harfleri vardır ya da kendini öyle tanıtır. Eski Türkçe sayfada geçerli çok baytlı harf çıkmaz.
+  const utf = buf.toString("utf8"), broken = (utf.match(/\uFFFD/g) ?? []).length, good = (utf.match(/[\u0080-\uFFFC]/g) ?? []).length;
+  return good > broken * 3 || (/^utf-?8$/i.test(named) && broken <= 5) ? utf : new TextDecoder("windows-1254").decode(buf);
 }
 
 const DROP = /<(script|style|noscript|template|svg|iframe|nav|footer|aside|button|select|figcaption|video|audio|object)\b[\s\S]*?<\/\1\s*>/gi;
-// Öznitelik içinde ">" geçebilir (BOXROX: @click="... => ..."): tırnaklı değerler bütün olarak atlanır
-const TAG = /<\/?[a-z][^\s"'<>]*(?:[^"'<>]|"[^"]*"|'[^']*')*>/gi;
+/**
+ * Etiketi kapatan ">" yeri; bozuk etikette -1. Öznitelik değerinde ">" geçebilir (BOXROX: @click="... => ..."): tırnaklı değer bütün olarak atlanır.
+ * Tırnak yalnızca "=" işaretinden sonra değer başlatır: tırnaksız değerdeki kesme işareti (title=Runner's) aradaki metni yutmaz.
+ */
+function tagEnd(s, i) {
+  let q = 0, eq = false;
+  for (; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    if (q) { if (c === q) q = 0; continue; }
+    if (c === 62) return i;
+    if (c === 60) return -1;
+    if (eq && (c === 34 || c === 39)) q = c;
+    eq = c === 61 || (eq && c <= 32);
+  }
+  return -1;
+}
+/** Her etiketi fn sonucuyla değiştirir. Tek geçişte tarar: düzenli ifade kesik ya da bozuk etikette dakikalarca geri dönüp arayabiliyordu. */
+function eachTag(html, fn) {
+  const s = String(html);
+  let out = "", pos = 0, i = s.indexOf("<");
+  while (i >= 0) {
+    const c = s.charCodeAt(i + (s.charCodeAt(i + 1) === 47 ? 2 : 1)) | 32, end = c >= 97 && c <= 122 ? tagEnd(s, i + 1) : -1;
+    if (end < 0) { i = s.indexOf("<", i + 1); continue; }
+    out += s.slice(pos, i) + fn(s.slice(i, end + 1));
+    pos = end + 1;
+    i = s.indexOf("<", pos);
+  }
+  return out + s.slice(pos);
+}
 /** Etiketleri sadeleştirir: adı kalır, öznitelikleri atılır; class/id ve articleBody işareti korunur. */
-const slim = (html) => String(html).replace(TAG, (t) => {
+const slim = (html) => eachTag(html, (t) => {
   const n = (t.match(/^<\/?[a-z][a-z0-9:-]*/i) ?? ["<x"])[0];
   if (n[1] === "/" || t.length < 40) return t.replace(/=\s*(?:"[^"]*[<>][^"]*"|'[^']*[<>][^']*')/g, "");
   const keep = [...t.matchAll(/\s(class|id|itemprop|property)\s*=\s*("[^"<>]{0,400}"|'[^'<>]{0,400}')/gi)].map((m) => ` ${m[1]}=${m[2]}`).join("");
   return `${n}${keep}>`;
 });
-const strip = (html) => slim(String(html).replace(/<!--[\s\S]*?-->/g, " ").replace(/<head\b[\s\S]*?<\/head\s*>/i, " ").replace(/<(script|style)\b[\s\S]*?<\/\1\s*>/gi, " ")).replace(DROP, " ")
+const strip = (html) => slim(String(html).replace(/<!--[\s\S]*?-->/g, " ").replace(/<head\b[\s\S]*?<\/head\s*>/i, " ").replace(/<(script|style)\b[\s\S]*?<\/\1\s*>/gi, " ")
+  // Kendinden kapanan <svg ... />: kapanışı aşağıdaki başka bir </svg> sanılıp aradaki makale silinmesin
+  .replace(/<(?:svg|iframe|video|audio|object|template)\b[^<>]*\/>/gi, " ")).replace(DROP, " ")
   // ASP.NET siteleri bütün sayfayı tek <form> içine koyar: yalnızca küçük formlar (arama, bülten) atılır
   .replace(/<form\b[\s\S]*?<\/form\s*>/gi, (m) => (m.length < 3000 ? " " : m));
 
@@ -74,11 +104,18 @@ export function htmlLines(html) {
     if (t) row = null;
     if (t) out.push({ t, kind, links });
   }
-  return out.map((l) => ({ ...l, t: l.t.replace(/(?:\s*\|\s*)+$/, "").replace(/^(?:\|\s*)+/, "").replace(/(?:\s*\|\s*){2,}/g, " | ").trim() }))
+  // Boş hücreler: iç içe \s* kullanılmaz (30 boş hücreli tek satır botu dakikalarca kilitliyordu)
+  return out.map((l) => ({ ...l, t: l.t.replace(/(?:\s*\|)+\s*$/, "").replace(/^(?:\|\s*)+/, "").replace(/\s*\|(?:\s*\|)+\s*/g, " | ").trim() }))
     .filter((l) => l.t && /[\p{L}\p{N}]/u.test(l.t) && !hits(JUNK, l.t) && !(l.links > l.t.length * 0.8 && l.t.length < 120));
 }
 
 const size = (lines) => lines.reduce((a, l) => a + l.t.length + 1, 0);
+/** Sınıra sığdırır: son satır sonunda keser; satır sonu çok gerideyse (tek blok yazılmış makale) son boşlukta. */
+function fit(t, max) {
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max), nl = cut.lastIndexOf("\n");
+  return nl >= max * 0.7 ? cut.slice(0, nl) : cut.replace(/\s\S*$/, "");
+}
 /** "İlgili haberler", "Trending" gibi bölüm başlığında kesilir (makale başladıktan sonra). */
 function cutTail(lines) {
   let n = 0;
@@ -113,7 +150,9 @@ function ldBody(html) {
     if (!b) continue;
     let t = "";
     try { t = JSON.parse(`"${b[1].replace(/[\u0000-\u001F]/g, " ")}"`); } catch { continue; }
-    t = print(htmlLines(decodeEntities(t).replace(/‹(\/?(?:p|br|li|ul|h\d)\b[^›]*)›/gi, "<$1>")));
+    t = decodeEntities(t).replace(/‹(\/?(?:p|br|li|ul|h\d)\b[^›]*)›/gi, "<$1>");
+    // Düz metin gövdede paragraf yalnızca satır sonuyla ayrılır
+    t = print(htmlLines(/<(?:p|br|li|h\d)\b/i.test(t) ? t : t.replace(/\r?\n/g, "<br>")));
     if (t.length > best.length) best = t;
   }
   return best;
@@ -137,34 +176,40 @@ export function pageText(html, max = SOURCE_CHARS) {
     if (size(l) < 400) l = cut(cleaned);
     text = print(l);
     // Metinsiz sayfa (yalnızca PDF bağlantısı): altbilgi/adres satırları makale sanılmasın. Başlıktan hiç sözcük geçmiyorsa metin yok sayılır.
-    const title = decodeEntities((src.match(/<h1\b[^>]*>([\s\S]*?)<\/h1/i) ?? src.match(/<title\b[^>]*>([\s\S]*?)<\/title/i) ?? [])[1] ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().toLocaleLowerCase("tr");
-    const words = (title.match(/\p{L}{4,}/gu) ?? []).map((w) => w.slice(0, 6));
-    const low = text.toLocaleLowerCase("tr").split("\n").filter((x) => x.length >= 25 && !title.includes(x.replace(/^- /, ""))).join("\n");
-    if (words.length && words.filter((w) => low.includes(w)).length < Math.min(2, words.length)) text = "";
+    // İlk <h1> site logosu olabilir ("Spor Haberleri"): ilk 3 başlıktan birinin geçmesi yeter; hepsi logo/tek sözse uzun metin yine makaledir
+    const h1 = [...cleaned.matchAll(/<h1\b([^>]*)>([\s\S]*?)<\/h1/gi)].slice(0, 3).map((m) => ({ a: m[1], t: m[2] }));
+    const plainTitle = (t) => decodeEntities(t.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim().toLocaleLowerCase("tr");
+    const titles = (h1.length ? h1.map((x) => x.t) : [(src.match(/<title\b[^>]*>([\s\S]*?)<\/title/i) ?? [])[1] ?? ""]).map(plainTitle);
+    const logoOnly = h1.length > 0 && h1.every((x) => /logo|brand|site-?(?:title|name)/i.test(x.a) || plainTitle(x.t).split(" ").length < 3) && text.length >= 600;
+    const lows = text.toLocaleLowerCase("tr").split("\n").filter((x) => x.length >= 25);
+    const verdicts = titles.map((title) => {
+      const words = (title.match(/\p{L}{4,}/gu) ?? []).map((w) => w.slice(0, 6)), low = lows.filter((x) => !title.includes(x.replace(/^- /, ""))).join("\n");
+      return words.length ? words.filter((w) => low.includes(w)).length >= Math.min(2, words.length) : null;
+    }).filter((x) => x !== null);
+    if (verdicts.length && !verdicts.includes(true) && !logoOnly) text = "";
   }
   const ld = ldBody(src);
   if (ld.length >= 400 && text.length < ld.length * 0.7) text = ld;
-  return text.length > max ? text.slice(0, max).replace(/\n[^\n]*$/, "") : text;
+  return fit(text, max);
 }
 
 /** RSS'in içindeki tam makale (content:encoded) -> metin. */
 export function feedText(html, max = SOURCE_CHARS) {
   const t = print(cutTail(htmlLines(html))).replace(/\n?(?:The post|Yazı) .{0,200} (?:appeared first on|ilk önce) .{0,80}$/i, "");
-  return t.length > max ? t.slice(0, max).replace(/\n[^\n]*$/, "") : t;
+  return fit(t, max);
 }
 
-const iso = (v) => { const d = new Date(String(v ?? "").trim()); return Number.isNaN(d.getTime()) || d.getFullYear() < 2005 ? "" : d.toISOString(); };
+// "05/12/2026" gün mü önce ay mı belli değil: rakamla yazılmış belirsiz tarih kullanılmaz, yalnızca ISO ve ay adıyla yazılan tarih geçerli
+const iso = (v) => { const s = String(v ?? "").trim(), d = new Date(s); return /^\d{1,2}[./-]\d{1,2}[./-]\d/.test(s) || Number.isNaN(d.getTime()) || d.getFullYear() < 2005 ? "" : d.toISOString(); };
 /** Sayfanın yayın ve güncelleme zamanı (ISO; yoksa ""). Google News eski haberi yeni gibi getirdiğinde yakalanır. */
 export function pageDates(html) {
   const h = String(html ?? "");
+  const attr = (tag, n) => [new RegExp(`<(?:${tag})\\b[^>]*(?:property|name|itemprop)\\s*=\\s*["']${n}["'][^>]*?(?:content|datetime)\\s*=\\s*["']([^"']{8,40})["']`, "i"),
+    new RegExp(`<(?:${tag})\\b[^>]*(?:content|datetime)\\s*=\\s*["']([^"']{8,40})["'][^>]*?(?:property|name|itemprop)\\s*=\\s*["']${n}["']`, "i")];
+  // Önce sayfanın künyesi (meta, JSON-LD), en son gövdedeki <time>: yandaki "ilgili haber" kartının tarihi makalenin tarihi sanılmasın
   const pick = (names) => {
-    for (const n of names) {
-      const m = h.match(new RegExp(`<(?:meta|time|span)\\b[^>]*(?:property|name|itemprop)\\s*=\\s*["']${n}["'][^>]*?(?:content|datetime)\\s*=\\s*["']([^"']{8,40})["']`, "i"))
-        ?? h.match(new RegExp(`<(?:meta|time|span)\\b[^>]*(?:content|datetime)\\s*=\\s*["']([^"']{8,40})["'][^>]*?(?:property|name|itemprop)\\s*=\\s*["']${n}["']`, "i"))
-        ?? h.match(new RegExp(`"${n}"\\s*:\\s*"([^"]{8,40})"`));
-      const d = m && iso(m[1]);
-      if (d) return d;
-    }
+    for (const n of names) for (const re of [...attr("meta", n), new RegExp(`"${n}"\\s*:\\s*"([^"]{8,40})"`)]) { const d = iso(h.match(re)?.[1]); if (d) return d; }
+    for (const n of names) for (const re of attr("time|span", n)) { const d = iso(h.match(re)?.[1]); if (d) return d; }
     return "";
   };
   return { published: pick(["article:published_time", "datePublished", "og:article:published_time", "pubdate"]), modified: pick(["article:modified_time", "dateModified", "og:updated_time"]) };

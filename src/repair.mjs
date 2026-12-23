@@ -6,18 +6,28 @@ import { SOURCE_CHARS } from "./article.mjs";
 import { fitSuffix } from "./text-fix.mjs";
 
 const FIELDS = ["kicker", "title", "subtitle", "hl", "body", "label", "value"];
-const TOP = ["caption", "eventName", "country", "place"];
+const TOP = ["caption", "eventName", "athleteName", "country", "place"];
 const MAX_EDITS = 12, MAX_CHARS = 1200;
 
 const fold = (t) => String(t ?? "").toLocaleLowerCase("tr").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i");
 const WORD_NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12,
   iki: 2, uc: 3, dort: 4, bes: 5, alti: 6, yedi: 7, sekiz: 8, dokuz: 9, on: 10 };
 const numTokens = (t) => (String(t ?? "").match(/\d+(?:[.,:]\d+)*/g) ?? []).map((x) => x.replace(/\D/g, "").replace(/^0+(?=\d)/, ""));
-// Ay ve gün adları çeviriyle gelebilir ("January" -> "Ocak"): özel ad sayılmaz
-const CALENDAR = new Set("ocak subat mart nisan mayis haziran temmuz agustos eylul ekim kasim aralik pazartesi sali carsamba persembe cuma cumartesi pazar turkiye".split(" "));
+// Ay, gün, ülke ve şehir adları çeviriyle gelebilir ("January" -> "Ocak", "London" -> "Londra"): yeni ad sayılmaz (sonuç denetçiden yine geçer)
+const CALENDAR = new Set(("ocak subat mart nisan mayis haziran temmuz agustos eylul ekim kasim aralik pazartesi sali carsamba persembe cuma cumartesi pazar turkiye "
+  + "londra atina almanya fransa ingiltere iskocya irlanda avusturya isvicre isvec norvec danimarka finlandiya hollanda belcika viyana kahire sofya dunya avrupa asya afrika amerika ispanya italya portekiz yunanistan bulgaristan "
+  + "romanya polonya macaristan cekya hirvatistan sirbistan rusya ukrayna gurcistan misir fas japonya cin guney kuzey kore hindistan endonezya tayland avustralya kanada meksika brezilya arjantin sili bruksel cenevre zurih munih koln "
+  + "floransa roma venedik napoli lizbon kopenhag stokholm varsova prag budapeste bukres belgrad moskova pekin sanghay singapur tokyo dubai").split(" "));
 
-// "15" aranırken "2015" ya da "15.30" bozulmasın, "on" aranırken "son" değişmesin: parça sayıyla başlıyor ya da bitiyorsa komşusu rakam, harfle başlıyorsa öncesi harf olamaz
-const finder = (find) => new RegExp(`${/^\p{N}/u.test(find) ? "(?<!\\p{N}[.,:]?)" : /^\p{L}/u.test(find) ? "(?<!\\p{L})" : ""}${find.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}${/\p{N}$/u.test(find) ? "(?![.,:]?\\p{N})" : ""}(?:'(\\p{L}{1,4})(?!\\p{L}))?`, "gu");
+// "15" aranırken "2015" ya da "15.30" bozulmasın, "on" aranırken "son", "Pro" aranırken "Program" değişmesin: parça sayıyla/harfle başlıyor ya da bitiyorsa komşusu aynı türden olamaz
+const finder = (find) => new RegExp(`${/^\p{N}/u.test(find) ? "(?<!\\p{N}[.,:]?)" : /^\p{L}/u.test(find) ? "(?<!\\p{L})" : ""}${find.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}${/\p{N}$/u.test(find) ? "(?![.,:]?\\p{N})" : /\p{L}$/u.test(find) ? "(?!\\p{L})" : ""}(?:'(\\p{L}{1,4})(?!\\p{L}))?`, "gu");
+/** Aranan parçanın ardındaki kesmeli ek: silinen parçayla gider; özel ad ya da sayıya uyarlanır; "Florida eyaletinde" gibi kendi eki olan metne eklenmez. */
+function withSuffix(find, replace, suf) {
+  if (!suf || !replace.trim()) return replace;
+  const last = (replace.match(/[\p{L}\p{N}]+$/u) ?? [""])[0];
+  if (!/^[\p{Lu}\p{N}]/u.test(last)) return replace;
+  return `${replace}'${fitSuffix(find, suf) === suf ? fitSuffix(replace, suf) : suf}`;
+}
 
 /** Postun metin taşıyan tüm alanları (değiştirme ve karşılaştırma aynı listeyi kullanır). */
 const texts = (post) => [...TOP.map((k) => post[k]), ...(post.slides ?? []).flatMap((s) => [...FIELDS.map((k) => s[k]), ...(s.bullets ?? [])])].filter(Boolean).map(String);
@@ -33,19 +43,24 @@ export function applyEdits(post, edits, sourceText = "") {
   const known = `${texts(post).join("\n")}\n${sourceText}`;
   const nums = new Set(numTokens(known)), words = new Set(fold(known).split(/[^a-z0-9]+/).filter((w) => w.length >= 3));
   for (const w of words) if (WORD_NUM[w]) nums.add(String(WORD_NUM[w]));
+  // Noktalı/eğik çizgili tarih: "15.12.2026" biliniyorsa "15 Aralık 2026" yazılabilir
+  for (const m of known.matchAll(/(?<!\d)(\d{1,2})[./](\d{1,2})[./](\d{4})(?!\d)/g)) for (const x of m.slice(1)) nums.add(x.replace(/^0+(?=\d)/, ""));
   const knownWord = (w) => words.has(w) || CALENDAR.has(w) || [...words].some((k) => (k.length >= 4 && w.startsWith(k)) || (w.length >= 6 && k.startsWith(w.slice(0, 5))));
   const out = structuredClone(post);
   let applied = 0;
+  const gone = new Set();
   for (const { find, replace } of list) {
     if (/https?:|www\.|@/i.test(replace)) return { ok: false, reason: "düzeltme adres ya da hesap adı ekliyor" };
-    const badNum = numTokens(replace).find((n) => !nums.has(n));
+    // Türkiye saatine çevrilen saat kaynakta yazmaz; "Türkiye saatiyle" geçen metinde kabul edilir (çeviriyi denetçi hesaplar)
+    const trClock = /turkiye saat/.test(fold(replace)) || texts(out).some((t) => t.includes(find) && /turkiye saat/.test(fold(t)));
+    const badNum = numTokens(trClock ? replace.replace(/(?<![\d.,:])(?:[01]?\d|2[0-3])[.:][0-5]\d(?![\d.,:]*\d)/g, " ") : replace).find((n) => !nums.has(n));
     if (badNum) return { ok: false, reason: `düzeltme kaynakta olmayan sayı ekliyor (${badNum})` };
     // Cümle başı büyük harfi özel ad sayılmaz; cümle içindeki büyük harfli bilinmeyen sözcük yeni bir addır
     const badName = [...replace.matchAll(/(?<=[\p{L}\p{N},;)] )\p{Lu}[\p{L}]{2,}/gu)].map((m) => m[0]).find((w) => !knownWord(fold(w)));
     if (badName) return { ok: false, reason: `düzeltme kaynakta olmayan ad ekliyor (${badName})` };
     let hit = false;
     const re = finder(find);
-    const sub = (t) => { if (typeof t !== "string" || t.search(re) < 0) return t; hit = true; return t.replace(re, (_, suf) => (!suf ? replace : `${replace}'${/[\p{L}\p{N}]$/u.test(replace) && fitSuffix(find, suf) === suf ? fitSuffix(replace, suf) : suf}`)).replace(/[ \t]{2,}/g, " ").replace(/ +([.,;:!?])/g, "$1").trim(); };
+    const sub = (t) => { if (typeof t !== "string" || t.search(re) < 0) return t; hit = true; return t.replace(re, (_, suf) => withSuffix(find, replace, suf)).replace(/[ \t]{2,}/g, " ").replace(/ +([.,;:!?])/g, "$1").trim(); };
     for (const k of TOP) out[k] = sub(out[k]);
     out.slides = (out.slides ?? []).map((s) => {
       const o = { ...s };
@@ -53,9 +68,12 @@ export function applyEdits(post, edits, sourceText = "") {
       if (o.bullets) o.bullets = o.bullets.map(sub).filter(Boolean);
       return o;
     });
-    if (hit) applied++;
+    if (hit) { applied++; for (const w of fold(find).split(/[^a-z0-9]+/)) if (w.length >= 4) gone.add(w); }
   }
   if (!applied) return { ok: false, reason: "düzeltilecek parça postta bulunamadı" };
+  // Düzeltilen yanlış ad etikette de kalmasın (#hyroxmiami): metinde artık geçmeyen sözcüğü taşıyan etiket atılır
+  const now = fold(texts(out).join("\n"));
+  if (Array.isArray(out.hashtags)) out.hashtags = out.hashtags.filter((h) => ![...gone].some((w) => !now.includes(w) && fold(h).includes(w)));
   // İçi boşalan bilgi slaytı atılır; kapak başlığı boşaldıysa post kalmamış demektir
   const had = post.slides ?? [];
   out.slides = out.slides.filter((s, i) => {
@@ -94,7 +112,7 @@ const REPAIR_TOOL = {
 /** issues: süzgeç ya da denetçi notları. Döner: düzeltilmiş post ya da null (gerekçesiyle: { post, reason }). */
 export async function repairPost(post, issues, sources = []) {
   const e = (t = "") => String(t).replace(/</g, "‹").replace(/>/g, "›");
-  const view = { slides: post.slides, caption: post.caption, eventName: post.eventName, country: post.country, place: post.place };
+  const view = { slides: post.slides, caption: post.caption, eventName: post.eventName, ...(post.athleteName ? { athleteName: post.athleteName } : {}), country: post.country, place: post.place };
   const src = sources.map((s) => ({ ...s, text: String(s.text || s.snippet || "").slice(0, SOURCE_CHARS) }));
   const res = await claude({
     system: `Hibrit Portal adlı Türkçe Instagram haber hesabının düzeltmenisin. Sana bir taslak post, dayandığı kaynak metinleri ve denetimin bulduğu sorunlar verilir. Görevin YALNIZCA bu sorunları en az değişiklikle gidermek.

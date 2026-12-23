@@ -51,10 +51,11 @@ export const CATEGORY = {
 const esc = (s = "") => String(s).replace(/</g, "‹").replace(/>/g, "›");
 // Türkçe büyük harf (i -> İ). İngilizce marka ve terimler (CrossFit, SkiErg, Ironman, Rowing, Fitness...) düz büyütülür:
 // w/x/q içeren, -ing ile biten ya da listedeki sözcükler İngilizce sayılır.
-const EN_WORD = /^(quarterfinals?|collegiate|collective|classic|magic|cappadocia|runatolia|italian|olympia|anaheim|brisbane|miami|chicago|austin|california|florida|virginia|carolina|philadelphia|indianapolis|trails|trial|trials|mile|miles|title|titles|prize|pairs|kids|individual|individuals|affiliates?|gymnastics|spirit|infinity|alpine|mountain|eurasia|throwdown|olympos|alsancak|team|athx|deka|crossfit|skierg|ironman|mixed|rowing|fitness|elite|division|invitational|semifinals?|finals?|triathlon|triathlete|cycling|climbing|science|daily|giro|italia|physiology|journal|international|medicine|nutrition|series|qualifiers?|sprint|swim|swimming|running|rulebook|games|open|online|index|world|championships?|marathon|half|hyrox|wings|life|time|timing|invitational|pro|rx|wod|wodapalooza|rogue|boxrox|slowtwitch|swimswam|gripped|alpinist|irunfar|letsrun|cyclingnews|runner's|runners|trail|ultra-trail|utmb|ironman|strongman|powerlifting|deadlift|squat|bench|snatch|clean|jerk|thruster|muscle-up|pull-up|wall|ball|sled|push|pull|burpee|farmers|carry|lunges|rig|skiing|erg|concept2|velo|outside|pinkbike|fitnessvolt)$/i;
+const EN_WORD = /^(quarterfinals?|collegiate|collective|classic|magic|cappadocia|runatolia|italian|olympia|anaheim|brisbane|miami|chicago|austin|california|florida|virginia|carolina|philadelphia|indianapolis|trails|trial|trials|mile|miles|title|titles|prize|pairs|kids|individual|individuals|affiliates?|gymnastics|spirit|infinity|alpine|mountain|eurasia|throwdown|olympos|alsancak|team|athx|deka|crossfit|skierg|ironman|mixed|rowing|fitness|elite|division|invitational|semifinals?|finals|triathlon|triathlete|cycling|climbing|science|daily|giro|italia|physiology|journal|international|medicine|nutrition|series|qualifiers?|swim|swimming|running|rulebook|games|open|online|index|world|championships?|marathon|half|hyrox|wings|life|time|timing|invitational|pro|rx|wod|wodapalooza|rogue|boxrox|slowtwitch|swimswam|gripped|alpinist|irunfar|letsrun|cyclingnews|runner's|runners|trail|ultra-trail|utmb|ironman|strongman|powerlifting|deadlift|squat|bench|snatch|clean|jerk|thruster|muscle-up|pull-up|wall|ball|sled|push|pull|burpee|farmers|carry|lunges|rig|skiing|erg|concept2|velo|outside|pinkbike|fitnessvolt)$/i;
 // Sözcük sözcük bakılır: noktalama ("Semifinals:") ve kesme işaretli Türkçe ek ("CrossFit'in" -> "CROSSFIT'İN") İngilizce sözcüğü bozmasın
 const trWord = (w) => w.replace(/i/g, "İ").replace(/ı/g, "I").toUpperCase();
-export const trUpper = (s = "") => String(s).replace(/(['’]?)([\p{L}\p{M}\p{N}]+)/gu, (_, ek, w) => ek + (!ek && (EN_WORD.test(w) || /[wxq]/i.test(w) || /ing$/i.test(w)) ? w.toUpperCase() : trWord(w)));
+// Kesmeden sonra da bakılır ("Giro d'Italia", "'CrossFit'"): listede Türkçe ek yok, "CrossFit'in" ekini Türkçe büyütmeye devam eder
+export const trUpper = (s = "") => String(s).replace(/[\p{L}\p{M}\p{N}]+/gu, (w) => (EN_WORD.test(w) || /[wxq]/i.test(w) || /ing$/i.test(w) ? w.toUpperCase() : trWord(w)));
 
 /** Başlık uzunluğuna göre font boyutu (Big Shoulders dar; büyük punto kaldırır) */
 function headSize(text, big = 150) {
@@ -218,7 +219,8 @@ function kickerText(label, extra) {
   return n(extra).startsWith(n(label)) ? extra : `${label} · ${extra}`;
 }
 // Vurgu karşılaştırması noktalama ve eki yok sayar: "İSTANBUL" vurgusu "İSTANBUL'DA" kelimesini de boyar
-const bare = (w) => String(w).replace(/[^\p{L}\p{N}]/gu, "");
+// İ/I farkı da sayılmaz: model vurguyu "SEMİFİNAL" yazarken başlık "SEMIFINALS" çizilebilir
+const bare = (w) => String(w).replace(/[^\p{L}\p{N}]/gu, "").replace(/İ/g, "I");
 /** Başlık: kelime kelime; s.hl (vurgu) içindeki kelimeler kırmızı */
 function head2(text, size, hl = "") {
   const hw = new Set(trUpper(hl).split(/\s+/).filter(Boolean));

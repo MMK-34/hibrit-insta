@@ -32,6 +32,19 @@ export function staleReason({ published = "", modified = "" } = {}, kind = "", n
   return `eski haber (sayfanın yayın tarihi ${String(published).slice(0, 10)})`;
 }
 
+/**
+ * Seçilen kaynakların bir kısmı eski çıktıysa (s.stale) aday bütünüyle eski mi? Tarihi yazmayan sayfa (s.undated), eski sayfayla aynı haberse
+ * o da eskidir (gerçek başlıklarda aynı haber 0,33 ve üstü, ilgisiz haber 0,29 ve altı benziyor). Benzemiyorsa taze haber, yanındaki ilgisiz eski
+ * yazı yüzünden düşmez; başlıklar ayrı dillerde olabileceği için sayfaya uyarı (s.doubt) yazılır, ön eleme ve yazar görür.
+ */
+export function allStale(items, { sim, day = (x) => x } = {}) {
+  const olds = items.filter((s) => s.stale);
+  if (!olds.length) return false;
+  if (items.every((s) => s.stale || (s.undated && olds.some((o) => sim(o.title, s.title) >= 0.3)))) return true;
+  for (const s of items) if (s.undated) s.doubt = `bu sayfada yayın tarihi yok; aynı aramada çıkan "${String(olds[0].title ?? "").slice(0, 160)}" haberi ${day(olds[0].published)} tarihli. Metin onunla aynı olayı anlatıyorsa haber eskidir, yazılmaz`;
+  return false;
+}
+
 const key = (u) => { try { const x = new URL(u); return `${x.hostname.replace(/^www\./, "")}${x.pathname.replace(/\/+$/, "")}${x.search}`.toLowerCase(); } catch { return ""; } };
 /** Yazarın kanıt gösterdiği, metni elimizde olmayan sayfalar (en çok atıf alan önce). Denetçi açamadığı için biz okuyup metnini veririz. */
 export function evidenceUrls(evidence, known = [], max = 3) {

@@ -103,6 +103,16 @@ export function coveredBy(item, posts, { ev = null, sim }, now = Date.now()) {
   return maybe && "belki";
 }
 
+/**
+ * Son 14 günde aynı etkinliği ya da benzer başlığı anlatan gönderilerimiz (en benzeri önce, en çok 2). Ön eleme ve yazar adayı bunlarla açıkça karşılaştırır:
+ * ikinci bir siteden gelen aynı haber yeniden yazılmaz, gerçekten yeni gelişme (WFP takvimine eklenen yarış; başlık benzerliği 0,67) kaybolmaz.
+ */
+export function nearPosts(items, posts, { sim, same = () => false }, now = Date.now(), max = 2) {
+  return posts.filter((p) => p.media && now - Date.parse(p.at ?? 0) < 14 * 864e5)
+    .map((p) => ({ p, s: Math.max(...items.map((i) => Math.max(sim(i.title, p.title), sim(i.title, p.headline), same(p, i) ? 0.6 : 0))) }))
+    .filter((x) => x.s >= 0.5).sort((a, b) => b.s - a.s || Date.parse(b.p.at) - Date.parse(a.p.at)).slice(0, max).map((x) => x.p);
+}
+
 /** Son `hours` saatte ilk kez görülen ya da sonuçlanan (ertesi gün elenen), yayınlanmamış önemli haberler, gerekçesiyle (gün sonu özeti). */
 export function missedMust(watch, now = Date.now(), hours = 24) {
   return Object.values(watch).filter((w) => now - Date.parse(w.at ?? w.first ?? 0) <= hours * 36e5 && !["yayında", "tekrar"].includes(w.st))

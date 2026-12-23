@@ -49,6 +49,6 @@ Slayt sınırları: başlık 100, madde 125, gövde 240, stat değeri 10 karakte
 
 ## Habersiz gün görseli (kullanıcı isteği 2026-12-23)
 O gün hiç gönderi çıkmadıysa bot, saat 20:00'den sonraki ilk çalışmada sıradaki habersiz gün görselini paylaşır. Yapay zeka çağrısı harcamaz.
-- Kayda `"quiet": true` eklenir. Olağan sıraya karışmaz. publishAt en erken gün, `"until": "YYYY-AA-GG"` son gündür. Son günü geçen görsel sıradan kendiliğinden düşer.
+- Kayda `"quiet": true` eklenir. Olağan sıraya karışmaz. publishAt en erken gün, `"until": "YYYY-AA-GG"` son gündür ve zorunludur (yazılmazsa kayıt sıraya alınmaz: aylar sonra eski bilgi çıkmasın). Son günü geçen görsel sıradan kendiliğinden düşer. Slaytta ay ya da gün yazmaz, çünkü çıkacağı gün belli değildir.
 - Stok fotoğraf yok: kapağı `manual/cizim.mjs` ile çiz, fotoğraf kaydını `{ "file": "...", "id": "cizim:...", "credit": "Hibrit Portal", "art": true }` olarak yaz.
 - Sıraya almadan önce görseli kullanıcıya göster ve onayını al. Videolar her zaman önce kullanıcı onayına gider.

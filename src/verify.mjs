@@ -16,7 +16,7 @@ export const CHECK_ITEMS = [
   ["alinti_yok", "Antrenör, uzman ya da yetkili alıntısı yok; haberin kendisi olmayan kişi adı yok"],
   ["kaynak_satiri", "Caption sonundaki 'Kaynak:' satırı, verilen orijinal kaynak URL'lerinden birinin yayıncısını (site, kurum, dergi) ya da postun açıkça dayandığı bir kaynağı gösteriyor; haber ajansı kredisi (İHA, AA, DHA) aranmaz"],
   ["gorsel", "Fotoğraflar konuyla ilgili (açıklamalarına göre). Lisans: Pexels, Pixabay, CC0/kamu malı ya da 'Etkinlik görseli' (organizatörün sitesi/Instagram'ı, haber sayfası ya da ajans fotoğrafı; görsel denetimden geçmiş) kabul"],
-  ["kategori", "YASAK KONTROLÜ: Postta yarış kategorisi/divizyonu adı (Elite, Pro, Open, RX, Scaled, Beginner, Advanced, Master, Teen vb.) HİÇ geçmiyor; geçiyorsa ok=false. Yarışın resmî adının parçası olan sözcük ('Masters Fitness Championship') kategori adı sayılmaz, resmî ad eksiksiz yazılır. Kaynakta kategori olup postta olmaması DOĞRUDUR ve pass'tir (kategori yazmamak kuraldır, eksik bilgi sayılmaz). Etkinlik adı resmî kayıttaki (circle21 verilmişse oradaki) resmî ad"],
+  ["kategori", "YASAK KONTROLÜ: Postta yarış kategorisi/divizyonu adı (Elite, Pro, Open, RX, Scaled, Beginner, Advanced, Master, Teen vb.) HİÇ geçmiyor; geçiyorsa ok=false. Yarışın resmî adının parçası olan sözcük ('Masters Fitness Championship') kategori adı sayılmaz, resmî ad eksiksiz yazılır; bu istisna yalnızca adında Masters geçen yarışlar içindir, Elite 15, RX, Teens, Relay resmî adın içinde olsa da yazılmaz ('HYROX London Elite 15' yerine 'HYROX Londra' DOĞRUDUR). Kaynakta kategori olup postta olmaması DOĞRUDUR ve pass'tir (kategori yazmamak kuraldır, eksik bilgi sayılmaz). Etkinlik adı resmî kayıttaki (circle21 verilmişse oradaki) resmî ad"],
   ["baslik", "Türkçe başlık ve kapak kaynağı abartmıyor, yanıltmıyor; tarafsız, yargısız"],
   ["dil", "Türkçe düzgün: yarım ya da kopuk cümle, havada kalan ek (\"'da.\"), anlamı bozuk ifade yok; bugünden önceki olay geçmiş zamanla, sonraki olay gelecek zamanla yazılmış. Üslup beğenisi fail sebebi değildir; yalnızca okurun hemen fark edeceği açık hata fail olur"],
 ];
@@ -86,7 +86,8 @@ const primaryTexts = (sourceTexts) => sourceTexts.filter((s) => !s.weak && !/Bİ
  * DM'den gelen Instagram gönderisi hangi hesabın olursa olsun gelebilir: uzun da olsa tek başına yetmez.
  */
 export function strongSource(sourceTexts = [], { referenceData = "", referenceIsSource = false, unread = false } = {}) {
-  if (referenceIsSource || referenceData) return true;
+  // Resmî kayıt tek başına yeter; yazar bizim de açamadığımız bir sayfayı kanıt gösterdiyse ikinci denetçi bakar
+  if ((referenceIsSource || referenceData) && !unread) return true;
   if (unread || sourceTexts.some((s) => s.weak)) return false;
   return primaryTexts(sourceTexts).some((s) => (!s.dm && String(s.text ?? "").length > 300) || (s.official && String(s.text ?? "").trim().length >= 80));
 }

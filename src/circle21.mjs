@@ -17,8 +17,9 @@ const strip = (h) => String(h ?? "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g,
 // Tarih, yarışın kendi ülkesindeki gündür. Bitiş ve son kayıt gece yarısı verildiyse (20 Şubat 00.00) son gün bir öncekidir (19 Şubat).
 const ZONE = { CY: "Asia/Nicosia", GR: "Europe/Athens", BG: "Europe/Sofia", AL: "Europe/Tirane", RS: "Europe/Belgrade", RO: "Europe/Bucharest", MK: "Europe/Skopje", ME: "Europe/Podgorica", GE: "Asia/Tbilisi",
   GB: "Europe/London", IE: "Europe/Dublin", PT: "Europe/Lisbon", AE: "Asia/Dubai" };
-// Listede olmayan ülke (elle istenen yarış) Orta Avrupa saatindedir; Türkiye ve ülkesi yazılmayan kayıt İstanbul
-const zoneOf = (e) => ZONE[e?.country] ?? (!e?.country || e.country === "TR" ? "Europe/Istanbul" : "Europe/Berlin");
+// Kaydın kendi saat dilimi varsa o geçerlidir. Listede olmayan ülke (elle istenen yarış) Orta Avrupa saatindedir; Türkiye ve ülkesi yazılmayan kayıt İstanbul
+const okZone = (tz) => { try { return !!new Intl.DateTimeFormat("tr-TR", { timeZone: tz }); } catch { return false; } };
+const zoneOf = (e) => e?.tz ?? ZONE[e?.country] ?? (!e?.country || e.country === "TR" ? "Europe/Istanbul" : "Europe/Berlin");
 const local = (iso, e, last, loc, opt) => { const t = iso ? Date.parse(iso) : NaN; return Number.isNaN(t) ? "" : new Date(t - (last ? 60e3 : 0)).toLocaleDateString(loc, { timeZone: zoneOf(e), ...opt }); };
 const LONG = { day: "numeric", month: "long", year: "numeric" };
 const day = (iso, e) => local(iso, e, false, "tr-TR", LONG);
@@ -73,7 +74,7 @@ function toEvent(d) {
     fee: d.entry_fee_value ? `${Number(d.entry_fee_value)} ${d.entry_fee_currency ?? ""}`.trim() : "",
     address: strip(d.competition_address), instagram: d.instagram ?? "", website: d.website ?? "",
     organizer: strip(d.organized_by).slice(0, 400), info: strip(d.info).slice(0, 2500),
-    published: d.published_at ?? d.created_at, onsite: !!d.onsite, country: d.country,
+    published: d.published_at ?? d.created_at, onsite: !!d.onsite, country: d.country, tz: d.timezone && okZone(d.timezone) ? d.timezone : undefined,
     // Yarış logosu: önce özgün yükleme (media/logo), yoksa küçük önizleme
     logo: (d.media ?? []).find((m) => m.collection_name === "logo")?.original_url || d.logo || "",
     // Organizatörün yüklediği kapak/galeri görselleri (etkinlik fotoğrafı adayı; görsel denetimden geçer)

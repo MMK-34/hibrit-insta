@@ -9,6 +9,7 @@ const FIELDS = ["kicker", "title", "subtitle", "hl", "body", "label", "value"];
 const TOP = ["caption", "eventName", "athleteName", "country", "place"];
 const MAX_EDITS = 12, MAX_CHARS = 1200;
 
+const PUA = /[\uE000-\uF8FF]/;
 const fold = (t) => String(t ?? "").toLocaleLowerCase("tr").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i");
 const WORD_NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12,
   iki: 2, uc: 3, dort: 4, bes: 5, alti: 6, yedi: 7, sekiz: 8, dokuz: 9,
@@ -47,6 +48,7 @@ export function applyEdits(post, edits, sourceText = "") {
   // Uzun parça önce: "57:10" düzeltilince "57:10 ile 2. oldu" bulunamıyordu
   if ((Array.isArray(edits) ? edits : []).some((x) => String(x?.find ?? "").trim().length === 1 && x.find !== x.replace)) return { ok: false, reason: "aranan parça çok kısa (yarım düzeltme olur)" };
   list.sort((a, b) => b.find.length - a.find.length);
+  if (texts(post).some((t) => PUA.test(t))) return { ok: false, reason: "metinde özel işaret var" };
   if (list.length > MAX_EDITS || list.reduce((n, x) => n + x.replace.length, 0) > MAX_CHARS) return { ok: false, reason: "düzeltme çok büyük (yeniden yazım sayılır)" };
   const known = `${texts(post).join("\n")}\n${sourceText}`;
   const nums = new Set(numTokens(known)), words = new Set(fold(known).split(/[^a-z0-9]+/).filter((w) => w.length >= 3));
@@ -56,13 +58,18 @@ export function applyEdits(post, edits, sourceText = "") {
   // Noktalı/eğik çizgili tarih: "15.12.2026" biliniyorsa "15 Aralık 2026" yazılabilir
   for (const m of known.matchAll(/(?<!\d)(\d{1,2})[./](\d{1,2})[./](\d{4})(?!\d)/g)) for (const x of m.slice(1)) nums.add(x.replace(/^0+(?=\d)/, ""));
   const knownWord = (w) => words.has(w) || CALENDAR.has(w) || [...words].some((k) => (k.length >= 4 && w.startsWith(k)) || (w.length >= 6 && k.startsWith(w.slice(0, 5))));
+  // Uzun parçanın yeni metninde aynen kalan kısa parça da düzelir
+  for (const [i, a] of list.entries()) for (const b of list.slice(i + 1)) if (finder(b.find).test(a.find) && finder(b.find).test(a.replace) && !a.replace.includes(b.replace)) a.replace = a.replace.replace(finder(b.find), (_, suf) => withSuffix(b.find, b.replace, suf));
   const out = structuredClone(post);
   let applied = 0;
+  // Yazılan metin tek özel işaretle tutulur, sonraki düzeltme onu yeniden değiştirmez: [9 Ocak -> 8 Ocak, 10 Ocak -> 9 Ocak] "8 Ocak'ta başlıyor, 8 Ocak'ta bitiyor" yapıyordu
+  const done = [], hold = (t) => String.fromCharCode(0xE000 + done.push(t) - 1);
+  const open = (t) => (typeof t === "string" && PUA.test(t) ? t.replace(/[\uE000-\uF8FF]/g, (c) => done[c.charCodeAt(0) - 0xE000]).replace(/[ \t]*\([ \t]*\)/g, "").replace(/[ \t]{2,}/g, " ").replace(/ +([.,;:!?])/g, "$1").trim() : t);
   const gone = new Set();
   for (const { find, replace } of list) {
     if (/https?:|www\.|@/i.test(replace)) return { ok: false, reason: "düzeltme adres ya da hesap adı ekliyor" };
     // Türkiye saatine çevrilen saat kaynakta yazmaz; "Türkiye saatiyle" geçen metinde kabul edilir (çeviriyi denetçi hesaplar)
-    const trClock = /turkiye saat/.test(fold(replace)) || texts(out).some((t) => t.includes(find) && /turkiye saat/.test(fold(t)));
+    const trClock = /turkiye saat/.test(fold(replace)) || texts(post).some((t) => t.includes(find) && /turkiye saat/.test(fold(t)));
     const badNum = numTokens(trClock ? replace.replace(/(?<![\d.,:])(?:[01]?\d|2[0-3])[.:][0-5]\d(?![\d.,:]*\d)/g, " ") : replace).find((n) => !nums.has(n));
     if (badNum) return { ok: false, reason: `düzeltme kaynakta olmayan sayı ekliyor (${badNum})` };
     // Cümle başı büyük harfi özel ad sayılmaz; cümle içindeki büyük harfli bilinmeyen sözcük yeni bir addır
@@ -70,7 +77,8 @@ export function applyEdits(post, edits, sourceText = "") {
     if (badName) return { ok: false, reason: `düzeltme kaynakta olmayan ad ekliyor (${badName})` };
     let hit = false;
     const re = finder(find);
-    const sub = (t) => { if (typeof t !== "string" || t.search(re) < 0) return t; hit = true; return t.replace(re, (_, suf) => withSuffix(find, replace, suf)).replace(/[ \t]*\([ \t]*\)/g, "").replace(/[ \t]{2,}/g, " ").replace(/ +([.,;:!?])/g, "$1").trim(); };
+    // Doğru hali metinde zaten yazan yer korunur: "Fitness Park Fitness Park HYROX Paris" olmasın
+    const sub = (t) => (typeof t !== "string" ? t : (replace.includes(find) ? t.replaceAll(replace, (m) => hold(m)) : t).replace(re, (_, suf) => { hit = true; return hold(withSuffix(find, replace, suf)); }));
     for (const k of TOP) out[k] = sub(out[k]);
     out.slides = (out.slides ?? []).map((s) => {
       const o = { ...s };
@@ -81,6 +89,8 @@ export function applyEdits(post, edits, sourceText = "") {
     if (hit) { applied++; for (const w of fold(find).split(/[^a-z0-9]+/)) if (w.length >= 4) gone.add(w); }
   }
   if (!applied) return { ok: false, reason: "düzeltilecek parça postta bulunamadı" };
+  for (const k of TOP) out[k] = open(out[k]);
+  out.slides = out.slides.map((s) => { const o = { ...s }; for (const k of FIELDS) if (o[k]) o[k] = open(o[k]); if (o.bullets) o.bullets = o.bullets.map(open).filter(Boolean); return o; });
   // Düzeltilen yanlış ad etikette de kalmasın (#hyroxmiami): metinde artık geçmeyen sözcüğü taşıyan etiket atılır
   const now = fold(texts(out).join("\n"));
   if (Array.isArray(out.hashtags)) out.hashtags = out.hashtags.filter((h) => ![...gone].some((w) => !now.includes(w) && fold(h).includes(w)));
@@ -128,7 +138,7 @@ export async function repairPost(post, issues, sources = [], again = true) {
     system: `Hibrit Portal adlı Türkçe Instagram haber hesabının düzeltmenisin. Sana bir taslak post, dayandığı kaynak metinleri ve denetimin bulduğu sorunlar verilir. Görevin YALNIZCA bu sorunları en az değişiklikle gidermek.
 Kurallar:
 - Kaynakta doğrusu açıkça yazıyorsa onu kullan. Yazmıyorsa o ayrıntıyı cümleden çıkar ve cümleyi düzgün tamamla; yerine başka bilgi koyma.
-- Kaynakta ve taslakta olmayan hiçbir sayı, tarih, ad ya da yer ekleme. Adres, @hesap, ücret, kategori/seviye adı (Elite, RX, Masters vb.) yazma; yarışın resmî adındaki sözcük ("Masters Fitness Championship") kategori adı sayılmaz, resmî ad eksiksiz kalır.
+- Kaynakta ve taslakta olmayan hiçbir sayı, tarih, ad ya da yer ekleme. Adres, @hesap, ücret, kategori/seviye adı (Elite, RX, Masters vb.) yazma; yarışın resmî adındaki sözcük ("Masters Fitness Championship") kategori adı sayılmaz, resmî ad eksiksiz kalır. Bu istisna yalnızca adında Masters geçen yarışlar içindir; Elite 15, RX, Teens, Relay adın içinde olsa da çıkarılır ("HYROX London Elite 15" -> "HYROX Londra").
 - Aynı yanlış slaytta, başlıkta ve açıklamada geçiyorsa hepsini düzelt; metin kendi içinde tutarlı kalsın.
 - Sorunsuz cümlelere dokunma, üslubu değiştirme. Tüm sayılar rakamla, şapkalı harf yok, ünlem ekleme.
 - Bugünden önceki olay geçmiş zamanla yazılır.

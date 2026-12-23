@@ -25,6 +25,8 @@ const NUMBERY_BEFORE = new Set(["ilk", "son", "toplam", "tam", "yaklaşık", "y�
 // "23 yaş altı", "3 saat altı", "40 dk altı", "su altı", "diz altı": sayı değil, "altında"
 const UNDER_BEFORE = /^(?:(?:k|dk|sn|sa)$|yaş|saat|dakika|saniye|kilometre|km|metre|su|deniz|yer|ayak|çatı|gün|kilo|kg|ton|sıfır|peynir|baraj|eşi[kğ]|paralel|sınır|limit|diz|bile[kğ]|rekor|hedef|ortalama|süre|bar$)/u;
 // "18 yaş ve altı", "3:00 altı", "18 ve altı": sayı değil, "altında"
+// "8 km koşu ve altı istasyon", "10 km ve altı istasyon": bağlaçtan sonra "altında" anlamına gelemeyecek söz varsa sayıdır ("18 yaş ve altı", "3:00 altı maraton" değil)
+const SIX_AFTER = /^(?:istasyon|hareket|tekrar|tur(?!nuva)|ülke|şehir|şehr|salon|madalya|etap|etab|gün|hafta)(?!l[ae]r)/u, SIX_BEFORE = /(?<!yaş)[ \u00a0]+(?:ve|veya|ya[ \u00a0]+da)[ \u00a0]+$/iu;
 const UNDER_NUM = /(?:\d|(?<!\p{L})(?:yaş|saat|dakika|dk|saniye|sn|kilometre|km|k|metre|m|kilo|kg))[ \u00a0]+(?:(?:ve|veya|ya[ \u00a0]+da)[ \u00a0]+)?$/iu;
 // "ceza yedi", "jel yedi": yemek fiili
 const EATEN = /^(?:ceza|fark|darbe|yumru[kğ]|tekme|kart|gol|jel|makarna|muz|yeme[kğ]|kahvaltı|pilav|şeker)/u;
@@ -35,7 +37,7 @@ const INFLECTION = /^(?:[nys]?[ıiuü](?:n|n[ıiuü]n?|nd[ae]n?)?|y?[ae]|[dt][ae
 const ORDINAL = /^[ıiuü]?nc[ıiuü]$/u;
 const HALF_ORDINAL = /^(?:birinc|ikinc|üçünc|dördünc|beşinc|altınc|yedinc|sekizinc|dokuzunc|onunc|yüzünc|bininc)[ıiuü]\p{L}/u;
 // "iki yüzü aşkın / geçen / bulan", "beş yüzün üzerinde / altında"
-const OVER = /^(?:aş|geç|bul|yakın|üzer|üst|altında|fazla|civar)/u;
+const OVER = /^(?:aş|geç|bul(?!un)|yakın|üzer|üst|altında|fazla|civar)/u;
 
 const dots = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 // Binlik nokta 5+ hanede ve kişi sayısında (2.000 koşucu, 42.195 m); ölçüde 4 hane ayraçsız (1000 m)
@@ -136,7 +138,9 @@ export function fixNumbers(text, keep = "", elli = false) {
     // Özel ad: "Üç Deniz Ultra", "Mehmet Dokuz"; başta da "Elli Stenfors", "Dokuz Eylül Üniversitesi", "Altı Nokta Körler Vakfı"
     const p0 = n - run.length - 1;
     if (!begins && isCapital(first.raw) && ((next && isCapital(next.raw)) || (first.w === "on" && run.length === 1) || (p0 >= 0 && adj(p0) && isCapital(tok[p0].raw)))) continue;
-    if (run.length === 1 && /^\p{Lu}/u.test(first.raw) && (first.w === "elli" ? !(next && COUNTED.test(next.w)) : isCapital(first.raw) && next && isCapital(next.raw) && next2 && isCapital(next2.raw) && (next.w === "nokta" || !COUNTED.test(next.w)))) continue;
+    // "İki CrossFit Games şampiyonu": ardından gelen marka sayıyı özel ad yapmaz ("Elli HYROX Londra'yı kazandı" sporcu olabilir, dokunulmaz)
+    const brand = first.w !== "elli" && /^\p{Lu}\p{Ll}/u.test(first.raw) && /^\p{Lu}.*\p{Lu}/u.test(next?.raw ?? "");
+    if (run.length === 1 && !brand && /^\p{Lu}/u.test(first.raw) && (first.w === "elli" ? !(next && (COUNTED.test(next.w) || (next2 && ELLI_COUNT.test(next2.w)))) : isCapital(first.raw) && next && isCapital(next.raw) && next2 && isCapital(next2.raw) && (next.w === "nokta" || !COUNTED.test(next.w)))) continue;
     if (first.w === "on" && run.length === 1 && isCapital(first.raw) && next && /^(?:koşu|spor|ayakkabı|running|sponsor|ekib|marka)/u.test(next.w)) continue;
     // "Flex Add-On bileti", "hands-on"
     if (first.w === "on" && run.length === 1 && (/\p{L}-$/u.test(src.slice(0, first.s)) || (next && (EN_AFTER_ON.test(next.w) || (first.raw === "on" && p0 >= 0 && adj(p0) && /^\p{Lu}/u.test(tok[p0].raw) && /^\p{Lu}/u.test(next.raw) && !COUNTED.test(next.w)))))) continue;
@@ -176,7 +180,7 @@ export function fixNumbers(text, keep = "", elli = false) {
       if (one && AMBIGUOUS.has(one)) {
         const nx = last ? next : run[it.b];
         const pv = it.a > 0 ? words[it.a - 1] : prev;
-        if (one === "altı" && (UNDER_BEFORE.test(pv) || UNDER_NUM.test(src.slice(0, s)))) continue;
+        if (one === "altı" && (UNDER_BEFORE.test(pv) || (UNDER_NUM.test(src.slice(0, s)) && !(nx && SIX_AFTER.test(nx.w) && SIX_BEFORE.test(src.slice(0, s)))))) continue;
         if (one === "yedi" && EATEN.test(pv)) continue;
         if (one === "bin" && pv === "bisiklete") continue;
         // "altı, yedi ve sekiz", "altı ya da yedi": virgülden ya da bağlaçtan sonra da sayı geliyorsa sayıdır. "bir" sayılmaz ("yüz ve bir tur koş");
@@ -233,14 +237,15 @@ export function neutralUrls(text, urlRe) {
         put = /(?:internet|web)[ \t]+$/iu.test(before) ? "" : "internet ";
         if (isAdr) { put += c ? addCase("sitesi", plainCase(c)) : "sitesi"; rest = rest.slice(noun[0].length); } else rest = rest.replace(/^[ \t]+/, "");
       }
-    } else if (/^[ \t]+(?:üzerinden|aracılığıyla|yoluyla|vasıtasıyla|kanalıyla)(?!\p{L})/iu.test(rest)) { if (poss) before = before.slice(0, poss.index) + poss[1]; else put = "internet sitesi"; }
+    } else if (/^[ \t]+(?:resmi[ \t]+)?(?:internet|web)[ \t]+(?:site|adres|sayfa)/iu.test(rest)) rest = rest.replace(/^[ \t]+/, ""); // "hyrox.com web sitesinden" -> "web sitesinden"
+    else if (/^[ \t]+(?:üzerinden|aracılığıyla|yoluyla|vasıtasıyla|kanalıyla)(?!\p{L})/iu.test(rest)) { if (poss) before = before.slice(0, poss.index) + poss[1]; else put = "internet sitesi"; }
     else if (suf) {
       const c = caseOf(suf);
       if (c && poss) before = before.slice(0, poss.index) + addCase(poss[1], c);
       else if (c) put = addCase(/(?:internet|web)[ \t]+$/iu.test(before) ? "sitesi" : "internet sitesi", c);
       else put = "internet sitesi";
     } else if (label) {
-      if (/kayıt|kayd|başvuru|bilet|katılım/iu.test(label[1])) put = "internet sitesi üzerinden"; else if (/(?<!\d)(?!20\d\d(?!\d))\d|\p{L}'\p{L}/u.test(label[1]) && !/site|adres|sayfa|detay|ayrıntı|bilgi/iu.test(label[1])) before = before.replace(/[ \t]*:[ \t]*$/, ""); else before = before.slice(0, label.index);
+      if (/kayıt|kayd|başvuru|bilet|katılım/iu.test(label[1])) put = "internet sitesi üzerinden"; else if (/(?<!\d)(?!20\d\d(?!\d))\d|\p{L}'\p{L}|(?:[dt][ıiuü]|yor|[ae]cak)[ \t]*$/u.test(label[1]) && !/site|adres|sayfa|detay|ayrıntı|bilgi/iu.test(label[1])) before = before.replace(/[ \t]*:[ \t]*$/, ""); else before = before.slice(0, label.index);
     } else if (ends && /(?:^|\n|[.!?…])[ \t]*(?:[-•–][ \t]*)?$/.test(before) && !/(?<!\p{L})bkz?\.[ \t]*$/iu.test(before)) rest = rest.replace(/^[ \t]*[.!?]+[ \t]*/, ""); // tek başına cümle ya da madde olan adres atılır
     else if (ends && /(?:,|[ \t][-–—|])[ \t]*$/.test(before)) before = before.replace(/[ \t]*[,–—|-][ \t]*$/, ""); // "5 Mayıs 2027, site.com"
     else if (poss || /(?:site|adres|sayfa|platform|portal)\p{L}*[ \t]*[,:]?[ \t]*$/iu.test(before) || !/[^\s]/.test(before.split("\n").pop()) && !/^[^\n]*\p{L}/u.test(rest)) put = "";
@@ -272,7 +277,7 @@ export function neutralMentions(text) {
 
 /** Silme sonrası artıklar: boş parantez, noktalama öncesi boşluk, çift boşluk, yalnızca noktalama kalan satır. */
 function tidy(t) {
-  return t.replace(/\([ \t]*\)|\[[ \t]*\]/g, "").replace(/([.!?])[ \t]+[.,](?=\s|$)/g, "$1").replace(/[ \t]+([.,;!?])(?!\d)/g, "$1").replace(/(?<![\d.\p{Lu}])([.!?])\.(?=\s|$)/gu, "$1").replace(/,[ \t]*\./g, ".").replace(/[ \t]{2,}/g, " ")
+  return t.replace(/\([ \t]*\)|\[[ \t]*\]/g, "").replace(/([.!?])[ \t]+[.,](?=\s|$)/g, "$1").replace(/[ \t]+([.,;!?])(?!\d)/g, "$1").replace(/(?<!\.)([.!?])\.(?=\s|$)/g, "$1").replace(/(^|\n)[ \t]*[.,;:!?]+[ \t]+/g, "$1").replace(/,[ \t]*\./g, ".").replace(/[ \t]{2,}/g, " ")
     .split("\n").map((l) => l.replace(/[ \t]+$/, "")).filter((l) => !/^[ \t]*[-•.,;:]+[ \t]*$/.test(l)).join("\n").replace(/\n{3,}/g, "\n\n").trim();
 }
 
@@ -343,7 +348,7 @@ const PAST_PART = /(?:[ıiuü]l|[aeıiuü]n|[şyç])[ae]n$|[dt][ıiuü]ğ[ıiuü
 const NOT_VERB = new Set(["kendi", "efendi", "kaydı", "kilidi", "cildi", "soyadı", "üstü", "hattı", "testi", "postu", "dostu", "yurdu", "ordu", "pisti", "bandı", "standı", "haydi", "gümüş", "geçmiş", "dolmuş",
   "bayan", "yunan", "italyan", "ilan", "beyan", "planlanan", "beklenen", "öngörülen", "hedeflenen", "bacak", "gelecek", "yiyecek", "içecek", "giyecek"]);
 const notVerb = (x) => NOT_VERB.has(x) || NOT_VERB.has(x.replace(/l[ae]r(?:[ıiae]|[ıi]n|d[ae]n?)?$/u, ""));
-const REFERS = new RegExp(`(?:${MONTHS.join("|")})(?:[ \\u00a0]+20\\d\\d)?'[dt][ae]ki[ \\u00a0]+(?:[^ .!?]+[ \\u00a0]+){0,5}?(?:sonra(?!\\p{L})|ardından|(?:derece|duyuru|açıklama)s[ıiuü]|paylaşımı|[^ .!?]*[ıiuü]n[ \\u00a0]+(?:sonuç|kazanan|puan|galib))`, "u");
+const REFERS = new RegExp(`(?:${MONTHS.join("|")})(?:[ \\u00a0]+20\\d\\d)?'[dt][ae]ki[ \\u00a0]+(?:[^ .!?]+[ \\u00a0]+){0,5}?(?:sonra(?!\\p{L})|ardından|(?:derece|duyuru|açıklama)s[ıiuü]|paylaşımı|[^ .!?]*[ıiuü]n[ \\u00a0]+(?:sonuç|kazanan|puan|galib)(?![^ .!?]*[ \\u00a0]+belli))`, "u");
 const sentences = (t) => String(t ?? "").split(/\n+|(?<=[^\d\s][.!?…])\s+|(?<=\d{4}[.!?])\s+(?=\p{Lu})/u).filter((x) => x.trim());
 const dayNo = (y, m, d) => Math.round(Date.UTC(y, m, d) / 864e5);
 

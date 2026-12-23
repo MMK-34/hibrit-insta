@@ -17,6 +17,8 @@ for (const s of specs) {
   // yayın saati gece ya da ertesi sabah sapıtır (2026-11-13 ATHX 23:30 hatası). Aralık dışı saat kabul edilmez.
   const hm = String(s.publishAt ?? "").slice(11, 16);
   if (!/^\d{2}:\d{2}$/.test(hm) || hm < "07:00" || hm > "22:30") { console.log("SAAT:", s.id, `publishAt ${hm || "yok"}: 07:00-22:30 arasında olmalı (bot 07:40-22:40 TR çalışır)`); continue; }
+  // Habersiz gün görseli sırada aylarca bekleyebilir: son paylaşım günü yazılmazsa tarihi geçmiş bilgi çıkar
+  if (s.quiet === true && !(/^\d{4}-\d{2}-\d{2}$/.test(s.until ?? "") && s.until >= String(s.publishAt).slice(0, 10))) { console.log("SÜRE:", s.id, `until ${s.until ?? "yok"}: habersiz gün görselinde son paylaşım günü zorunlu (YYYY-AA-GG, publishAt'ten önce olamaz)`); continue; }
   const g = guardPost({ ...s.post, imageQueries: ["sport"] }, { sourceName: s.sourceName });
   if (!g.ok) { console.log("SÜZGEÇ:", s.id, g.reason); continue; }
   // Kullanıcı kuralı (2026-11-30, kesin): bilgi/stok postu yok, stok fotoğraf yok (Pixabay/Pexels/Openverse/yerel kütüphane)
@@ -42,8 +44,8 @@ for (const s of specs) {
     const m = await sharp(ph.buf).metadata();
     const wide = m.width >= m.height;
     const part = (i) => wide
-      ? { left: Math.round(m.width * 0.45 * i), top: 0, width: Math.round(m.width * 0.55), height: m.height }
-      : { left: 0, top: Math.round(m.height * 0.45 * i), width: m.width, height: Math.round(m.height * 0.55) };
+      ? { left: Math.floor(m.width * 0.45 * i), top: 0, width: Math.floor(m.width * 0.55), height: m.height }
+      : { left: 0, top: Math.floor(m.height * 0.45 * i), width: m.width, height: Math.floor(m.height * 0.55) };
     return Promise.all([0, 1].map(async (i) => ({ ...ph, buf: await sharp(ph.buf).extract(part(i)).jpeg({ quality: 92 }).toBuffer() })));
   };
   // Kendi çizimimiz (art) bölünmez: yarım takvim ya da yarım grafik olmaz
@@ -51,7 +53,7 @@ for (const s of specs) {
   const [y, m, d] = s.publishAt.slice(0, 10).split("-").map(Number);
   const outDir = path.join("out", "manual", s.id);
   fs.mkdirSync(outDir, { recursive: true });
-  const files = await renderPost({ ...post, photos, category: s.category, source: s.sourceName, dateLabel: s.quiet === true ? `${AY[m - 1]} ${y}` : `${d} ${AY[m - 1]} ${y}` }, outDir); // habersiz gün görselinin çıkacağı gün belli değil
+  const files = await renderPost({ ...post, photos, category: s.category, source: s.sourceName, dateLabel: s.quiet === true ? "" : `${d} ${AY[m - 1]} ${y}` }, outDir); // habersiz gün görselinin çıkacağı gün belli değil: tarih yazılmaz
   const storyFile = path.join(outDir, "story.jpg");
   await renderStory(files[0], storyFile);
   let caption = !s.photos.some((p) => !p.art) ? post.caption : post.caption.replace(/(Kaynak:[^\n]*)/, `$1\nGörsel: ${[...new Set(s.photos.map((p) => String(p.credit ?? "").replace(/[âÂîÎûÛ]/g, (c) => ({ â: "a", Â: "A", î: "i", Î: "İ", û: "u", Û: "U" })[c])))].join(", ")}`);

@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-23T13:42:45.787Z",
+  "updated": "2026-12-23T14:42:33.217Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 111,
-      "fetchedAt": "2026-12-23T13:41:09.796Z"
+      "fetchedAt": "2026-12-23T14:40:57.134Z"
     },
     "hyrox": {
       "ok": true,
       "count": 123,
-      "fetchedAt": "2026-12-23T13:42:45.776Z"
+      "fetchedAt": "2026-12-23T14:42:33.210Z"
     }
   },
   "items": [
@@ -3149,8 +3149,9 @@
       "imageCredit": "circle21 / organizatör",
       "registration": {
         "to": "2027-04-19",
-        "fee": "0.00 EUR"
-      }
+        "fee": "110.00 EUR"
+      },
+      "website": "https://iamteutonic.com/"
     },
     {
       "id": "circle21-e09987bc-860c-440b-9143-e91cf5a64764",

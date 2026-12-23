@@ -551,6 +551,19 @@ try {
     for (const [a, want] of cases) if (trUpper(a) !== want) throw new Error(`${a} -> ${trUpper(a)} (beklenen ${want})`);
   });
 
+  // 22) Yarış tarihi: UTC damgası yerel güne çevrilir (HYROX Melbourne postu 1 gün erken tarihle çıkmıştı)
+  await check("takvim yerel gün (cal/scripts/lib.mjs, circle21.mjs)", async () => {
+    const { localRange, dayIn } = await import(pathToFileURL(path.join(SRC_DIR, "..", "cal", "scripts", "lib.mjs")).href);
+    const cases = [["2027-01-27 23:00:00+00", "2027-01-31 23:00:00+00", "2027-01-28 2027-01-31"], ["2027-01-20 00:00:00+00", "2027-02-01 00:00:00+00", "2027-01-20 2027-01-31"], ["2027-06-09 16:00:00+00", "2027-06-13 16:00:00+00", "2027-06-10 2027-06-13"],
+      ["2027-03-12 07:00:00+00", "2027-03-15 06:00:00+00", "2027-03-12 2027-03-14"], ["2027-02-03 11:00:00+00", "2027-02-07 11:00:00+00", "2027-02-04 2027-02-07"], ["2027-03-27 00:00:00+00", "2027-03-28 23:00:00+00", "2027-03-27 2027-03-28"],
+      ["2027-01-22", "2027-01-31", "2027-01-22 2027-01-31"], ["2026-12-10T00:00:00+01:00", undefined, "2026-12-10 2026-12-10"]];
+    for (const [a, b, want] of cases) if (localRange(a, b).join(" ") !== want) throw new Error(`${a} -> ${localRange(a, b).join(" ")} (beklenen ${want})`);
+    if (dayIn("2027-01-31T23:00:00Z", "Europe/Berlin") !== "2027-02-01" || dayIn("2027-02-19T21:00:00.000000Z", "Europe/Istanbul", { end: true }) !== "2027-02-19") throw new Error("dayIn");
+    const { c21Days, c21Facts } = mods.get("circle21.mjs");
+    const e = { name: "X", address: "", country: "GR", start: "2027-04-15T21:00:00Z", end: "2027-04-18T21:00:00Z", regFrom: "2026-11-14T10:00:00Z", regTo: "2027-01-09T22:00:00Z" };
+    if (Object.values(c21Days(e)).join(" ") !== "2027-04-16 2027-01-09" || !/16 Nisan 2027 - 18 Nisan 2027/.test(c21Facts(e)) || !/14 Kasım 2026 - 9 Ocak 2027/.test(c21Facts(e))) throw new Error(`c21: ${JSON.stringify(c21Days(e))} ${c21Facts(e)}`);
+  });
+
   // 20) Sayfası sunucuya açılmayan yayın (403): metin kendi haber akışından alınır (collect.mjs)
   await check("collect.mjs articlePage akış yedeği", async () => {
     if (!mockAgent) throw new Error("sahte ağ kurulmadı");

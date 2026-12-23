@@ -3,7 +3,7 @@
 // Tarihler yalnızca yapılandırılmış kaynaklardan: sitenin yarış takvimi (cal/src/data/calendar.json, durumu "confirmed")
 // ve circle21 resmî kayıtları. Model üretimi tarih yok.
 import fs from "node:fs";
-import { circle21Events } from "./circle21.mjs";
+import { c21Days, circle21Events } from "./circle21.mjs";
 
 // Büyük yarışlar (elle seçilmiş). Yalnızca bu adlarla eşleşen yarışlara geri sayım yapılır.
 export const BIG_RACES = [
@@ -68,7 +68,7 @@ export async function countdownsDue() {
   for (const e of await circle21Events().catch(() => [])) {
     if (!isBig(e.name) || !e.start) continue;
     const city = (e.address.match(/\d{5}\s+([^/,]+)\//) ?? [])[1]?.trim() ?? "";
-    races.push({ name: e.name, start: e.start.slice(0, 10), regTo: (e.regTo ?? "").slice(0, 10), place: city, logoUrl: e.logo || "" });
+    races.push({ name: e.name, ...c21Days(e), place: city, logoUrl: e.logo || "" });
   }
   // Aynı yarış iki kaynakta: yılsız ad + başlangıç tarihine göre tekilleştir (G18)
   const seen = new Set(), out = [];

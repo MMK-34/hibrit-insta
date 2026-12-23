@@ -146,7 +146,7 @@ export function guardPost(post, { sourceName, now = trNow() }) {
   const trCat = allText.match(TR_CAT_RE) ?? pre.join(" . ").match(TR_CAT_RE);
   if (trCat) return { ok: false, reason: `kategori/seviye adı yazılmış ("${trCat[0]}"): kategori ve seviye adlarını tamamen çıkar` };
   // Sayılar rakamla (kullanıcı kuralı): "iki antrenman" kendiliğinden "2 antrenman" olur; "bir" ve üleştirme (ikişer) serbest. Çevrilemeyen kalırsa ret.
-  if (numLeft.length) return { ok: false, reason: `sayı yazıyla yazılmış ("${numLeft[0]}"): tüm sayıları rakamla yaz (2, 10, 1000) ya da cümleyi değiştir` };
+  if (numLeft.length) return { ok: false, reason: `sayı yazıyla yazılmış ("${[...new Set(numLeft)].slice(0, 6).join('", "')}"): tüm sayıları rakamla yaz (2, 10, 1000) ya da cümleyi değiştir` };
   // Kesin kural (kullanıcı): ücret/fiyat yazılmaz; isteyen resmî sayfadan bakar
   if (/(kayıt|katılım|giriş)\s*(ücret|bedel)|ücreti(?!\p{L})|\d[\d.,]*\s*(TL|USD|EUR|GBP|CHF|euro|dolar|lira|sterlin)(?!\p{L})|\d[\d.,]*\s*[₺$€£]|[₺$€£]\s*\d/iu.test(allText))
     return { ok: false, reason: "ücret/fiyat yazılmış: kayıt ücreti ve fiyatları tamamen çıkar" };

@@ -849,9 +849,17 @@ async function prepareVerified(pick, srcItems, sourceName, { cacheSystem = false
       fixes++;
       // Denetçinin gördüğü (süzgeçten geçmiş) metin düzeltilir; etiketler taslaktakiler
       const base = { ...draft, ...g.post, caption: g.post.caption.replace(/\n+Kaynak:[\s\S]*$/, ""), hashtags: draft.hashtags };
-      const fixed = await repairPost(base, gate.fails.map((f) => `${f.item}: ${f.note}`), repairSources(g.post.eventName, evidence)).catch(repairErr);
+      const srcs = repairSources(g.post.eventName, evidence);
+      let fixed = await repairPost(base, gate.fails.map((f) => `${f.item}: ${f.note}`), srcs).catch(repairErr);
       if (!fixed.post) { log("Denetçi notu düzeltilemedi:", fixed.reason); break; }
-      const g2 = guardPost(fixed.post, { sourceName: srcName });
+      let g2 = guardPost(fixed.post, { sourceName: srcName });
+      // Düzeltme süzgece takıldıysa (tarih düzeldi, fiil gelecek zamanda kaldı) kalan hak süzgecin gerekçesiyle kullanılır
+      if (!g2.ok && !g2.hard && fixes < 2) {
+        log("Düzeltilen metin süzgece takıldı, bir kez daha düzeltiliyor:", g2.reason);
+        fixes++;
+        const again = await repairPost(fixed.post, [g2.reason], srcs).catch(repairErr);
+        if (again.post) { fixed = again; g2 = guardPost(again.post, { sourceName: srcName }); }
+      }
       if (!g2.ok) { log("Düzeltilen metin süzgeçten geçmedi:", g2.reason); break; }
       log(`Denetçinin bulduğu sorun düzeltildi, yeniden denetleniyor: ${gate.fails.map((f) => f.item).join(", ")} (${fixed.reason})`);
       prevFails = [...prevFails, ...gate.fails]; draft = fixed.post; g = g2; trimSlides(g.post);

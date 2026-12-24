@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-24T11:42:58.054Z",
+  "updated": "2026-12-24T11:50:17.998Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 111,
-      "fetchedAt": "2026-12-24T11:41:21.936Z"
+      "fetchedAt": "2026-12-24T11:48:43.393Z"
     },
     "hyrox": {
       "ok": true,
       "count": 123,
-      "fetchedAt": "2026-12-24T11:42:58.050Z"
+      "fetchedAt": "2026-12-24T11:50:17.994Z"
     }
   },
   "items": [
@@ -1309,7 +1309,7 @@
       "name": "ATHX Race Simulation",
       "eventSlug": null,
       "type": "crossfit",
-      "city": "CrossFit Alioth",
+      "city": "23rd St - Al Qouz Ind.third - Al Quoz - Dubai - Emirados Árabes Unidos",
       "country": "BAE",
       "startDate": "2027-01-09",
       "endDate": "2027-01-10",

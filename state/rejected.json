@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-25T04:46:25.246Z",
-    "title": "CrossFit Just Added a Major Piece of Equipment to the 2027 Online Semifinals",
-    "url": "https://thebarbellspin.com/crossfit-games/crossfit-just-added-a-major-piece-of-equipment-to-the-2027-online-semifinals/",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "tekrar",
-        "item": "tekrar",
-        "note": "aynı etkinlik: 2027 CrossFit Games online yarı finalleri"
-      }
-    ]
-  },
-  {
     "at": "2026-11-25T04:46:31.481Z",
     "title": "The Nike Super Shoe HYROX World Champion Dylan Scott Has Raced In Is Under $150",
     "url": "https://www.boxrox.com/nike-vaporfly-4-black-friday-deal-hyrox/",
@@ -4251,6 +4238,19 @@
         "model": "kitle",
         "item": "kitle",
         "note": "yurt dışı hikaye, Türk sporcu yok"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-24T09:44:00.859Z",
+    "title": "@xchallenge.tr Instagram paylaşımı: Looking for a New Year’s gift? Same floor, same barbell, same story.",
+    "url": "https://www.instagram.com/p/DhQY3gCo4h6/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "ön eleme",
+        "item": "ön eleme",
+        "note": "Paylaşımda yalnızca yılbaşı hediyesi çağrısı ve takım kaydı ücreti var; etkinlik adı, tarih ya da yer gibi somut haber bilgisi yok, reklam/kayıt çağrısı niteliğinde."
       }
     ]
   }

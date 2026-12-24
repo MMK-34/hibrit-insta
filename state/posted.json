@@ -9440,6 +9440,13 @@
         "https://news.google.com/rss/articles/CBMitAFBVV95cUxON3k2NWdHWXdEMVI5VThLZTZ2WjJ5cE5XbmFoZ3dMS3RWQjNEaXMxeVVHRURld2JNYVd4eWNKRlM3QV8xT19WYnpWUlVSZXB1MGxjRkxRWGNKY2twQWlmbGR3Qk9fdnRSaDFzVkRydE1OTUxvcTNNRDg1YVJ6VVAwbjJhRjMyRmJYeVYtaFhSR2RhUzFCckNLbjBkdzdpZjNDQTZHUWRIS1F4R0V3QXRjR0s2SEg"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-24",
+      "ids": [
+        "ig:18449350684179141"
+      ],
+      "skipped": "ön eleme"
     }
   ],
   "daily": {
@@ -9774,9 +9781,10 @@
       "drafts": 6,
       "approved": 2,
       "rejected": 4,
-      "aiCalls": 29,
-      "usd": 0.664,
-      "rejStreak": 3
+      "aiCalls": 31,
+      "usd": 0.669,
+      "rejStreak": 3,
+      "prechecked": 1
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -9808,7 +9816,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-24T08:42:50.230Z",
+  "lastRunAt": "2026-12-24T09:42:42.434Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -9975,7 +9983,8 @@
       "/tr/duyurular/detay/4-kademe-basantrenor-uygulama-egitimi-kursu": 0,
       "/tr/duyurular/detay/2027-yili-taslak-faaliyet-takvimi": 0,
       "/tr/duyurular/detay/marmaris-1-beach-sprint-milli-takim-hazirlik-kampi": 0,
-      "/tr/duyurular/detay/2027-turkiye-salon-kurek-sampiyonasi-isinma-ergometreleri-hakkinda": 1797936174068
+      "/tr/duyurular/detay/2027-turkiye-salon-kurek-sampiyonasi-isinma-ergometreleri-hakkinda": 1797936174068,
+      "/tr/duyurular/detay/2027-hakem-vize-ve-gelisim-telafi-semineri": 1798105386103
     }
   },
   "watch": {
@@ -9993,19 +10002,20 @@
       "t": "@xchallenge.tr Instagram paylaşımı: Looking for a New Year’s gift? Same floor, same barbell, same story.",
       "u": "https://www.instagram.com/p/DhQY3gCo4h6/",
       "first": "2026-12-24T06:44:16.291Z",
-      "n": 1,
-      "st": "",
-      "why": "",
-      "last": "2026-12-24T06:44:16.291Z"
+      "n": 2,
+      "st": "elendi",
+      "why": "ön eleme: Paylaşımda yalnızca yılbaşı hediyesi çağrısı ve takım kaydı ücreti var; etkinlik adı, tarih ya da yer gibi somut haber bilgisi yok, reklam/kayıt çağrısı niteliğinde.",
+      "last": "2026-12-24T09:43:59.246Z",
+      "at": "2026-12-24T09:44:00.860Z"
     },
     "ig:18250357081315265": {
       "t": "@bodrumyarimaratonu Instagram paylaşımı: Herkes tatili bitirip evine dönerken, sezonun son büyük tatilinde sen de Bodrum’da ol; üstelik parkuru beraber adımladı",
       "u": "https://www.instagram.com/p/DhR8qR1DUhv/",
       "first": "2026-12-24T06:44:16.291Z",
-      "n": 1,
+      "n": 2,
       "st": "",
       "why": "",
-      "last": "2026-12-24T06:44:16.291Z"
+      "last": "2026-12-24T09:43:59.246Z"
     },
     "ig:17970839708983272": {
       "t": "@crossfitgames Instagram paylaşımı: Open Announcement 27.2, presented by velitessport, live from the house the Panchiks built!",

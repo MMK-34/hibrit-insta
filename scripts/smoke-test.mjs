@@ -199,6 +199,15 @@ try {
     if (meta.format !== "jpeg" || meta.width !== 1080 || meta.height !== 1350) {
       throw new Error(`beklenmeyen kapak biçimi: ${meta.format} ${meta.width}x${meta.height}`);
     }
+    // Saydam logo zeminsiz çizilmez: koyu logo açık, açık logo koyu rozete konur; kendi zemini olan logo rozetsizdir (23 Aralık 2026, HYROX amblemi okunmadı)
+    const logo = (fill, bg = "none") => sharp(Buffer.from(`<svg width="300" height="150" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="150" fill="${bg}"/><rect x="60" y="20" width="180" height="110" fill="${fill}"/></svg>`)).png().toBuffer();
+    const koyu = await renderMod.logoBox(await logo("#000")), acik = await renderMod.logoBox(await logo("#fff")), karo = await renderMod.logoBox(await logo("#fff", "#123"));
+    if (!(await renderMod.logoBox(await logo("#000"), true)).tile) throw new Error("yuvarlak profil logosu rozete kondu");
+    if (koyu.tile || acik.tile || !karo.tile || koyu.chip === acik.chip || koyu.ratio !== 2) throw new Error(`logo rozeti: ${JSON.stringify([koyu, acik, karo].map(({ uri: _u, ...x }) => x))}`);
+    const cizim = async (l) => { const { data, info } = await sharp(await renderMod.renderSlide({ type: "cover", kicker: "x", title: "Test" }, { cat: "hyrox", index: 1, total: 1, date: "", location: "", photo: null, eventLogo: { ...l, w: 240, h: 120 } })).grayscale().raw().toBuffer({ resolveWithObject: true });
+      let n = 0; for (let y = 0; y < info.height; y++) if (data[(y * info.width + 100) * info.channels] > 200) n++; return n; };
+    const [k, a] = [await cizim(koyu), await cizim(acik)];
+    if (k < 90 || a > 40) throw new Error(`logo zemini çizilmedi (açık piksel satırı: koyu logo ${k}, açık logo ${a})`);
   });
 
   // 4) countdown.mjs: Türkçe büyük harf eşleşmesi + seen anahtarında yıl/aksan soyma (G18)
@@ -408,6 +417,35 @@ try {
     ];
     const errs = cases.filter(([a, b, want]) => f.shortRaceSame(a, b) !== want).map(([a, b, want]) => `${a} ~ ${b} != ${want}`);
     if (errs.length) throw new Error(errs.join(" | "));
+  });
+
+  // 12b) guard.mjs: kısa videonun başlığında yabancı sporcu adı yok (kullanıcı kuralı 2026-11-11)
+  await check("guard.mjs athleteInTitle", async () => {
+    const { athleteInTitle: f, screenText: s } = mods.get("guard.mjs");
+    const own = "HYROX Paris'te kadınlarda üst üste 5. galibiyet";
+    for (const [title, athlete, post, ev, want] of [["Ravera üst üste 5. kez kazandı", "Élodie Ravera", own, "HYROX Paris", "Ravera"], ["HYROX Paris'te 5. galibiyet", "Élodie Ravera", own, "HYROX Paris", ""], ["RAVERA'NIN 5. GALİBİYETİ", "Elodie Ravera", "", "", "Ravera"],
+      ["Kibare Şakar yarı finalde", "Kibare Şakar", "Şakar Dünya Kupası'nda yarı finalde", "", ""], ["HYROX Vancouver sonuçlandı", "Ann Van Dijk", "", "", ""], ["HYROX Seul'de son tur, 3 gün", "Min-Soo Son Gun", "", "", ""], ["HYROX Sydney'de rekor", "Sydney Wells", "", "HYROX Sydney", ""], ["Wells rekor kırdı", "Sydney Wells", "HYROX Sydney'de rekor", "HYROX Sydney", "Wells"],
+      ["Ann Lee kazandı", "Ann Lee", "", "", "Ann Lee"], ["O'Brien kazandı", "Pat O’Brien", "", "", "O’Brien"], ["HYROX Helsinki'de 7 saniye", "", "", "", ""]]) if (f(title, athlete, post, ev) !== want) throw new Error(`${title} -> ${f(title, athlete, post, ev)}`);
+    const kutu = (o) => { const x = s({ kicker: "HYROX · Paris", headline: "Kısa başlık", stat: "", statLabel: "", ...o }); return [x.headline, x.stat, x.statLabel].join("|"); };
+    for (const [o, want] of [[{ stat: "1:00:20", statLabel: "Moriarty'nin birincilik süresi" }, "Kısa başlık|1:00:20|Moriarty'nin birincilik süresi"], [{ stat: "1.500.000", statLabel: "katılımcı" }, "Kısa başlık||"], [{ stat: "815", statLabel: "Kasım ayındaki yarışa kayıt yaptıran sporcu" }, "Kısa başlık||"],
+      [{ headline: own, stat: "5." }, `${own}||`], [{ headline: `${own} serisi devam ediyor` }, `${own} serisi devam||`]]) if (kutu(o) !== want) throw new Error(`ekran yazısı: ${kutu(o)}`);
+  });
+
+  // 12c) event-photos.mjs: videoda yalnızca anlatılan yarışın hesabı (2026-12-01: İstanbul Yarı Maratonu -> @bodrumyarimaratonu)
+  await check("event-photos.mjs eventAccounts", async () => {
+    const { eventAccounts, eventTokens, matchEvent, otherWodapalooza } = mods.get("event-photos.mjs"), { IG_WATCH } = mods.get("ig-watch.mjs");
+    for (const [ev, want] of [["Türkiye İş Bankası 22. İstanbul Yarı Maratonu", ""], ["Valencia Maratonu", ""], ["48. İstanbul Maratonu", ""], ["Bodrum Ultra Maratonu", ""], ["Salomon Cappadocia Magic Trails", "cappadociaultratrail"], ["CrossFit Hybrid Level 2 İstanbul", ""], ["Uluslararası CrossFit Şampiyonası", ""], ["CrossFit Open 2027", ""], ["HYROX x PUMA Challenge İstanbul", ""], ["X PUMA Challenge", ""], ["X-Challenge Antalya", "xchallenge.tr"], ["Hybrid X İzmir", "hybridx_turkiye"], ["TYR Wodapalooza", "wodapalooza"], ["World Fitness Project Finals", "worldfitnessproject"], ["Uludağ Premium Ultra", "uludagultratrail"], ["Uludağ Kayak Kupası", ""], ["Likya Yolu Ultra", "lycianwayultramarathon"], ["Norwegian Showdown", ""],
+      ["10. Uluslararası Bodrum Yarı Maratonu", "bodrumyarimaratonu"], ["Uluslararası Trabzon Yarı Maratonu", "trabzonyarimaratonu"], ["Kapadokya Ultra Trail", "cappadociaultratrail"], ["Runtalya 2027", "runtalyamarathon"], ["X Challenge 2027", "xchallenge.tr"], ["Athens Throwdown 2027", "athensthrowdown"],
+      ["Kaçkar by UTMB", "kackarbyutmb"], ["Wolf Haven Competition", "wolfhavencf"], ["Italian Showdown", "italianshowdown"], ["Wodapalooza Mexico", "wodapalooza"], ["", ""],
+      ["Likya Yolu Ultra Maratonu", "lycianwayultramarathon"], ["Bodrum Yarı Maraton", "bodrumyarimaratonu"], ["Trabzon Half Marathon", "trabzonyarimaratonu"], ["Kaçkar UTMB", "kackarbyutmb"], ["Bodrum Maratonu", ""], ["İstanbul Yarı Maraton", ""], ["CrossFit French Throwdown", "frenchthrowdown"], ["Uludağ Premium Ultra Trail", "uludagultratrail"]]) {
+      const got = eventAccounts(ev, IG_WATCH).join(" "); if (got !== want) throw new Error(`${ev} -> ${got}`);
+    }
+    for (const ad of ["TYR Wodapalooza", "Gymreapers Wodapalooza 2027"]) if (eventTokens(ad).length) throw new Error(`sponsor adı yarışı ayırt eden sözcük sayıldı: ${ad}`);
+    // Aynı serinin başka şehirdeki yarışı: sponsor adı ya da "beach" tek başına yetmez
+    for (const [metin, want] of [["Gymreapers Wodapalooza SoCal, Huntington Beach", false], ["Gymreapers Wodapalooza Miami finals", true], ["Finals #WodapaloozaMiami", true]]) if (matchEvent("Gymreapers Wodapalooza Miami Beach 2027", metin) !== want) throw new Error(`Wodapalooza Miami ~ ${metin}`);
+    for (const [h, ad, metin, want] of [["wodapalooza", "Wodapalooza Miami Beach", "SoCal, Huntington Beach day 2", true], ["wodapalooza", "Wodapalooza Miami Beach", "Day 2 is underway!", false], ["wodapalooza", "Wodapalooza Miami Beach", "From SoCal to Miami", false], ["Wodapalooza", "Wodapalooza Mexico", "Day 2 is underway!", true],
+      ["wodapalooza", "Wodapalooza Mexico", "WZA México final", false], ["wodapalooza", "Wodapalooza 2027", "SoCal", false], ["wodapalooza", "Wodapalooza SoCal", "Finals #WodapaloozaSoCal", false], ["wodapalooza", "Wodapalooza SoCal", "Day 2 in Huntington Beach, California", false],
+      ["wodapalooza", "Wodapalooza Meksika", "WZA México", false], ["wodapalooza", "Wodapalooza Miami", "From #WodapaloozaSoCal to #WodapaloozaMiami", false], ["wodapalooza", "WODAPALOOZA MİAMİ", "Day 2 is underway!", false], ["wodapalooza", "Wodapalooza Miami", "WZA Me\u0301xico final", true], ["athensthrowdown", "Athens Throwdown 2027", "SoCal", false], ["", "Wodapalooza Miami", "", false]]) if (otherWodapalooza(h, ad, metin) !== want) throw new Error(`@${h} ${ad} ~ ${metin}`);
   });
 
   // 13) guard.mjs: 'giriş seviyesi' ve boş country ile yurt dışı ATHX reddi (G18)
@@ -657,6 +695,10 @@ try {
     const run = async (file, ...arg) => { process.argv[1] = file; process.argv.push(...arg); console.warn = () => {}; try { return (await screenPhotos([{ buf }], "HYROX", "event")).length; } catch { return "hata"; } finally { process.argv[1] = argv; process.argv.length -= arg.length; console.warn = warn; } };
     const got = [await run("src/run.mjs"), await run("reels/weekly.mjs"), await run("reels/weekly.mjs", "--short")].join();
     if (got !== "hata,0,hata") throw new Error(got);
+    // Aynı görselin tekrarı fotoğrafta elenir; videonun birbirine benzeyen ardışık karelerinde elenmez
+    aiAnswer = () => Response.json({ id: "m", type: "message", role: "assistant", model: "x", stop_reason: "end_turn", stop_sequence: null, usage: { input_tokens: 1, output_tokens: 1 }, content: [{ type: "text", text: JSON.stringify({ items: [{ n: 1, ok: true, ayni: 0 }, { n: 2, ok: true, ayni: 1 }, { n: 3, ok: false, ayni: 0 }] }) }] });
+    const kare = async (o) => (await screenPhotos(["a", "b", "c"].map((id) => ({ id, buf })), "HYROX", "event", o)).map((x) => x.id).join("");
+    const kareler = [await kare(), await kare({ frames: true })].join(); if (kareler !== "a,ab") throw new Error(`ardışık kareler: ${kareler}`);
   });
 
   // 28) Geri sayım: yalnızca kesinleşmiş yarış, gün sayısı yarışın yerel gününe göre (countdown.mjs)

@@ -79,6 +79,29 @@ export const NUM_WORD_RE = /(?<!\p{L})(iki|İki|üç|dört|beş|altı(?! suyu)|y
 export const NUM_WORD2_RE = /(?<!\p{L})(on bir|on (sporcu|koşucu|kişi|takım|ülke|gün|hafta|ay|yıl|saat|dakika|saniye|kilometre|metre|tekrar|kez|kilo|istasyon|antrenman|yarış|madalya)|(yüz|bin) (sporcu|koşucu|kişi|takım|ülke|gün|kilometre|metre|tekrar|kez|kilo|katılımcı))(?!\p{L})/iu;
 
 /**
+ * Kapakta yabancı sporcu adı yok (kullanıcı kuralı 2026-11-11). Kısa videonun başlığı ayrıca yazılır: sporcu adı yalnızca gönderinin
+ * denetimden geçmiş başlığında da varsa (Türk sporcu) kalabilir. Geçen adı ya da "" döndürür. 3 harfli parçalar ("Van", "Son", "Gun")
+ * ve yarışın adındaki sözcükler ("Sydney") tek başına ad sayılmaz.
+ */
+export function athleteInTitle(title, athlete, postTitle = "", eventName = "") {
+  const f = (t) => ` ${String(t ?? "").toLocaleLowerCase("tr").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `;
+  const has = (t, w) => f(t).includes(f(w));
+  const full = String(athlete ?? "").trim(), names = [full, ...full.split(/[\s,&/-]+/).filter((w) => f(w).trim().length > 3)].filter((w) => f(w).trim());
+  return names.some((w) => has(postTitle, w) && !has(eventName, w)) ? "" : names.find((w) => has(title, w) && !has(eventName, w)) ?? "";
+}
+
+/**
+ * Video yazıları kelime ya da sayı ortasından kesilmez (2026-12-23: "Moriarty'nin birincilik süre"; "1.500.000" -> "1.500.00" yanlış bilgi olurdu).
+ * Sığmayan sayı kutusu yarım değil, tümüyle boş kalır; uzun başlıkta yer başlığa verilir.
+ */
+export function screenText(it) {
+  const t = (v, n) => { const s = String(v ?? "").trim(); return s.length <= n ? s : s.slice(0, n + 1).replace(/\s+\S*$/, "").replace(/[\s,;:·–-]+$/, ""); };
+  const headline = t(it.headline, 60), stat = String(it.stat ?? "").trim(), statLabel = String(it.statLabel ?? "").trim();
+  const box = stat.length <= 8 && statLabel.length <= 36 && headline.length <= 36;
+  return { ...it, kicker: t(it.kicker, 30), headline, stat: box ? stat : "", statLabel: box ? statLabel : "" };
+}
+
+/**
  * Post'u onarır (ücretsiz: text-fix.mjs), temizler ve doğrular. { ok, reason, post } döner.
  * hard: true -> metin düzeltmesiyle geçmeyecek ret (yapı bozuk, konu dışı, kapsam dışı). now: TR yerel zaman (testler sabitler).
  */

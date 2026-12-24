@@ -8673,7 +8673,7 @@
         "place": "Rimini"
       },
       "ins": {
-        "at": "2026-12-23T18:42:34.886Z",
+        "at": "2026-12-24T18:42:43.428Z",
         "likes": 2,
         "comments": 0,
         "basic": true,
@@ -8752,7 +8752,7 @@
         "place": "Fort Worth"
       },
       "ins": {
-        "at": "2026-12-23T18:42:35.583Z",
+        "at": "2026-12-24T18:42:44.780Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -8873,7 +8873,7 @@
         "place": "Paris"
       },
       "ins": {
-        "at": "2026-12-23T18:42:36.132Z",
+        "at": "2026-12-24T18:42:45.738Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -8972,7 +8972,7 @@
         "place": "Busan"
       },
       "ins": {
-        "at": "2026-12-23T18:42:36.819Z",
+        "at": "2026-12-24T18:42:47.291Z",
         "likes": 4,
         "comments": 0,
         "basic": true,
@@ -9054,7 +9054,7 @@
         "place": ""
       },
       "ins": {
-        "at": "2026-12-23T18:42:37.731Z",
+        "at": "2026-12-24T18:42:48.280Z",
         "likes": 7,
         "comments": 0,
         "basic": true,
@@ -9114,7 +9114,7 @@
         "place": "Gent"
       },
       "ins": {
-        "at": "2026-12-23T18:42:30.769Z",
+        "at": "2026-12-24T18:42:49.481Z",
         "likes": 1,
         "comments": 0,
         "basic": true,
@@ -9208,7 +9208,7 @@
         "place": "Osmaniye"
       },
       "ins": {
-        "at": "2026-12-23T18:42:32.363Z",
+        "at": "2026-12-24T18:42:50.459Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -9265,6 +9265,13 @@
         "eventName": "HYROX Helsinki",
         "country": "Finlandiya",
         "place": "Helsinki"
+      },
+      "ins": {
+        "at": "2026-12-24T18:42:42.057Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18137399833793782/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
       }
     },
     {
@@ -9461,6 +9468,13 @@
         "https://thebarbellspin.com/crossfit-games/its-not-about-the-time-off-what-crossfit-left-unfinished-before-closing-for-two-weeks/"
       ],
       "skipped": "ön eleme"
+    },
+    {
+      "day": "2026-12-24",
+      "ids": [
+        "ig:18226221958348730"
+      ],
+      "skipped": "tasarım"
     }
   ],
   "daily": {
@@ -9792,13 +9806,14 @@
       "summarySent": true
     },
     "2026-12-24": {
-      "drafts": 7,
-      "approved": 2,
+      "drafts": 8,
+      "approved": 3,
       "rejected": 5,
-      "aiCalls": 44,
-      "usd": 0.813,
-      "rejStreak": 4,
-      "prechecked": 2
+      "aiCalls": 54,
+      "usd": 0.93,
+      "rejStreak": 0,
+      "prechecked": 2,
+      "summarySent": true
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -9830,7 +9845,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-24T17:42:38.544Z",
+  "lastRunAt": "2026-12-24T18:42:42.053Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -9942,7 +9957,7 @@
     "rdd751651",
     "r3a58f097"
   ],
-  "insDay": "2026-12-23",
+  "insDay": "2026-12-24",
   "shortReels": [
     {
       "ev": "wolfhaven2event",
@@ -10066,10 +10081,10 @@
       "t": "@bodrumyarimaratonu Instagram paylaşımı: Herkes tatili bitirip evine dönerken, sezonun son büyük tatilinde sen de Bodrum’da ol; üstelik parkuru beraber adımladı",
       "u": "https://www.instagram.com/p/DhR8qR1DUhv/",
       "first": "2026-12-24T06:44:16.291Z",
-      "n": 4,
+      "n": 5,
       "st": "",
       "why": "",
-      "last": "2026-12-24T15:43:40.055Z"
+      "last": "2026-12-24T18:45:00.473Z"
     },
     "ig:17970839708983272": {
       "t": "@crossfitgames Instagram paylaşımı: Open Announcement 27.2, presented by velitessport, live from the house the Panchiks built!",
@@ -10119,6 +10134,16 @@
       "why": "tekrar: aynı haber: Far East Throwdown 2027 için 3 aşamalı eleme açıklandı",
       "last": "2026-12-24T06:44:16.291Z",
       "at": "2026-12-24T06:46:14.348Z"
+    },
+    "ig:18226221958348730": {
+      "t": "@frenchthrowdown Instagram paylaşımı: Even on Christmas Eve, David is thinking about your next workout.",
+      "u": "https://www.instagram.com/p/DhVvTYzJCS5/",
+      "first": "2026-12-24T18:45:00.473Z",
+      "n": 1,
+      "st": "elendi",
+      "why": "görsel tasarım denetiminden geçmedi",
+      "last": "2026-12-24T18:45:00.473Z",
+      "at": "2026-12-24T18:46:29.726Z"
     }
   }
 }

@@ -410,6 +410,30 @@ try {
     if (errs.length) throw new Error(errs.join(" | "));
   });
 
+  // 12b) guard.mjs: kısa videonun başlığında yabancı sporcu adı yok (kullanıcı kuralı 2026-11-11)
+  await check("guard.mjs athleteInTitle", async () => {
+    const { athleteInTitle: f, screenText: s } = mods.get("guard.mjs");
+    const own = "HYROX Paris'te kadınlarda üst üste 5. galibiyet";
+    for (const [title, athlete, post, ev, want] of [["Ravera üst üste 5. kez kazandı", "Élodie Ravera", own, "HYROX Paris", "Ravera"], ["HYROX Paris'te 5. galibiyet", "Élodie Ravera", own, "HYROX Paris", ""], ["RAVERA'NIN 5. GALİBİYETİ", "Elodie Ravera", "", "", "Ravera"],
+      ["Kibare Şakar yarı finalde", "Kibare Şakar", "Şakar Dünya Kupası'nda yarı finalde", "", ""], ["HYROX Vancouver sonuçlandı", "Ann Van Dijk", "", "", ""], ["HYROX Seul'de son tur, 3 gün", "Min-Soo Son Gun", "", "", ""], ["HYROX Sydney'de rekor", "Sydney Wells", "", "HYROX Sydney", ""], ["Wells rekor kırdı", "Sydney Wells", "HYROX Sydney'de rekor", "HYROX Sydney", "Wells"],
+      ["Ann Lee kazandı", "Ann Lee", "", "", "Ann Lee"], ["O'Brien kazandı", "Pat O’Brien", "", "", "O’Brien"], ["HYROX Helsinki'de 7 saniye", "", "", "", ""]]) if (f(title, athlete, post, ev) !== want) throw new Error(`${title} -> ${f(title, athlete, post, ev)}`);
+    const kutu = (o) => { const x = s({ kicker: "HYROX · Paris", headline: "Kısa başlık", stat: "", statLabel: "", ...o }); return [x.headline, x.stat, x.statLabel].join("|"); };
+    for (const [o, want] of [[{ stat: "1:00:20", statLabel: "Moriarty'nin birincilik süresi" }, "Kısa başlık|1:00:20|Moriarty'nin birincilik süresi"], [{ stat: "1.500.000", statLabel: "katılımcı" }, "Kısa başlık||"], [{ stat: "815", statLabel: "Kasım ayındaki yarışa kayıt yaptıran sporcu" }, "Kısa başlık||"],
+      [{ headline: own, stat: "5." }, `${own}||`], [{ headline: `${own} serisi devam ediyor` }, `${own} serisi devam||`]]) if (kutu(o) !== want) throw new Error(`ekran yazısı: ${kutu(o)}`);
+  });
+
+  // 12c) event-photos.mjs: videoda yalnızca anlatılan yarışın hesabı (2026-12-01: İstanbul Yarı Maratonu -> @bodrumyarimaratonu)
+  await check("event-photos.mjs eventAccounts", async () => {
+    const { eventAccounts, eventTokens } = mods.get("event-photos.mjs"), { IG_WATCH } = mods.get("ig-watch.mjs");
+    for (const [ev, want] of [["Türkiye İş Bankası 22. İstanbul Yarı Maratonu", ""], ["Valencia Maratonu", ""], ["48. İstanbul Maratonu", ""], ["Bodrum Ultra Maratonu", ""], ["Salomon Cappadocia Magic Trails", "cappadociaultratrail"], ["CrossFit Hybrid Level 2 İstanbul", ""], ["Uluslararası CrossFit Şampiyonası", ""], ["CrossFit Open 2027", ""], ["HYROX x PUMA Challenge İstanbul", ""], ["X PUMA Challenge", ""], ["X-Challenge Antalya", "xchallenge.tr"], ["Hybrid X İzmir", "hybridx_turkiye"], ["TYR Wodapalooza", "wodapalooza"], ["World Fitness Project Finals", "worldfitnessproject"], ["Uludağ Premium Ultra", "uludagultratrail"], ["Uludağ Kayak Kupası", ""], ["Likya Yolu Ultra", "lycianwayultramarathon"], ["Norwegian Showdown", ""],
+      ["10. Uluslararası Bodrum Yarı Maratonu", "bodrumyarimaratonu"], ["Uluslararası Trabzon Yarı Maratonu", "trabzonyarimaratonu"], ["Kapadokya Ultra Trail", "cappadociaultratrail"], ["Runtalya 2027", "runtalyamarathon"], ["X Challenge 2027", "xchallenge.tr"], ["Athens Throwdown 2027", "athensthrowdown"],
+      ["Kaçkar by UTMB", "kackarbyutmb"], ["Wolf Haven Competition", "wolfhavencf"], ["Italian Showdown", "italianshowdown"], ["Wodapalooza Mexico", "wodapalooza"], ["", ""],
+      ["Likya Yolu Ultra Maratonu", "lycianwayultramarathon"], ["Bodrum Yarı Maraton", "bodrumyarimaratonu"], ["Trabzon Half Marathon", "trabzonyarimaratonu"], ["Kaçkar UTMB", "kackarbyutmb"], ["Bodrum Maratonu", ""], ["İstanbul Yarı Maraton", ""], ["CrossFit French Throwdown", "frenchthrowdown"], ["Uludağ Premium Ultra Trail", "uludagultratrail"]]) {
+      const got = eventAccounts(ev, IG_WATCH).join(" "); if (got !== want) throw new Error(`${ev} -> ${got}`);
+    }
+    if (eventTokens("TYR Wodapalooza").length) throw new Error("TYR sponsor adı yarışı ayırt eden sözcük sayıldı");
+  });
+
   // 13) guard.mjs: 'giriş seviyesi' ve boş country ile yurt dışı ATHX reddi (G18)
   await check("guard.mjs G18 (giriş seviyesi + boş country yurt dışı ATHX)", async () => {
     const g = mods.get("guard.mjs");
@@ -657,6 +681,10 @@ try {
     const run = async (file, ...arg) => { process.argv[1] = file; process.argv.push(...arg); console.warn = () => {}; try { return (await screenPhotos([{ buf }], "HYROX", "event")).length; } catch { return "hata"; } finally { process.argv[1] = argv; process.argv.length -= arg.length; console.warn = warn; } };
     const got = [await run("src/run.mjs"), await run("reels/weekly.mjs"), await run("reels/weekly.mjs", "--short")].join();
     if (got !== "hata,0,hata") throw new Error(got);
+    // Aynı görselin tekrarı fotoğrafta elenir; videonun birbirine benzeyen ardışık karelerinde elenmez
+    aiAnswer = () => Response.json({ id: "m", type: "message", role: "assistant", model: "x", stop_reason: "end_turn", stop_sequence: null, usage: { input_tokens: 1, output_tokens: 1 }, content: [{ type: "text", text: JSON.stringify({ items: [{ n: 1, ok: true, ayni: 0 }, { n: 2, ok: true, ayni: 1 }, { n: 3, ok: false, ayni: 0 }] }) }] });
+    const kare = async (o) => (await screenPhotos(["a", "b", "c"].map((id) => ({ id, buf })), "HYROX", "event", o)).map((x) => x.id).join("");
+    const kareler = [await kare(), await kare({ frames: true })].join(); if (kareler !== "a,ab") throw new Error(`ardışık kareler: ${kareler}`);
   });
 
   // 28) Geri sayım: yalnızca kesinleşmiş yarış, gün sayısı yarışın yerel gününe göre (countdown.mjs)

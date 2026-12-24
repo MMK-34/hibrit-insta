@@ -17,7 +17,7 @@ export async function designCheck(files, { topic = "" } = {}) {
     const b = await sharp(fs.readFileSync(f)).resize(540, 675, { fit: "inside" }).jpeg({ quality: 72 }).toBuffer();
     content.push({ type: "text", text: `Slayt ${i + 1}:` }, { type: "image", source: { type: "base64", media_type: "image/jpeg", data: b.toString("base64") } });
   }
-  const rule = `Bunlar bir Türkçe Instagram haber postunun slaytları (konu: ${String(topic).slice(0, 200)}). Yayından önce TASARIM denetimi yap; metnin doğruluğuyla ilgilenme.
+  const rule = `Bunlar bir Türkçe Instagram haber postunun slaytları (konu: ${String(topic).slice(0, 700)}). Yayından önce TASARIM denetimi yap; metnin doğruluğuyla ilgilenme.
 Ciddi sorun sayılanlar:
 - Yazı fotoğrafın üstünde okunmuyor ya da bir yüzün/ana kişinin üstüne biniyor.
 - Fotoğrafta ana kişi ya da nesne kötü kesilmiş (kafası kesik, yalnızca bacaklar görünüyor, bulanık, çok karanlık) ya da fotoğraf konuyla açıkça alakasız.

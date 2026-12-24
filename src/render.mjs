@@ -238,8 +238,8 @@ function head2(text, size, hl = "") {
 /** Fotoğrafsız haberde etkinliğin logosu kapağın ana görseli olur (çizim yerine sade zemin). Küçük logo büyütülünce bulanıklaşır: o zaman yalnızca çizim kalır. */
 export function heroLogo(photo, l, slide = {}) {
   if (!photo?.art || !photo.plain || !l) return null;
-  // Yazıdan kalan yer: kutunun kenarlığı ve iç boşluğu (karo değilse 76 px) ile üstteki 12, alttaki 24 px boşluk düşülür; uzun metinde logo küçülür
-  const bos = INNER_H - 44 - coverTextH(slide) - (l.tile ? 8 : 76) - 36;
+  // Yazıdan kalan yer: kutunun kenarlığı ve iç boşluğu ile üstteki 12, alttaki 24 px boşluk düşülür; uzun metinde logo küçülür
+  const bos = INNER_H - 44 - coverTextH(slide) - (!l.tile ? 76 : l.bg && !l.round ? 64 : 8) - 36;
   const w = Math.round(Math.min(l.round ? 300 : 600, 300 * l.ratio, Math.max(0, bos) * l.ratio, (l.nat ?? 0) * 1.5));
   return w >= 220 || w / l.ratio >= 200 ? { ...l, w, h: Math.round(w / l.ratio) } : null;
 }
@@ -249,7 +249,7 @@ function coverTextH(s) {
   const f = headSize(s.title ?? "", s.stat ? 130 : 172);
   return 78 + (s.stat ? 235 : 0) + satir(s.title ?? "", f * 0.42, f * 0.2) * f * 0.95 + (s.subtitle ? 24 + satir(s.subtitle, 17.5, 9) * 42 : 0);
 }
-const heroHtml = (l) => `<div style="display:flex;flex:1;align-items:center;justify-content:center;margin:12px 0 24px 0"><div style="display:flex;border-radius:${l.round ? 999 : 24}px;overflow:hidden;border:4px solid ${C.paper}${l.tile ? "" : `;background:${l.chip};padding:34px 44px`}"><img src="${l.uri}" style="width:${l.w}px;height:${l.h}px" /></div></div>`;
+const heroHtml = (l) => `<div style="display:flex;flex:1;align-items:center;justify-content:center;margin:12px 0 24px 0"><div style="display:flex;border-radius:${l.round ? 999 : 24}px;overflow:hidden;border:4px solid ${C.paper}${!l.tile ? `;background:${l.chip};padding:34px 44px` : l.bg && !l.round ? `;background:${l.bg};padding:28px` : ""}"><img src="${l.uri}" style="width:${l.w}px;height:${l.h}px" /></div></div>`;
 
 const T = {
   cover2: (s, ctx) => frame({ ...ctx, photo: ctx.photo ? { ...ctx.photo, uri: ctx.hero ? ctx.photo.plain : ctx.photo.fullUri ?? ctx.photo.uri } : null, photoMode: ctx.photo?.art ? "art" : "full2", footerRight: ctx.total > 1 ? "KAYDIR →" : ctx.date, inner: `
@@ -381,7 +381,10 @@ export async function logoBox(buf, round = false) {
     if (data[i + 3] < 200) transparent++;
   }
   const light = cnt > 0 && sum / cnt > 150;
-  return { uri: `data:image/png;base64,${buf.toString("base64")}`, ratio: info.width / info.height, round, nat: info.width, tile: round || transparent / (info.width * info.height) < 0.02,
+  // Dört köşesi aynı renk olan saydamsız logo: büyük kullanımda kutuya bu renkte kenar boşluğu konur (yazısı kenara yapışmasın)
+  const kose = [0, info.width - 1, info.width * (info.height - 1), info.width * info.height - 1].map((i) => data.subarray(i * info.channels, i * info.channels + 4));
+  const bg = kose.every((k) => k[3] > 200 && k.every((v, j) => Math.abs(v - kose[0][j]) <= 14)) ? `rgb(${kose[0][0]},${kose[0][1]},${kose[0][2]})` : "";
+  return { uri: `data:image/png;base64,${buf.toString("base64")}`, ratio: info.width / info.height, round, nat: info.width, bg, tile: round || transparent / (info.width * info.height) < 0.02,
     chip: light ? C.ink : C.paper, border: light ? C.line : C.paper };
 }
 

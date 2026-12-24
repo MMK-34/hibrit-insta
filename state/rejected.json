@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-25T04:48:06.880Z",
-    "title": "ERTELEME BİLGİLENDİRMESİ",
-    "url": "https://taf.org.tr/erteleme-bilgilendirmesi/",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-25T05:44:32.826Z",
     "title": "PUMA's Ultimate HYROX Shoe Launches This Holiday Season",
     "url": "https://www.si.com/fannation/sneakers/off-court/puma-ultimate-hyrox-shoe-launches-this-holiday-season",
@@ -4251,6 +4238,19 @@
         "model": "foto",
         "item": "gorsel",
         "note": "metin doğrulandı ama habere ait uygun fotoğraf bulunamadı"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-24T17:43:26.209Z",
+    "title": "It’s Not About the Time Off: What CrossFit Left Unfinished Before Closing for Two Weeks",
+    "url": "https://thebarbellspin.com/crossfit-games/its-not-about-the-time-off-what-crossfit-left-unfinished-before-closing-for-two-weeks/",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "ön eleme",
+        "item": "ön eleme",
+        "note": "Kaynak ağırlıklı olarak CrossFit'in eksik 2027 detaylarını eleştiren bir görüş yazısı; kural kitabı zaten paylaşılmış, geriye kalan yeni bilgi (ofis kapalılığı) kurum evrakı/duyurusu niteliğinde."
       }
     ]
   }

@@ -9454,6 +9454,13 @@
         "ig:18366035143216427"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-24",
+      "ids": [
+        "https://thebarbellspin.com/crossfit-games/its-not-about-the-time-off-what-crossfit-left-unfinished-before-closing-for-two-weeks/"
+      ],
+      "skipped": "ön eleme"
     }
   ],
   "daily": {
@@ -9788,10 +9795,10 @@
       "drafts": 7,
       "approved": 2,
       "rejected": 5,
-      "aiCalls": 42,
-      "usd": 0.807,
+      "aiCalls": 44,
+      "usd": 0.813,
       "rejStreak": 4,
-      "prechecked": 1
+      "prechecked": 2
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -9823,7 +9830,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-24T16:42:55.739Z",
+  "lastRunAt": "2026-12-24T17:42:38.544Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

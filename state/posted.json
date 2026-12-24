@@ -9302,6 +9302,42 @@
         "ig:18616610455067032"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-24",
+      "ids": [
+        "https://roxlyfe.com/hyrox-vancouver-december-2026/"
+      ],
+      "kind": "haber",
+      "photos": [
+        "event:711edd50fae0320f"
+      ],
+      "media": "18116765570087491",
+      "permalink": "https://www.instagram.com/p/DhUX5OWoOqc/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-12-24/my12uaj8/01.jpg",
+      "title": "Driscoll Defends Title as Eybergen Wins Women’s Pro at HYROX Vancouver",
+      "headline": "HYROX Vancouver'da kazananlar belli oldu",
+      "eventName": "HYROX Vancouver",
+      "at": "2026-12-24T04:44:26.194Z",
+      "athlete": "Jack Driscoll",
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "HYROX VANCOUVER",
+            "title": "HYROX Vancouver'da kazananlar belli oldu",
+            "subtitle": "Kadınlarda Madelyn Eybergen 56:56, erkeklerde Jack Driscoll 54:36 ile birinci oldu.",
+            "hl": "Vancouver"
+          }
+        ],
+        "caption": "HYROX Vancouver'da kadın ve erkek kazananlar belli oldu\nYarış 17-20 Aralık 2026'da Vancouver Convention Centre'da yapıldı.\n\nKadınlarda Kanadalı Madelyn Eybergen 56:56 ile birinci oldu ve en yakın rakibini 3:10 geride bıraktı. Eybergen daha önce Toronto, Dallas ve Anaheim'da da kazanmıştı.\n\nErkeklerde ABD'li Jack Driscoll 54:36 ile Vancouver'da üst üste 2. kez birinci oldu. Driscoll bir hafta önce Nashville'de 53:55 ile kazanmıştı.\n\nÇiftlerde erkeklerde Chase Stevenson ve Stirling Peters 50:56, kadınlarda Taya Hanson ve Chelsea Ribeiro 57:30 ile ilk sırayı aldı.\n\nHYROX'ta sizin hedefiniz 60 dakikanın altı mı?\n\nKaynak: Rox Lyfe\nGörsel: Rox Lyfe\n\n#hyroxvancouver #hyrox #hyroxturkiye #fonksiyonelantrenman #vancouver #hibritportal",
+        "srcUrls": [
+          "https://roxlyfe.com/hyrox-vancouver-december-2026/"
+        ],
+        "eventName": "HYROX Vancouver",
+        "country": "Kanada",
+        "place": "Vancouver"
+      }
     }
   ],
   "daily": {
@@ -9633,9 +9669,12 @@
       "summarySent": true
     },
     "2026-12-24": {
-      "drafts": 0,
-      "approved": 0,
-      "rejected": 0
+      "drafts": 1,
+      "approved": 1,
+      "rejected": 0,
+      "aiCalls": 6,
+      "usd": 0.136,
+      "rejStreak": 0
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -9667,7 +9706,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-23T18:42:30.766Z",
+  "lastRunAt": "2026-12-24T04:42:41.591Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -9867,6 +9906,18 @@
       "/tr/duyurular/detay/2027-yili-taslak-faaliyet-takvimi": 0,
       "/tr/duyurular/detay/marmaris-1-beach-sprint-milli-takim-hazirlik-kampi": 0,
       "/tr/duyurular/detay/2027-turkiye-salon-kurek-sampiyonasi-isinma-ergometreleri-hakkinda": 1797936174068
+    }
+  },
+  "watch": {
+    "https://roxlyfe.com/hyrox-vancouver-december-2026/": {
+      "t": "Driscoll Defends Title as Eybergen Wins Women’s Pro at HYROX Vancouver",
+      "u": "https://roxlyfe.com/hyrox-vancouver-december-2026/",
+      "first": "2026-12-24T04:43:23.431Z",
+      "n": 1,
+      "st": "yayında",
+      "why": "",
+      "last": "2026-12-24T04:43:23.431Z",
+      "at": "2026-12-24T04:44:26.423Z"
     }
   }
 }

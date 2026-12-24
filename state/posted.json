@@ -9781,8 +9781,8 @@
       "drafts": 6,
       "approved": 2,
       "rejected": 4,
-      "aiCalls": 32,
-      "usd": 0.674,
+      "aiCalls": 33,
+      "usd": 0.68,
       "rejStreak": 3,
       "prechecked": 1
     }
@@ -9816,7 +9816,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-24T10:42:40.958Z",
+  "lastRunAt": "2026-12-24T11:42:58.403Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -9829,7 +9829,46 @@
       "at": "2026-11-09T17:42:33.300Z"
     }
   },
-  "pendingApprovals": {},
+  "pendingApprovals": {
+    "r189190e7": {
+      "video": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/2026-12-24-tarih/r189190e7/games-sesli.mp4",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/2026-12-24-tarih/r189190e7/games3-kapak.jpg",
+      "caption": "İlk CrossFit Games'in ilk antrenmanını kura belirledi.\n\nYıl 2007. Renkli toplar sporcuların önünde çekildi. Ortaya 1000 metre kürek, ardından 5 tur (25 barfiks, 7 push jerk) çıktı. Bar erkeklerde 61, kadınlarda 38 kiloydu. 60 kişiden 18'i antrenmanı hafifletmeden, 20 dakika içinde bitirdi.\n\n2026 Games aynı antrenmanla açıldı. Bu kez 60 sporcunun tamamı bitirdi, en yavaş derece 10:03.\n\nSiz kaç dakikada bitirirdiniz?\n\nKaynak: CrossFit Games resmi sonuçları, CrossFit Journal\nFotoğraflar 2008 Games'ten, aynı çiftlik: Brad Greenlee, CC BY 2.0 (kırpıldı)\n\n#crossfit #crossfitgames #hibritportal",
+      "kind": "reel",
+      "title": "İlk CrossFit Games'in ilk antrenmanını kura belirledi",
+      "ids": [
+        "reel:r189190e7"
+      ],
+      "photos": [],
+      "urls": [
+        "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/2026-12-24-tarih/r189190e7/games-sesli.mp4"
+      ],
+      "srcUrls": [],
+      "at": "2026-12-24T11:12:39.567Z",
+      "label": "REELS",
+      "publishAt": "2026-12-25T10:00",
+      "approved": "r189190e7"
+    },
+    "r0903fdaf": {
+      "video": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/2026-12-24-tarih/r0903fdaf/hyrox-sesli.mp4",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/2026-12-24-tarih/r0903fdaf/hyrox3-kapak.jpg",
+      "caption": "İlk HYROX'ta yaklaşık 650 kişi yarıştı.\n\nYarış Kasım 2017'de Hamburg'da bir fuar salonunda yapıldı, adı da o gün Curox'tu. Format aynı kaldı: 8 kez 1 kilometre koşu, 8 ayrı istasyon.\n\n2025-26 sezonunda 95 şehirde katılım 1,5 milyonu aştı. Türkiye'de 2026'da 3 yarış yapıldı: şubatta ve ağustosta İstanbul, eylülde İzmir. Ağustostaki yarışa 5.209 sporcu katıldı.\n\nSiz hangisinde yarıştınız?\n\nKaynak: HYROX, Infront, beIN SPORTS\nFotoğraflar HYROX Hamburg 2024'ten: Gunnar Ries, CC BY-SA 2.0 (kırpıldı)\n\n#hyrox #hyroxturkiye #hibritportal",
+      "kind": "reel",
+      "title": "İlk HYROX'ta yaklaşık 650 kişi yarıştı",
+      "ids": [
+        "reel:r0903fdaf"
+      ],
+      "photos": [],
+      "urls": [
+        "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/2026-12-24-tarih/r0903fdaf/hyrox-sesli.mp4"
+      ],
+      "srcUrls": [],
+      "at": "2026-12-24T11:13:13.446Z",
+      "label": "REELS",
+      "publishAt": "2026-12-29T10:00",
+      "approved": "r0903fdaf"
+    }
+  },
   "dmSeen": [
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzA5NzI2NDYyODY3ODM3ODMyNDg2NzA4NjE3MzYwMTc5MgZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzA5ODE3MDc1NzY4OTY1NjU1NTY4MzI4NjQxMDU5MjI1NgZDZD",

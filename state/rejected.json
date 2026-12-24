@@ -1,44 +1,5 @@
 [
   {
-    "at": "2026-11-24T05:44:41.494Z",
-    "title": "Yaklaşan yarış: Blitz Series | Tenerife 2026 (Santa Cruz de Tenerife, İspanya) 2026-12-04 – 2026-12-05",
-    "url": "https://circle21.events/event?competitionId=0f01ce17-2259-4d10-a619-8d54cb6ab4ff",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "claude-haiku-5-5",
-        "item": "tarih",
-        "note": "Postta tarih 4-5 Aralık olarak verilmiş, ancak resmî kaynakta etkinlik tarihi 5 Aralık 2026 olarak belirtilmiştir."
-      }
-    ]
-  },
-  {
-    "at": "2026-11-24T11:43:49.110Z",
-    "title": "PUMA's Ultimate HYROX Shoe Launches This Holiday Season",
-    "url": "https://sports.yahoo.com/articles/pumas-ultimate-hyrox-shoe-launches-020001479.html",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
-    "at": "2026-11-24T11:43:53.345Z",
-    "title": "HYROX Hamburg The Ones We Didn’t See Coming",
-    "url": "https://www.boxrox.com/hyrox-hamburg-the-ones-we-didnt-see-coming/",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-24T11:45:34.859Z",
     "title": "Ha Thi Hau'nun Hong Kong 100 yarışından 2026 Dünya Patika Yarışları Şampiyonası'na uzanan yolculuğu.",
     "url": "https://www.vietnam.vn/tr/ha-thi-hau-tu-dau-an-hong-kong-100-den-ngoi-vo-dich-world-trail-majors-2026",
@@ -4251,6 +4212,45 @@
         "model": "tekrar",
         "item": "tekrar",
         "note": "aynı etkinlik: Uluslararası Trabzon Yarı Maratonu"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-24T06:44:55.094Z",
+    "title": "@crossfitgames Instagram paylaşımı: Open Announcement 27.2, presented by velitessport, live from the house the Panchiks built!",
+    "url": "https://www.instagram.com/reel/DhTQUBLSPZ9/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "foto",
+        "item": "gorsel",
+        "note": "metin doğrulandı ama habere ait uygun fotoğraf bulunamadı"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-24T06:45:58.650Z",
+    "title": "@frenchthrowdown Instagram paylaşımı: Your first competition could be the FTD27! 👀",
+    "url": "https://www.instagram.com/p/DhSk7JpJBTR/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "foto",
+        "item": "gorsel",
+        "note": "metin doğrulandı ama habere ait uygun fotoğraf bulunamadı"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-24T06:46:14.126Z",
+    "title": "@fareastthrowdown Instagram paylaşımı: .",
+    "url": "https://www.instagram.com/p/DhUPH47Tvwk/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "tekrar",
+        "item": "tekrar",
+        "note": "aynı haber: Far East Throwdown 2027 için 3 aşamalı eleme açıklandı"
       }
     ]
   }

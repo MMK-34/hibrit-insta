@@ -9412,6 +9412,27 @@
         "country": "ABD",
         "place": "Miami Beach"
       }
+    },
+    {
+      "day": "2026-12-24",
+      "ids": [
+        "ig:17970839708983272"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-24",
+      "ids": [
+        "ig:18127267171984965"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-24",
+      "ids": [
+        "ig:18071965991792921"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -9743,12 +9764,12 @@
       "summarySent": true
     },
     "2026-12-24": {
-      "drafts": 2,
+      "drafts": 5,
       "approved": 2,
-      "rejected": 0,
-      "aiCalls": 12,
-      "usd": 0.282,
-      "rejStreak": 0
+      "rejected": 3,
+      "aiCalls": 25,
+      "usd": 0.511,
+      "rejStreak": 2
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -9780,11 +9801,12 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-24T05:42:49.319Z",
+  "lastRunAt": "2026-12-24T06:42:40.511Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
-    "cd:athens throwdown individuals qualifiers|2027-01-11:start:30": "2026-12-12T06:43:11.634Z"
+    "cd:athens throwdown individuals qualifiers|2027-01-11:start:30": "2026-12-12T06:43:11.634Z",
+    "cd:crossfit open kayit acilisi|2027-01-07:start:14": "2026-12-24T06:42:55.075Z"
   },
   "specials": {
     "10-kasim:2026": {
@@ -9992,6 +10014,72 @@
       "why": "",
       "last": "2026-12-24T04:43:23.431Z",
       "at": "2026-12-24T04:44:26.423Z"
+    },
+    "ig:18449350684179141": {
+      "t": "@xchallenge.tr Instagram paylaşımı: Looking for a New Year’s gift? Same floor, same barbell, same story.",
+      "u": "https://www.instagram.com/p/DhQY3gCo4h6/",
+      "first": "2026-12-24T06:44:16.291Z",
+      "n": 1,
+      "st": "",
+      "why": "",
+      "last": "2026-12-24T06:44:16.291Z"
+    },
+    "ig:18250357081315265": {
+      "t": "@bodrumyarimaratonu Instagram paylaşımı: Herkes tatili bitirip evine dönerken, sezonun son büyük tatilinde sen de Bodrum’da ol; üstelik parkuru beraber adımladı",
+      "u": "https://www.instagram.com/p/DhR8qR1DUhv/",
+      "first": "2026-12-24T06:44:16.291Z",
+      "n": 1,
+      "st": "",
+      "why": "",
+      "last": "2026-12-24T06:44:16.291Z"
+    },
+    "ig:17970839708983272": {
+      "t": "@crossfitgames Instagram paylaşımı: Open Announcement 27.2, presented by velitessport, live from the house the Panchiks built!",
+      "u": "https://www.instagram.com/reel/DhTQUBLSPZ9/",
+      "first": "2026-12-24T06:44:16.291Z",
+      "n": 1,
+      "st": "elendi",
+      "why": "gorsel: metin doğrulandı ama habere ait uygun fotoğraf bulunamadı",
+      "last": "2026-12-24T06:44:16.291Z",
+      "at": "2026-12-24T06:44:55.316Z"
+    },
+    "ig:18033126098699086": {
+      "t": "@wodapalooza Instagram paylaşımı: We’re closing out Holiday Haul with our biggest drop of the season: THE ULTIMATE PRIZE PACK",
+      "u": "https://www.instagram.com/p/DhOe5xZBQDR/",
+      "first": "2026-12-24T06:44:16.291Z",
+      "n": 1,
+      "st": "",
+      "why": "",
+      "last": "2026-12-24T06:44:16.291Z"
+    },
+    "ig:18127267171984965": {
+      "t": "@frenchthrowdown Instagram paylaşımı: Your first competition could be the FTD27! 👀",
+      "u": "https://www.instagram.com/p/DhSk7JpJBTR/",
+      "first": "2026-12-24T06:44:16.291Z",
+      "n": 1,
+      "st": "elendi",
+      "why": "gorsel: metin doğrulandı ama habere ait uygun fotoğraf bulunamadı",
+      "last": "2026-12-24T06:44:16.291Z",
+      "at": "2026-12-24T06:45:58.872Z"
+    },
+    "ig:18366035143216427": {
+      "t": "@germanthrowdown Instagram paylaşımı: EVERY GREAT MOMENT STARTS WITH THE DECISION TO TRY. 🔥 ",
+      "u": "https://www.instagram.com/p/DhQnG1sRGam/",
+      "first": "2026-12-24T06:44:16.291Z",
+      "n": 1,
+      "st": "",
+      "why": "",
+      "last": "2026-12-24T06:44:16.291Z"
+    },
+    "ig:18071965991792921": {
+      "t": "@fareastthrowdown Instagram paylaşımı: .",
+      "u": "https://www.instagram.com/p/DhUPH47Tvwk/",
+      "first": "2026-12-24T06:44:16.291Z",
+      "n": 1,
+      "st": "tekrar",
+      "why": "tekrar: aynı haber: Far East Throwdown 2027 için 3 aşamalı eleme açıklandı",
+      "last": "2026-12-24T06:44:16.291Z",
+      "at": "2026-12-24T06:46:14.348Z"
     }
   }
 }

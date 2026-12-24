@@ -236,12 +236,20 @@ function head2(text, size, hl = "") {
 }
 
 /** Fotoğrafsız haberde etkinliğin logosu kapağın ana görseli olur (çizim yerine sade zemin). Küçük logo büyütülünce bulanıklaşır: o zaman yalnızca çizim kalır. */
-export function heroLogo(photo, l) {
+export function heroLogo(photo, l, slide = {}) {
   if (!photo?.art || !photo.plain || !l) return null;
-  const w = Math.round(Math.min(l.round ? 300 : 600, 300 * l.ratio, (l.nat ?? 0) * 1.5));
+  // Yazıdan kalan yer: kutunun kenarlığı ve iç boşluğu (karo değilse 76 px) ile üstteki 12, alttaki 24 px boşluk düşülür; uzun metinde logo küçülür
+  const bos = INNER_H - 44 - coverTextH(slide) - (l.tile ? 8 : 76) - 36;
+  const w = Math.round(Math.min(l.round ? 300 : 600, 300 * l.ratio, Math.max(0, bos) * l.ratio, (l.nat ?? 0) * 1.5));
   return w >= 220 || w / l.ratio >= 200 ? { ...l, w, h: Math.round(w / l.ratio) } : null;
 }
-const heroHtml = (l) => `<div style="display:flex;flex:1;align-items:center;justify-content:center"><div style="display:flex;border-radius:${l.round ? 999 : 24}px;overflow:hidden;border:4px solid ${C.paper}${l.tile ? "" : `;background:${l.chip};padding:34px 44px`}"><img src="${l.uri}" style="width:${l.w}px;height:${l.h}px" /></div></div>`;
+/** Kapaktaki rozet, büyük sayı, başlık ve alt başlığın yaklaşık yüksekliği (px); harf eni ortalama, küsurat fazlaya yuvarlanır */
+function coverTextH(s) {
+  const satir = (t, harf, bosluk) => { let n = 1, x = 0; for (const k of String(t).split(/\s+/).filter(Boolean)) { const g = k.length * harf; if (x && x + g > W - 2 * PAD) { n++; x = 0; } x += g + bosluk; } return n; };
+  const f = headSize(s.title ?? "", s.stat ? 130 : 172);
+  return 78 + (s.stat ? 235 : 0) + satir(s.title ?? "", f * 0.42, f * 0.2) * f * 0.95 + (s.subtitle ? 24 + satir(s.subtitle, 17.5, 9) * 42 : 0);
+}
+const heroHtml = (l) => `<div style="display:flex;flex:1;align-items:center;justify-content:center;margin:12px 0 24px 0"><div style="display:flex;border-radius:${l.round ? 999 : 24}px;overflow:hidden;border:4px solid ${C.paper}${l.tile ? "" : `;background:${l.chip};padding:34px 44px`}"><img src="${l.uri}" style="width:${l.w}px;height:${l.h}px" /></div></div>`;
 
 const T = {
   cover2: (s, ctx) => frame({ ...ctx, photo: ctx.photo ? { ...ctx.photo, uri: ctx.hero ? ctx.photo.plain : ctx.photo.fullUri ?? ctx.photo.uri } : null, photoMode: ctx.photo?.art ? "art" : "full2", footerRight: ctx.total > 1 ? "KAYDIR →" : ctx.date, inner: `
@@ -435,7 +443,7 @@ export async function renderPost(post, outDir) {
     // Kullanıcı kuralı (2026-11-11): karoselde her slaytın fotoğrafı farklı; fotoğraf yetmezse slayt fotoğrafsız (tekrar yok)
     const photo = photos[i] ?? null;
     const location = [post.country, post.place].filter(Boolean).join(" · ").slice(0, 48);
-    const buf = await renderSlide(post.slides[i], { style: post.style, location, cat: post.category, index: i + 1, total, source: post.source, date: post.dateLabel, photo, eventLogo: i === 0 && !photo?.plain ? eventLogo : null, hero: i === 0 ? heroLogo(photo, eventLogo) : null });
+    const buf = await renderSlide(post.slides[i], { style: post.style, location, cat: post.category, index: i + 1, total, source: post.source, date: post.dateLabel, photo, eventLogo: i === 0 && !photo?.plain ? eventLogo : null, hero: i === 0 ? heroLogo(photo, eventLogo, post.slides[0]) : null });
     const f = path.join(outDir, `${String(i + 1).padStart(2, "0")}.jpg`);
     fs.writeFileSync(f, buf);
     files.push(f);

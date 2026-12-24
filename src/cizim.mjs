@@ -73,9 +73,12 @@ export const CIZIMLER = Object.keys(CIZIM);
 // ---- Ne zaman kullanılır: yalnızca doğrulanmış haberde ve günde en çok max kez. Sporcu haberinde kullanılmaz:
 // orada kapak sporcunun ya da etkinliğin kendi fotoğrafı olmak zorunda (kullanıcı kuralı).
 const TUR = ["haber", "duyuru", "takip"];
+const cizimli = (p) => (p.photos ?? []).filter((id) => String(id).startsWith("cizim:"));
 /** Yayınlanmış postlardaki çizim kimlikleri, eskiden yeniye */
-export const cizimGecmisi = (posts, day = "") => (posts ?? []).filter((p) => !day || p.day === day).flatMap((p) => p.photos ?? []).filter((id) => String(id).startsWith("cizim:"));
-export const cizimOlur = (post, kind, posts, day, max) => TUR.includes(kind) && !post.athleteName && cizimGecmisi(posts, day).length < (max ?? 0);
+export const cizimGecmisi = (posts) => (posts ?? []).flatMap(cizimli);
+/** O gün yayında olan çizimli post sayısı (denetimde silinen post sayılmaz) */
+export const cizimSayisi = (posts, day) => (posts ?? []).filter((p) => p.day === day && !p.deleted && cizimli(p).length).length;
+export const cizimOlur = (post, kind, posts, day, max) => TUR.includes(kind) && !post.athleteName && !post.athleteInstagram && cizimSayisi(posts, day) < (max ?? 0);
 /** Fotoğraf kuralının çizimli hali: sorun yoksa "" */
 export function cizimKurali(post, photos, kind) {
   if (!photos.every((p) => p.art)) return "kendi çizimimiz ile fotoğraf karışmış";

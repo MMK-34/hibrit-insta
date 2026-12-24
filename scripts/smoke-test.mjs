@@ -874,12 +874,14 @@ try {
 
   // 21) Kendi fotoğrafı bulunamayan doğrulanmış haber: kapak kendi çizimimizle çıkar, haber kaybolmaz (cizim.mjs)
   await check("cizim.mjs fotoğrafsız haber kapağı", async () => {
-    const { CIZIMLER, cizimGecmisi, cizimKurali, cizimOlur, cizimSec, haberCizimi } = mods.get("cizim.mjs"), { CATEGORY, heroLogo, renderPost } = mods.get("render.mjs");
+    const { CIZIMLER, cizimGecmisi, cizimKurali, cizimOlur, cizimSayisi, cizimSec, haberCizimi } = mods.get("cizim.mjs"), { CATEGORY, heroLogo, renderPost } = mods.get("render.mjs");
     const post = { eventName: "French Throwdown" }, gun = "2026-12-24", posts = [{ day: "2026-12-23", photos: ["cizim:halter"] }, { day: gun, photos: ["event:x", "cizim:halka"] }];
-    if (cizimGecmisi(posts).join() !== "cizim:halter,cizim:halka" || cizimGecmisi(posts, gun).join() !== "cizim:halka") throw new Error("geçmiş");
+    if (cizimGecmisi(posts).join() !== "cizim:halter,cizim:halka") throw new Error("geçmiş");
+    // Günlük sınır post sayar: silinen post ve aynı posttaki 2. çizim sayılmaz
+    if (cizimSayisi([...posts, { day: gun, deleted: "x", photos: ["cizim:kutu"] }, { day: gun, photos: ["cizim:kutu", "cizim:sure"] }], gun) !== 2) throw new Error("günlük sayı");
     // Yalnızca haber türlerinde, sporcu haberi değilse ve günlük sınır dolmadıysa; sınır 0 ise kapalı
-    const olur = [cizimOlur(post, "haber", posts, gun, 2), cizimOlur(post, "haber", posts, gun, 1), cizimOlur(post, "haber", [], gun, 0), cizimOlur(post, "bilgi", [], gun, 3), cizimOlur({ ...post, athleteName: "X" }, "haber", [], gun, 3)].map(Number).join("");
-    if (olur !== "10000") throw new Error(`izin: ${olur}`);
+    const olur = [cizimOlur(post, "haber", posts, gun, 2), cizimOlur(post, "haber", posts, gun, 1), cizimOlur(post, "haber", [], gun, 0), cizimOlur(post, "bilgi", [], gun, 3), cizimOlur({ ...post, athleteName: "X" }, "haber", [], gun, 3), cizimOlur({ ...post, athleteInstagram: "x" }, "haber", [], gun, 3)].map(Number).join("");
+    if (olur !== "100000") throw new Error(`izin: ${olur}`);
     const c = { art: true }, f = { specific: true };
     if (cizimKurali(post, [c], "duyuru") || !cizimKurali(post, [c, f], "duyuru") || !cizimKurali({ athleteName: "X" }, [c], "haber") || !cizimKurali(post, [c], "stok")) throw new Error("fotoğraf kuralı");
     // Art arda aynı çizim gelmez; her spor dalının çizimi vardır ve hepsi çizilir
@@ -891,6 +893,10 @@ try {
     // Etkinliğin logosu yeterince büyükse kapağın ana görseli olur; küçük logo ve fotoğraflı kapak değişmez
     const l = { ratio: 2, nat: 600, uri: "x" };
     if (heroLogo({ art: true, plain: "p" }, l)?.w !== 600 || heroLogo({ art: true, plain: "p" }, { ...l, nat: 90 }) || heroLogo({ uri: "f" }, l) || heroLogo({ art: true }, l)) throw new Error("büyük logo");
+    // Uzun başlık, alt başlık ve büyük sayı birlikte gelince logo yazıya yapışmaz: küçülür, yer kalmazsa hiç konmaz
+    const uzun = { title: "Antrenmanlarını gönderenlerin değerlendirilmesi tamamlandı, sonuçlandırıldı", subtitle: "Uzun alt başlık ".repeat(10).trim() }, kare = { ratio: 1, nat: 600, uri: "x" }, kap = { art: true, plain: "p" };
+    const boy = [{ title: "Kısa" }, uzun, { ...uzun, subtitle: uzun.subtitle.repeat(3) }].map((x) => heroLogo(kap, kare, x)?.h ?? 0);
+    if (boy[0] !== 300 || !(boy[1] >= 200 && boy[1] < 300) || boy[2]) throw new Error(`uzun metinde logo: ${boy}`);
     const png = await sharp({ create: { width: 400, height: 200, channels: 3, background: "#1c3f94" } }).png().toBuffer(), dir = path.join(__dirname, "..", "out", "smoke-cizim");
     const [duz] = await renderPost({ slides: [{ type: "cover", title: "Deneme" }], photos: [a], category: "hyrox" }, path.join(dir, "a")), [logolu] = await renderPost({ slides: [{ type: "cover", title: "Deneme" }], photos: [a], eventLogo: { buf: png }, category: "hyrox" }, path.join(dir, "b"));
     const orta = async (f) => [...(await sharp(f).extract({ left: 640, top: 540, width: 4, height: 4 }).raw().toBuffer()).subarray(0, 3)];

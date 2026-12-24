@@ -1,1 +1,44 @@
-[]
+[
+  {
+    "id": "takvim-2027-ilk-yari",
+    "publishAt": "2026-12-24T18:30",
+    "urls": [
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/takvim-2027-ilk-yari/01.jpg",
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/takvim-2027-ilk-yari/02.jpg",
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/takvim-2027-ilk-yari/03.jpg",
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/takvim-2027-ilk-yari/04.jpg"
+    ],
+    "story": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/takvim-2027-ilk-yari-story/story.jpg",
+    "caption": "2027'nin ilk yarısındaki yarış takvimi.\n\nCrossFit Open kayıtları 7 Ocak'ta açılıyor, yarış 17 Şubat - 8 Mart arasında. Wonder Woman's Cup 6-7 Mart'ta İstanbul'da, X Challenge 2-4 Nisan'da Antalya'da.\n\nSen hangisine hazırlanıyorsun?\n\nKaynak: Yarışların resmi kayıt sayfaları\n\n#crossfit #hyrox #hibritportal",
+    "photos": [
+      "cizim:takvim-2027-ilk-yari"
+    ],
+    "title": "2027'nin ilk yarısında takvime yazılacak yarışlar",
+    "kind": "duyuru",
+    "category": "yaris",
+    "eventName": "",
+    "storyOk": false,
+    "quiet": true,
+    "until": "2027-01-06"
+  },
+  {
+    "id": "open-2027-tr-saati",
+    "publishAt": "2027-01-05T18:30",
+    "urls": [
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/open-2027-tr-saati/01.jpg",
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/open-2027-tr-saati/02.jpg",
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/open-2027-tr-saati/03.jpg",
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/open-2027-tr-saati/04.jpg"
+    ],
+    "story": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/open-2027-tr-saati-story/story.jpg",
+    "caption": "CrossFit Open 2027'nin takvimi, Türkiye saatiyle.\n\nKayıt 7 Ocak'ta saat 23.00'te açılıyor. 3 antrenman 17 Şubat, 24 Şubat ve 3 Mart'ta saat 23.00'te açıklanıyor.\n\nBu yıl Open'a katılacak mısın?\n\nKaynak: CrossFit Games\n\n#crossfit #crossfitopen #hibritportal",
+    "photos": [
+      "cizim:open-2027-tr-saati"
+    ],
+    "title": "CrossFit Open 2027'de hangi gün ne oluyor?",
+    "kind": "duyuru",
+    "category": "crossfit",
+    "eventName": "CrossFit Open 2027",
+    "storyOk": false
+  }
+]

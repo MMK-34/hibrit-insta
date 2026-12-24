@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-24T11:45:34.859Z",
-    "title": "Ha Thi Hau'nun Hong Kong 100 yarışından 2026 Dünya Patika Yarışları Şampiyonası'na uzanan yolculuğu.",
-    "url": "https://www.vietnam.vn/tr/ha-thi-hau-tu-dau-an-hong-kong-100-den-ngoi-vo-dich-world-trail-majors-2026",
-    "kind": "hikaye",
-    "fails": [
-      {
-        "model": "kitle",
-        "item": "kitle",
-        "note": "yurt dışı hikâye, Türk sporcu yok"
-      }
-    ]
-  },
-  {
     "at": "2026-11-25T04:46:25.246Z",
     "title": "CrossFit Just Added a Major Piece of Equipment to the 2027 Online Semifinals",
     "url": "https://thebarbellspin.com/crossfit-games/crossfit-just-added-a-major-piece-of-equipment-to-the-2027-online-semifinals/",
@@ -4251,6 +4238,19 @@
         "model": "tekrar",
         "item": "tekrar",
         "note": "aynı haber: Far East Throwdown 2027 için 3 aşamalı eleme açıklandı"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-24T07:43:45.283Z",
+    "title": "Antalya'nın 77 Yaşındaki Demir Adam’ından 5 Ayda 3 Maratonluk Başarı",
+    "url": "https://www.akdenizgercek.com.tr/antalya/antalyanin-77-yasindaki-demir-adamindan-5-ayda-3-maratonluk-basari/392104",
+    "kind": "hikaye",
+    "fails": [
+      {
+        "model": "kitle",
+        "item": "kitle",
+        "note": "yurt dışı hikaye, Türk sporcu yok"
       }
     ]
   }

@@ -9433,6 +9433,13 @@
         "ig:18071965991792921"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-24",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMitAFBVV95cUxON3k2NWdHWXdEMVI5VThLZTZ2WjJ5cE5XbmFoZ3dMS3RWQjNEaXMxeVVHRURld2JNYVd4eWNKRlM3QV8xT19WYnpWUlVSZXB1MGxjRkxRWGNKY2twQWlmbGR3Qk9fdnRSaDFzVkRydE1OTUxvcTNNRDg1YVJ6VVAwbjJhRjMyRmJYeVYtaFhSR2RhUzFCckNLbjBkdzdpZjNDQTZHUWRIS1F4R0V3QXRjR0s2SEg"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -9764,12 +9771,12 @@
       "summarySent": true
     },
     "2026-12-24": {
-      "drafts": 5,
+      "drafts": 6,
       "approved": 2,
-      "rejected": 3,
-      "aiCalls": 25,
-      "usd": 0.511,
-      "rejStreak": 2
+      "rejected": 4,
+      "aiCalls": 28,
+      "usd": 0.66,
+      "rejStreak": 3
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -9801,7 +9808,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-24T06:42:40.511Z",
+  "lastRunAt": "2026-12-24T07:42:30.209Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -9814,40 +9821,7 @@
       "at": "2026-11-09T17:42:33.300Z"
     }
   },
-  "pendingApprovals": {
-    "r75cb0199": {
-      "video": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/2026-12-21-kisa/r75cb0199/kisa-2026-12-21.mp4",
-      "caption": "Ravera üst üste 5. kez kazandı\n\nAyrıntılar profilde.\n\nGörüntüler: @elo_ravera\n\n#hibritportal #hyrox",
-      "kind": "reel",
-      "title": "Kısa duyuru: Ravera üst üste 5. kez kazandı",
-      "ids": [
-        "reel:r75cb0199"
-      ],
-      "photos": [],
-      "urls": [
-        "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/2026-12-21-kisa/r75cb0199/kisa-2026-12-21.mp4"
-      ],
-      "srcUrls": [],
-      "at": "2026-12-21T18:23:44.864Z",
-      "label": "REELS"
-    },
-    "rd4d56644": {
-      "video": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/2026-12-23-kisa/rd4d56644/kisa-2026-12-23.mp4",
-      "caption": "Helsinki'de kadınlarda 7 saniye\n\nAyrıntılar profilde.\n\nGörüntüler: @getfitgabby\n\n#hibritportal #hyrox",
-      "kind": "reel",
-      "title": "Kısa duyuru: Helsinki'de kadınlarda 7 saniye",
-      "ids": [
-        "reel:rd4d56644"
-      ],
-      "photos": [],
-      "urls": [
-        "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/2026-12-23-kisa/rd4d56644/kisa-2026-12-23.mp4"
-      ],
-      "srcUrls": [],
-      "at": "2026-12-23T16:07:44.170Z",
-      "label": "REELS"
-    }
-  },
+  "pendingApprovals": {},
   "dmSeen": [
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzA5NzI2NDYyODY3ODM3ODMyNDg2NzA4NjE3MzYwMTc5MgZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzA5ODE3MDc1NzY4OTY1NjU1NTY4MzI4NjQxMDU5MjI1NgZDZD",

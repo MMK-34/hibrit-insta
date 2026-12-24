@@ -880,10 +880,10 @@ try {
     // Günlük sınır post sayar: silinen post ve aynı posttaki 2. çizim sayılmaz
     if (cizimSayisi([...posts, { day: gun, deleted: "x", photos: ["cizim:kutu"] }, { day: gun, photos: ["cizim:kutu", "cizim:sure"] }], gun) !== 2) throw new Error("günlük sayı");
     // Yalnızca haber türlerinde, sporcu haberi değilse ve günlük sınır dolmadıysa; sınır 0 ise kapalı
-    const olur = [cizimOlur(post, "haber", posts, gun, 2), cizimOlur(post, "haber", posts, gun, 1), cizimOlur(post, "haber", [], gun, 0), cizimOlur(post, "bilgi", [], gun, 3), cizimOlur({ ...post, athleteName: "X" }, "haber", [], gun, 3), cizimOlur({ ...post, athleteInstagram: "x" }, "haber", [], gun, 3)].map(Number).join("");
-    if (olur !== "100000") throw new Error(`izin: ${olur}`);
+    const olur = [cizimOlur(post, "haber", posts, gun, 2), cizimOlur(post, "haber", posts, gun, 1), cizimOlur(post, "haber", [], gun, 0), cizimOlur(post, "bilgi", [], gun, 3), cizimOlur({ ...post, athleteName: "X" }, "haber", [], gun, 3), cizimOlur({ ...post, athleteInstagram: "x" }, "haber", [], gun, 3), cizimOlur({ ...post, noArt: true }, "haber", [], gun, 3)].map(Number).join("");
+    if (olur !== "1000000") throw new Error(`izin: ${olur}`);
     const c = { art: true }, f = { specific: true };
-    if (cizimKurali(post, [c], "duyuru") || !cizimKurali(post, [c, f], "duyuru") || !cizimKurali({ athleteName: "X" }, [c], "haber") || !cizimKurali(post, [c], "stok")) throw new Error("fotoğraf kuralı");
+    if (cizimKurali(post, [c], "duyuru") || !cizimKurali(post, [c, f], "duyuru") || !cizimKurali({ athleteName: "X" }, [c], "haber") || !cizimKurali({ noArt: true }, [c], "haber") || !cizimKurali(post, [c], "stok")) throw new Error("fotoğraf kuralı");
     // Art arda aynı çizim gelmez; her spor dalının çizimi vardır ve hepsi çizilir
     let used = []; for (let i = 0; i < 6; i++) { const ad = `cizim:${cizimSec("crossfit", used)}`; if (ad === used.at(-1)) throw new Error("aynı çizim art arda"); used.push(ad); }
     if (new Set(used).size !== 3) throw new Error(`çeşit: ${used}`);

@@ -44,7 +44,7 @@ const CIZIM = {
 const DAL = {
   crossfit: ["halter", "halka", "kutu"], kuvvet: ["halter", "kutu"], olimpik: ["halter", "sure"],
   hyrox: ["kizak", "top", "sure"], fonksiyonel: ["kutu", "kizak", "top"],
-  kosu: ["pist", "sure"], yaris: ["pist", "sure"], doga: ["dag"], su: ["dalga"],
+  kosu: ["pist", "sure"], yaris: ["pist", "sure"], doga: ["dag", "sure"], su: ["dalga", "sure"],
 };
 
 const zemin = () => {
@@ -78,10 +78,10 @@ const cizimli = (p) => (p.photos ?? []).filter((id) => String(id).startsWith("ci
 export const cizimGecmisi = (posts) => (posts ?? []).flatMap(cizimli);
 /** O gün yayında olan çizimli post sayısı (denetimde silinen post sayılmaz) */
 export const cizimSayisi = (posts, day) => (posts ?? []).filter((p) => p.day === day && !p.deleted && cizimli(p).length).length;
-export const cizimOlur = (post, kind, posts, day, max) => TUR.includes(kind) && !post.athleteName && !post.athleteInstagram && cizimSayisi(posts, day) < (max ?? 0);
+export const cizimOlur = (post, kind, posts, day, max) => TUR.includes(kind) && !post.noArt && !post.athleteName && !post.athleteInstagram && cizimSayisi(posts, day) < (max ?? 0);
 /** Fotoğraf kuralının çizimli hali: sorun yoksa "" */
 export function cizimKurali(post, photos, kind) {
   if (!photos.every((p) => p.art)) return "kendi çizimimiz ile fotoğraf karışmış";
-  if (post.athleteName) return `sporcu haberi (${post.athleteName}) çizimle paylaşılmaz`;
+  if (post.athleteName || post.noArt) return `sporcu haberi (${post.athleteName || "adı düzeltmede silindi"}) çizimle paylaşılmaz`;
   return TUR.includes(kind) ? "" : `${kind || "bu"} postu çizimle paylaşılmaz`;
 }

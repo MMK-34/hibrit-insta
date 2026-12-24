@@ -764,6 +764,7 @@ async function prepareVerified(pick, srcItems, sourceName, { cacheSystem = false
   };
   for (let attempt = 1; attempt <= 2; attempt++) {
     let draft = await writePost(pick, srcItems, feedback, { cacheSystem, near });
+    const athlete = !!(draft.athleteName || draft.athleteInstagram); // düzeltme adı silse de sporcu haberi çizimle çıkmaz
     wroteDraft = true; onWritten?.();
     if (attempt === 1) await push(`Postu hazırlıyorum: ${String(srcItems[0].title).slice(0, 120)}`, { title: "Yazılıyor" });
     if (!draft.factsOk) {
@@ -840,7 +841,7 @@ async function prepareVerified(pick, srcItems, sourceName, { cacheSystem = false
     // (elenen habere görsel çağrısı harcanmaz). Fotoğrafın konuya uygunluğunu görsel denetim (screenPhotos) ve tasarım denetimi yapar.
     // Yazarın kanıt gösterip bizim de açamadığımız sayfa; resmî kaydın kendi sayfası (hyrox.com bize 403 veriyor) sayılmaz, metni zaten elimizde
     const unread = evidenceUrls(draft.evidence, [...known, ...own]).some((u) => !evidence.some((x) => x.url === u));
-    let gate, fixes = 0, prevFails = []; const athlete = !!g.post.athleteName; // düzeltme adı silse de sporcu haberi çizimle çıkmaz
+    let gate, fixes = 0, prevFails = [];
     for (;;) {
       gate = await verifyGate(g.post, { sourceUrls, photos: [], sourceName: srcName, referenceData, sourceTexts, referenceIsSource, skipItems: ["gorsel"], previousFails: prevFails, unread, dm: srcItems.some((s) => s.id.startsWith("dm:")) });
       // Doğrulayıcı API hatası (Gemini yoğun vb.) haberi elemez: sonraki çalışmada yeniden denenir
@@ -890,8 +891,9 @@ async function prepareVerified(pick, srcItems, sourceName, { cacheSystem = false
         return (s.images ?? []).map((img) => (typeof img === "string" ? { url: img, from, own } : { url: img?.url, from: img?.from ?? from, own }));
       });
       const ownAccount = igSrc?.curated ? igSrc.handle : "";
-      let photos = await pickPhotos({ post: g.post, pages: [g.post.officialSite, ...srcItems.map((x) => x.url), ...(draft.evidence ?? []).map((x) => x.url)], topic, want: Math.min(g.post.slides.length, 7), category: pick.category, kind: pick.kind, images: directImages, ownAccount });
-      if (!photos.length && !athlete && artCoverOk(g.post, pick.publishKind ?? pick.kind)) { photos = await artCover(pick.category); log(`Habere ait fotoğraf bulunamadı; kapak kendi çizimimizle (${photos[0].id}).`); }
+      let photos = await pickPhotos({ post: g.post, pages: [g.post.officialSite, ...srcItems.map((x) => x.url), ...(draft.evidence ?? []).map((x) => x.url)], topic, want: Math.min(g.post.slides.length, 7), category: pick.category, kind: pick.publishKind ?? pick.kind, images: directImages, ownAccount });
+      if (athlete) g.post.noArt = true;
+      if (!photos.length && artCoverOk(g.post, pick.publishKind ?? pick.kind)) { photos = await artCover(pick.category); log(`Habere ait fotoğraf bulunamadı; kapak kendi çizimimizle (${photos[0].id}).`); }
       if (!photos.length) { log(`Foto bulunamadı (kategori ${pick.category}, sorgular: ${(g.post.imageQueries ?? []).join(" | ")}).`); lastFails = [{ model: "foto", item: "gorsel", note: "metin doğrulandı ama habere ait uygun fotoğraf bulunamadı" }]; break; }
       await push(`Doğrulama geçti, görseller hazırlanıyor: ${String(g.post.slides[0]?.title ?? "").slice(0, 120)}`, { title: "Doğrulandı" });
       bump("approved");

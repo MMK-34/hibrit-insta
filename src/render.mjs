@@ -235,10 +235,18 @@ function head2(text, size, hl = "") {
   return `<div style="display:flex;flex-wrap:wrap;font-family:Head;font-weight:800;font-size:${size}px;line-height:0.95;color:${C.paper}">${words.map((w) => `<div style="display:flex;margin-right:${Math.round(size * 0.2)}px;color:${[...hw].some((h) => (bare(h).length >= 2 ? bare(w).startsWith(bare(h)) : bare(h) !== "" && bare(w) === bare(h))) ? C.red : C.paper}">${esc(w)}</div>`).join("")}</div>`;
 }
 
+/** Fotoğrafsız haberde etkinliğin logosu kapağın ana görseli olur (çizim yerine sade zemin). Küçük logo büyütülünce bulanıklaşır: o zaman yalnızca çizim kalır. */
+export function heroLogo(photo, l) {
+  if (!photo?.art || !photo.plain || !l) return null;
+  const w = Math.round(Math.min(l.round ? 300 : 600, 300 * l.ratio, (l.nat ?? 0) * 1.5));
+  return w >= 220 || w / l.ratio >= 200 ? { ...l, w, h: Math.round(w / l.ratio) } : null;
+}
+const heroHtml = (l) => `<div style="display:flex;flex:1;align-items:center;justify-content:center"><div style="display:flex;border-radius:${l.round ? 999 : 24}px;overflow:hidden;border:4px solid ${C.paper}${l.tile ? "" : `;background:${l.chip};padding:34px 44px`}"><img src="${l.uri}" style="width:${l.w}px;height:${l.h}px" /></div></div>`;
+
 const T = {
-  cover2: (s, ctx) => frame({ ...ctx, photo: ctx.photo ? { ...ctx.photo, uri: ctx.photo.fullUri ?? ctx.photo.uri } : null, photoMode: ctx.photo?.art ? "art" : "full2", footerRight: ctx.total > 1 ? "KAYDIR →" : ctx.date, inner: `
+  cover2: (s, ctx) => frame({ ...ctx, photo: ctx.photo ? { ...ctx.photo, uri: ctx.hero ? ctx.photo.plain : ctx.photo.fullUri ?? ctx.photo.uri } : null, photoMode: ctx.photo?.art ? "art" : "full2", footerRight: ctx.total > 1 ? "KAYDIR →" : ctx.date, inner: `
     <div style="display:flex;flex-direction:column;justify-content:flex-end;flex:1;padding-bottom:44px">
-      ${ctx.eventLogo ? `<div style="display:flex;align-self:flex-start;margin-bottom:30px;border-radius:${ctx.eventLogo.round ? 999 : 16}px;overflow:hidden;border:3px solid ${C.paper}${ctx.eventLogo.tile ? "" : `;background:${ctx.eventLogo.chip};padding:16px 22px`}"><img src="${ctx.eventLogo.uri}" style="width:${Math.round(ctx.eventLogo.w * 0.7)}px;height:${Math.round(ctx.eventLogo.h * 0.7)}px" /></div>` : ""}
+      ${ctx.hero ? heroHtml(ctx.hero) : ctx.eventLogo ? `<div style="display:flex;align-self:flex-start;margin-bottom:30px;border-radius:${ctx.eventLogo.round ? 999 : 16}px;overflow:hidden;border:3px solid ${C.paper}${ctx.eventLogo.tile ? "" : `;background:${ctx.eventLogo.chip};padding:16px 22px`}"><img src="${ctx.eventLogo.uri}" style="width:${Math.round(ctx.eventLogo.w * 0.7)}px;height:${Math.round(ctx.eventLogo.h * 0.7)}px" /></div>` : ""}
       ${pill(ctx, s.kicker)}
       ${s.stat ? `<div style="display:flex;align-items:flex-end;margin-bottom:10px"><div style="display:flex;font-family:Head;font-weight:800;font-size:${String(s.stat).length > 5 ? 190 : 240}px;line-height:0.85;color:${C.paper}">${esc(s.stat)}</div>${s.statLabel ? `<div style="display:flex;font-family:Body;font-weight:700;font-size:28px;letter-spacing:2px;color:${C.red};margin-left:22px;margin-bottom:18px;max-width:360px">${esc(trUpper(s.statLabel))}</div>` : ""}</div>` : ""}
       ${head2(s.title, headSize(s.title, s.stat ? 130 : 172), s.hl)}
@@ -365,7 +373,7 @@ export async function logoBox(buf, round = false) {
     if (data[i + 3] < 200) transparent++;
   }
   const light = cnt > 0 && sum / cnt > 150;
-  return { uri: `data:image/png;base64,${buf.toString("base64")}`, ratio: info.width / info.height, round, tile: round || transparent / (info.width * info.height) < 0.02,
+  return { uri: `data:image/png;base64,${buf.toString("base64")}`, ratio: info.width / info.height, round, nat: info.width, tile: round || transparent / (info.width * info.height) < 0.02,
     chip: light ? C.ink : C.paper, border: light ? C.line : C.paper };
 }
 
@@ -412,7 +420,7 @@ export async function renderPost(post, outDir) {
   fs.mkdirSync(outDir, { recursive: true });
   const total = post.slides.length;
   const photos = [];
-  for (const p of post.photos ?? []) photos.push(p.art ? { uri: `data:image/jpeg;base64,${p.buf.toString("base64")}`, art: true } : { ...(await toUri(p.buf, p.focus)), credit: p.credit });
+  for (const p of post.photos ?? []) photos.push(p.art ? { uri: `data:image/jpeg;base64,${p.buf.toString("base64")}`, plain: p.plain ? `data:image/jpeg;base64,${p.plain.toString("base64")}` : "", art: true } : { ...(await toUri(p.buf, p.focus)), credit: p.credit });
   // Etkinlik logosu kapakta belirgin gösterilir (kullanıcı isteği: daha büyük ve görünür).
   //  - Saydam zeminli logo: renk kontrastına göre açık ya da koyu rozet içinde, yükseklik 120px (geniş logolar en çok 520px)
   //  - Saydam olmayan kare/fotoğraf logo (ör. Instagram profil görseli): rozetsiz, köşeleri yuvarlatılmış 190px kare karo
@@ -427,7 +435,7 @@ export async function renderPost(post, outDir) {
     // Kullanıcı kuralı (2026-11-11): karoselde her slaytın fotoğrafı farklı; fotoğraf yetmezse slayt fotoğrafsız (tekrar yok)
     const photo = photos[i] ?? null;
     const location = [post.country, post.place].filter(Boolean).join(" · ").slice(0, 48);
-    const buf = await renderSlide(post.slides[i], { style: post.style, location, cat: post.category, index: i + 1, total, source: post.source, date: post.dateLabel, photo, eventLogo: i === 0 ? eventLogo : null });
+    const buf = await renderSlide(post.slides[i], { style: post.style, location, cat: post.category, index: i + 1, total, source: post.source, date: post.dateLabel, photo, eventLogo: i === 0 && !photo?.plain ? eventLogo : null, hero: i === 0 ? heroLogo(photo, eventLogo) : null });
     const f = path.join(outDir, `${String(i + 1).padStart(2, "0")}.jpg`);
     fs.writeFileSync(f, buf);
     files.push(f);

@@ -871,6 +871,32 @@ try {
     const p = await articlePage("https://thebarbellspin.com/haber-1/?utm=x");
     if (!asked || !/Orlando/.test(p.text)) throw new Error(`akış metni alınamadı (sayfa ${asked} kez istendi): ${JSON.stringify(p).slice(0, 160)}`);
   });
+
+  // 21) Kendi fotoğrafı bulunamayan doğrulanmış haber: kapak kendi çizimimizle çıkar, haber kaybolmaz (cizim.mjs)
+  await check("cizim.mjs fotoğrafsız haber kapağı", async () => {
+    const { CIZIMLER, cizimGecmisi, cizimKurali, cizimOlur, cizimSec, haberCizimi } = mods.get("cizim.mjs"), { CATEGORY, heroLogo, renderPost } = mods.get("render.mjs");
+    const post = { eventName: "French Throwdown" }, gun = "2026-12-24", posts = [{ day: "2026-12-23", photos: ["cizim:halter"] }, { day: gun, photos: ["event:x", "cizim:halka"] }];
+    if (cizimGecmisi(posts).join() !== "cizim:halter,cizim:halka" || cizimGecmisi(posts, gun).join() !== "cizim:halka") throw new Error("geçmiş");
+    // Yalnızca haber türlerinde, sporcu haberi değilse ve günlük sınır dolmadıysa; sınır 0 ise kapalı
+    const olur = [cizimOlur(post, "haber", posts, gun, 2), cizimOlur(post, "haber", posts, gun, 1), cizimOlur(post, "haber", [], gun, 0), cizimOlur(post, "bilgi", [], gun, 3), cizimOlur({ ...post, athleteName: "X" }, "haber", [], gun, 3)].map(Number).join("");
+    if (olur !== "10000") throw new Error(`izin: ${olur}`);
+    const c = { art: true }, f = { specific: true };
+    if (cizimKurali(post, [c], "duyuru") || !cizimKurali(post, [c, f], "duyuru") || !cizimKurali({ athleteName: "X" }, [c], "haber") || !cizimKurali(post, [c], "stok")) throw new Error("fotoğraf kuralı");
+    // Art arda aynı çizim gelmez; her spor dalının çizimi vardır ve hepsi çizilir
+    let used = []; for (let i = 0; i < 6; i++) { const ad = `cizim:${cizimSec("crossfit", used)}`; if (ad === used.at(-1)) throw new Error("aynı çizim art arda"); used.push(ad); }
+    if (new Set(used).size !== 3) throw new Error(`çeşit: ${used}`);
+    for (const k of Object.keys(CATEGORY)) if (!CIZIMLER.includes(cizimSec(k))) throw new Error(`çizimi yok: ${k}`);
+    const a = await haberCizimi("hyrox"), m = await sharp(a.buf).metadata();
+    if (m.width !== 1080 || m.height !== 1350 || !a.art || a.id !== "cizim:kizak" || a.buf.equals(a.plain)) throw new Error("çizim biçimi");
+    // Etkinliğin logosu yeterince büyükse kapağın ana görseli olur; küçük logo ve fotoğraflı kapak değişmez
+    const l = { ratio: 2, nat: 600, uri: "x" };
+    if (heroLogo({ art: true, plain: "p" }, l)?.w !== 600 || heroLogo({ art: true, plain: "p" }, { ...l, nat: 90 }) || heroLogo({ uri: "f" }, l) || heroLogo({ art: true }, l)) throw new Error("büyük logo");
+    const png = await sharp({ create: { width: 400, height: 200, channels: 3, background: "#1c3f94" } }).png().toBuffer(), dir = path.join(__dirname, "..", "out", "smoke-cizim");
+    const [duz] = await renderPost({ slides: [{ type: "cover", title: "Deneme" }], photos: [a], category: "hyrox" }, path.join(dir, "a")), [logolu] = await renderPost({ slides: [{ type: "cover", title: "Deneme" }], photos: [a], eventLogo: { buf: png }, category: "hyrox" }, path.join(dir, "b"));
+    const orta = async (f) => [...(await sharp(f).extract({ left: 640, top: 540, width: 4, height: 4 }).raw().toBuffer()).subarray(0, 3)];
+    const [x, y] = [await orta(duz), await orta(logolu)]; fs.rmSync(dir, { recursive: true, force: true });
+    if (!(y[2] > 110 && y[2] > y[0] + 60) || x[2] > 90) throw new Error(`logo kapakta büyük durmuyor: ${x} / ${y}`);
+  });
 } finally {
   if (safeNetMod && origDispatch) safeNetMod.SAFE_AGENT.dispatch = origDispatch;
   globalThis.fetch = origFetch;

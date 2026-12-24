@@ -25,7 +25,7 @@ const GENERIC_WORDS = new Set(["hyrox", "crossfit", "open", "games", "game", "ra
   "sampiyonasi", "sampiyona", "series", "seri", "cup", "kupa", "fitness", "throwdown", "festival", "run", "kosu", "kosusu", "ultra", "trail", "half", "yari", "elite", "pro", "season", "sezon",
   "semifinal", "semifinals", "final", "finals", "qualifier", "eleme", "online", "the", "and", "international", "uluslararasi", "turkiye", "turkey", "edition", "event", "etkinlik",
   // çok etkinlikli seri markaları da ayırt edici değildir (NOSTOK tur 3)
-  "athx", "spartan", "ironman", "project", "major", "majors", "doubles", "relay", "dunya", "oyunlari", "wodapalooza", "tyr", "salomon", "corendon", "puma", "adidas", "nike", "garmin", "city", "utmb", "by", "of", "avrupa", "european", "europe"]);
+  "athx", "spartan", "ironman", "project", "major", "majors", "doubles", "relay", "dunya", "oyunlari", "wodapalooza", "tyr", "gymreapers", "beach", "salomon", "corendon", "puma", "adidas", "nike", "garmin", "city", "utmb", "by", "of", "avrupa", "european", "europe"]);
 const normTxt = (v) => String(v ?? "").toLocaleLowerCase("tr").normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/ı/g, "i")
   .replace(/&(#\d+|#x[0-9a-f]+|[a-z]+);/gi, " ");
 export function eventTokens(eventName) {
@@ -62,7 +62,7 @@ export function matchEvent(eventName, text) {
   // Metindeki tek sözcükler + ikili bitişik öbekler ("new york" -> "newyork")
   const grams = new Set([...words, ...words.slice(1).map((w, i) => words[i] + w), ...words.slice(2).map((w, i) => words[i] + words[i + 1] + w)]);
   // Tam sözcük eşleşmesi; 5+ harfli öbek hashtag içinde başta/sonda da sayılır (#HYROXISTANBUL)
-  const hit = (p) => grams.has(p) || ["hyrox", "athx", "crossfit", "spartan", "ironman"].some((b) => grams.has(b + p))
+  const hit = (p) => grams.has(p) || ["hyrox", "athx", "crossfit", "spartan", "ironman", "wodapalooza"].some((b) => grams.has(b + p))
     || (p.length >= 5 && [...grams].some((g) => g.length > p.length && g.length <= p.length + 10 && (g.startsWith(p) || g.endsWith(p))));
   if (keep.length) return keep.some((p) => (ALIASES.find((g) => g.includes(p)) ?? [p]).some(hit));
   // Ayırt edici sözcük yoksa adın tüm sözcükleri (en az 2) geçmeli: "CrossFit Games" ≠ "CrossFit Open"; "X Challenge" tek sözcük → eşleşmez
@@ -90,6 +90,16 @@ export function eventAccounts(eventName, handles) {
     for (const w of ev) if (rest.includes(w)) { rest = rest.replace(w, " "); hit = true; }
     return hit && !rest.replace(/the|official|turkiye|tr|cf|by/g, "").trim();
   })).sort((a, b) => Number(MULTI_EVENT_ACCOUNTS.has(a)) - Number(MULTI_EVENT_ACCOUNTS.has(b)));
+}
+const WZA_CITIES = [/miami/, /socal|huntington|california/, /mexico|meksika/]; // ilki ana yarış
+/**
+ * @wodapalooza'nın başka şehirdeki yarışının paylaşımı mı? Miami (ana yarış) haberinde yalnızca öteki şehirleri anan paylaşım atlanır, şehir anmayanlar
+ * Miami'nindir; SoCal ve Mexico haberinde paylaşım o şehri anmalıdır. Adda şehir yoksa ayrım yapılmaz.
+ */
+export function otherWodapalooza(handle, eventName, caption) {
+  const [ev, cap] = [eventName, caption].map((t) => WZA_CITIES.map((re) => re.test(normTxt(t))));
+  if (!/^wodapalooza$/i.test(String(handle ?? "")) || !ev.includes(true) || cap.some((c, i) => c && ev[i])) return false;
+  return !ev[0] || cap.includes(true);
 }
 const SKIP_IMG = /logo|icon|favicon|avatar|sprite|placeholder|blank|spacer|pixel|badge|banner-ad|\/ads?\/|emoji|flag|\.svg(\?|$)|\.gif(\?|$)/i;
 
@@ -150,6 +160,7 @@ async function instagramMedia(username, eventName = "", ownAccount = "") {
     for (const m of j?.business_discovery?.media?.data ?? []) {
       if (Date.parse(m.timestamp ?? 0) < cutoff) continue;
       if (multi && !matchEvent(eventName, m.caption ?? "")) continue;
+      if (otherWodapalooza(u, eventName, m.caption ?? "")) continue;
       if (m.media_type === "IMAGE" && m.media_url) urls.push(m.media_url);
       for (const c of m.children?.data ?? []) if (c.media_type === "IMAGE" && c.media_url) urls.push(c.media_url);
     }

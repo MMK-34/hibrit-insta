@@ -424,14 +424,19 @@ try {
 
   // 12c) event-photos.mjs: videoda yalnızca anlatılan yarışın hesabı (2026-12-01: İstanbul Yarı Maratonu -> @bodrumyarimaratonu)
   await check("event-photos.mjs eventAccounts", async () => {
-    const { eventAccounts, eventTokens } = mods.get("event-photos.mjs"), { IG_WATCH } = mods.get("ig-watch.mjs");
+    const { eventAccounts, eventTokens, matchEvent, otherWodapalooza } = mods.get("event-photos.mjs"), { IG_WATCH } = mods.get("ig-watch.mjs");
     for (const [ev, want] of [["Türkiye İş Bankası 22. İstanbul Yarı Maratonu", ""], ["Valencia Maratonu", ""], ["48. İstanbul Maratonu", ""], ["Bodrum Ultra Maratonu", ""], ["Salomon Cappadocia Magic Trails", "cappadociaultratrail"], ["CrossFit Hybrid Level 2 İstanbul", ""], ["Uluslararası CrossFit Şampiyonası", ""], ["CrossFit Open 2027", ""], ["HYROX x PUMA Challenge İstanbul", ""], ["X PUMA Challenge", ""], ["X-Challenge Antalya", "xchallenge.tr"], ["Hybrid X İzmir", "hybridx_turkiye"], ["TYR Wodapalooza", "wodapalooza"], ["World Fitness Project Finals", "worldfitnessproject"], ["Uludağ Premium Ultra", "uludagultratrail"], ["Uludağ Kayak Kupası", ""], ["Likya Yolu Ultra", "lycianwayultramarathon"], ["Norwegian Showdown", ""],
       ["10. Uluslararası Bodrum Yarı Maratonu", "bodrumyarimaratonu"], ["Uluslararası Trabzon Yarı Maratonu", "trabzonyarimaratonu"], ["Kapadokya Ultra Trail", "cappadociaultratrail"], ["Runtalya 2027", "runtalyamarathon"], ["X Challenge 2027", "xchallenge.tr"], ["Athens Throwdown 2027", "athensthrowdown"],
       ["Kaçkar by UTMB", "kackarbyutmb"], ["Wolf Haven Competition", "wolfhavencf"], ["Italian Showdown", "italianshowdown"], ["Wodapalooza Mexico", "wodapalooza"], ["", ""],
       ["Likya Yolu Ultra Maratonu", "lycianwayultramarathon"], ["Bodrum Yarı Maraton", "bodrumyarimaratonu"], ["Trabzon Half Marathon", "trabzonyarimaratonu"], ["Kaçkar UTMB", "kackarbyutmb"], ["Bodrum Maratonu", ""], ["İstanbul Yarı Maraton", ""], ["CrossFit French Throwdown", "frenchthrowdown"], ["Uludağ Premium Ultra Trail", "uludagultratrail"]]) {
       const got = eventAccounts(ev, IG_WATCH).join(" "); if (got !== want) throw new Error(`${ev} -> ${got}`);
     }
-    if (eventTokens("TYR Wodapalooza").length) throw new Error("TYR sponsor adı yarışı ayırt eden sözcük sayıldı");
+    for (const ad of ["TYR Wodapalooza", "Gymreapers Wodapalooza 2027"]) if (eventTokens(ad).length) throw new Error(`sponsor adı yarışı ayırt eden sözcük sayıldı: ${ad}`);
+    // Aynı serinin başka şehirdeki yarışı: sponsor adı ya da "beach" tek başına yetmez
+    for (const [metin, want] of [["Gymreapers Wodapalooza SoCal, Huntington Beach", false], ["Gymreapers Wodapalooza Miami finals", true], ["Finals #WodapaloozaMiami", true]]) if (matchEvent("Gymreapers Wodapalooza Miami Beach 2027", metin) !== want) throw new Error(`Wodapalooza Miami ~ ${metin}`);
+    for (const [h, ad, metin, want] of [["wodapalooza", "Wodapalooza Miami Beach", "SoCal, Huntington Beach day 2", true], ["wodapalooza", "Wodapalooza Miami Beach", "Day 2 is underway!", false], ["wodapalooza", "Wodapalooza Miami Beach", "From SoCal to Miami", false], ["Wodapalooza", "Wodapalooza Mexico", "Day 2 is underway!", true],
+      ["wodapalooza", "Wodapalooza Mexico", "WZA México final", false], ["wodapalooza", "Wodapalooza 2027", "SoCal", false], ["wodapalooza", "Wodapalooza SoCal", "Finals #WodapaloozaSoCal", false], ["wodapalooza", "Wodapalooza SoCal", "Day 2 in Huntington Beach, California", false],
+      ["wodapalooza", "Wodapalooza Meksika", "WZA México", false], ["wodapalooza", "Wodapalooza Miami", "From #WodapaloozaSoCal to #WodapaloozaMiami", false], ["wodapalooza", "WODAPALOOZA MİAMİ", "Day 2 is underway!", false], ["wodapalooza", "Wodapalooza Miami", "WZA Me\u0301xico final", true], ["athensthrowdown", "Athens Throwdown 2027", "SoCal", false], ["", "Wodapalooza Miami", "", false]]) if (otherWodapalooza(h, ad, metin) !== want) throw new Error(`@${h} ${ad} ~ ${metin}`);
   });
 
   // 13) guard.mjs: 'giriş seviyesi' ve boş country ile yurt dışı ATHX reddi (G18)

@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-25T04:46:31.481Z",
-    "title": "The Nike Super Shoe HYROX World Champion Dylan Scott Has Raced In Is Under $150",
-    "url": "https://www.boxrox.com/nike-vaporfly-4-black-friday-deal-hyrox/",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "tekrar",
-        "item": "tekrar",
-        "note": "aynı haber: PUMA, HYROX için özel yarış ayakkabısını duyurdu"
-      }
-    ]
-  },
-  {
     "at": "2026-11-25T04:48:06.880Z",
     "title": "ERTELEME BİLGİLENDİRMESİ",
     "url": "https://taf.org.tr/erteleme-bilgilendirmesi/",
@@ -4251,6 +4238,19 @@
         "model": "ön eleme",
         "item": "ön eleme",
         "note": "Paylaşımda yalnızca yılbaşı hediyesi çağrısı ve takım kaydı ücreti var; etkinlik adı, tarih ya da yer gibi somut haber bilgisi yok, reklam/kayıt çağrısı niteliğinde."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-24T12:45:17.888Z",
+    "title": "@germanthrowdown Instagram paylaşımı: EVERY GREAT MOMENT STARTS WITH THE DECISION TO TRY. 🔥 ",
+    "url": "https://www.instagram.com/p/DhQnG1sRGam/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "foto",
+        "item": "gorsel",
+        "note": "metin doğrulandı ama habere ait uygun fotoğraf bulunamadı"
       }
     ]
   }

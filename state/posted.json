@@ -9447,6 +9447,13 @@
         "ig:18449350684179141"
       ],
       "skipped": "ön eleme"
+    },
+    {
+      "day": "2026-12-24",
+      "ids": [
+        "ig:18366035143216427"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -9778,12 +9785,12 @@
       "summarySent": true
     },
     "2026-12-24": {
-      "drafts": 6,
+      "drafts": 7,
       "approved": 2,
-      "rejected": 4,
-      "aiCalls": 33,
-      "usd": 0.68,
-      "rejStreak": 3,
+      "rejected": 5,
+      "aiCalls": 38,
+      "usd": 0.788,
+      "rejStreak": 4,
       "prechecked": 1
     }
   },
@@ -9816,7 +9823,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-24T11:42:58.403Z",
+  "lastRunAt": "2026-12-24T12:42:33.937Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -10051,10 +10058,10 @@
       "t": "@bodrumyarimaratonu Instagram paylaşımı: Herkes tatili bitirip evine dönerken, sezonun son büyük tatilinde sen de Bodrum’da ol; üstelik parkuru beraber adımladı",
       "u": "https://www.instagram.com/p/DhR8qR1DUhv/",
       "first": "2026-12-24T06:44:16.291Z",
-      "n": 2,
+      "n": 3,
       "st": "",
       "why": "",
-      "last": "2026-12-24T09:43:59.246Z"
+      "last": "2026-12-24T12:44:37.331Z"
     },
     "ig:17970839708983272": {
       "t": "@crossfitgames Instagram paylaşımı: Open Announcement 27.2, presented by velitessport, live from the house the Panchiks built!",
@@ -10070,10 +10077,10 @@
       "t": "@wodapalooza Instagram paylaşımı: We’re closing out Holiday Haul with our biggest drop of the season: THE ULTIMATE PRIZE PACK",
       "u": "https://www.instagram.com/p/DhOe5xZBQDR/",
       "first": "2026-12-24T06:44:16.291Z",
-      "n": 1,
+      "n": 2,
       "st": "",
       "why": "",
-      "last": "2026-12-24T06:44:16.291Z"
+      "last": "2026-12-24T12:44:37.331Z"
     },
     "ig:18127267171984965": {
       "t": "@frenchthrowdown Instagram paylaşımı: Your first competition could be the FTD27! 👀",
@@ -10089,10 +10096,11 @@
       "t": "@germanthrowdown Instagram paylaşımı: EVERY GREAT MOMENT STARTS WITH THE DECISION TO TRY. 🔥 ",
       "u": "https://www.instagram.com/p/DhQnG1sRGam/",
       "first": "2026-12-24T06:44:16.291Z",
-      "n": 1,
-      "st": "",
-      "why": "",
-      "last": "2026-12-24T06:44:16.291Z"
+      "n": 2,
+      "st": "elendi",
+      "why": "gorsel: metin doğrulandı ama habere ait uygun fotoğraf bulunamadı",
+      "last": "2026-12-24T12:44:37.331Z",
+      "at": "2026-12-24T12:45:17.995Z"
     },
     "ig:18071965991792921": {
       "t": "@fareastthrowdown Instagram paylaşımı: .",

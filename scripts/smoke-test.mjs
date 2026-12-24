@@ -199,6 +199,15 @@ try {
     if (meta.format !== "jpeg" || meta.width !== 1080 || meta.height !== 1350) {
       throw new Error(`beklenmeyen kapak biçimi: ${meta.format} ${meta.width}x${meta.height}`);
     }
+    // Saydam logo zeminsiz çizilmez: koyu logo açık, açık logo koyu rozete konur; kendi zemini olan logo rozetsizdir (23 Aralık 2026, HYROX amblemi okunmadı)
+    const logo = (fill, bg = "none") => sharp(Buffer.from(`<svg width="300" height="150" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="150" fill="${bg}"/><rect x="60" y="20" width="180" height="110" fill="${fill}"/></svg>`)).png().toBuffer();
+    const koyu = await renderMod.logoBox(await logo("#000")), acik = await renderMod.logoBox(await logo("#fff")), karo = await renderMod.logoBox(await logo("#fff", "#123"));
+    if (!(await renderMod.logoBox(await logo("#000"), true)).tile) throw new Error("yuvarlak profil logosu rozete kondu");
+    if (koyu.tile || acik.tile || !karo.tile || koyu.chip === acik.chip || koyu.ratio !== 2) throw new Error(`logo rozeti: ${JSON.stringify([koyu, acik, karo].map(({ uri: _u, ...x }) => x))}`);
+    const cizim = async (l) => { const { data, info } = await sharp(await renderMod.renderSlide({ type: "cover", kicker: "x", title: "Test" }, { cat: "hyrox", index: 1, total: 1, date: "", location: "", photo: null, eventLogo: { ...l, w: 240, h: 120 } })).grayscale().raw().toBuffer({ resolveWithObject: true });
+      let n = 0; for (let y = 0; y < info.height; y++) if (data[(y * info.width + 100) * info.channels] > 200) n++; return n; };
+    const [k, a] = [await cizim(koyu), await cizim(acik)];
+    if (k < 90 || a > 40) throw new Error(`logo zemini çizilmedi (açık piksel satırı: koyu logo ${k}, açık logo ${a})`);
   });
 
   // 4) countdown.mjs: Türkçe büyük harf eşleşmesi + seen anahtarında yıl/aksan soyma (G18)

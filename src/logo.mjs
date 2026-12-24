@@ -90,5 +90,5 @@ export async function fetchInstagramLogo(username) {
   const size = 120;
   const mask = Buffer.from(`<svg width="${size}" height="${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${size / 2}"/></svg>`);
   const buf = await sharp(raw).resize(size, size).composite([{ input: mask, blend: "dest-in" }]).png().toBuffer();
-  return { buf, source: `instagram:@${u}` };
+  return { buf, source: `instagram:@${u}`, round: true };
 }

@@ -238,7 +238,7 @@ function head2(text, size, hl = "") {
 const T = {
   cover2: (s, ctx) => frame({ ...ctx, photo: ctx.photo ? { ...ctx.photo, uri: ctx.photo.fullUri ?? ctx.photo.uri } : null, photoMode: ctx.photo?.art ? "art" : "full2", footerRight: ctx.total > 1 ? "KAYDIR →" : ctx.date, inner: `
     <div style="display:flex;flex-direction:column;justify-content:flex-end;flex:1;padding-bottom:44px">
-      ${ctx.eventLogo ? `<div style="display:flex;align-self:flex-start;margin-bottom:30px;border-radius:16px;overflow:hidden;border:3px solid ${C.paper}"><img src="${ctx.eventLogo.uri}" style="width:${Math.round(ctx.eventLogo.w * 0.7)}px;height:${Math.round(ctx.eventLogo.h * 0.7)}px" /></div>` : ""}
+      ${ctx.eventLogo ? `<div style="display:flex;align-self:flex-start;margin-bottom:30px;border-radius:${ctx.eventLogo.round ? 999 : 16}px;overflow:hidden;border:3px solid ${C.paper}${ctx.eventLogo.tile ? "" : `;background:${ctx.eventLogo.chip};padding:16px 22px`}"><img src="${ctx.eventLogo.uri}" style="width:${Math.round(ctx.eventLogo.w * 0.7)}px;height:${Math.round(ctx.eventLogo.h * 0.7)}px" /></div>` : ""}
       ${pill(ctx, s.kicker)}
       ${s.stat ? `<div style="display:flex;align-items:flex-end;margin-bottom:10px"><div style="display:flex;font-family:Head;font-weight:800;font-size:${String(s.stat).length > 5 ? 190 : 240}px;line-height:0.85;color:${C.paper}">${esc(s.stat)}</div>${s.statLabel ? `<div style="display:flex;font-family:Body;font-weight:700;font-size:28px;letter-spacing:2px;color:${C.red};margin-left:22px;margin-bottom:18px;max-width:360px">${esc(trUpper(s.statLabel))}</div>` : ""}</div>` : ""}
       ${head2(s.title, headSize(s.title, s.stat ? 130 : 172), s.hl)}
@@ -353,6 +353,23 @@ export async function renderStory(coverFile, outFile) {
 }
 
 /**
+ * Etkinlik logosunun oranı ve zemini. Kendi zemini olan logo rozetsiz karodur; saydam logo rozet ister, yoksa fotoğrafın üstünde kaybolur
+ * (23 Aralık 2026, HYROX Helsinki: siyah amblem koyu fotoğrafta okunmadı). Açık renkli logo koyu, koyu renkli logo açık rozete konur.
+ * round: yuvarlak kesilmiş Instagram profil resmi; rozetsiz, yuvarlak çerçeveyle.
+ */
+export async function logoBox(buf, round = false) {
+  const { data, info } = await sharp(buf).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  let sum = 0, cnt = 0, transparent = 0;
+  for (let i = 0; i < data.length; i += info.channels) {
+    if (data[i + 3] > 128) { sum += 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]; cnt++; }
+    if (data[i + 3] < 200) transparent++;
+  }
+  const light = cnt > 0 && sum / cnt > 150;
+  return { uri: `data:image/png;base64,${buf.toString("base64")}`, ratio: info.width / info.height, round, tile: round || transparent / (info.width * info.height) < 0.02,
+    chip: light ? C.ink : C.paper, border: light ? C.line : C.paper };
+}
+
+/**
  * Geri sayım hikâye kartı (1080x1920): "HYROX İSTANBUL'A / 7 / GÜN".
  * c: { kicker, number, unit, title, date, place, eventLogo?: {buf} }
  */
@@ -361,9 +378,8 @@ export async function renderCountdown(c, outFile) {
   const L = await brandLogo();
   let logo = "";
   if (c.eventLogo?.buf) {
-    const m = await sharp(c.eventLogo.buf).metadata();
-    const h = 110, w = Math.min(420, Math.round((m.width / m.height) * h));
-    logo = `<div style="display:flex;align-self:flex-start;background:${C.paper};padding:18px 26px;border-radius:8px;margin-bottom:56px"><img src="data:image/png;base64,${c.eventLogo.buf.toString("base64")}" style="width:${w}px;height:${Math.round(w * m.height / m.width)}px" /></div>`;
+    const b = await logoBox(c.eventLogo.buf), w = Math.min(420, Math.round(b.ratio * 110));
+    logo = `<div style="display:flex;align-self:flex-start;background:${b.tile ? C.paper : b.chip};border:2px solid ${b.tile ? C.paper : b.border};padding:18px 26px;border-radius:8px;margin-bottom:56px"><img src="${b.uri}" style="width:${w}px;height:${Math.round(w / b.ratio)}px" /></div>`;
   }
   const num = String(c.number);
   const markup = `<div style="display:flex;width:${SW}px;height:${SH}px;background:${C.ink};font-family:Body;color:${C.paper}"><div style="display:flex;flex-direction:column;width:${SW - 2 * PAD}px;height:${SH - 520}px;margin:260px ${PAD}px 260px ${PAD}px">
@@ -402,22 +418,9 @@ export async function renderPost(post, outDir) {
   //  - Saydam olmayan kare/fotoğraf logo (ör. Instagram profil görseli): rozetsiz, köşeleri yuvarlatılmış 190px kare karo
   let eventLogo = null;
   if (post.eventLogo?.buf) {
-    const m = await sharp(post.eventLogo.buf).metadata();
-    const ratio = m.width / m.height;
-    const { data, info } = await sharp(post.eventLogo.buf).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-    let sum = 0, cnt = 0, transparent = 0;
-    for (let i = 0; i < data.length; i += info.channels) {
-      if (data[i + 3] > 128) { sum += 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]; cnt++; }
-      if (data[i + 3] < 200) transparent++;
-    }
-    const light = cnt && sum / cnt > 150;
-    const opaque = transparent / (info.width * info.height) < 0.02;
-    // Saydam olmayan logolar (kendi zemini olan) rozetsiz, yuvarlatılmış karo olarak gösterilir; kare olanlar büyük
-    const tile = opaque;
-    const h = tile ? 190 : 120;
-    const w = tile ? Math.round(190 * ratio) : Math.min(520, Math.round(ratio * h));
-    eventLogo = { uri: `data:image/png;base64,${post.eventLogo.buf.toString("base64")}`, w, h: Math.round(w / ratio), tile,
-      chip: light ? C.ink : C.paper, border: light ? C.line : C.paper };
+    const b = await logoBox(post.eventLogo.buf, post.eventLogo.round);
+    const w = b.round ? 160 : Math.min(520, Math.round(b.ratio * (b.tile ? 190 : 120))); // çok geniş logo kapaktan taşmasın
+    eventLogo = { ...b, w, h: Math.round(w / b.ratio) };
   }
   const files = [];
   for (let i = 0; i < total; i++) {

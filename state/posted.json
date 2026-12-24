@@ -9338,6 +9338,80 @@
         "country": "Kanada",
         "place": "Vancouver"
       }
+    },
+    {
+      "day": "2026-12-24",
+      "ids": [
+        "https://www.boxrox.com/xenom-miami-2026-results/"
+      ],
+      "kind": "haber",
+      "photos": [
+        "event:1aad65b724ebe1a6",
+        "event:1b9f66442d4bc040",
+        "event:0262d9d7d5b0f5c3",
+        "event:0a8edfb15041a2b6"
+      ],
+      "media": "18160219222535421",
+      "permalink": "https://www.instagram.com/p/DhUe2KkklNk/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-12-24/my14zsqn/01.jpg",
+      "title": "Mat Fraser and Hunter McIntyre Were at XENOM Miami, but a Decathlete Stole the Show",
+      "headline": "XENOM Miami'de bireysel dünya rekoru kırıldı",
+      "eventName": "XENOM Miami",
+      "at": "2026-12-24T05:45:13.856Z",
+      "athlete": "Dylan Hamming",
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "XENOM MIAMI",
+            "title": "XENOM Miami'de bireysel dünya rekoru kırıldı",
+            "subtitle": "Eski dekatloncu sporcu 7847 puanla rekoru 159 puan geliştirdi.",
+            "hl": "dünya rekoru"
+          },
+          {
+            "type": "text",
+            "title": "XENOM nedir?",
+            "bullets": [
+              "2 gün süren bir fitness yarışması, kendini 'Decathlon of Fitness' olarak tanımlıyor.",
+              "Her sporcu aynı 10 sabit etabı yapıyor: 1RM snatch'ten 2K ski ve 3K koşuya kadar.",
+              "Her etabın 1000 puanlık bir referans değeri var, sıralamaya değil sonuca göre puan veriliyor.",
+              "Etaplar değişmediği için farklı şehirlerdeki skorlar karşılaştırılabiliyor."
+            ]
+          },
+          {
+            "type": "text",
+            "title": "Miami'de kazananlar",
+            "bullets": [
+              "Erkeklerde Dylan Hamming 7847 puanla kazandı, önceki rekor 7688'di.",
+              "Kadınlarda Lena Richter 7400 puanla birinci oldu.",
+              "Çiftlerde Hunter McIntyre ve Jayson Hopper 7450 puanla kazandı.",
+              "Yarış 19-20 Aralık 2026'da Miami Beach Convention Center'da yapıldı."
+            ]
+          },
+          {
+            "type": "text",
+            "title": "Sırada Avrupa var",
+            "bullets": [
+              "XENOM Miami, Dallas ve Londra'dan sonra serinin 3. yarışıydı, 600'den fazla sporcu katıldı.",
+              "Sonraki durak Malaga, İspanya: 16-17 Ocak 2027.",
+              "Ardından Paris: 27-28 Mart 2027.",
+              "Her 2 yarışın biletleri satışta."
+            ]
+          },
+          {
+            "type": "end",
+            "title": "XENOM'un 10 etabından hangisi sizi en çok zorlar?",
+            "body": "Yorumlara yazın."
+          }
+        ],
+        "caption": "XENOM Miami'de erkeklerde bireysel dünya rekoru: 7847 puan\nXENOM, her sporcunun aynı 10 sabit etabı yaptığı ve tek bir toplam puan aldığı 2 günlük bir fitness yarışması.\n\n19-20 Aralık 2026'da Miami Beach Convention Center'da yapılan yarışta Dylan Hamming 7847 puanla kazandı. Dekatlon geçmişi olan sporcu, Haziran'da XENOM Dallas'ta kırılan 7688 puanlık rekoru 159 puan geliştirdi.\n\nKadınlarda Lena Richter 7400 puanla birinci oldu. Çiftlerde Hunter McIntyre ve Jayson Hopper 7450 puanla kazandı. Mat Fraser ise 2K ski ve 3K koşudan oluşan 005K'yi 19:50'de tamamladı.\n\nPuanlama sıralamaya göre değil: her etabın 1000 puanlık bir referans değeri var ve sonuç bu değere göre puanlanıyor. Etaplar sabit olduğu için farklı şehirlerdeki skorlar karşılaştırılabiliyor.\n\nMiami, Dallas ve Londra'dan sonra serinin 3. yarışıydı ve 600'den fazla sporcu katıldı. Sonraki duraklar Malaga (16-17 Ocak 2027) ve Paris (27-28 Mart 2027).\n\nXENOM'un 10 etabından hangisi sizi en çok zorlar?\n\nReklam / Tanıtım\n\nKaynak: BOXROX\nGörsel: BOXROX\n\n#xenom #fonksiyonelantrenman #crossfit #hyrox #miami #hibritportal",
+        "srcUrls": [
+          "https://www.boxrox.com/xenom-miami-2026-results/"
+        ],
+        "eventName": "XENOM Miami",
+        "country": "ABD",
+        "place": "Miami Beach"
+      }
     }
   ],
   "daily": {
@@ -9669,11 +9743,11 @@
       "summarySent": true
     },
     "2026-12-24": {
-      "drafts": 1,
-      "approved": 1,
+      "drafts": 2,
+      "approved": 2,
       "rejected": 0,
-      "aiCalls": 6,
-      "usd": 0.136,
+      "aiCalls": 12,
+      "usd": 0.282,
       "rejStreak": 0
     }
   },
@@ -9706,7 +9780,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-24T04:42:41.591Z",
+  "lastRunAt": "2026-12-24T05:42:49.319Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

@@ -9506,6 +9506,13 @@
         "https://news.google.com/rss/articles/CBMilgFBVV95cUxNQ1RLV1o0c21JNlplY2IyNW9hMXRKNVZOS3J0d1p1QWxzUDFMbGNJR3BYV0ZkanZGd1I1anBVOFNRZTNmb1k1SVNlVVZFUGJTU0xSbmV5bldwNkVXaC1EN21VOUgtS3hkaGcxME9XZGhRRWthdm1ock9jRm1vaGJ5a2h6VS0yRUxoVzl3WU9iZVJjRmFpX1E"
       ],
       "skipped": "ön eleme"
+    },
+    {
+      "day": "2026-12-25",
+      "ids": [
+        "ig:18132642550921154"
+      ],
+      "skipped": "ön eleme"
     }
   ],
   "daily": {
@@ -9850,10 +9857,10 @@
       "drafts": 2,
       "approved": 0,
       "rejected": 2,
-      "aiCalls": 7,
-      "usd": 0.343,
+      "aiCalls": 9,
+      "usd": 0.348,
       "rejStreak": 2,
-      "prechecked": 2
+      "prechecked": 3
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -9885,7 +9892,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-25T05:43:04.987Z",
+  "lastRunAt": "2026-12-25T06:42:48.387Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -10121,10 +10128,10 @@
       "t": "@bodrumyarimaratonu Instagram paylaşımı: Herkes tatili bitirip evine dönerken, sezonun son büyük tatilinde sen de Bodrum’da ol; üstelik parkuru beraber adımladı",
       "u": "https://www.instagram.com/p/DhR8qR1DUhv/",
       "first": "2026-12-24T06:44:16.291Z",
-      "n": 5,
+      "n": 6,
       "st": "",
       "why": "",
-      "last": "2026-12-24T18:45:00.473Z"
+      "last": "2026-12-25T06:44:11.048Z"
     },
     "ig:17970839708983272": {
       "t": "@crossfitgames Instagram paylaşımı: Open Announcement 27.2, presented by velitessport, live from the house the Panchiks built!",
@@ -10184,6 +10191,21 @@
       "why": "görsel tasarım denetiminden geçmedi",
       "last": "2026-12-24T18:45:00.473Z",
       "at": "2026-12-24T18:46:29.726Z"
+    },
+    "ig:18658070689021165": {
+      "t": "@crossfit Instagram paylaşımı: Workout of the Day⁣",
+      "u": "https://www.instagram.com/p/DhWmd7OjvnF/",
+      "first": "2026-12-25T06:44:11.048Z",
+      "n": 1,
+      "st": "",
+      "why": "",
+      "last": "2026-12-25T06:44:11.048Z"
+    }
+  },
+  "retries": {
+    "metin:https://news.google.com/rss/articles/CBMirwFBVV95cUxNWmFKSmpqYlQ2YjlxSnQ2c3B0RXd1UmFvczBmRGdQYTg2UTc0UDBHQWlkUXVfcFJHSW9uTzQyYUFKSEVUZGdvSWt2VTNNNlFJU2hZR2xZZnRET3p1Z1k4akhoZmFhWWRfd2VIUTNfVEJwX0lCN0VMUHVaU1ktTGNkek5nU29SRldvMVFpb0VJUkxNUjROSW1QU1VPX0E2NmJNU2NhR3lWMUtJUDQxcmg4": {
+      "n": 1,
+      "day": "2026-12-25"
     }
   }
 }

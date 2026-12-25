@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-25T10:47:09.154Z",
-    "title": "Yaklaşan yarış: HYROX Anaheim 2026 (Anaheim, USA) 2026-12-03 – 2026-12-07",
-    "url": "https://hyrox.com/find-my-race/",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "claude-haiku-5-5",
-        "item": "tarih",
-        "note": "Postta tarih 3-7 Aralık olarak belirtilmiş ancak kaynakta 3-6 Aralık tarihleri yer almaktadır."
-      }
-    ]
-  },
-  {
     "at": "2026-11-25T11:43:20.806Z",
     "title": "Gaziantep’te KKTC’li atletlerden büyük başarı",
     "url": "https://haberkibris.com/gaziantepte-kktcli-atletlerden-buyuk-basari-1436-2026-11-23.html",
@@ -4251,6 +4238,19 @@
         "model": "ön eleme",
         "item": "ön eleme",
         "note": "Aday tür olarak hikaye; Türk sporcu ya da Türkiye bağı görünmüyor. Kaynaklar Vietnam, Antalya Hürses başlığı ise 77 yaşındaki sporcunun BRICS madalyası haberi olsa da Türkiye bağı ve somut yeni gelişm"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-25T06:44:13.198Z",
+    "title": "@worldfitnessproject Instagram paylaşımı: Stories from Copenhagen pt. 2: ",
+    "url": "https://www.instagram.com/p/DhTeOvmoIC9/",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "ön eleme",
+        "item": "ön eleme",
+        "note": "Kaynak HYROX/CrossFit dışında bir kadın sporcunun Kopenhag finali ve sezon şampiyonluğu haberi; ama aday 'Stories from Copenhagen pt. 2' hikaye paylaşımı olarak sunulmuş, Türk sporcu ya da Türkiye bağ"
       }
     ]
   }

@@ -417,6 +417,15 @@ async function produce(list) {
     if (!al?.character_end_times_seconds?.length) throw new Error("ElevenLabs hizalama verisi yok");
     fs.writeFileSync(path.join(AL, `a${i}.json`), JSON.stringify(al));
   }
+  // Müzik 60 sn üretilir; Ahmet ağır okuduğundan 5-6 haberlik bülten bunu aşabilir. Kısa kalırsa sönen son 6 sn kesilip aynı müzik 3 sn geçişle eklenir (yeniden üretim yok, ücretsiz).
+  const music = path.join(A, "music.mp3");
+  const needMusic = lines.reduce((t, _, i) => t + JSON.parse(fs.readFileSync(path.join(AL, `a${i}.json`), "utf8")).character_end_times_seconds.at(-1) + 0.6, 1);
+  if (needMusic > dur(music)) {
+    const longer = path.join(W, "music-uzun.mp3");
+    sh("ffmpeg", ["-loglevel", "error", "-y", "-i", music, "-i", music, "-filter_complex", `[0:a]atrim=end=${(dur(music) - 6).toFixed(1)}[a];[1:a]atrim=start=0.6,asetpts=PTS-STARTPTS[b];[a][b]acrossfade=d=3`, "-c:a", "libmp3lame", "-b:a", "128k", longer]);
+    fs.copyFileSync(longer, music);
+    log(`müzik uzatıldı: ${needMusic.toFixed(1)} sn gerekiyor, şimdi ${dur(music).toFixed(1)} sn`);
+  }
   fs.writeFileSync(path.join(DIR, "bulletin.json"), JSON.stringify({ date: today, intro: SHORT ? { title: news ? "Yarış\nhaberi" : "Önemli\nduyuru", sub: list[0].kicker } : { title: "Haftanın\nözeti", sub: `${n} haber · ${dateTr}` }, outro: { title: "Ayrıntılar\nprofilde", handle: "@hibritportal" }, items: list }, null, 2));
   sh("node", [path.join("reels", "build.mjs"), DIR]);
   const npx = process.platform === "win32" ? "npx.cmd" : "npx";

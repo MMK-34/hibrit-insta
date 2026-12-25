@@ -3,7 +3,7 @@
 // 2) Seslendirme metnini yazar, ikinci bir model metni açıklamalarla karşılaştırır (yeni bilgi yok)
 // 3) Her habere görüntü bulur: yarışın kendi Instagram videosu -> sporcunun/etkinliğin kendi fotoğrafı -> konuya uygun stok video
 //    (sporcu haberinde rastgele bir kişinin stok videosu KULLANILMAZ)
-// 4) ElevenLabs ile ses (Mehmet K., eleven_v3) ve fon müziği, HyperFrames ile 1080x1920 video
+// 4) ElevenLabs ile ses (Ahmet, eleven_v3) ve fon müziği, HyperFrames ile 1080x1920 video
 // 5) Videoyu yükler, state/reel-queue.json'a yazar ve kullanıcıya ONAY kodu gönderir; onaydan sonra bulut bot Reels olarak paylaşır.
 // Kullanım: node reels/weekly.mjs [--dry]   (--dry: yükleme/onay yok, yalnızca video üretir)
 import "dotenv/config";
@@ -31,8 +31,8 @@ const DRY = process.argv.includes("--dry");
 const SHORT = process.argv.includes("--short");
 const MIN = SHORT ? 1 : 3;
 // Sahne için gereken video süresi (sn): seslendirmenin üstten tahmini + 3 sn pay; görüntü sesten kısa kalırsa son kare donar. Sabit 22 sn yüzünden
-// 21,1 sn görüntü bulunan HYROX London videosu düştü (2026-12-14). Hız 3 gerçek videodan: saniyede 17 harf, rakam başına 0,25 sn.
-const needSec = (line) => { const t = String(line ?? ""), d = (t.match(/\d/g) ?? []).length; return Math.ceil((t.length - d) / 17 + d * 0.25 + 3); };
+// 21,1 sn görüntü bulunan HYROX London videosu düştü (2026-12-14). Hız Ahmet sesinin 2 gerçek kaydından (2026-12-26): saniyede 14,5 harf, rakam başına 0,25 sn (önceki ses 17 harfti).
+const needSec = (line) => { const t = String(line ?? ""), d = (t.match(/\d/g) ?? []).length; return Math.ceil((t.length - d) / 14.5 + d * 0.25 + 3); };
 const KIND = SHORT ? "KISA DUYURU REELS" : "HAFTALIK BÜLTEN REELS";
 const LABEL = SHORT ? "Kısa duyuru Reels" : "Haftalık bülten";
 const shortQ = SHORT && fs.existsSync("state/short-queue.json") ? JSON.parse(fs.readFileSync("state/short-queue.json", "utf8")) : [];
@@ -47,7 +47,7 @@ for (const ev of ["uncaughtException", "unhandledRejection"]) process.on(ev, asy
   }
   try { await notify(`⚠️ Haftalık bülten hatası: ${String(e?.message ?? e).slice(0, 300)}`); } finally { process.exit(1); }
 });
-const VOICE = process.env.EL_VOICE || "y3KmQ23j262kys1fjBGK"; // Mehmet K. (kullanıcı seçimi)
+const VOICE = process.env.EL_VOICE || "75SIZa3vvET95PHhf1yD"; // Ahmet, belgesel anlatıcısı (kullanıcı kararı 2026-12-26: kendi sesi kullanılmasın)
 const MODEL = process.env.REELS_MODEL || "claude-sonnet-5-5", CHECK_MODEL = "claude-sonnet-5-5";
 const ai = new Anthropic({ maxRetries: 2 });
 const log = (...a) => console.log(`[${new Date().toISOString().slice(11, 19)}]`, ...a);
@@ -416,6 +416,15 @@ async function produce(list) {
     const al = j.alignment ?? j.normalized_alignment;
     if (!al?.character_end_times_seconds?.length) throw new Error("ElevenLabs hizalama verisi yok");
     fs.writeFileSync(path.join(AL, `a${i}.json`), JSON.stringify(al));
+  }
+  // Müzik 60 sn üretilir; Ahmet ağır okuduğundan 5-6 haberlik bülten bunu aşabilir. Kısa kalırsa sönen son 6 sn kesilip aynı müzik 3 sn geçişle eklenir (yeniden üretim yok, ücretsiz).
+  const music = path.join(A, "music.mp3");
+  const needMusic = lines.reduce((t, _, i) => t + JSON.parse(fs.readFileSync(path.join(AL, `a${i}.json`), "utf8")).character_end_times_seconds.at(-1) + 0.6, 1);
+  if (needMusic > dur(music)) {
+    const longer = path.join(W, "music-uzun.mp3");
+    sh("ffmpeg", ["-loglevel", "error", "-y", "-i", music, "-i", music, "-filter_complex", `[0:a]atrim=end=${(dur(music) - 6).toFixed(1)}[a];[1:a]atrim=start=0.6,asetpts=PTS-STARTPTS[b];[a][b]acrossfade=d=3`, "-c:a", "libmp3lame", "-b:a", "128k", longer]);
+    fs.copyFileSync(longer, music);
+    log(`müzik uzatıldı: ${needMusic.toFixed(1)} sn gerekiyor, şimdi ${dur(music).toFixed(1)} sn`);
   }
   fs.writeFileSync(path.join(DIR, "bulletin.json"), JSON.stringify({ date: today, intro: SHORT ? { title: news ? "Yarış\nhaberi" : "Önemli\nduyuru", sub: list[0].kicker } : { title: "Haftanın\nözeti", sub: `${n} haber · ${dateTr}` }, outro: { title: "Ayrıntılar\nprofilde", handle: "@hibritportal" }, items: list }, null, 2));
   sh("node", [path.join("reels", "build.mjs"), DIR]);

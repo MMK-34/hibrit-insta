@@ -3,7 +3,7 @@
 // 2) Seslendirme metnini yazar, ikinci bir model metni açıklamalarla karşılaştırır (yeni bilgi yok)
 // 3) Her habere görüntü bulur: yarışın kendi Instagram videosu -> sporcunun/etkinliğin kendi fotoğrafı -> konuya uygun stok video
 //    (sporcu haberinde rastgele bir kişinin stok videosu KULLANILMAZ)
-// 4) ElevenLabs ile ses (Mehmet K., eleven_v3) ve fon müziği, HyperFrames ile 1080x1920 video
+// 4) ElevenLabs ile ses (Ahmet, eleven_v3) ve fon müziği, HyperFrames ile 1080x1920 video
 // 5) Videoyu yükler, state/reel-queue.json'a yazar ve kullanıcıya ONAY kodu gönderir; onaydan sonra bulut bot Reels olarak paylaşır.
 // Kullanım: node reels/weekly.mjs [--dry]   (--dry: yükleme/onay yok, yalnızca video üretir)
 import "dotenv/config";
@@ -47,7 +47,7 @@ for (const ev of ["uncaughtException", "unhandledRejection"]) process.on(ev, asy
   }
   try { await notify(`⚠️ Haftalık bülten hatası: ${String(e?.message ?? e).slice(0, 300)}`); } finally { process.exit(1); }
 });
-const VOICE = process.env.EL_VOICE || "y3KmQ23j262kys1fjBGK"; // Mehmet K. (kullanıcı seçimi)
+const VOICE = process.env.EL_VOICE || "75SIZa3vvET95PHhf1yD"; // Ahmet, belgesel anlatıcısı (kullanıcı kararı 2026-12-26: kendi sesi kullanılmasın)
 const MODEL = process.env.REELS_MODEL || "claude-sonnet-5-5", CHECK_MODEL = "claude-sonnet-5-5";
 const ai = new Anthropic({ maxRetries: 2 });
 const log = (...a) => console.log(`[${new Date().toISOString().slice(11, 19)}]`, ...a);

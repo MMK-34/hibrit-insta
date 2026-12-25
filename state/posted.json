@@ -9528,6 +9528,58 @@
       "text": "İlk CrossFit Games'in ilk antrenmanını kura belirledi.\n\nYıl 2007. Renkli toplar sporcuların önünde çekildi. Ortaya 1000 metre kürek, ardından 5 tur (25 barfiks, 7 push jerk) çıktı. Bar erkeklerde 61, kadınlarda 38 kiloydu. 60 kişiden 18'i antrenmanı hafifletmeden, 20 dakika içinde bitirdi.\n\n2026 Games aynı antrenmanla açıldı. Bu kez 60 sporcunun tamamı bitirdi, en yavaş derece 10:03.\n\nSiz kaç dakikada bitirirdiniz?\n\nKaynak: CrossFit Games resmi sonuçları, CrossFit Journal\nFotoğraflar 2008 Games'ten, aynı çiftlik: Brad Greenlee, CC BY 2.0 (kırpıldı)\n\n#crossfit #crossfitgames #hibritportal",
       "approved": "r189190e7",
       "at": "2026-12-25T07:44:02.228Z"
+    },
+    {
+      "day": "2026-12-25",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMiswFBVV95cUxPQlNmdnJRY3gxNzB6OEdMS3BYbmdLYVpVbzVTY2lsV3BDOVVGYWd0SjI5SVB6QUlVazNQVG0wMG4xaWI5X21Gcno0OHZzX2RUaFBBbFcxcU1HM3hhSlJjX3dvTHhHd0tETDIzOENHZ3Uzb05UWmt1Ri1EdllsVzdWNFJGMEhkNm9laFprSjJxRnNPTXY2UXdsY3VlT2o2OEI2RGJIMEZKNzVoWW1rNXQtdXplWdIBuAFBVV95cUxNMWROdWYyNkpKM19UUjAxVXY0TW55bHdKUldEYjdKNHYzWURSdlM2andRak1GSWtHNkctWXE5MVJpLWhqRV9TSmtvZWNURGhNcHZ0bUppQmpCRUJHOS11NFlDN2puZ2pKR1VYUXExNVZzQ0hFQ0V0bi1QUURYSWhMcll0Y2lVNnk0UVp3ODlCOGJDT3VDd1QybzltTWZYRkU0RVd4MWJoVjJfamFTUUlvVkk3STRQMC1l"
+      ],
+      "kind": "hikaye",
+      "photos": [
+        "event:c3a1414815ed1f50",
+        "event:44404169c405d3c0"
+      ],
+      "media": "17984328203925277",
+      "permalink": "https://www.instagram.com/p/DhXl_2RDSjt/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-12-25/my2v5ltl/01.jpg",
+      "title": "77 yaşındaki Demir Adam'dan Rusya'da büyük başarı: 5 ayda 3 maraton koştu",
+      "headline": "77 yaşındaki Ali Bıdı Rusya'da 3 maraton bitirdi",
+      "eventName": "BRICS Maraton Ligi",
+      "at": "2026-12-25T10:45:31.013Z",
+      "athlete": "Ali Bıdı",
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "BRICS MARATON LİGİ",
+            "title": "77 yaşındaki Ali Bıdı Rusya'da 3 maraton bitirdi",
+            "subtitle": "Antalyalı sporcu, Kazan, St. Petersburg ve Moskova'da toplam 126,6 km koşarak ligin özel madalyasını aldı.",
+            "hl": "77 yaşındaki"
+          },
+          {
+            "type": "text",
+            "title": "5 ayda 3 şehir",
+            "bullets": [
+              "İlk maraton: 3 Mayıs'ta Kazan, 42,2 km parkur 5 saat 18 dakikada bitti",
+              "Ardından St. Petersburg'daki Beyaz Geceler Maratonu ve Moskova Maratonu",
+              "3 yarışı bitiren sporculara BRICS Maraton Ligi'nin özel madalyası veriliyor",
+              "Triatlonda dünya ve Avrupa ikinciliği bulunan Bıdı, haftada 6 gün antrenman yapıyor"
+            ]
+          },
+          {
+            "type": "end",
+            "title": "Sizin ilk maratonunuz hangisiydi?",
+            "body": "Yorumlara yazın."
+          }
+        ],
+        "caption": "77 yaşındaki Ali Bıdı, Rusya'da 5 ayda 3 maraton bitirdi\nAntalyalı triatlon sporcusu, BRICS Maraton Ligi'nin özel madalyasını aldı.\nSeri 3 Mayıs'ta Kazan'da başladı, Bıdı 42,2 km'yi 5 saat 18 dakikada tamamladı. Ardından St. Petersburg'daki Beyaz Geceler Maratonu ve Moskova Maratonu geldi, toplam mesafe 126,6 km oldu.\nTriatlonda dünya ve Avrupa ikinciliği bulunan Bıdı haftada 6 gün antrenman yapıyor. Tebrikler.\nSizin ilk maratonunuz hangisiydi?\n\nReklam / Tanıtım\n\nKaynak: Muhalif\nGörsel: Sondakika, DHA\n\n#maraton #koşu #running #runningturkey #antalya #hibritportal",
+        "srcUrls": [
+          "https://www.muhalif.com.tr/haberler/77-yasindaki-demir-adamdan-rusyada-buyuk-basari-5-ayda-3-maraton-kostu/753041"
+        ],
+        "eventName": "BRICS Maraton Ligi",
+        "country": "Rusya",
+        "place": ""
+      }
     }
   ],
   "daily": {
@@ -9869,12 +9921,12 @@
       "summarySent": true
     },
     "2026-12-25": {
-      "drafts": 2,
-      "approved": 0,
+      "drafts": 3,
+      "approved": 1,
       "rejected": 2,
-      "aiCalls": 12,
-      "usd": 0.359,
-      "rejStreak": 2,
+      "aiCalls": 20,
+      "usd": 0.49,
+      "rejStreak": 0,
       "prechecked": 3
     }
   },
@@ -9907,7 +9959,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-25T09:42:47.347Z",
+  "lastRunAt": "2026-12-25T10:42:32.819Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

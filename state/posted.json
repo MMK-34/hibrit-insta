@@ -8673,7 +8673,7 @@
         "place": "Rimini"
       },
       "ins": {
-        "at": "2026-12-24T18:42:43.428Z",
+        "at": "2026-12-25T18:43:02.233Z",
         "likes": 2,
         "comments": 0,
         "basic": true,
@@ -8752,7 +8752,7 @@
         "place": "Fort Worth"
       },
       "ins": {
-        "at": "2026-12-24T18:42:44.780Z",
+        "at": "2026-12-25T18:43:02.619Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -8873,7 +8873,7 @@
         "place": "Paris"
       },
       "ins": {
-        "at": "2026-12-24T18:42:45.738Z",
+        "at": "2026-12-25T18:43:03.233Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -8972,7 +8972,7 @@
         "place": "Busan"
       },
       "ins": {
-        "at": "2026-12-24T18:42:47.291Z",
+        "at": "2026-12-25T18:43:04.178Z",
         "likes": 4,
         "comments": 0,
         "basic": true,
@@ -9054,7 +9054,7 @@
         "place": ""
       },
       "ins": {
-        "at": "2026-12-24T18:42:48.280Z",
+        "at": "2026-12-25T18:43:04.792Z",
         "likes": 7,
         "comments": 0,
         "basic": true,
@@ -9114,7 +9114,7 @@
         "place": "Gent"
       },
       "ins": {
-        "at": "2026-12-24T18:42:49.481Z",
+        "at": "2026-12-25T18:43:05.506Z",
         "likes": 1,
         "comments": 0,
         "basic": true,
@@ -9208,7 +9208,7 @@
         "place": "Osmaniye"
       },
       "ins": {
-        "at": "2026-12-24T18:42:50.459Z",
+        "at": "2026-12-25T18:43:06.150Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -9267,7 +9267,7 @@
         "place": "Helsinki"
       },
       "ins": {
-        "at": "2026-12-24T18:42:42.057Z",
+        "at": "2026-12-25T18:43:06.918Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -9344,6 +9344,13 @@
         "eventName": "HYROX Vancouver",
         "country": "Kanada",
         "place": "Vancouver"
+      },
+      "ins": {
+        "at": "2026-12-25T18:43:00.732Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18116765570087491/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
       }
     },
     {
@@ -9418,6 +9425,13 @@
         "eventName": "XENOM Miami",
         "country": "ABD",
         "place": "Miami Beach"
+      },
+      "ins": {
+        "at": "2026-12-25T18:43:01.504Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18160219222535421/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
       }
     },
     {
@@ -9994,10 +10008,11 @@
       "drafts": 5,
       "approved": 2,
       "rejected": 3,
-      "aiCalls": 33,
-      "usd": 1.128,
+      "aiCalls": 34,
+      "usd": 1.131,
       "rejStreak": 0,
-      "prechecked": 3
+      "prechecked": 3,
+      "summarySent": true
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -10029,7 +10044,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-25T17:42:38.794Z",
+  "lastRunAt": "2026-12-25T18:43:00.728Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -10125,7 +10140,7 @@
     "r3a58f097",
     "r189190e7"
   ],
-  "insDay": "2026-12-24",
+  "insDay": "2026-12-25",
   "shortReels": [
     {
       "ev": "wolfhaven2event",
@@ -10249,10 +10264,10 @@
       "t": "@bodrumyarimaratonu Instagram paylaşımı: Herkes tatili bitirip evine dönerken, sezonun son büyük tatilinde sen de Bodrum’da ol; üstelik parkuru beraber adımladı",
       "u": "https://www.instagram.com/p/DhR8qR1DUhv/",
       "first": "2026-12-24T06:44:16.291Z",
-      "n": 8,
+      "n": 9,
       "st": "",
       "why": "",
-      "last": "2026-12-25T15:44:28.471Z"
+      "last": "2026-12-25T18:44:36.849Z"
     },
     "ig:17970839708983272": {
       "t": "@crossfitgames Instagram paylaşımı: Open Announcement 27.2, presented by velitessport, live from the house the Panchiks built!",
@@ -10317,10 +10332,10 @@
       "t": "@crossfit Instagram paylaşımı: Workout of the Day⁣",
       "u": "https://www.instagram.com/p/DhWmd7OjvnF/",
       "first": "2026-12-25T06:44:11.048Z",
-      "n": 1,
+      "n": 2,
       "st": "",
       "why": "",
-      "last": "2026-12-25T12:45:55.498Z"
+      "last": "2026-12-25T18:44:36.849Z"
     }
   },
   "retries": {

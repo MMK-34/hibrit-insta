@@ -28,6 +28,9 @@ export const POSTING = {
   // 0 = bilgi/araştırma/stok postu hiç paylaşılmaz. stockPhotos false = Pexels/Pixabay/Openverse/yerel stok kütüphanesi hiç kullanılmaz.
   maxInfoPerDay: 0,
   stockPhotos: false,
+  // Doğrulanmış haberin kendi fotoğrafı bulunamazsa kapak kendi çizimimizle çıkar (src/cizim.mjs); günde en çok bu kadar, 0 = kapalı.
+  // Haber fotoğraf yüzünden kaybolmasın, yazım ve doğrulama parası boşa gitmesin (24 Aralık 2026: bir çalışmada 2 haber böyle elendi).
+  maxArtCoversPerDay: 3,
   maxTakipPerDay: 0, // takip postları kapalı (2026-12-23): 21 taslakta 2 yayın, ikisi de 0 beğeni; taslak parası habere kalsın
   weeklyStat: false, // haftalık katılım istatistiği taslağı kapalı: hiç yayınlanmadı, her salı bir taslak yakıyordu
   minPerDay: 1,

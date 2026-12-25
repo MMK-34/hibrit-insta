@@ -112,7 +112,7 @@ export function followupInput(fu) {
   const arch = archiveText(fu.eventName);
   const url = fu.officialSite || arch.website || "";
   return {
-    pick: { kind: "bilgi", format: "carousel", category: fu.category, score: 6 },
+    pick: { kind: "bilgi", publishKind: "takip", format: "carousel", category: fu.category, score: 6 },
     sources: [{
       id: `fu:${fu.key}:${fu.type}`, source: "Hibrit Portal arşivi", title: t.title(fu.eventName), url,
       snippet: `${t.brief(fu.eventName)} Bu bir TAKİP postudur (etkinlik daha önce duyuruldu); tazelik kuralı uygulanmaz. Resmî site: ${url || "bilinmiyor"}. `

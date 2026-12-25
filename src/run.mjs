@@ -27,6 +27,7 @@ import { uploadFiles } from "./upload-github.mjs";
 import { publish, preflight, publishStory, deleteMedia, publishReel } from "./publish.mjs";
 import { auditPublished, MODEL as AUDIT_MODEL_2 } from "./audit.mjs";
 import { designCheck } from "./design-check.mjs";
+import { cizimGecmisi, cizimKurali, cizimOlur, haberCizimi } from "./cizim.mjs";
 import { readyDue, readyExpired } from "./ready-queue.mjs";
 import { notify, push } from "./notify.mjs";
 import { collectInsights, weeklySummary } from "./insights.mjs";
@@ -763,6 +764,7 @@ async function prepareVerified(pick, srcItems, sourceName, { cacheSystem = false
   };
   for (let attempt = 1; attempt <= 2; attempt++) {
     let draft = await writePost(pick, srcItems, feedback, { cacheSystem, near });
+    const athlete = !!(draft.athleteName || draft.athleteInstagram); // düzeltme adı silse de sporcu haberi çizimle çıkmaz
     wroteDraft = true; onWritten?.();
     if (attempt === 1) await push(`Postu hazırlıyorum: ${String(srcItems[0].title).slice(0, 120)}`, { title: "Yazılıyor" });
     if (!draft.factsOk) {
@@ -889,7 +891,9 @@ async function prepareVerified(pick, srcItems, sourceName, { cacheSystem = false
         return (s.images ?? []).map((img) => (typeof img === "string" ? { url: img, from, own } : { url: img?.url, from: img?.from ?? from, own }));
       });
       const ownAccount = igSrc?.curated ? igSrc.handle : "";
-      const photos = await pickPhotos({ post: g.post, pages: [g.post.officialSite, ...srcItems.map((x) => x.url), ...(draft.evidence ?? []).map((x) => x.url)], topic, want: Math.min(g.post.slides.length, 7), category: pick.category, kind: pick.kind, images: directImages, ownAccount });
+      let photos = await pickPhotos({ post: g.post, pages: [g.post.officialSite, ...srcItems.map((x) => x.url), ...(draft.evidence ?? []).map((x) => x.url)], topic, want: Math.min(g.post.slides.length, 7), category: pick.category, kind: pick.publishKind ?? pick.kind, images: directImages, ownAccount });
+      if (athlete) g.post.noArt = true;
+      if (!photos.length && artCoverOk(g.post, pick.publishKind ?? pick.kind)) { photos = await artCover(pick.category); log(`Habere ait fotoğraf bulunamadı; kapak kendi çizimimizle (${photos[0].id}).`); }
       if (!photos.length) { log(`Foto bulunamadı (kategori ${pick.category}, sorgular: ${(g.post.imageQueries ?? []).join(" | ")}).`); lastFails = [{ model: "foto", item: "gorsel", note: "metin doğrulandı ama habere ait uygun fotoğraf bulunamadı" }]; break; }
       await push(`Doğrulama geçti, görseller hazırlanıyor: ${String(g.post.slides[0]?.title ?? "").slice(0, 120)}`, { title: "Doğrulandı" });
       bump("approved");
@@ -992,9 +996,14 @@ async function pickPhotos({ post, pages, topic, want, category, kind = "", image
   return [...person, ...rest];
 }
 
+// Fotoğrafsız haber: stok ya da başka etkinliğin fotoğrafı kullanılmaz, spor dalını anlatan kendi çizimimiz kapak olur (kurallar cizim.mjs'de)
+const artCoverOk = (post, kind) => cizimOlur(post, kind, state.posts, today, POSTING.maxArtCoversPerDay);
+const artCover = async (category, also = []) => [await haberCizimi(category, [...cizimGecmisi(state.posts), ...also])];
+
 /** Kullanıcı kuralı: fotoğraf haberin konusuna ait olmalı. Sporcu haberinde kapak sporcunun ya da etkinliğin kendi fotoğrafı; etkinlik fotoğrafı bulunduysa stok karışmaz. */
 function photoRuleOk(post, photos, kind = "") {
   if (!photos.length) return "fotoğraf yok";
+  if (photos.some((p) => p.art)) return cizimKurali(post, photos, kind);
   if (post.athleteName && !(photos[0].person || photos.every((p) => p.specific))) return `sporcu haberi (${post.athleteName}) ama kapakta sporcunun/etkinliğin kendi fotoğrafı yok`;
   if (photos.some((p) => p.specific) && photos.some((p) => !p.specific)) return "etkinliğin kendi fotoğrafları ile stok fotoğraf karışmış";
   // Haber/duyuru/takip/hikaye/istatistik: belirli bir olay anlatılır, stok yok (denetim 2026-11-22: etkinlik adı boş haberler stokla tamamlanıyordu)
@@ -1071,7 +1080,7 @@ async function renderAndPublish({ post, photos }, { category, sourceName, ids, k
   let files = await renderPost({ ...post, photos, eventLogo: logoUse, category, source: sourceName, dateLabel }, outDir);
   // Tasarım denetçisi (yayın öncesi görsel bütünlük): sorun varsa bir kez düzeltip yeniden çizer; hâlâ sorunluysa yayınlamaz
   const dtopic = [post.athleteName ? `Haberin kahramanı sporcu: ${post.athleteName}` : "", post.eventName ? `Etkinlik: ${post.eventName}` : "", [post.country, post.place].filter(Boolean).join(" / "), post.slides[0]?.title].filter(Boolean).join(" | ");
-  const dc = await designCheck(files, { topic: dtopic });
+  const dc = await designCheck(files, { topic: dtopic, art: photos.some((p) => p.art) });
   if (dc.failed) {
     lastBlock = "geçici";
     log("Tasarım denetimi yapılamadı, post yayınlanmadı (sonraki çalışmada yeniden denenir).");
@@ -1082,12 +1091,17 @@ async function renderAndPublish({ post, photos }, { category, sourceName, ids, k
   if (!dc.ok) {
     log("Tasarım denetimi:", dc.issues.map((i) => `${i.slide}: ${i.problem} (${i.fix})`).join(" | "));
     if (dc.issues.some((i) => i.fix === "logo_kaldir")) logoUse = null;
-    const badIdx = new Set(dc.issues.filter((i) => i.fix === "foto_degistir" && photos.length).map((i) => (i.slide - 1) % photos.length));
+    // Çizimli postta değiştirilecek fotoğraf yok (öbür slaytlar zaten görselsiz): kapak beğenilmediyse logosuz ve başka çizimle bir kez yeniden çizilir
+    const art = photos.some((p) => p.art);
+    if (art && dc.issues.some((i) => i.fix === "foto_degistir" && i.slide === 1)) { logoUse = null; photos = await artCover(category, photos.map((p) => p.id)); }
+    const badIdx = new Set(art ? [] : dc.issues.filter((i) => i.fix === "foto_degistir" && photos.length).map((i) => (i.slide - 1) % photos.length));
     if (badIdx.size) {
       const keep = photos.filter((_, i) => !badIdx.has(i));
       const ownOnly = post.athleteName || post.eventName || photos.some((p) => p.specific || p.person) || ["haber", "duyuru", "takip", "hikaye", "istatistik"].includes(kind);
       const extra = ownOnly ? [] : await findImages(post.imageQueries ?? [], badIdx.size + 2, category, new Set([...usedPhotos, ...photos.map((p) => p.id)]), dtopic);
       const fresh = extra.length ? (await screenPhotos(extra, dtopic, "stock")).slice(0, badIdx.size) : [];
+      // Haberin fotoğrafı kusurlu, yerine geçecek başka fotoğrafı da yok: haber düşmez, kapak kendi çizimimizle çıkar
+      if (!(keep.length + fresh.length) && artCoverOk(post, kind)) { fresh.push(...(await artCover(category))); log(`Kusurlu fotoğraf çıkarıldı; kapak kendi çizimimizle (${fresh[0].id}).`); }
       if (!(keep.length + fresh.length)) {
         log("Tasarım denetimi: kusurlu fotoğrafın yerine geçecek uygun fotoğraf yok, yayınlanmadı.");
         await push(`Fotoğraf tasarım denetiminden geçmedi ve yerine uygun fotoğraf yok: ${String(post.slides[0]?.title ?? "").slice(0, 100)}`, { title: "Tasarım" });
@@ -1102,7 +1116,7 @@ async function renderAndPublish({ post, photos }, { category, sourceName, ids, k
       }
     }
     files = await renderPost({ ...post, photos, eventLogo: logoUse, category, source: sourceName, dateLabel }, outDir);
-    const dc2 = await designCheck(files, { topic: dtopic });
+    const dc2 = await designCheck(files, { topic: dtopic, art: photos.some((p) => p.art) });
     brandSeen = !!dc2.brand;
     if (dc2.failed || !dc2.ok) {
       if (dc2.failed) lastBlock = "geçici";
@@ -1567,7 +1581,7 @@ async function draftStatForApproval() {
     id: `stat:${norm(ev.eventName).slice(0, 40)}`, url: "", title: `${ev.eventName}: katılım istatistikleri`, source: "Hibrit Portal araştırması",
     text: `GÖREV: "${ev.eventName}" yarışının katılım istatistiklerini içeren bir veri postu hazırla: toplam katılımcı/sporcu sayısı, katılan ülke sayısı, Türkiye'den katılan sporcu sayısı, geçmiş edisyonlarla karşılaştırma. YALNIZCA resmî sonuç listesinde, organizatörün resmî açıklamasında ya da güvenilir basında AÇIKÇA geçen sayıları kullan; sayıları kendin sayma, tahmin etme, yuvarlama. Bir sayı bulunamazsa o sayıyı yazma. Hiç güvenilir sayı bulamazsan factsOk=false ver. Her sayının URL'sini evidence'a yaz.`,
   };
-  const pick = { ids: [item.id], score: 10, category: "yaris", kind: "haber", format: "carousel", why: "istatistik (onaylı)" };
+  const pick = { ids: [item.id], score: 10, category: "yaris", kind: "haber", publishKind: "istatistik", format: "carousel", why: "istatistik (onaylı)" };
   log("İstatistik taslağı hazırlanıyor:", ev.eventName);
   const ready = await prepareVerified(pick, [item], "Hibrit Portal");
   if (!ready) { log("İstatistik taslağı doğrulamadan geçmedi."); return false; }

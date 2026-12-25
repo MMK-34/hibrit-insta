@@ -1,44 +1,5 @@
 [
   {
-    "at": "2026-11-25T05:46:05.553Z",
-    "title": "Yaklaşan yarış: 971 Hybrid (Ajman Cornich - Al Nakhil 2 - Ajman - Emiratos Árabes Unidos, BAE) 2026-12-05",
-    "url": "https://circle21.events/event?competitionId=51705e04-2a55-44fd-865f-ba2d58cac793",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
-    "at": "2026-11-25T10:43:49.003Z",
-    "title": "Strava launches Hybrid Racing sport type and enters expansive HYROX partnership",
-    "url": "https://endurance.biz/2026/industry-news/strava-launches-hybrid-racing-sport-type-and-enters-expansive-hyrox-partnership/",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "tekrar",
-        "item": "tekrar",
-        "note": "aynı haber: Strava'ya resmi hibrit yarış kategorisi eklendi"
-      }
-    ]
-  },
-  {
-    "at": "2026-11-25T10:44:13.613Z",
-    "title": "Anneler ve kızları: Bir büyükannenin sessizliğiyle yüzleşen üç kuşak",
-    "url": "https://www.sortiraparis.com/tr/hobiler/sinema-serisi-festival/articles/20922-catherine-deneuve-un-basrolde-oldugu-bir-aile-sirri-meres-et-filles",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-25T10:47:09.154Z",
     "title": "Yaklaşan yarış: HYROX Anaheim 2026 (Anaheim, USA) 2026-12-03 – 2026-12-07",
     "url": "https://hyrox.com/find-my-race/",
@@ -4251,6 +4212,45 @@
         "model": "yazar",
         "item": "kaynak",
         "note": "factsOk=false: Doncaster'daki küçük, yerel ve tek günlük bir çiftler yarışması; Türkiye'den katılım yok, Türkiye testini geçmiyor, ayrıca kayıtların kapanmasına 2 günden az kaldı."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-25T05:43:54.989Z",
+    "title": "Photo Gallery",
+    "url": "https://news.abplive.com/agriculture/photo-gallery/photo-gallery/page-276/amp",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "ön eleme",
+        "item": "ön eleme",
+        "note": "Aday metni ya da başlığı okunamıyor; somut bir HYROX haberi görünmüyor. Verilen kaynaklar ise içeriksiz bir galeri ve Türkiye bağı olmayan Vietnam patika koşusu haberi."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-25T05:44:12.645Z",
+    "title": "SDNG soldier wins DEKA Fit World Championship in Fort Worth, Texas",
+    "url": "https://www.dakotanewsnow.com/2026/12/23/sdng-soldier-wins-deka-fit-world-championship-fort-worth-texas/",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false: Kaynakta sporcunun tam adı, şampiyonanın tarihi ve unvanın genel klasmanda mı yoksa bir kategoride mi kazanıldığı yok."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-25T05:44:15.749Z",
+    "title": "Sa Dec Ward: 2026'da İlk Çiçek Yarı Maratonunu Düzenlemek",
+    "url": "https://www.vietnam.vn/tr/phuong-sa-dec-to-chuc-giai-chay-bo-flower-half-marathon-lan-thu-i-nam-2026",
+    "kind": "hikaye",
+    "fails": [
+      {
+        "model": "ön eleme",
+        "item": "ön eleme",
+        "note": "Aday tür olarak hikaye; Türk sporcu ya da Türkiye bağı görünmüyor. Kaynaklar Vietnam, Antalya Hürses başlığı ise 77 yaşındaki sporcunun BRICS madalyası haberi olsa da Türkiye bağı ve somut yeni gelişm"
       }
     ]
   }

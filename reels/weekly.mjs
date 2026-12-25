@@ -31,8 +31,8 @@ const DRY = process.argv.includes("--dry");
 const SHORT = process.argv.includes("--short");
 const MIN = SHORT ? 1 : 3;
 // Sahne için gereken video süresi (sn): seslendirmenin üstten tahmini + 3 sn pay; görüntü sesten kısa kalırsa son kare donar. Sabit 22 sn yüzünden
-// 21,1 sn görüntü bulunan HYROX London videosu düştü (2026-12-14). Hız 3 gerçek videodan: saniyede 17 harf, rakam başına 0,25 sn.
-const needSec = (line) => { const t = String(line ?? ""), d = (t.match(/\d/g) ?? []).length; return Math.ceil((t.length - d) / 17 + d * 0.25 + 3); };
+// 21,1 sn görüntü bulunan HYROX London videosu düştü (2026-12-14). Hız Ahmet sesinin 2 gerçek kaydından (2026-12-26): saniyede 14,5 harf, rakam başına 0,25 sn (önceki ses 17 harfti).
+const needSec = (line) => { const t = String(line ?? ""), d = (t.match(/\d/g) ?? []).length; return Math.ceil((t.length - d) / 14.5 + d * 0.25 + 3); };
 const KIND = SHORT ? "KISA DUYURU REELS" : "HAFTALIK BÜLTEN REELS";
 const LABEL = SHORT ? "Kısa duyuru Reels" : "Haftalık bülten";
 const shortQ = SHORT && fs.existsSync("state/short-queue.json") ? JSON.parse(fs.readFileSync("state/short-queue.json", "utf8")) : [];

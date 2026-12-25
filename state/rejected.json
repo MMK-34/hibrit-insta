@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-25T11:43:20.806Z",
-    "title": "Gaziantep’te KKTC’li atletlerden büyük başarı",
-    "url": "https://haberkibris.com/gaziantepte-kktcli-atletlerden-buyuk-basari-1436-2026-11-23.html",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-25T11:43:58.037Z",
     "title": "Yaklaşan yarış: HYROX Sanya 2026 (Sanya, China) 2026-12-04 – 2026-12-06",
     "url": "https://hyrox.com/find-my-race/",
@@ -4251,6 +4238,19 @@
         "model": "ön eleme",
         "item": "ön eleme",
         "note": "Kaynak HYROX/CrossFit dışında bir kadın sporcunun Kopenhag finali ve sezon şampiyonluğu haberi; ama aday 'Stories from Copenhagen pt. 2' hikaye paylaşımı olarak sunulmuş, Türk sporcu ya da Türkiye bağ"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-25T15:44:53.171Z",
+    "title": "@runtalyamarathon Instagram paylaşımı: 100 DAYS TO GO! 💯",
+    "url": "https://www.instagram.com/p/DhUnM8Mq5W0/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "tekrar",
+        "item": "tekrar",
+        "note": "aynı etkinlik: Runtalya 2027"
       }
     ]
   }

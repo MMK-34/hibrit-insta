@@ -9643,6 +9643,13 @@
         "country": "Çekya",
         "place": "Prag"
       }
+    },
+    {
+      "day": "2026-12-25",
+      "ids": [
+        "ig:18126634402974399"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -9984,11 +9991,11 @@
       "summarySent": true
     },
     "2026-12-25": {
-      "drafts": 4,
+      "drafts": 5,
       "approved": 2,
-      "rejected": 2,
-      "aiCalls": 28,
-      "usd": 0.691,
+      "rejected": 3,
+      "aiCalls": 31,
+      "usd": 1.122,
       "rejStreak": 0,
       "prechecked": 3
     }
@@ -10022,7 +10029,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-25T14:42:34.512Z",
+  "lastRunAt": "2026-12-25T15:42:55.445Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -10242,10 +10249,10 @@
       "t": "@bodrumyarimaratonu Instagram paylaşımı: Herkes tatili bitirip evine dönerken, sezonun son büyük tatilinde sen de Bodrum’da ol; üstelik parkuru beraber adımladı",
       "u": "https://www.instagram.com/p/DhR8qR1DUhv/",
       "first": "2026-12-24T06:44:16.291Z",
-      "n": 7,
+      "n": 8,
       "st": "",
       "why": "",
-      "last": "2026-12-25T12:45:55.498Z"
+      "last": "2026-12-25T15:44:28.471Z"
     },
     "ig:17970839708983272": {
       "t": "@crossfitgames Instagram paylaşımı: Open Announcement 27.2, presented by velitessport, live from the house the Panchiks built!",

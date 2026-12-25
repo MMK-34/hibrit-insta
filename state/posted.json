@@ -9580,6 +9580,69 @@
         "country": "Rusya",
         "place": ""
       }
+    },
+    {
+      "day": "2026-12-25",
+      "ids": [
+        "dm:aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE3MDk1NTU0OTA5MjgyNTQ2NjczNTI4NzEwODM3MDQzMgZDZD",
+        "dm-ig:DhBcLqzIgmJ"
+      ],
+      "kind": "haber",
+      "photos": [
+        "event:3dd29c5e80debd56",
+        "event:80bfd99107531c6b",
+        "event:fa2ab0184318f2d7"
+      ],
+      "media": "18397474522236198",
+      "permalink": "https://www.instagram.com/p/DhXzqBrkTDG/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-12-25/my2zf9jb/01.jpg",
+      "title": "Czechia Throwdown 2027 finali Prag'da yapılacak",
+      "headline": "Czechia Throwdown 2027 finali Prag'da yapılacak",
+      "eventName": "Czechia Throwdown",
+      "at": "2026-12-25T12:44:48.293Z",
+      "ig": "czechiathrowdown",
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "CZECHIA THROWDOWN",
+            "title": "Czechia Throwdown 2027 finali Prag'da yapılacak",
+            "subtitle": "Organizatör, 2027 finalinin 27-29 Ağustos tarihlerinde Prag'da yapılacağını duyurdu.",
+            "hl": "Prag'da"
+          },
+          {
+            "type": "text",
+            "title": "Ne açıklandı?",
+            "bullets": [
+              "Etkinlik: Czechia Throwdown 2027 finali",
+              "Tarih: 27-29 Ağustos 2027",
+              "Yer: Prag, Çekya",
+              "Duyuru 16 Aralık 2026'da organizatörün Instagram hesabından yapıldı"
+            ]
+          },
+          {
+            "type": "text",
+            "title": "Sırada ne var?",
+            "bullets": [
+              "Czechia Throwdown bir fonksiyonel fitness yarışması",
+              "Organizatör ayrıntıların yakında paylaşılacağını bildirdi",
+              "Kayıt ve eleme bilgisi henüz açıklanmadı"
+            ]
+          },
+          {
+            "type": "end",
+            "title": "Ağustos 2027'de Prag'daki Czechia Throwdown finalini takip edecek misiniz?",
+            "body": "Düşüncelerinizi yorumlara yazın."
+          }
+        ],
+        "caption": "Czechia Throwdown 2027 finali 27-29 Ağustos'ta Prag'da yapılacak\nOrganizatör, finalin tarih ve yerini 16 Aralık 2026'da Instagram hesabından duyurdu.\n\nCzechia Throwdown, Çekya'da düzenlenen bir fonksiyonel fitness yarışması. Organizatörün paylaşımına göre 2027 finalinin tarihleri kesinleşti ve etkinlik başkent Prag'da yapılacak.\n\nKayıt, eleme süreci ve workout'larla ilgili bilgiler henüz açıklanmadı. Organizatör ayrıntıların yakında paylaşılacağını bildirdi.\n\nAğustos 2027'de Prag'daki Czechia Throwdown finalini takip edecek misiniz?\n\nKaynak: czechiathrowdown Instagram\nGörsel: @czechiathrowdown\n\n#czechiathrowdown #crossfit #fonksiyonelantrenman #functionalfitness #prag #hibritportal",
+        "srcUrls": [
+          "https://www.instagram.com/p/DhBcLqzIgmJ/"
+        ],
+        "eventName": "Czechia Throwdown",
+        "country": "Çekya",
+        "place": "Prag"
+      }
     }
   ],
   "daily": {
@@ -9921,11 +9984,11 @@
       "summarySent": true
     },
     "2026-12-25": {
-      "drafts": 3,
-      "approved": 1,
+      "drafts": 4,
+      "approved": 2,
       "rejected": 2,
-      "aiCalls": 21,
-      "usd": 0.493,
+      "aiCalls": 26,
+      "usd": 0.684,
       "rejStreak": 0,
       "prechecked": 3
     }
@@ -9959,7 +10022,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-25T11:43:07.614Z",
+  "lastRunAt": "2026-12-25T12:42:35.912Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -10033,7 +10096,9 @@
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE2NjU4MjgwODgxNjg1Njg4NTQ3Mzk5MjM0NTkxMTI5NgZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE2NjU4MjgyMzE1NTMwODEzOTc4MzYxNjAxMTk2MDMyMAZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE2NzIyNTMwNzA4NzcxMjY1MDAzOTUxMjMzMTcxNDU2MAZDZD",
-    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE2NzIyNTMyOTY3ODcwMjI0NzM0ODY1MTgxMzc2NTEyMAZDZD"
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE2NzIyNTMyOTY3ODcwMjI0NzM0ODY1MTgxMzc2NTEyMAZDZD",
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE3MDk1NTUzOTAzNzg5MjY1Mzc4MTc1ODQyMzA3Mjc2OAZDZD",
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE3MDk1NTU0OTA5MjgyNTQ2NjczNTI4NzEwODM3MDQzMgZDZD"
   ],
   "dmPins": {
     "1mehmetkuyucu": "1647030993575389"
@@ -10180,7 +10245,7 @@
       "n": 7,
       "st": "",
       "why": "",
-      "last": "2026-12-25T09:43:58.483Z"
+      "last": "2026-12-25T12:45:55.498Z"
     },
     "ig:17970839708983272": {
       "t": "@crossfitgames Instagram paylaşımı: Open Announcement 27.2, presented by velitessport, live from the house the Panchiks built!",
@@ -10248,7 +10313,7 @@
       "n": 1,
       "st": "",
       "why": "",
-      "last": "2026-12-25T06:44:11.048Z"
+      "last": "2026-12-25T12:45:55.498Z"
     }
   },
   "retries": {

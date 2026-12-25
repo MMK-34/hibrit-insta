@@ -9513,6 +9513,21 @@
         "ig:18132642550921154"
       ],
       "skipped": "ön eleme"
+    },
+    {
+      "day": "2026-12-25",
+      "ids": [
+        "reel:r189190e7"
+      ],
+      "kind": "reel",
+      "photos": [],
+      "media": "18152296345596824",
+      "permalink": "https://www.instagram.com/reel/DhXRLuyPWjc/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/2026-12-24-tarih/r189190e7/games3-kapak.jpg",
+      "title": "İlk CrossFit Games'in ilk antrenmanını kura belirledi",
+      "text": "İlk CrossFit Games'in ilk antrenmanını kura belirledi.\n\nYıl 2007. Renkli toplar sporcuların önünde çekildi. Ortaya 1000 metre kürek, ardından 5 tur (25 barfiks, 7 push jerk) çıktı. Bar erkeklerde 61, kadınlarda 38 kiloydu. 60 kişiden 18'i antrenmanı hafifletmeden, 20 dakika içinde bitirdi.\n\n2026 Games aynı antrenmanla açıldı. Bu kez 60 sporcunun tamamı bitirdi, en yavaş derece 10:03.\n\nSiz kaç dakikada bitirirdiniz?\n\nKaynak: CrossFit Games resmi sonuçları, CrossFit Journal\nFotoğraflar 2008 Games'ten, aynı çiftlik: Brad Greenlee, CC BY 2.0 (kırpıldı)\n\n#crossfit #crossfitgames #hibritportal",
+      "approved": "r189190e7",
+      "at": "2026-12-25T07:44:02.228Z"
     }
   ],
   "daily": {
@@ -9857,8 +9872,8 @@
       "drafts": 2,
       "approved": 0,
       "rejected": 2,
-      "aiCalls": 9,
-      "usd": 0.348,
+      "aiCalls": 10,
+      "usd": 0.352,
       "rejStreak": 2,
       "prechecked": 3
     }
@@ -9892,7 +9907,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-25T06:42:48.387Z",
+  "lastRunAt": "2026-12-25T07:42:33.538Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -9906,25 +9921,6 @@
     }
   },
   "pendingApprovals": {
-    "r189190e7": {
-      "video": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/2026-12-24-tarih/r189190e7/games-sesli.mp4",
-      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/2026-12-24-tarih/r189190e7/games3-kapak.jpg",
-      "caption": "İlk CrossFit Games'in ilk antrenmanını kura belirledi.\n\nYıl 2007. Renkli toplar sporcuların önünde çekildi. Ortaya 1000 metre kürek, ardından 5 tur (25 barfiks, 7 push jerk) çıktı. Bar erkeklerde 61, kadınlarda 38 kiloydu. 60 kişiden 18'i antrenmanı hafifletmeden, 20 dakika içinde bitirdi.\n\n2026 Games aynı antrenmanla açıldı. Bu kez 60 sporcunun tamamı bitirdi, en yavaş derece 10:03.\n\nSiz kaç dakikada bitirirdiniz?\n\nKaynak: CrossFit Games resmi sonuçları, CrossFit Journal\nFotoğraflar 2008 Games'ten, aynı çiftlik: Brad Greenlee, CC BY 2.0 (kırpıldı)\n\n#crossfit #crossfitgames #hibritportal",
-      "kind": "reel",
-      "title": "İlk CrossFit Games'in ilk antrenmanını kura belirledi",
-      "ids": [
-        "reel:r189190e7"
-      ],
-      "photos": [],
-      "urls": [
-        "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/2026-12-24-tarih/r189190e7/games-sesli.mp4"
-      ],
-      "srcUrls": [],
-      "at": "2026-12-24T11:12:39.567Z",
-      "label": "REELS",
-      "publishAt": "2026-12-25T10:00",
-      "approved": "r189190e7"
-    },
     "r0903fdaf": {
       "video": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/2026-12-24-tarih/r0903fdaf/hyrox-sesli.mp4",
       "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/2026-12-24-tarih/r0903fdaf/hyrox3-kapak.jpg",
@@ -10002,7 +9998,8 @@
     "r2f20b103",
     "rb4c0e99c",
     "rdd751651",
-    "r3a58f097"
+    "r3a58f097",
+    "r189190e7"
   ],
   "insDay": "2026-12-24",
   "shortReels": [

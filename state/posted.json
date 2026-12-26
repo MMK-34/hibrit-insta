@@ -9673,6 +9673,32 @@
         "ig:17887395954630787"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-26",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMimwFBVV95cUxPWWNUNWxkdTRWZHlCVkFuUjB6TXFGaGlLaUUxNGwtOGJVY2JSQ2RwbWRvaG1NYnJ5bEx2RGZxODR5Z2dBcHMxYmZSYk85RW1hZE5hQ2pFYlZLQ1p2c2ZuU19tNEI2alNScmtYcDAxR2lTQTZKczJEbjN3ZllsUUw5LTRaQnpPeEdkaFNWa2dnUVJ5SVpocUc0OGZGbw",
+        "https://news.google.com/rss/articles/CBMingFBVV95cUxNQ253dkl4X3FNa0pSd1lDRjc5bzdMNlg3UDhpZ0YzaXdHdnVuRlpsNXJtZko1WWpGNU1sNlRvaTF4M3d0SmdReVg4WXNST21veklnTk1QdmFJdVZKYnd1OEFFc0NNT2VlVjE4OFNDcjE2VG9aZmFVV3dKa0tkNU9LNDllbjBBWW4xN0ZfQzhEVVh4aEFvNzNIZGo0emVXUQ"
+      ],
+      "skipped": "aynı etkinlik yakın zamanda paylaşıldı: Uluslararası Antalya Ultra Maratonu"
+    },
+    {
+      "day": "2026-12-26",
+      "ids": [
+        "manual:takvim-2027-ilk-yari"
+      ],
+      "kind": "duyuru",
+      "photos": [
+        "cizim:takvim-2027-ilk-yari"
+      ],
+      "media": "18119876114143848",
+      "permalink": "https://www.instagram.com/p/Dha6rEdjEjz/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/takvim-2027-ilk-yari/01.jpg",
+      "title": "2027'nin ilk yarısında takvime yazılacak yarışlar",
+      "headline": "2027'nin ilk yarısında takvime yazılacak yarışlar",
+      "text": "2027'nin ilk yarısındaki yarış takvimi.\n\nCrossFit Open kayıtları 7 Ocak'ta açılıyor, yarış 17 Şubat - 8 Mart arasında. Wonder Woman's Cup 6-7 Mart'ta İstanbul'da, X Challenge 2-4 Nisan'da Antalya'da.\n\nSen hangisine hazırlanıyorsun?\n\nKaynak: Yarışların resmi kayıt sayfaları\n\n#crossfit #hyrox #hibritportal",
+      "at": "2026-12-26T17:43:48.416Z",
+      "manual": true
     }
   ],
   "daily": {
@@ -10027,8 +10053,9 @@
       "drafts": 1,
       "approved": 0,
       "rejected": 1,
-      "aiCalls": 15,
-      "usd": 0.129
+      "aiCalls": 16,
+      "usd": 0.132,
+      "free": 1
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -10060,7 +10087,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-26T16:42:37.678Z",
+  "lastRunAt": "2026-12-26T17:42:42.581Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

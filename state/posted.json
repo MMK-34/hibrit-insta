@@ -8752,7 +8752,7 @@
         "place": "Fort Worth"
       },
       "ins": {
-        "at": "2026-12-25T18:43:02.619Z",
+        "at": "2026-12-26T18:42:44.924Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -8873,7 +8873,7 @@
         "place": "Paris"
       },
       "ins": {
-        "at": "2026-12-25T18:43:03.233Z",
+        "at": "2026-12-26T18:42:45.567Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -8972,7 +8972,7 @@
         "place": "Busan"
       },
       "ins": {
-        "at": "2026-12-25T18:43:04.178Z",
+        "at": "2026-12-26T18:42:46.136Z",
         "likes": 4,
         "comments": 0,
         "basic": true,
@@ -9054,7 +9054,7 @@
         "place": ""
       },
       "ins": {
-        "at": "2026-12-25T18:43:04.792Z",
+        "at": "2026-12-26T18:42:46.849Z",
         "likes": 7,
         "comments": 0,
         "basic": true,
@@ -9114,7 +9114,7 @@
         "place": "Gent"
       },
       "ins": {
-        "at": "2026-12-25T18:43:05.506Z",
+        "at": "2026-12-26T18:42:47.459Z",
         "likes": 1,
         "comments": 0,
         "basic": true,
@@ -9208,7 +9208,7 @@
         "place": "Osmaniye"
       },
       "ins": {
-        "at": "2026-12-25T18:43:06.150Z",
+        "at": "2026-12-26T18:42:48.470Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -9267,7 +9267,7 @@
         "place": "Helsinki"
       },
       "ins": {
-        "at": "2026-12-25T18:43:06.918Z",
+        "at": "2026-12-26T18:42:49.125Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -9346,7 +9346,7 @@
         "place": "Vancouver"
       },
       "ins": {
-        "at": "2026-12-25T18:43:00.732Z",
+        "at": "2026-12-26T18:42:49.722Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -9427,8 +9427,8 @@
         "place": "Miami Beach"
       },
       "ins": {
-        "at": "2026-12-25T18:43:01.504Z",
-        "likes": 0,
+        "at": "2026-12-26T18:42:50.460Z",
+        "likes": 1,
         "comments": 0,
         "basic": true,
         "why": "IG 18160219222535421/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
@@ -9541,7 +9541,14 @@
       "title": "İlk CrossFit Games'in ilk antrenmanını kura belirledi",
       "text": "İlk CrossFit Games'in ilk antrenmanını kura belirledi.\n\nYıl 2007. Renkli toplar sporcuların önünde çekildi. Ortaya 1000 metre kürek, ardından 5 tur (25 barfiks, 7 push jerk) çıktı. Bar erkeklerde 61, kadınlarda 38 kiloydu. 60 kişiden 18'i antrenmanı hafifletmeden, 20 dakika içinde bitirdi.\n\n2026 Games aynı antrenmanla açıldı. Bu kez 60 sporcunun tamamı bitirdi, en yavaş derece 10:03.\n\nSiz kaç dakikada bitirirdiniz?\n\nKaynak: CrossFit Games resmi sonuçları, CrossFit Journal\nFotoğraflar 2008 Games'ten, aynı çiftlik: Brad Greenlee, CC BY 2.0 (kırpıldı)\n\n#crossfit #crossfitgames #hibritportal",
       "approved": "r189190e7",
-      "at": "2026-12-25T07:44:02.228Z"
+      "at": "2026-12-25T07:44:02.228Z",
+      "ins": {
+        "at": "2026-12-26T18:42:37.621Z",
+        "likes": 1,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18152296345596824/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
+      }
     },
     {
       "day": "2026-12-25",
@@ -9593,6 +9600,13 @@
         "eventName": "BRICS Maraton Ligi",
         "country": "Rusya",
         "place": ""
+      },
+      "ins": {
+        "at": "2026-12-26T18:42:43.337Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 17984328203925277/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
       }
     },
     {
@@ -9656,6 +9670,13 @@
         "eventName": "Czechia Throwdown",
         "country": "Çekya",
         "place": "Prag"
+      },
+      "ins": {
+        "at": "2026-12-26T18:42:44.101Z",
+        "likes": 1,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18397474522236198/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
       }
     },
     {
@@ -9699,6 +9720,21 @@
       "text": "2027'nin ilk yarısındaki yarış takvimi.\n\nCrossFit Open kayıtları 7 Ocak'ta açılıyor, yarış 17 Şubat - 8 Mart arasında. Wonder Woman's Cup 6-7 Mart'ta İstanbul'da, X Challenge 2-4 Nisan'da Antalya'da.\n\nSen hangisine hazırlanıyorsun?\n\nKaynak: Yarışların resmi kayıt sayfaları\n\n#crossfit #hyrox #hibritportal",
       "at": "2026-12-26T17:43:48.416Z",
       "manual": true
+    },
+    {
+      "day": "2026-12-26",
+      "ids": [
+        "ig:18240497350321117"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-26",
+      "ids": [
+        "ig:18118819871332594",
+        "ig:18114924557192461"
+      ],
+      "skipped": "ön eleme"
     }
   ],
   "daily": {
@@ -10050,12 +10086,15 @@
       "summarySent": true
     },
     "2026-12-26": {
-      "drafts": 1,
+      "drafts": 2,
       "approved": 0,
-      "rejected": 1,
-      "aiCalls": 16,
-      "usd": 0.132,
-      "free": 1
+      "rejected": 2,
+      "aiCalls": 20,
+      "usd": 0.31,
+      "free": 1,
+      "rejStreak": 1,
+      "prechecked": 1,
+      "summarySent": true
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -10087,7 +10126,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-26T17:42:42.581Z",
+  "lastRunAt": "2026-12-26T18:42:37.617Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -10183,7 +10222,7 @@
     "r3a58f097",
     "r189190e7"
   ],
-  "insDay": "2026-12-25",
+  "insDay": "2026-12-26",
   "shortReels": [
     {
       "ev": "wolfhaven2event",

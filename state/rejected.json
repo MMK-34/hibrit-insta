@@ -1,31 +1,5 @@
 [
   {
-    "at": "2026-11-26T05:45:58.367Z",
-    "title": "Yaklaşan yarış: The Amsterdam Throwdown 2026 Finals (KP Amsterdam, Hollanda) 2026-12-05 – 2026-12-06",
-    "url": "https://circle21.events/event?competitionId=2a4ac925-1bae-48d3-adcd-3d0350288149",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "foto",
-        "item": "gorsel",
-        "note": "foto yok"
-      }
-    ]
-  },
-  {
-    "at": "2026-11-26T06:47:39.725Z",
-    "title": "@crossfitgames Instagram paylaşımı: For the first time in CrossFit competition history, the roguefitness Echo Bike will be programmed during an online competition. ",
-    "url": "https://www.instagram.com/p/DgIby8qFcHh/",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "claude-haiku-5-5",
-        "item": "alinti_yok",
-        "note": "Postta 'Sizce çevrim içi yarışmalarda Echo Bike kullanımı antrenman stratejilerini nasıl etkiler?' şeklinde bir soru/alıntı benzeri etkileşim metni bulunmaktadır."
-      }
-    ]
-  },
-  {
     "at": "2026-11-26T06:47:42.565Z",
     "title": "@bodrumyarimaratonu Instagram paylaşımı: Güneşin denize en çok yakıştığı o günlerde, Sarı Yaz’ın tam kalbinde buluşuyoruz! 🌊✨",
     "url": "https://www.instagram.com/p/DgHLUcqjfrK/",
@@ -4251,6 +4225,32 @@
         "model": "yazar",
         "item": "tekrar",
         "note": "factsOk=false: zaten paylaşıldı"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-26T18:44:55.633Z",
+    "title": "@xchallenge.tr Instagram paylaşımı: Night. Lights. Last rep. 🌙",
+    "url": "https://www.instagram.com/p/DhayVsAI8vC/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false: Kaynakta yalnızca tarih ve mekan var; etkinliğin resmi adı, formatı ve kayıt bilgisi yok, arama da yapılamadı."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-26T18:44:57.111Z",
+    "title": "@bulgariathrowdown Instagram paylaşımı: Every early alarm was for this. ⏱️",
+    "url": "https://www.instagram.com/reel/Dha4FQoIzJ5/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "ön eleme",
+        "item": "ön eleme",
+        "note": "Paylaşımlar yalnızca atmosfer, otel konaklama duyurusu ve ulaşım bilgisi içeriyor; yarışın tarihi ve yeri daha önce paylaşılmış olan BTD 2027 Finals bilgisiyle aynı, sonuç, kayıt açılışı ya da yeni bi"
       }
     ]
   }

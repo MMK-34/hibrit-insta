@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-25T11:43:58.037Z",
-    "title": "Yaklaşan yarış: HYROX Sanya 2026 (Sanya, China) 2026-12-04 – 2026-12-06",
-    "url": "https://hyrox.com/find-my-race/",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "claude-haiku-5-5",
-        "item": "tarih",
-        "note": "Postta 4-6 Aralık denilmiş, ancak resmî kaynakta yarış tarihleri 5-6 Aralık olarak belirtilmiştir."
-      }
-    ]
-  },
-  {
     "at": "2026-11-26T05:45:58.367Z",
     "title": "Yaklaşan yarış: The Amsterdam Throwdown 2026 Finals (KP Amsterdam, Hollanda) 2026-12-05 – 2026-12-06",
     "url": "https://circle21.events/event?competitionId=2a4ac925-1bae-48d3-adcd-3d0350288149",
@@ -4251,6 +4238,19 @@
         "model": "tekrar",
         "item": "tekrar",
         "note": "aynı etkinlik: Runtalya 2027"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-26T12:44:11.843Z",
+    "title": "@italianshowdown Instagram paylaşımı: La competizione dura 2 giorni per i Beginner e gli Intermediate e 3 giorni per gli Rx, con 5 workout in programma per tutti gli atleti, senz",
+    "url": "https://www.instagram.com/p/DhZ39mEGcmw/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "tekrar",
+        "note": "factsOk=false: zaten paylaşıldı"
       }
     ]
   }

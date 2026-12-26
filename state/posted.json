@@ -9664,6 +9664,15 @@
         "ig:18126634402974399"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-26",
+      "ids": [
+        "ig:18037331969681005",
+        "ig:18022219847968900",
+        "ig:17887395954630787"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -10015,11 +10024,11 @@
       "summarySent": true
     },
     "2026-12-26": {
-      "drafts": 0,
+      "drafts": 1,
       "approved": 0,
-      "rejected": 0,
-      "aiCalls": 8,
-      "usd": 0.024
+      "rejected": 1,
+      "aiCalls": 11,
+      "usd": 0.116
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -10051,7 +10060,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-26T11:42:34.017Z",
+  "lastRunAt": "2026-12-26T12:42:33.145Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -10339,10 +10348,20 @@
       "t": "@crossfit Instagram paylaşımı: Workout of the Day⁣",
       "u": "https://www.instagram.com/p/DhWmd7OjvnF/",
       "first": "2026-12-25T06:44:11.048Z",
-      "n": 3,
+      "n": 4,
       "st": "",
       "why": "",
-      "last": "2026-12-26T06:44:41.395Z"
+      "last": "2026-12-26T12:43:58.528Z"
+    },
+    "ig:18022219847968900": {
+      "t": "@italianshowdown Instagram paylaşımı: PRENOTA IL TUO SLOT",
+      "u": "https://www.instagram.com/reel/DhZ7WjAvLD_/",
+      "first": "2026-12-26T12:43:58.528Z",
+      "n": 1,
+      "st": "tekrar",
+      "why": "tekrar: factsOk=false: zaten paylaşıldı",
+      "last": "2026-12-26T12:43:58.528Z",
+      "at": "2026-12-26T12:44:11.869Z"
     }
   },
   "retries": {

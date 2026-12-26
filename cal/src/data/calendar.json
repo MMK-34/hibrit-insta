@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-25T23:37:32.857Z",
+  "updated": "2026-12-26T04:42:38.195Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 110,
-      "fetchedAt": "2026-12-25T23:35:57.811Z"
+      "count": 108,
+      "fetchedAt": "2026-12-26T04:41:01.921Z"
     },
     "hyrox": {
       "ok": true,
       "count": 123,
-      "fetchedAt": "2026-12-25T23:37:32.854Z"
+      "fetchedAt": "2026-12-26T04:42:38.191Z"
     }
   },
   "items": [
@@ -1057,28 +1057,6 @@
       "source": "manual",
       "sourceUrl": "https://kosu.taf.org.tr/91-buyuk-ataturk-kosusu",
       "eventSlug": null
-    },
-    {
-      "id": "circle21-e9604d94-2ba8-4740-ac54-26054b35111c",
-      "name": "HYROX Simulation #2 by CFO",
-      "eventSlug": null,
-      "type": "hyrox",
-      "city": "Ostfildern-Ruit",
-      "country": "Almanya",
-      "startDate": "2026-12-28",
-      "endDate": "2026-12-29",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=e9604d94-2ba8-4740-ac54-26054b35111c",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/475907/conversions/CFO_Hyrox_Holiday_Banner_1440x600-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/474088/conversions/CFO_Hyrox_Holiday_Logo_400x400-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2026-12-26",
-        "fee": "0.00 EUR"
-      },
-      "instagram": "https://instagram.com/crossfitostfildern",
-      "website": "www.crossfit-ostfildern.de"
     },
     {
       "id": "circle21-fcfcde3e-2168-4770-b17c-6a42a27b0f40",
@@ -2130,28 +2108,6 @@
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
       "sourceUrl": "https://www.hyresult.com/event/s9-2027-shanghai"
-    },
-    {
-      "id": "circle21-31452821-e792-433d-86c1-32d753392aa3",
-      "name": "UBL | The Italian Championship - Live Turin 2027",
-      "eventSlug": null,
-      "type": "crossfit",
-      "city": "Torino",
-      "country": "İtalya",
-      "startDate": "2027-02-27",
-      "endDate": "2027-02-28",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=31452821-e792-433d-86c1-32d753392aa3",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/502724/conversions/Immagine-Torino-partner-timer-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/504152/conversions/logo_squared_UBLITC2025_DARK_BACKGROUND-2---Copia-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2026-12-26",
-        "fee": "169.00 EUR"
-      },
-      "instagram": "https://www.instagram.com/ubl_italianchampionship/",
-      "website": "www.italianchampionship.it"
     },
     {
       "id": "circle21-2324f922-b19b-4497-8113-4d82d16756d4",

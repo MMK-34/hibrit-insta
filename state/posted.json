@@ -10018,8 +10018,8 @@
       "drafts": 0,
       "approved": 0,
       "rejected": 0,
-      "aiCalls": 2,
-      "usd": 0.006
+      "aiCalls": 3,
+      "usd": 0.01
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -10051,7 +10051,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-26T05:42:44.074Z",
+  "lastRunAt": "2026-12-26T06:42:39.974Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -10339,10 +10339,10 @@
       "t": "@crossfit Instagram paylaşımı: Workout of the Day⁣",
       "u": "https://www.instagram.com/p/DhWmd7OjvnF/",
       "first": "2026-12-25T06:44:11.048Z",
-      "n": 2,
+      "n": 3,
       "st": "",
       "why": "",
-      "last": "2026-12-25T18:44:36.849Z"
+      "last": "2026-12-26T06:44:41.395Z"
     }
   },
   "retries": {

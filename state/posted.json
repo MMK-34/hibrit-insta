@@ -9811,6 +9811,14 @@
         "country": "Türkiye",
         "place": "Konya"
       }
+    },
+    {
+      "day": "2026-12-27",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQWjl1VndPbGFFOV81VVJZbXFISmxyMmZxczdybXAtMVBzM21Cc2VGaDg0QnNWTWxBdmtOLUFDSUdoWGozLWpfeGZqaWJYanBDcnNmczlZVHNsc05zMktkUzN1a1pHRGNsNWNqSHhFMGQ3a0txaXIzZDNiWkN4ZFc1RWZ4VEl1Y2JmdHprMWFqOHBadkgxTFdSeHpzeWhuNlgyaGhFNVNFQkw5NjQ2V29YVV8zV25tTlQ1R1daVFVQSjNHaFo3UGlxSNIBzgFBVV95cUxOVlljNHhfdXpTZXRPMlBRcjR3NlhyVW16bzViQUNraDRiUHVSNTVyUlRDeTZ1WjdUZnhBYkZBRHk1Q2VKU0pGM2p6cm5vZ2xLUjAteEhGMFhWLU40cGQwUExOWGdkX3hhQnVyRFVOQVU1Y19ObnpLS0NOamQ1V0dxQzJVY3pyNXU3eWpfWThMWG9uUkdSSW1obWRpOFp4THNFeHV1aHd4NWxMaFdGdUxaXzJ0TWs5X0UyWG56NGhrZTllRHFsRl9Oek1GNFhWUQ",
+        "https://news.google.com/rss/articles/CBMiigFBVV95cUxPTWNsREZHX1B1U2RyUkZKZXlWb1lNVjBqMVRnUElCRUhSNmtNOTBENGJiOVBISFRnM3dOZm05TVktaTlTWlhPVlkta2RQMG81Ui0yTE91Z2hkT0NqbXRQbTF4dFlkeDNJT21OcDlMQ0V6OVNNTmV4WU9oMXFZTlI4RnpSaXZaWUlLSnc"
+      ],
+      "skipped": "aynı etkinlik yakın zamanda paylaşıldı: Uluslararası Antalya Ultra Maratonu"
     }
   ],
   "daily": {
@@ -10176,9 +10184,9 @@
       "drafts": 1,
       "approved": 1,
       "rejected": 0,
-      "aiCalls": 20,
-      "usd": 0.189,
-      "free": 2,
+      "aiCalls": 21,
+      "usd": 0.193,
+      "free": 3,
       "prechecked": 1,
       "rejStreak": 0
     }
@@ -10212,7 +10220,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-27T14:42:31.692Z",
+  "lastRunAt": "2026-12-27T15:42:38.492Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

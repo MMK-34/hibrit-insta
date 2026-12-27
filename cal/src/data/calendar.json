@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-27T15:42:38.173Z",
+  "updated": "2026-12-27T16:42:38.519Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 109,
-      "fetchedAt": "2026-12-27T15:41:01.177Z"
+      "fetchedAt": "2026-12-27T16:41:03.316Z"
     },
     "hyrox": {
       "ok": true,
       "count": 123,
-      "fetchedAt": "2026-12-27T15:42:38.169Z"
+      "fetchedAt": "2026-12-27T16:42:38.514Z"
     }
   },
   "items": [
@@ -1655,7 +1655,7 @@
       "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/485146/conversions/profile-emblem_1080x108-s_thumb.jpg",
       "imageCredit": "circle21 / organizatör",
       "registration": {
-        "to": "2027-02-05",
+        "to": "2027-02-04",
         "fee": "45.00 EUR"
       },
       "instagram": "https://www.instagram.com/varnathrowdown/"

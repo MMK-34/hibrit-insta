@@ -10100,8 +10100,8 @@
       "drafts": 0,
       "approved": 0,
       "rejected": 0,
-      "aiCalls": 7,
-      "usd": 0.024
+      "aiCalls": 8,
+      "usd": 0.028
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -10133,7 +10133,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-27T10:42:47.601Z",
+  "lastRunAt": "2026-12-27T11:30:37.624Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -10441,6 +10441,10 @@
     "metin:https://news.google.com/rss/articles/CBMirwFBVV95cUxNWmFKSmpqYlQ2YjlxSnQ2c3B0RXd1UmFvczBmRGdQYTg2UTc0UDBHQWlkUXVfcFJHSW9uTzQyYUFKSEVUZGdvSWt2VTNNNlFJU2hZR2xZZnRET3p1Z1k4akhoZmFhWWRfd2VIUTNfVEJwX0lCN0VMUHVaU1ktTGNkek5nU29SRldvMVFpb0VJUkxNUjROSW1QU1VPX0E2NmJNU2NhR3lWMUtJUDQxcmg4": {
       "n": 1,
       "day": "2026-12-25"
+    },
+    "metin:https://news.google.com/rss/articles/CBMijAFBVV95cUxPRW9hWHdRalFZU19QQzduM1FMaXgwOFZTdzdTamllVmFfczdYU0xlZXBUYWpjeExjUjdQVUIwVkE4NkdINnVPTHJnUGR6SnI1QS1OZlJXejZWWm1pWThEVG4wUDdZcURMcS1wbmlXdzhzN0o2MXppd1RCTWw2XzVzM2VBRk1DY21lRXR5WA": {
+      "n": 1,
+      "day": "2026-12-27"
     }
   }
 }

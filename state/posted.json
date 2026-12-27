@@ -9735,6 +9735,21 @@
         "ig:18114924557192461"
       ],
       "skipped": "ön eleme"
+    },
+    {
+      "day": "2026-12-27",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPRW9hWHdRalFZU19QQzduM1FMaXgwOFZTdzdTamllVmFfczdYU0xlZXBUYWpjeExjUjdQVUIwVkE4NkdINnVPTHJnUGR6SnI1QS1OZlJXejZWWm1pWThEVG4wUDdZcURMcS1wbmlXdzhzN0o2MXppd1RCTWw2XzVzM2VBRk1DY21lRXR5WA",
+        "https://news.google.com/rss/articles/CBMigwFBVV95cUxQeFJldHRWWXZDanBGblB5dGt4THVLZENsTS1BbGt4MkdDTGxOb1pRZU5GdUpNWDZqZTBRVG5vd2kzQVpJYXRpNFp0YnpXQWxDd3BRSVlZRXFJT0hiVERFdncxX0lzc20zSTMzczRmNWlkLTEyUmVCb3dQZEF3NlM0cjBmbw"
+      ],
+      "skipped": "aynı etkinlik yakın zamanda paylaşıldı: Uluslararası Antalya Ultra Maratonu"
+    },
+    {
+      "day": "2026-12-27",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMingFBVV95cUxNQzdxX2JRX0x4cG9rYm1mUU9CdHo2WjJFTW9VMDVzNnpNNzF2d3VOeFpwczd0TGRpaWwyREptZGlfZmlpbWd6T19oR3RlOFYtaVZyTFRUWVV6TU1NTEdydkNVZGs5Y29kTnFtT1RVNTRhSlBpRzZSWGJweTN2aGgxUlh2a1hBOWVjVHpOakMweUdpNjQ3TTdOa3FrX2Zmdw"
+      ],
+      "skipped": "ön eleme"
     }
   ],
   "daily": {
@@ -10100,8 +10115,10 @@
       "drafts": 0,
       "approved": 0,
       "rejected": 0,
-      "aiCalls": 8,
-      "usd": 0.028
+      "aiCalls": 10,
+      "usd": 0.035,
+      "free": 1,
+      "prechecked": 1
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -10133,7 +10150,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-27T11:30:37.624Z",
+  "lastRunAt": "2026-12-27T12:42:46.900Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

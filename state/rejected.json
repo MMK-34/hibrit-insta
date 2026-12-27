@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-26T06:47:42.565Z",
-    "title": "@bodrumyarimaratonu Instagram paylaşımı: Güneşin denize en çok yakıştığı o günlerde, Sarı Yaz’ın tam kalbinde buluşuyoruz! 🌊✨",
-    "url": "https://www.instagram.com/p/DgHLUcqjfrK/",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "tekrar",
-        "item": "tekrar",
-        "note": "aynı etkinlik: 10. Uluslararası Bodrum Yarı Maratonu"
-      }
-    ]
-  },
-  {
     "at": "2026-11-26T12:47:02.895Z",
     "title": "The biggest HYROX training mistake? You might be going too hard",
     "url": "https://www.redbull.com/my-en/hyrox-training-too-much-intensity",
@@ -4251,6 +4238,19 @@
         "model": "ön eleme",
         "item": "ön eleme",
         "note": "Paylaşımlar yalnızca atmosfer, otel konaklama duyurusu ve ulaşım bilgisi içeriyor; yarışın tarihi ve yeri daha önce paylaşılmış olan BTD 2027 Finals bilgisiyle aynı, sonuç, kayıt açılışı ya da yeni bi"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-27T12:44:51.724Z",
+    "title": "Göztepeli milli triatlet Son Mühür’e anlattı: Bir bavulun içinde yaşıyorum",
+    "url": "https://www.sonmuhur.com/goztepeli-milli-triatlet-son-muhure-anlatti-bir-bavulun-icinde-yasiyorum",
+    "kind": "hikaye",
+    "fails": [
+      {
+        "model": "ön eleme",
+        "item": "ön eleme",
+        "note": "Röportaj türünde hikaye; somut yeni bir haber bilgisi (tarih, yer, sonuç, kayıt) yok, Türk sporcu röportajı genel kişisel anlatım ve kamp hayatı üzerine."
       }
     ]
   }

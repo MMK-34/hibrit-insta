@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-26T12:47:02.895Z",
-    "title": "The biggest HYROX training mistake? You might be going too hard",
-    "url": "https://www.redbull.com/my-en/hyrox-training-too-much-intensity",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "claude-haiku-5-5",
-        "item": "alinti_yok",
-        "note": "Postta 'Uzmanlar' ifadesiyle genel bir atıf yapılmış, kaynak metinde ise Piers Plowman'dan alıntılar yer alıyor."
-      }
-    ]
-  },
-  {
     "at": "2026-11-26T13:44:00.235Z",
     "title": "Yaklaşan yarış: AGORÀ - Team Italia Retreat (Italy, İtalya) 2026-11-28 – 2026-11-29",
     "url": "https://circle21.events/event?competitionId=a5c6ae9f-382c-443b-983b-cbe75a6b16c7",
@@ -4251,6 +4238,19 @@
         "model": "ön eleme",
         "item": "ön eleme",
         "note": "Röportaj türünde hikaye; somut yeni bir haber bilgisi (tarih, yer, sonuç, kayıt) yok, Türk sporcu röportajı genel kişisel anlatım ve kamp hayatı üzerine."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-27T18:49:00.767Z",
+    "title": "@athensthrowdown Instagram paylaşımı: 🚨 Only 2 weeks left until registration closes on January 10. Register now or watch from the sidelines! ⏱️",
+    "url": "https://www.instagram.com/reel/DhdafygBPDG/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false: Kaynakta yalnızca kayıtların 10 Ocak'ta kapanacağı yazıyor, yarışın tarihi, yeri ve kayıt sitesi yok; arama aracı kullanılamadığı için bu bilgiler doğrulanamadı."
       }
     ]
   }

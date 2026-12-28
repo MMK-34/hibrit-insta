@@ -9913,6 +9913,68 @@
         "place": "Antalya"
       },
       "story": "18139587247749938"
+    },
+    {
+      "day": "2026-12-28",
+      "ids": [
+        "ig:17877547497646407",
+        "ig:17962703439320621"
+      ],
+      "kind": "duyuru",
+      "photos": [
+        "cizim:halka"
+      ],
+      "media": "18478170562188318",
+      "permalink": "https://www.instagram.com/p/DhfNeNBD49m/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-12-28/my73bu2b/01.jpg",
+      "title": "@bulgariathrowdown Instagram paylaşımı: Now boarding: BOX ✈️ SOF",
+      "headline": "Bulgaria Throwdown finalinde son onay 31 Aralık",
+      "eventName": "Bulgaria Throwdown",
+      "at": "2026-12-28T09:45:01.681Z",
+      "ig": "bulgariathrowdown",
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "BULGARIA THROWDOWN",
+            "title": "Bulgaria Throwdown finalinde son onay 31 Aralık",
+            "subtitle": "Finalistler, e-postayla gönderilen daveti kabul edip ödemeyi tamamlayarak 2-4 Nisan 2027'deki finaldeki yerlerini almalı.",
+            "hl": "31 Aralık"
+          },
+          {
+            "type": "text",
+            "title": "Finalistler ne yapmalı?",
+            "bullets": [
+              "Final daveti finalistlerin e-posta adresine gönderildi.",
+              "Yer almak için daveti açıp kabul etmek ve ödemeyi tamamlamak gerekiyor.",
+              "E-postayı bulamayanlar spam klasörüne bakmalı ya da organizatöre mesaj atmalı."
+            ]
+          },
+          {
+            "type": "text",
+            "title": "Son tarih ve final",
+            "bullets": [
+              "Onay süresi: 31 Aralık 2026, 23.59 (Sofya saati)",
+              "Türkiye saatiyle: 1 Ocak 2027, 00.59",
+              "Final: 2-4 Nisan 2027",
+              "Yer: ASICS Arena, Sofya"
+            ]
+          },
+          {
+            "type": "end",
+            "title": "Bulgaria Throwdown 2027 finalinde Sofya'da yarışacak mısınız?",
+            "body": "Yorumlara yazın."
+          }
+        ],
+        "caption": "Bulgaria Throwdown 2027 finalistleri için son onay 31 Aralık\nSofya'da yapılacak finalde yer almak için finalistlerin davetlerini yıl sonuna kadar kabul etmesi gerekiyor.\n\nOrganizatör, final davetlerini finalistlerin e-posta adreslerine gönderdi. Yerini almak isteyen sporcu daveti açıp kabul etmeli ve ödemeyi tamamlamalı. E-postayı bulamayanlar spam klasörüne bakabilir ya da organizatöre mesaj gönderebilir.\n\nSon tarih 31 Aralık 2026, 23.59 (Sofya saati). Bu, Türkiye saatiyle 1 Ocak 2027, 00.59'a denk geliyor.\n\nFinal 2-4 Nisan 2027'de Sofya'daki ASICS Arena'da yapılacak.\n\nBulgaria Throwdown 2027 finalinde Sofya'da yarışacak mısınız?\n\nReklam / Tanıtım\n\nYarışın Instagram hesabı: @bulgariathrowdown\n\nKaynak: bulgariathrowdown Instagram\n\n#bulgariathrowdown #btd2027 #crossfit #fonksiyonelantrenman #sofya #hibritportal",
+        "srcUrls": [
+          "https://www.instagram.com/p/DhfMCOxoNgs/",
+          "https://www.instagram.com/p/DhdVgwGipxW/"
+        ],
+        "eventName": "Bulgaria Throwdown",
+        "country": "Bulgaristan",
+        "place": "Sofya"
+      }
     }
   ],
   "daily": {
@@ -10286,11 +10348,11 @@
       "summarySent": true
     },
     "2026-12-28": {
-      "drafts": 3,
-      "approved": 2,
+      "drafts": 4,
+      "approved": 3,
       "rejected": 1,
-      "aiCalls": 21,
-      "usd": 0.943,
+      "aiCalls": 27,
+      "usd": 1.084,
       "rejStreak": 0
     }
   },
@@ -10323,7 +10385,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-28T08:42:35.563Z",
+  "lastRunAt": "2026-12-28T09:42:34.622Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -10473,6 +10535,10 @@
     {
       "ev": "xchallenge",
       "at": "2026-12-28T06:45:45.125Z"
+    },
+    {
+      "ev": "bulgariathrowdown",
+      "at": "2026-12-28T09:45:01.682Z"
     }
   ],
   "pageSeen": {
@@ -10506,7 +10572,8 @@
       "/tr/haberler/detay/genc-kurekciler-dunya-sahnesinde": 0,
       "/tr/haberler/detay/comu-rektorunden-turkiye-kurek-federasyonuna-ziyaret-kurek-sporunda-guclu-is-bi": 0,
       "/tr/haberler/detay/team-turkiye-olimpik-sporcular-zirvesindeyiz": 1797914588418,
-      "/tr/haberler/detay/federasyonumuzdan-tbmmde-onemli-ziyaret": 1798130595353
+      "/tr/haberler/detay/federasyonumuzdan-tbmmde-onemli-ziyaret": 1798130595353,
+      "/tr/haberler/detay/para-kurek-milli-takimimizdan-deniz-harp-okuluna-ziyaret": 1798450973923
     },
     "https://tkf.gov.tr/tr/duyurular": {
       "/tr/duyurular/detay/turkiye-rowing-federation-statement-on-beach-sprint-and-the-brisbane-2032-olymp": 0,
@@ -10651,6 +10718,25 @@
       "st": "",
       "why": "",
       "last": "2026-12-28T06:44:35.969Z"
+    },
+    "ig:18225604693359187": {
+      "t": "@trabzonyarimaratonu Instagram paylaşımı: Takvimine şimdiden not al: 21 Mart 2027 Pazar sabahı Trabzon’da koşuyoruz 🗓️🏃‍♀️",
+      "u": "https://www.instagram.com/p/DhfEf8gOVWl/",
+      "first": "2026-12-28T09:43:36.797Z",
+      "n": 1,
+      "st": "",
+      "why": "",
+      "last": "2026-12-28T09:43:36.797Z"
+    },
+    "ig:17877547497646407": {
+      "t": "@bulgariathrowdown Instagram paylaşımı: Now boarding: BOX ✈️ SOF",
+      "u": "https://www.instagram.com/p/DhfMCOxoNgs/",
+      "first": "2026-12-28T09:43:36.797Z",
+      "n": 1,
+      "st": "yayında",
+      "why": "",
+      "last": "2026-12-28T09:43:36.797Z",
+      "at": "2026-12-28T09:45:01.792Z"
     }
   },
   "retries": {

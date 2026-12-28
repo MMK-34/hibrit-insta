@@ -28,12 +28,22 @@ export const pubDay = (iso) => {
 /** Harcama sayacı: run.mjs günün harcamasını ve tavanı yükler; her çağrıdan sonra artar. Tavan aşılınca yeni çağrı yapılmaz. */
 export const spend = { usd: 0, limit: Infinity, onAdd: null };
 export class BudgetError extends Error {}
-/** Bu ayın (YYYY-MM) API harcaması: bot günlük kayıtları (state.daily[gün].usd) + video işinin kayıtları (state/reel-spend.json). excludeDay o günü saymaz. */
-export function monthUsd(daily = {}, month, { excludeDay = "", reelSpend = [] } = {}) {
-  let usd = 0;
-  for (const [d, v] of Object.entries(daily ?? {})) if (d.startsWith(month) && d !== excludeDay) usd += Number(v?.usd ?? 0);
-  for (const r of Array.isArray(reelSpend) ? reelSpend : []) if (String(r?.day ?? "").startsWith(month)) usd += Number(r?.usd ?? 0);
-  return usd;
+/**
+ * Bugünün API sınırı (USD). Sakin dönemde dailyUsd'dir; yoğun dönemde düşer ama dayFloorUsd'nin altına inmez ve hiçbir 30 günlük
+ * dönemde toplam monthlyUsd'yi aşmaz: bugün harcanan para önümüzdeki 30 dönemin hepsinde sayılır, her birinde sonraki günlerin payı ayrılır.
+ * daily: state.daily, reelSpend: video işinin kayıtları (state/reel-spend.json), today: YYYY-MM-DD.
+ * used: son 30 günde harcanan (botun bugünkü harcaması hariç). left: 30 günlük tavandan bugüne kalan tutar (bugün videoya harcanan düşülmüş, botun bugünkü harcaması düşülmemiş).
+ */
+export function dayLimit(daily, today, reelSpend = [], { dailyUsd = 4, monthlyUsd = 90, dayFloorUsd = 2 } = POSTING) {
+  const reels = Array.isArray(reelSpend) ? reelSpend : [], t0 = Date.parse(`${today}T00:00:00Z`);
+  const spent = (day) => reels.reduce((s, r) => s + (r?.day === day ? Number(r.usd) || 0 : 0), 0);
+  // past[i]: i gün önceki harcama
+  const past = Array.from({ length: 30 }, (_, i) => { const day = new Date(t0 - i * 864e5).toISOString().slice(0, 10); return (i ? Number(daily?.[day]?.usd) || 0 : 0) + spent(day); });
+  let sum = past.reduce((s, x) => s + x, 0), limit = dailyUsd;
+  const used = sum, left = Math.max(0, monthlyUsd - sum);
+  // h gün sonra biten 30 günlük dönem: en eski h gün düşer, aradaki h güne pay ayrılır
+  for (let h = 0; h < 30; h++) { limit = Math.min(limit, monthlyUsd - sum - h * dayFloorUsd); sum -= past[29 - h]; }
+  return { used, left, limit: Math.max(0, limit) };
 }
 export function readReelSpend() {
   // fs bu modülde yalnızca burada gerekir

@@ -19,7 +19,7 @@ import { pageWatchCandidates } from "./page-watch.mjs";
 import { circle21Candidates, circle21Reference, circle21Events, circle21ById, c21Handle, c21Text, c21Facts } from "./circle21.mjs";
 import { igWatchCandidates, verifiedEventHandle, eventHandleGuess, siteHandle, IG_WATCH_TR } from "./ig-watch.mjs";
 import { photoCredit, creditLine, slideTags, captionTags } from "./tags.mjs";
-import { selectNews, precheckPost, writePost, reviewPost, creditProbe, isCreditError, spend, useGemini, calls, callsLeft, BudgetError, isAiOutage, usingGemini, monthUsd, readReelSpend, pubDay, pageDay, dayText } from "./plan.mjs";
+import { selectNews, precheckPost, writePost, reviewPost, creditProbe, isCreditError, spend, useGemini, calls, callsLeft, BudgetError, isAiOutage, usingGemini, dayLimit, readReelSpend, pubDay, pageDay, dayText } from "./plan.mjs";
 import { renderPost, renderStory, renderCountdown, renderSpecial } from "./render.mjs";
 import { upcomingSpecial, specialContent } from "./special-days.mjs";
 import { dmTips, dmCategory } from "./dm.mjs";
@@ -114,17 +114,14 @@ function bump(k, { streak = true } = {}) {
 // Günlük API harcaması (USD): her Claude çağrısı sayaca eklenir, tavan aşılınca o gün yeni ücretli çağrı yapılmaz
 state.daily[today] ??= { drafts: 0, approved: 0, rejected: 0 };
 spend.usd = state.daily[today].usd ?? 0;
-spend.limit = POSTING.dailyUsd ?? 2;
-// Aylık tavan (kullanıcı kararı 2026-12-06: 60 USD): bugünkü tavan, ayın kalanını aşamaz. Dolduysa ay sonuna kadar yalnızca ücretsiz Gemini.
-{
-  const monthLeft = (POSTING.monthlyUsd ?? 60) - monthUsd(state.daily, today.slice(0, 7), { excludeDay: today, reelSpend: readReelSpend() });
-  spend.limit = Math.max(0, Math.min(spend.limit, monthLeft));
-  if (spend.usd >= spend.limit && monthLeft <= spend.usd) {
-    log(`Aylık API tavanı (${POSTING.monthlyUsd ?? 60} USD) doldu; ay sonuna kadar Claude çağrısı yapılmaz.`);
-    if (useGemini("aylık API tavanı doldu")) spend.limit = Infinity; // Gemini ücretsiz: harcama sayacına eklenmez
-    if (state.monthCapNotified !== today.slice(0, 7) && !DRY) { state.monthCapNotified = today.slice(0, 7); await notify(`⚠️ Hibrit Portal: aylık ${POSTING.monthlyUsd ?? 60} USD API tavanı doldu. Ay sonuna kadar Claude kullanılmayacak, ödeme yapılmaz.`); }
-  }
-}
+// Günlük sınır son 30 günün harcamasına göre ayarlanır (dayLimit). Pay tükenirse Claude çağrısı yapılmaz, yalnızca ücretsiz Gemini.
+const { left: usdLeft, limit: usdToday } = dayLimit(state.daily, today, readReelSpend());
+spend.limit = usdToday;
+if (usdLeft <= spend.usd || usdToday <= 0) {
+  log(`API tavanı (30 günde ${POSTING.monthlyUsd} USD) doldu; pay açılana kadar Claude çağrısı yapılmaz.`);
+  if (useGemini("API tavanı doldu")) spend.limit = Infinity; // Gemini ücretsiz: harcama sayacına eklenmez
+  if (!state.capNotified && !DRY) { state.capNotified = true; await notify(`⚠️ Hibrit Portal: 30 günlük ${POSTING.monthlyUsd} USD API tavanı doldu. Pay açılana kadar Claude kullanılmayacak, ödeme yapılmaz.`); }
+} else delete state.capNotified;
 spend.onAdd = () => { state.daily[today].usd = Math.round(spend.usd * 1000) / 1000; };
 // Yapay zekâ çağrı tavanı: çalışma başına aiCallsPerRun, günde aiCallsPerDay (hangisi önce dolarsa)
 calls.n = 0;
@@ -1818,7 +1815,7 @@ try {
     // Önemli haber takibi: son 24 saatte temel kaynaklarda çıkıp yayınlanamayanlar, gerekçesiyle
     const missed = missedMust(state.watch ?? {}), again = repeatedMust(state.watch ?? {});
     const msg = [
-      `📊 Günlük özet ${today}: ${done.length} paylaşım, ${d.drafts} taslak, ${d.approved} onay, ${d.rejected} red${d.free ? `, ${d.free} haber para harcanmadan elendi` : ""}. Harcama ${(d.usd ?? 0).toFixed(2)} USD.`,
+      `📊 Günlük özet ${today}: ${done.length} paylaşım, ${d.drafts} taslak, ${d.approved} onay, ${d.rejected} red${d.free ? `, ${d.free} haber para harcanmadan elendi` : ""}. Harcama ${(d.usd ?? 0).toFixed(2)} USD, son 30 günde ${(dayLimit(state.daily, today, readReelSpend()).used + (d.usd ?? 0)).toFixed(0)} / ${POSTING.monthlyUsd} USD.`,
       whyDist ? `Eleme nedenleri: ${whyDist}` : "",
       done.length ? "\nPaylaşılanlar:\n" + done.map((p) => `- ${p.headline ?? p.title ?? p.kind} (${p.kind}) ${p.permalink ?? ""}`).join("\n") : "\nBugün paylaşım yok.",
       missed.length ? `\nKaçan önemli haberler (${missed.length}):\n` + missed.slice(0, 8).map((x) => `- ${x.title.slice(0, 100)}: ${x.why.slice(0, 120)}`).join("\n") : "",

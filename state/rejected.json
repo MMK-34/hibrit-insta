@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-26T13:44:00.235Z",
-    "title": "Yaklaşan yarış: AGORÀ - Team Italia Retreat (Italy, İtalya) 2026-11-28 – 2026-11-29",
-    "url": "https://circle21.events/event?competitionId=a5c6ae9f-382c-443b-983b-cbe75a6b16c7",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "claude-haiku-5-5",
-        "item": "kaynak_satiri",
-        "note": "Postta kaynak olarak 'AGORÀ resmi sitesi' belirtilmiş ancak verilen orijinal kaynak URL'leri 'circle21.events' platformuna aittir. Kaynak satırı, verilen orijinal kaynaklarla uyuşmamaktadır."
-      }
-    ]
-  },
-  {
     "at": "2026-11-26T13:44:09.305Z",
     "title": "Scientists Propose Kombucha Protocol to Test Endurance Recovery in Ironman Triathletes",
     "url": "https://bioengineer.org/scientists-propose-kombucha-protocol-to-test-endurance-recovery-in-ironman-triathletes/",
@@ -4251,6 +4238,19 @@
         "model": "yazar",
         "item": "kaynak",
         "note": "factsOk=false: Kaynakta yalnızca kayıtların 10 Ocak'ta kapanacağı yazıyor, yarışın tarihi, yeri ve kayıt sitesi yok; arama aracı kullanılamadığı için bu bilgiler doğrulanamadı."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-28T05:44:06.390Z",
+    "title": "Yaklaşan yarış: HYROX Hong Kong 2027 (Hong Kong, China) 2027-01-07 – 2027-01-10",
+    "url": "https://hyrox.com/find-my-race/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "resmi_ad",
+        "note": "Organizatörün resmi sayfasında etkinlik adı \"AIA HYROX Hong Kong\" (sponsor adıyla). Post \"HYROX Hong Kong 2027\" ve \"HYROX Hong Kong\" yazıyor, AIA eksik. Hyresult kaydı \"HYROX Hong Kong 2027\" diyor, ancak iki kaynak birbiriyle tutarsız. Resmi ad \"AIA HYROX Hong Kong\" olarak düzeltilmeli."
       }
     ]
   }

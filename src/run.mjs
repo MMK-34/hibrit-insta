@@ -25,8 +25,8 @@ import { upcomingSpecial, specialContent } from "./special-days.mjs";
 import { dmTips, dmCategory } from "./dm.mjs";
 import { countdownsDue, BIG_RACES } from "./countdown.mjs";
 import { uploadFiles } from "./upload-github.mjs";
-import { publish, preflight, publishStory, deleteMedia, publishReel } from "./publish.mjs";
-import { auditPublished, MODEL as AUDIT_MODEL_2 } from "./audit.mjs";
+import { publish, preflight, publishStory, deleteMedia, mediaGone, publishReel } from "./publish.mjs";
+import { auditPublished, auditDue, auditAlert, MODEL as AUDIT_MODEL_2 } from "./audit.mjs";
 import { designCheck } from "./design-check.mjs";
 import { cizimGecmisi, cizimKurali, cizimOlur, haberCizimi } from "./cizim.mjs";
 import { readyDue, readyExpired } from "./ready-queue.mjs";
@@ -290,7 +290,7 @@ async function publishManualQueue(quiet = false) {
   }
   todayCount++;
   if (["bilgi", "arastirma"].includes(item.kind)) infoToday++;
-  state.posts.push({ day: today, ids: [`manual:${item.id}`], kind: item.kind ?? "haber", tagged: tags[0], athlete: item.athlete || undefined, photos: Array.isArray(item.photos) ? item.photos.map(String).slice(0, 10) : [], media: res.id, permalink: res.permalink, cover: item.urls[0], title: item.title, headline: item.title, eventName: quiet ? undefined : item.eventName, text: postText(item), at: new Date().toISOString(), manual: true });
+  state.posts.push({ day: today, ids: [`manual:${item.id}`], kind: item.kind ?? "haber", tagged: tags[0], audit: item.srcUrl ? { slides: [], caption: item.caption, srcUrls: [item.srcUrl], eventName: item.eventName || "" } : undefined, athlete: item.athlete || undefined, photos: Array.isArray(item.photos) ? item.photos.map(String).slice(0, 10) : [], media: res.id, permalink: res.permalink, cover: item.urls[0], title: item.title, headline: item.title, eventName: quiet ? undefined : item.eventName, text: postText(item), at: new Date().toISOString(), manual: true });
   saveState();
   log("Hazır post yayında:", res.permalink);
   if (POSTING.stories && item.story && item.storyOk && storySlotLeft()) await publishStory(item.story, tags[0]).then((st) => { const rec = state.posts.find((p) => p.media === res.id); if (rec) rec.story = st.id; saveState(); }).catch((e) => log("Hikaye paylaşılamadı:", String(e.message).slice(0, 120)));
@@ -395,7 +395,7 @@ async function main() {
   // Canlıya alınınca ilk paylaşım: tanıtım postu (bir kez)
   if (!state.intro && !DRY) return publishIntro();
   if (STOCK) return publishStock();
-  if (process.env.POST_AUDIT === "1") try { await auditRecentPosts(); } catch (e) { if (isCreditError(e)) throw e; log("Denetim hatası:", String(e.message).slice(0, 200)); }
+  try { await auditRecentPosts(); } catch (e) { log("Denetim hatası:", String(e.message).slice(0, 200)); }
   try { await publishCountdowns(); } catch (e) { log("Geri sayım hatası:", String(e.message).slice(0, 200)); }
   try { await processApprovals(); } catch (e) { if (isCreditError(e)) throw e; log("Onay kontrolü hatası:", String(e.message).slice(0, 200)); }
   try { await draftSpecialDay(); } catch (e) { log("Özel gün taslağı hatası:", String(e.message).slice(0, 200)); }
@@ -1241,36 +1241,58 @@ async function renderAndPublish({ post, photos }, { category, sourceName, ids, k
 }
 
 // ---------- Yayın sonrası denetim ----------
-// Kullanıcı isteği: her post yayından en az 20 dk sonra ayrı bir denetçiyle (Opus, web erişimli) yeniden kontrol edilir.
-// "yanlis" kararında post silinir (izin varsa); silinemezse kullanıcıya elle silme uyarısı gider. Çalışma başına en çok 2 post.
+// Kullanıcı isteği (yeniden açıldı 2026-12-28): her post yayından en az 20 dk sonra ayrı bir denetçiyle (web erişimli) bir kez daha
+// kontrol edilir. Hata bulunursa telefona bildirim gider; kendiliğinden silme POSTING.auditDelete ile açılır (varsayılan kapalı).
 async function auditRecentPosts() {
-  if (DRY) return;
-  const due = state.posts.filter((p) => p.audit && p.media && !p.audited && Date.now() - Date.parse(p.at ?? 0) > 20 * 60e3 && Date.now() - Date.parse(p.at ?? 0) < 48 * 36e5).slice(0, 2);
-  for (const p of due) {
-    let r = await auditPublished(p.audit);
-    if (r.verdict === "hata") { p.auditTries = (p.auditTries ?? 0) + 1; if (p.auditTries < 3) { saveState(); continue; } log("Denetim 3 kez yapılamadı:", p.headline ?? p.title); await push(`Yayın sonrası denetim yapılamadı (3 deneme): ${String(p.headline ?? p.title ?? "").slice(0, 100)}`, { title: "Denetim", level: "warn" }); }
-    // Silme yalnızca İKİ bağımsız denetçi (Opus + Sonnet, ayrı çağrılar) de "yanlis" derse; tek denetçinin kararı yetmez
-    if (r.verdict === "yanlis") {
-      const r2 = await auditPublished(p.audit, AUDIT_MODEL_2);
-      if (r2.verdict !== "yanlis") { log("Denetim: ikinci denetçi onaylamadı, post silinmedi:", p.headline ?? p.title); r = { verdict: "kucuk_sorun", problems: r.problems }; }
+  if (DRY || !POSTING.postAudit || process.env.POST_AUDIT === "0") return;
+  for (const p of auditDue(state.posts)) {
+    // DM ihbarlarına ayrılan pay kontrole harcanmaz; Gemini yedeği web'i aynı biçimde okuyamadığı için kontrol yapmaz
+    if (!newsBudgetLeft() || usingGemini()) { log("Yayın sonrası kontrol bu çalışmada atlandı (bütçe ya da yedek model)."); return; }
+    const title = p.headline ?? p.title ?? "";
+    const done = (verdict) => {
+      p.audited = verdict;
+      p.text ??= postText(p.audit); // aynı konudaki yeni haber bu metinle karşılaştırılır (nearText)
+      delete p.audit;
+      saveState();
+    };
+    // Elle silinmiş gönderi için para harcanmaz, uyarı gitmez
+    if (await mediaGone(p.media)) { done("silinmis"); log("Yayın sonrası kontrol: gönderi zaten silinmiş:", title); continue; }
+    const rec = { ...p.audit, at: p.at }, before = spend.usd;
+    const official = (await circle21Reference(`${rec.eventName ?? ""} ${rec.caption ?? ""}`, { handles: [p.ig].filter(Boolean) }).catch(() => null))?.facts ?? "";
+    let r;
+    try { r = await auditPublished(rec, undefined, official); } catch (e) {
+      // Bütçe ya da kredi bittiyse yalnızca bu adım atlanır: onaylı ve hazır postlar beklemesin
+      if (isCreditError(e) || e instanceof BudgetError) { log("Yayın sonrası kontrol: bütçe ya da kredi doldu."); return; }
+      log("Yayın sonrası kontrol hatası:", String(e?.message ?? e).slice(0, 200));
+      r = { verdict: "hata", problems: [] };
     }
-    p.audited = r.verdict;
-    const list = r.problems.map((x) => `- "${String(x.what).slice(0, 160)}": ${String(x.why).slice(0, 220)}`).join("\n");
-    if (r.verdict === "yanlis") {
+    if (r.verdict === "hata") { // aynı post en çok 3 kez denenir
+      p.auditTries = (p.auditTries ?? 0) + 1;
+      if (p.auditTries < 3) { saveState(); continue; }
+      done("hata");
+      await push(`Yayın sonrası kontrol yapılamadı (3 deneme): ${String(title).slice(0, 100)}`, { title: "Yayın sonrası kontrol", level: "info" });
+      continue;
+    }
+    // "yanlis" kararını ikinci, ayrı bir model de inceler; ikinci kontrol yapılamazsa bulgu yine bildirilir
+    const sure = r.verdict === "yanlis" && newsBudgetLeft() && (await auditPublished(rec, AUDIT_MODEL_2, official).catch(() => null))?.verdict === "yanlis";
+    const verdict = r.verdict === "yanlis" && !sure ? "supheli" : r.verdict;
+    log(`Yayın sonrası kontrol: ${verdict} — ${title} ($${(spend.usd - before).toFixed(3)})`);
+    // Bulgu kayıtta da kalır: bildirim ulaşmasa bile kaybolmaz
+    if (r.problems.length) p.auditNote = r.problems.slice(0, 3).map((x) => `${String(x.what).slice(0, 160)}: ${String(x.why).slice(0, 220)}`);
+    done(verdict);
+    if (r.verdict !== "yanlis") continue;
+    if (sure && POSTING.auditDelete) {
       const del = await deleteMedia(p.media);
       if (del.ok) {
         p.deleted = new Date().toISOString(); p.media = null;
         markMust(state.watch ?? {}, p.ids, "", "yayın sonrası denetimde silindi"); // düzeltilmiş hali yeniden aday olabilsin
-        log("Denetim: post silindi:", p.permalink);
-        await notify(`⚠️ Yayın sonrası denetim bir hata buldu ve postu SİLDİ:\n${p.headline ?? p.title}\n${p.permalink}\n\n${list}\n\nHaber sonraki çalışmalarda düzeltilmiş olarak yeniden işlenebilir.`);
-      } else {
-        log("Denetim: post silinemedi:", del.error);
-        await notify(`⚠️ Yayın sonrası denetim bir hata buldu; post otomatik silinemedi (izin yok). Lütfen elle sil:\n${p.headline ?? p.title}\n${p.permalink}\n\n${list}`);
+        saveState();
+        await notify(`${auditAlert(p, r.problems, true)}\n\nGönderi silindi. Haber düzeltilmiş olarak yeniden işlenebilir.`);
+        continue;
       }
-    } else log(`Denetim: ${r.verdict} — ${p.headline ?? p.title}`);
-    p.text ??= postText(p.audit); // aynı konudaki yeni haber bu metinle karşılaştırılır (nearText)
-    delete p.audit;
-    saveState();
+      log("Gönderi silinemedi:", del.error);
+    }
+    await notify(`${auditAlert(p, r.problems, sure)}\n\nGönderi silinmedi; kontrol edip gerekirse elle silin.`);
   }
 }
 

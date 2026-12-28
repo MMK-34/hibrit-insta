@@ -196,6 +196,19 @@ export async function refreshToken() {
  * Yayınlanmış medyayı siler (yayın sonrası denetimde ciddi hata bulunursa). instagram_manage_contents izni gerekir;
  * izin yoksa { ok: false, error } döner ve çağıran kullanıcıya elle silme uyarısı gönderir.
  */
+/**
+ * Son 48 saatte çıkmış gönderi elle silinmiş mi? Instagram "yok" ile "yetki yok" için aynı hatayı verdiğinden hesabın son gönderi
+ * listesine de bakılır: liste okunuyor ve gönderi orada da yoksa silinmiştir. Emin olunamazsa false.
+ */
+export async function mediaGone(mediaId) {
+  try { await call("GET", String(mediaId), { fields: "id" }); return false; } catch (e) {
+    const m = String(e?.message ?? e);
+    if (!/HTTP 400\b/.test(m) || !(/does not exist/i.test(m) || /"error_subcode"\s*:\s*33\b/.test(m))) return false;
+  }
+  const ids = await call("GET", `${userId()}/media`, { fields: "id", limit: "50" }).then((j) => (j.data ?? []).map((x) => String(x.id)), () => []);
+  return ids.length > 0 && !ids.includes(String(mediaId));
+}
+
 /** Etkileşim verisi (yalnızca okuma). Önce insights (instagram_manage_insights izni), olmazsa temel sayılar (beğeni, yorum). */
 export async function mediaInsights(mediaId, isReel = false) {
   const metrics = isReel ? "reach,likes,comments,saved,shares,views" : "reach,likes,comments,saved,shares";

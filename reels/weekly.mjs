@@ -116,8 +116,8 @@ async function saveReelSpend() {
 process.on("beforeExit", () => { saveReelSpend(); });
 const since = Date.now() - 7 * 864e5;
 const cands = SHORT
-  ? state.posts.filter((p) => p.media === shortQ[0].media && !p.deleted && p.audited !== "yanlis")
-  : state.posts.filter((p) => p.media && !p.deleted && p.audited !== "yanlis" && ["haber", "duyuru", "hikaye"].includes(p.kind) && Date.parse(p.at ?? 0) > since);
+  ? state.posts.filter((p) => p.media === shortQ[0].media && !p.deleted && !/^(?:yanlis|supheli|silinmis)$/.test(p.audited ?? ""))
+  : state.posts.filter((p) => p.media && !p.deleted && !/^(?:yanlis|supheli|silinmis)$/.test(p.audited ?? "") && ["haber", "duyuru", "hikaye"].includes(p.kind) && Date.parse(p.at ?? 0) > since);
 const IG = process.env.IG_ACCESS_TOKEN, IGH = IG?.startsWith("IGAA") ? "graph.instagram.com" : "graph.facebook.com";
 for (const p of cands) {
   const j = await fetch(`https://${IGH}/v23.0/${p.media}?fields=caption&access_token=${IG}`, { signal: AbortSignal.timeout(15000) }).then((r) => r.json()).catch(() => ({}));

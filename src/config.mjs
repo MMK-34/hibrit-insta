@@ -45,6 +45,10 @@ export const POSTING = {
   stories: true,
   // Hikâye yalnızca önemli postlarda ve günde en çok bu kadar (geri sayım ayrı, günde 1)
   maxStoriesPerDay: 2,
+  // Yayından sonra her post bir kez daha kontrol edilir (kullanıcı isteği 2026-12-28). Hata bulunursa telefona bildirim gider.
+  postAudit: true,
+  // true: iki ayrı kontrol de "yanlış" derse post kendiliğinden silinir. Kullanıcı açıkça istemeden açılmaz.
+  auditDelete: false,
 };
 
 // Seçim (çok aday, kısa çıktı) Sonnet; yazım ve editör kontrolü en iyi Türkçe için Opus.

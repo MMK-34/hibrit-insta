@@ -9876,6 +9876,43 @@
         "cal:hyrox-2027-hong-kong"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-28",
+      "ids": [
+        "ig:18117832778182365"
+      ],
+      "kind": "duyuru",
+      "photos": [
+        "cizim:kutu"
+      ],
+      "media": "18118396010267502",
+      "permalink": "https://www.instagram.com/p/Dhe49KomOam/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-12-28/my6wxon1/01.jpg",
+      "title": "@xchallenge.tr Instagram paylaşımı: 2026, teşekkürler. 🧡",
+      "headline": "X Challenge 2027, 2-4 Nisan'da Antalya'da yapılacak",
+      "eventName": "X Challenge",
+      "at": "2026-12-28T06:45:45.124Z",
+      "ig": "xchallenge.tr",
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "X CHALLENGE",
+            "title": "X Challenge 2027, 2-4 Nisan'da Antalya'da yapılacak",
+            "subtitle": "Organizatör, yeni etkinliğin Lykia World Antalya'da düzenleneceğini duyurdu. Kayıt bilgisi henüz paylaşılmadı.",
+            "hl": "2-4 Nisan"
+          }
+        ],
+        "caption": "X Challenge 2027, 2-4 Nisan'da Lykia World Antalya'da\n\nOrganizatör, 27 Aralık 2026'da paylaştığı yıl sonu mesajında bir sonraki etkinliğin tarihini ve yerini açıkladı.\n\nTarih: 2-4 Nisan 2027\nYer: Lykia World, Antalya\n\nKayıt açılış tarihi, format ve katılım koşulları paylaşımda yer almıyor. Ayrıntılar için organizatörün resmi Instagram hesabını takip edebilirsiniz.\n\nNisan'da Antalya'da yarışmayı planlıyor musunuz?\n\nYarışın Instagram hesabı: @xchallenge.tr\n\nKaynak: Xchallenge Instagram\n\n#xchallenge #fonksiyonelantrenman #crossfit #amatörspor #antalya #hibritportal",
+        "srcUrls": [
+          "https://www.instagram.com/p/DhdXFBMo09p/"
+        ],
+        "eventName": "X Challenge",
+        "country": "Türkiye",
+        "place": "Antalya"
+      },
+      "story": "18139587247749938"
     }
   ],
   "daily": {
@@ -10249,12 +10286,12 @@
       "summarySent": true
     },
     "2026-12-28": {
-      "drafts": 2,
-      "approved": 1,
+      "drafts": 3,
+      "approved": 2,
       "rejected": 1,
-      "aiCalls": 12,
-      "usd": 0.594,
-      "rejStreak": 1
+      "aiCalls": 19,
+      "usd": 0.934,
+      "rejStreak": 0
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -10286,12 +10323,13 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-28T05:42:37.908Z",
+  "lastRunAt": "2026-12-28T06:43:02.900Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
     "cd:athens throwdown individuals qualifiers|2027-01-11:start:30": "2026-12-12T06:43:11.634Z",
-    "cd:crossfit open kayit acilisi|2027-01-07:start:14": "2026-12-24T06:42:55.075Z"
+    "cd:crossfit open kayit acilisi|2027-01-07:start:14": "2026-12-24T06:42:55.075Z",
+    "cd:athens throwdown online qualifier bireysel|2027-01-11:start:14": "2026-12-28T06:43:17.443Z"
   },
   "specials": {
     "10-kasim:2026": {
@@ -10431,6 +10469,10 @@
     {
       "ev": "hyroxhelsinki",
       "at": "2026-12-23T04:46:26.132Z"
+    },
+    {
+      "ev": "xchallenge",
+      "at": "2026-12-28T06:45:45.125Z"
     }
   ],
   "pageSeen": {
@@ -10598,6 +10640,15 @@
       "why": "kaynak: factsOk=false: Kaynakta yalnızca kayıtların 10 Ocak'ta kapanacağı yazıyor, yarışın tarihi, yeri ve kayıt sitesi yok; arama aracı kullanılamadığı için bu bilgiler doğrulanamadı.",
       "last": "2026-12-27T18:48:42.850Z",
       "at": "2026-12-27T18:49:00.794Z"
+    },
+    "ig:17899973949685127": {
+      "t": "@fareastthrowdown Instagram paylaşımı: ELISA FULIANO IS CONFIRMED IN THE FAR EAST THROWDOWN ONLINE QUALIFIERS!",
+      "u": "https://www.instagram.com/p/Dhe2GJjz9UQ/",
+      "first": "2026-12-28T06:44:35.969Z",
+      "n": 1,
+      "st": "",
+      "why": "",
+      "last": "2026-12-28T06:44:35.969Z"
     }
   },
   "retries": {

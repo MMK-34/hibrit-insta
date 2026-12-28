@@ -581,7 +581,7 @@ async function main() {
       }
       // Kaynak adı: takvim kayıtlarında organizatör sitesi (circle21/TAF kayıtları kendi platform adıyla yazılır; doğrulayıcı URL ile eşleşsin, G17)
       // Takvim kaydı: alan adı yazılmaz (guard link sayar); etkinliğin resmî sitesi olarak belirtilir
-      const calSourceName = (s) => (s.id.startsWith("cal:circle21") || /circle21\.events/i.test(s.url ?? "")) ? "circle21 resmî kayıt sayfası"
+      const calSourceName = (s) => (s.id.startsWith("cal:circle21") || /circle21\.(events|app)/i.test(s.url ?? "")) ? "circle21 resmî kayıt sayfası"
         : /(^|\.)taf\.org\.tr$/i.test((() => { try { return new URL(s.url ?? "").hostname; } catch { return ""; } })()) ? "Türkiye Atletizm Federasyonu"
         : s.eventName ? `${String(s.eventName).replace(/\s+[—–-]\s+.*$/, "").replace(/\s+(20\d\d|kayıt.*|online.*|qualifier.*|\(.*\))$/i, "").replace(/\s+20\d\d.*$/, "").trim()} resmî sitesi`
         : "Organizatörün resmî sitesi";
@@ -589,7 +589,7 @@ async function main() {
 
       // Ön eleme: Haiku açıkça yazılamayacak adayı eler; taslak hakkı ve pahalı yazım harcanmaz (kullanıcı kararı 2026-12-20).
       // Yapılandırılmış takvim/kayıt kaynakları (cal, c21, cfcourse) ve dry çalışma muaf. Hata olursa aday geçer.
-      const near = nearPosts(srcItems, state.posts, { sim: titleSim, same: (p, i) => !!p.eventName && sameEventMatch(p.eventName, { eventName: i.eventName, text: i.title }) });
+      const near = nearPosts(srcItems, state.posts, { sim: titleSim, same: (p, i) => !!p.eventName && sameEventMatch(p.eventName, { eventName: i.eventName, text: /^(ig|dm)/.test(i.id ?? "") ? `${i.title} ${String(i.text || i.snippet || "").slice(0, 600)}` : i.title }) });
       if (!DRY && !srcItems.every((s) => /^(cal:|c21|cfcourse:)/.test(s.id))) {
         const pre = await precheckPost(pick, srcItems, { recentTitles, must: pick.must, near }).catch((e) => { if (isCreditError(e)) throw e; log("Ön eleme hatası (aday geçti):", String(e?.message ?? e).slice(0, 160)); return { ok: true }; });
         if (!pre.ok) {
@@ -743,7 +743,7 @@ async function prepareVerified(pick, srcItems, sourceName, { cacheSystem = false
   let feedback = "", lastFails = [];
   // Türkiye'deki bir yarıştan bahsediyorsa circle21 resmî kaydı (resmî ad, tarihler, kayıt dönemi) ek kaynak ve güvenilir referans olur
   const c21 = srcItems.some((s) => s.id.startsWith("c21")) ? null
-    : await circle21Reference(srcItems.map((s) => `${s.title} ${s.text || s.snippet || ""}`).join(" ")).catch(() => null);
+    : await circle21Reference(srcItems.map((s) => `${s.title} ${s.text || s.snippet || ""}`).join(" "), { handles: srcItems.map((s) => s.handle).filter(Boolean) }).catch((e) => { log("circle21 kaydı aranamadı:", String(e?.message ?? e).slice(0, 120)); return null; });
   if (c21) {
     log("circle21 resmî kaydı eşleşti:", c21.event.name);
     srcItems = [...srcItems, { id: `c21ref:${c21.event.id}`, images: c21.event.images, logo: c21.event.logo, facts: c21.facts, handle: c21.handle, url: c21.event.url, title: `Resmî kayıt: ${c21.event.name}`, source: "circle21 resmî kayıt sayfası", full: String(c21.text ?? ""), text: dropCategories(c21.text) }];
@@ -959,7 +959,7 @@ async function repostOne(spec) {
   const items = [];
   for (const link of list) {
     // circle21 kayıt sayfası: sayfa JS ile çizildiği için metin resmî API'den alınır (resmî ad, tarihler, kayıt dönemi, ücret)
-    const c21id = (link.match(/circle21\.events\/.*competitionId=([0-9a-f-]{36})/i) ?? [])[1];
+    const c21id = (link.match(/circle21\.(?:events|app)\/.*competitionId=([0-9a-f-]{36})/i) ?? [])[1];
     if (c21id) {
       const ev = await circle21ById(c21id);
       if (!ev) { log("Yeniden paylaşım: circle21 kaydı okunamadı."); return; }
@@ -1043,12 +1043,14 @@ const LOGO_GENERIC = new Set(["istanbul", "ankara", "izmir", "antalya", "bursa",
   // Çatı marka/seri adları (denetim G4): ironman.com Umman reklam logosunu, Majors sitesi Tokyo logosunu verdi
   "ironman", "majors", "major"]);
 // circle21 kaydı için marka adı da yetmez: "HYROX" geçen salon kaydı Strava haberine eşlendi (VU BOX, denetim G4)
+// Adın tamamı (bitişik ya da ayrı) kaynakta kelime başından geçiyor: "X Challenge" ↔ "xchallenge.tr", "X CHALLENGE 2027". "HYROX Challenger" değil
+const fullNameIn = (eventName, src) => { const duz = (s) => String(s ?? "").toLocaleLowerCase("tr").replace(/ı/g, "i").normalize("NFD").replace(/[\u0300-\u036f]/g, ""); const k = duz(evKey(eventName)), w = duz(src).split(/[^a-z0-9]+/).filter(Boolean); return k.length >= 8 && w.some((_, i) => w.slice(i, i + 6).join("").startsWith(k)); };
 const C21_GENERIC = new Set(["hyrox", "crossfit", "athx", "spartan", "deka", "fitness", "training", "club", "box"]);
 function logoSourceMatches(eventName, src, extraGeneric = null) {
   const s = norm(src ?? "");
   if (!s) return false;
   const words = String(eventName ?? "").toLocaleLowerCase("tr").replace(/ı/g, "i").split(/[^a-z0-9ğüşöç]+/).filter((w) => w.length >= 4 && !/^\d+$/.test(w) && !LOGO_GENERIC.has(w) && !extraGeneric?.has(w));
-  return words.some((w) => s.includes(norm(w)));
+  return words.some((w) => s.includes(norm(w))) || fullNameIn(eventName, src);
 }
 
 // Günde en çok POSTING.maxStoriesPerDay hikâye (geri sayım DAHİL, denetim 2026-11-22): her post hikâyeye düşmez

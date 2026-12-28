@@ -4,6 +4,7 @@
 //  1) circle21Candidates(): yeni duyurulan ya da kaydı kapanmak üzere olan Türkiye yarışları haber adayı olur.
 //  2) circle21Reference(text): bir haber Türkiye'deki bir yarıştan bahsediyorsa eşleşen resmî kayıt yazara ve doğrulayıcıya verilir
 //     (ör. "Kuşadası'nda CrossFit şampiyonası" haberi = ALSANCAK TEAM SERIES 2026).
+import { nameInText } from "./event-match.mjs";
 import { safeGet } from "./safe-net.mjs";
 
 const API = "https://api.circle21.events/api/competition";
@@ -47,6 +48,11 @@ export async function circle21Events() {
   cache = lists.flat().filter((d) => d && COUNTRIES.has(d.country) && !seen.has(d.id) && seen.add(d.id)).map(toEvent);
   return cache;
 }
+/** Bütün ülkelerin yarışları (aynı istekten, ek istek yok). Yalnızca adıyla ya da organizatör hesabıyla kesin eşleşen habere referans olur. */
+async function circle21AllEvents() {
+  const seen = new Set();
+  return (await rawLists()).flat().filter((d) => d && !seen.has(d.id) && seen.add(d.id)).map(toEvent);
+}
 /** Yakın ülke (Balkanlar, Gürcistan) yarışları; aynı istekten süzülür, ek istek yok. */
 export async function circle21NearEvents() {
   const lists = await rawLists();
@@ -69,7 +75,7 @@ export async function circle21ById(id) {
 function toEvent(d) {
   return {
     id: d.id, name: String(d.name ?? "").replace(/\s+/g, " ").trim(), slug: d.slug,
-    url: `https://circle21.events/events/${d.slug}`,
+    url: `https://circle21.app/${d.slug}`, // 2026-12-28: site circle21.app'e taşındı, eski /events/<ad> adresi 404 veriyor
     start: d.date_from, end: d.date_to, regFrom: d.registration_from, regTo: d.registration_to,
     fee: d.entry_fee_value ? `${Number(d.entry_fee_value)} ${d.entry_fee_currency ?? ""}`.trim() : "",
     address: strip(d.competition_address), instagram: d.instagram ?? "", website: d.website ?? "",
@@ -88,6 +94,19 @@ export function c21Handle(e) {
   return m ? m[1] : "";
 }
 
+/** Kaydın bugünkü durumu. Model tarihten çıkarmaya çalışmasın: kaydı 1 Aralık'ta açılan yarışa "kayıt bilgisi henüz paylaşılmadı" yazıldı (2026-12-28). */
+export function c21RegState(e, now = Date.now()) {
+  const from = Date.parse(e?.regFrom ?? ""), to = Date.parse(e?.regTo ?? "");
+  if (to < now) return `kapandı (${lastDay(e.regTo, e)})`;
+  if (from > now) return `henüz açılmadı, ${day(e.regFrom, e)} tarihinde açılıyor`;
+  if (from <= now) return to >= now ? `açık, son gün ${lastDay(e.regTo, e)}` : "açık";
+  return "";
+}
+const regLines = (e) => [e.regFrom || e.regTo ? `Kayıt dönemi: ${span(e.regFrom, e.regTo, e)}` : "", c21RegState(e) ? `Kayıt durumu (bugün): ${c21RegState(e)}` : ""];
+const QUAL_RE = /\bqualif\p{L}*|\beleme(?!nt)\p{L}*/iu;
+// Eleme kaydının tarihi finalin tarihi sanılmasın (Czechia Throwdown: eleme mart-mayıs, final ağustos)
+const qualLine = (e) => (QUAL_RE.test(e.name) ? "Not: Bu kayıt yarışın ön elemesinindir. Yukarıdaki tarihler elemeye aittir, finalin tarihi değildir." : "");
+
 /**
  * Doğrulayıcıya "güvenilir referans" olarak giden kısım: yalnızca kodun biçimlediği yapılandırılmış alanlar
  * (ad, tarihler, kayıt dönemi, ücret, şehir). Organizatörün serbest metni (açıklama, organizatör yazısı) burada YOK.
@@ -101,7 +120,8 @@ export function c21Facts(e) {
   return [
     `Resmî ad: ${name}`,
     `Yarış tarihleri: ${span(e.start, e.end, e)}`,
-    e.regFrom || e.regTo ? `Kayıt dönemi: ${span(e.regFrom, e.regTo, e)}` : "",
+    ...regLines(e),
+    qualLine(e),
     city ? `Yer: ${city}` : "",
     `Biçim: ${e.onsite ? "yüz yüze" : "çevrim içi"}`,
   ].filter(Boolean).join("\n");
@@ -112,7 +132,8 @@ export function c21Text(e) {
   return [
     `Resmî ad: ${e.name}`,
     `Yarış tarihleri: ${span(e.start, e.end, e)}`,
-    e.regFrom || e.regTo ? `Kayıt dönemi: ${span(e.regFrom, e.regTo, e)}` : "",
+    ...regLines(e),
+    qualLine(e),
     e.address ? `Adres: ${e.address}` : "",
     e.onsite ? "Biçim: yüz yüze (on-site)" : "Biçim: çevrim içi",
     e.instagram ? `Resmî Instagram: ${e.instagram}` : "",
@@ -137,11 +158,54 @@ const STOP = new Set(["the", "games", "series", "team", "crossfit", "challenge",
 // Salon (box) içi yarış / simülasyon: norm() sonrası denetlenir ("SİMÜLASYON", "Simulasyon", "İN-HOUSE" da yakalanır)
 const inHouse = (e) => /\bbox\b|simulation|simulasyon|in-?house|50%/.test(norm(`${e.name} ${e.instagram ?? ""}`));
 
+// Yarışın baştaki/sondaki aşama ve yıl ekleri olmadan çekirdek adı: "CZECHIA THROWDOWN 2027 - ONLINE QUALIFIERS" -> "CZECHIA THROWDOWN"
+const STAGE = "(?:online|live|qualif\\p{L}*|finals?|finale|eleme(?!nt)\\p{L}*|individuals?|teams?|pairs|edition|event|elite|oq|qf)";
+const STAGE_END = new RegExp(`(?:\\s+${STAGE})+$`, "iu"), STAGE_START = new RegExp(`^(?:${STAGE}\\s+)+`, "iu");
+const coreName = (n) => String(n ?? "").replace(/(?<!\d)20\d\d(?!\d)/g, " ").replace(/[–—:|(),-]+/g, " ").replace(/\s+/g, " ").trim().replace(STAGE_END, "").replace(STAGE_START, "");
+const VAGUE = new Set(["showdown", "classic", "classics", "arena", "community", "day", "cup", "party", "battle", "of"]);
+/** Yarışın tam adı metinde geçiyor mu? Yalnızca genel kelimelerden oluşan ad ("Open Cup", "The Showdown") sayılmaz. */
+function namedIn(e, text) {
+  const n = coreName(e.name), w = norm(n).split(/[^a-z0-9]+/).filter(Boolean);
+  return w.length >= 2 && (w.some((x) => !STOP.has(x) && !CITY.has(x) && !VAGUE.has(x) && !/^\d+$/.test(x)) || (w.length >= 3 && w.some((x) => CITY.has(x)))) && nameInText(n, text);
+}
+const DAY_MS = 864e5;
+const MONTHS = ["ocak|january", "subat|february", "mart|march", "nisan|april", "mayis|may", "haziran|june", "temmuz|july", "agustos|august", "eylul|september", "ekim|october", "kasim|november", "aralik|december"];
+/** Metin (norm) yarışın ilk gününü yazıyor mu: "2-4 Nisan", "April 2" */
+function dayIn(e, t) {
+  const [, m, d] = c21Days(e).start.split("-").map(Number);
+  return !!m && new RegExp(`(?<!\\d)0?${d}(?!\\d)[^.\\n]{0,12}\\b(?:${MONTHS[m - 1]})|\\b(?:${MONTHS[m - 1]})\\s+0?${d}(?!\\d)`).test(t);
+}
 /**
- * Haber metniyle eşleşen circle21 yarışı (tarih penceresi ±25 gün; şehir ya da adın ayırt edici kelimesi metinde geçmeli).
- * Döner: { event, text } ya da null.
+ * Adıyla ya da organizatörün kendi hesabıyla kesin eşleşen, henüz bitmemiş kayıt (her ülke, 400 güne kadar ileri).
+ * Tek kelimeye bakan aşağıdaki arama "X CHALLENGE 2027"yi (ayırt edici kelimesi yok, yarışa 95 gün var) hiç bulamıyordu.
  */
-export async function circle21Reference(text) {
+async function exactReference(text, handles) {
+  const now = Date.now(), years = new Set(String(text).match(/(?<!\d)20\d\d(?!\d)/g) ?? []), t = norm(text);
+  const hs = handles.map((h) => String(h ?? "").toLowerCase()).filter(Boolean);
+  const live = (await circle21AllEvents()).filter((e) => {
+    const s = Date.parse(e.start ?? 0), en = Date.parse(e.end || e.start || 0);
+    if (!(en >= now && s <= now + 400 * DAY_MS) || inHouse(e)) return false;
+    // Metin başka bir yılın yarışını anlatıyorsa (geçen yılın sonuçları) bu yılın kaydı referans olmaz
+    return !years.size || years.has(c21Days(e).start.slice(0, 4)) || (/kayit|registration|register/.test(t) && !/sonuc|kazan|sampiyon|podyum|derece|result|winner|podium|recap/.test(t));
+  });
+  const branch = /crossfit|fonksiyonel|functional|hyrox|hibrit|hybrid|throwdown|\bwods?\b/.test(t), qual = QUAL_RE.test(text);
+  // Hesabın yarışla ilgisi olmayan paylaşımına (kamp, sponsor) yarış kaydı bağlanmaz
+  const about = /yaris|kayit|etkinlik|eleme|final|takvim|competition|\brace|registration|register|qualif|\bevent|save the date/.test(t);
+  const hits = live.map((e) => ({ e, own: hs.includes(c21Handle(e).toLowerCase()) && (about || dayIn(e, t)), named: namedIn(e, text) })).filter((x) => x.own || (x.named && branch));
+  // Hesabın birden çok yarışı varsa ve metinde adı geçmiyorsa hangisi olduğu bilinemez
+  if (!hits.some((x) => x.named) && hits.length > 1) return null;
+  // Adı geçen önce; aynı yarışın eleme ve final kaydı varsa metnin anlattığı aşama; sonra en yakın tarih
+  const rank = (x) => (x.named ? 4 : 0) + (x.own ? 2 : 0) + (QUAL_RE.test(x.e.name) === qual ? 1 : 0);
+  return hits.sort((a, b) => rank(b) - rank(a) || Date.parse(a.e.start) - Date.parse(b.e.start))[0]?.e ?? null;
+}
+
+/**
+ * Haber metniyle eşleşen circle21 yarışı: önce tam ad ya da organizatör hesabı (handles), yoksa Türkiye listesinde yakın tarihli
+ * (±25 gün) yarışlar arasında şehir ya da adın ayırt edici kelimesi. Döner: { event, text } ya da null.
+ */
+export async function circle21Reference(text, { handles = [] } = {}) {
+  const exact = await exactReference(text, handles);
+  if (exact) return { event: exact, text: c21Text(exact), facts: c21Facts(exact), handle: c21Handle(exact) };
   const t = norm(text);
   if (!t) return null;
   const tokens = t.split(/[^a-z0-9]+/).filter(Boolean);

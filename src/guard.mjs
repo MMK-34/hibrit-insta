@@ -1,7 +1,7 @@
 // Yayın öncesi otomatik kontrol (insan onayı yerine). Tam otomatik modda modelin ürettiği metin
 // kaynaktaki olası talimat enjeksiyonuna karşı burada süzülür. Sorun varsa post paylaşılmaz.
 import { BRAND, POSTING } from "./config.mjs";
-import { brokenText, drawnFields, fixNumbers, elliIsName, neutralMentions, neutralUrls, prettySource, tenseIssue, futureDates } from "./text-fix.mjs";
+import { brokenText, drawnFields, fixNumbers, elliIsName, neutralMentions, neutralUrls, prettySource, tenseIssue, futureDates, dropUnknowns, unknownClaim } from "./text-fix.mjs";
 
 // Yalnızca gerçek adresleri yakalar: http(s)://..., www.... ya da beyaz listedeki KÜÇÜK HARFLİ bir TLD ile biten alan adı
 // ("ad.com", "ad[.]com", "ad(.)com", "ad。com", "alt.ad.com.tr/yol"). "açıldı.Ücret", "St.Louis", "Aralık'ta.Kayıt" gibi
@@ -113,20 +113,25 @@ export function guardPost(post, { sourceName, now = trNow() }) {
   const cell = (t) => digits(clean(t));
   // Cümle taşıyan alan: adres ve @hesap silinip eki ortada bırakılmaz, anlamlı söze çevrilir ("bodrum.org'da" -> "internet sitesinde")
   const prose = (t) => digits(neutralUrls(neutralMentions(plain(t)), URL_RE));
+  // "Kayıt bilgisi henüz paylaşılmadı" cümlesi silinir: kaynağın yazmaması bilginin olmadığını göstermez (X Challenge, 28 Aralık)
+  let unknown = "";
+  const known = (t) => { const r = dropUnknowns(t); unknown ||= r.left; return r.text; };
   const slides = (post.slides ?? []).map((s) => {
     // Yalnızca görselde çizilen alanlarla yeniden kur (denetçi de okurun göreceği metni görsün)
     const o = drawnFields(s, ["cover", "text", "stat", "end", "table"].includes(s.type) ? s.type : "text");
     if (o.type === "table") {
       o.columns = (s.columns ?? []).slice(0, 4).map((c) => cell(c).slice(0, 24));
       o.rows = (s.rows ?? []).slice(0, 7).map((r) => (r ?? []).slice(0, o.columns.length).map((c) => cell(c).slice(0, 40)));
-      if (s.note) o.note = prose(s.note).slice(0, 140);
+      if (s.note) o.note = known(prose(s.note)).slice(0, 140);
       if (Array.isArray(s.highlight)) o.highlight = s.highlight.filter(Number.isInteger).slice(0, 7);
       if (Number.isInteger(s.barCol)) o.barCol = s.barCol;
     }
     // Alanlar KESİLMEZ (yarım cümle yayınlanmasın): sınırı aşan alan aşağıda gerekçeli retle yazara geri döner
     for (const k of FIELDS) if (o[k]) o[k] = k === "value" ? cell(o[k]) : prose(o[k]);
+    for (const k of ["subtitle", "body"]) if (o[k]) o[k] = known(o[k]);
+    if (unknownClaim(o.title)) unknown ||= o.title;
     if (o.type === "end" && o.body) o.body = stripCta(o.body); // son slaytta da çağrı cümlesi yok (2026-11-25)
-    if (o.bullets) o.bullets = o.bullets.map((b) => prose(b)).filter(Boolean).slice(0, 4);
+    if (o.bullets) o.bullets = o.bullets.map((b) => known(prose(b))).filter(Boolean).slice(0, 4);
     // v2 kapak vurgusu (kırmızı kelime): yalnızca başlıkta gerçekten geçen en çok 3 kelime
     if (o.type === "cover" && s.hl && o.title) {
       const up = (x) => x.toLocaleUpperCase("tr");
@@ -153,7 +158,8 @@ export function guardPost(post, { sourceName, now = trNow() }) {
   if (ci > 0) slides.unshift(...slides.splice(ci, 1));
   if (slides.length && slides[0].type !== "cover") return { ok: false, hard: true, structure: true, reason: "kapak slaytı yok" };
   if (!slides.length) return { ok: false, hard: true, structure: true, reason: "slayt yok" };
-  const captionText = stripCta(prose(String(post.caption ?? "").replace(/^\s*kaynak\s*:.*$/gim, "")));
+  const captionText = known(stripCta(prose(String(post.caption ?? "").replace(/^\s*kaynak\s*:.*$/gim, ""))));
+  if (unknown) return { ok: false, reason: `"bilgi paylaşılmadı" ifadesi ("${unknown.slice(0, 140)}"): kaynağın yazmaması bilginin olmadığı anlamına gelmez, bu kısmı tamamen çıkar` };
   // Kesin kural: yarış kategorisi/divizyonu adı yazılmaz (eksik liste yanıltıcı olur). Model kurala uymazsa kod durdurur.
   const allText = JSON.stringify(slides) + " " + captionText;
   // Resmî adında "Masters" geçen yarış kategori adı sayılmaz ("Masters Fitness Championship" haberi 16 Aralık'ta bu yüzden elendi)

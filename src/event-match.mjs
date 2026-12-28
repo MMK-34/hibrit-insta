@@ -106,6 +106,12 @@ function sponsorCoreMatches(postedEventName, targetText) {
   return false;
 }
 
+/** Etkinliğin tam adı metinde kelime kelime geçiyor mu ("X Challenge" ↔ "X Challenge'ın kayıtları"; "HYROX Challenger" değil) */
+export function nameInText(name, text) {
+  const pk = evKey(name);
+  return pk.length >= 6 && norm(text).includes(pk) && fuzzySeq(tokens(text), tokens(name));
+}
+
 /** Kayıtlı bir postun etkinlik adı (`postedEventName`) yeni aday (`eventName`, `text`) ile aynı etkinlik mi? */
 export function sameEventMatch(postedEventName, { eventName = "", text = "" } = {}) {
   const pk = evKey(postedEventName);

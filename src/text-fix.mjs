@@ -309,6 +309,32 @@ export function prettySource(name) {
   return Object.hasOwn(PUBLISHERS, key) ? PUBLISHERS[key] : n;
 }
 
+// ---------------------------------------------------------------- "kayıt bilgisi henüz paylaşılmadı": kaynağın yazmaması bilginin olmadığı anlamına gelmez
+// X Challenge (28 Aralık) ve Czechia Throwdown (25 Aralık) kayıtları resmi sayfada dururken böyle yazıldı. Bu cümle okura bilgi vermez, yanlışsa kaydı kaçırtır.
+const UNK_SUBJ = /(?<!\p{L})(?:kay[ıi]t(?!l[ıi])|kay[ıi]tlar|kay[ıi]tla|kat[ıi]l[ıi]m|bilet|ba[şs]vuru|eleme|format|program|ayr[ıi]nt[ıi]|detay|bilgi|ko[şs]ul)\p{L}*/iu;
+const UNK_VERB = /(?<!\p{L})(?:(?:payla[şs][ıi]l|a[çc][ıi]klan|duyurul|belirtil|bildiril|yay[ıi]mlan|yay[ıi]nlan|netle[şs]|kesinle[şs]|bilgi\s+veril)(?:m[ae]d[ıi]|m[ae]m[ıi][şs](?:t[ıi]r)?|m[ıiuü]yor)|belli\s+de[ğg]il|bilgi\s+yok)(?!\p{L})/iu;
+// "Programda maraton yer almıyor" bilgidir; "kayıt tarihi kaynakta yer almıyor", "bilgi bulunmuyor" değildir
+const UNK_ABSENT = /(?<!\p{L})(?:bilgi\p{L}*|(?:kaynak|payla[şs][ıi]m|duyuru|haber|a[çc][ıi]klama|g[öo]nderi|metin|metn)\p{L}*[dt][ae])(?!\p{L})[^.!?\n]*(?<!\p{L})(?:yer\s+alm(?:[ıi]yor|ad[ıi])|bulunmuyor)(?!\p{L})/iu;
+const SENT = /(?<=(?:[^\d\s]|(?<!\d)\d{4}|\d[.:]\d\d)[.!?…])\s+(?=[\p{Lu}\d"“])/u;
+export const unknownClaim = (s) => (UNK_VERB.test(String(s ?? "")) || UNK_ABSENT.test(String(s ?? ""))) && UNK_SUBJ.test(String(s ?? ""));
+/**
+ * Yalnızca "şu bilgi açıklanmadı" diyen cümleleri siler. Aynı cümlede başka bilgi de varsa (tarih, sayı, "ancak", ikinci yüklem) dokunmaz:
+ * o cümle left ile döner, ucuz model düzeltir. Döner: { text, left }
+ */
+export function dropUnknowns(text) {
+  let left = "";
+  const out = String(text ?? "").split("\n").map((line) => {
+    if (!unknownClaim(line)) return line;
+    const kept = line.split(SENT).filter((s) => {
+      if (!unknownClaim(s)) return true;
+      if (/\d/.test(s) || /(?<!\p{L})(?:ancak|ama|fakat)(?!\p{L})|(?:[yd][ıiuü]|t[ıiuü]|yor|[ae]ca[kğ]|[ae]ce[kğ])(?:\s*[,;]|\s+ve\s)/iu.test(s)) { left ||= s; return true; }
+      return false;
+    });
+    return kept.length ? kept.join(" ") : null;
+  }).filter((x) => x !== null).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  return { text: out, left };
+}
+
 // ---------------------------------------------------------------- slayt alanları: yalnızca görselde çizilen alanlar kalır
 // Kapakta çizilmeyen "value" alanı 10 karakter sınırına takılıp taslağı (kullanıcının DM ihbarı dahil) çöpe atıyordu; denetçi de görünmeyen alanı denetliyordu.
 const DRAWN = { cover: ["kicker", "title", "subtitle"], text: ["title", "body"], stat: ["label", "value", "body"], table: ["label", "title"], end: ["title", "body"] };

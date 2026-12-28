@@ -17,8 +17,11 @@ export const POSTING = {
   maxDraftsPerDayGemini: 20, // Gemini (ücretsiz) modunda; aiCallsPerDay tavanı yine geçerli
   // Günlük API harcama tavanı (USD): aşılınca o gün yeni ücretli çağrı yapılmaz
   dailyUsd: 4,
-  // Aylık API harcama tavanı (USD, kullanıcı kararı 2026-12-06): bot + video işi birlikte. Dolunca ay sonuna kadar Claude çağrısı yok (yalnızca ücretsiz Gemini).
-  monthlyUsd: 120,
+  // API harcama tavanı (USD, son 30 gün; bot + video işi birlikte). Kullanıcı kararı (2026-12-28): Claude Max planının aylık API kredisi 100 USD,
+  // 10 USD pay bırakıldı. Kredi takvim ayında değil abonelik gününde yenilendiği için son 30 güne bakılır.
+  monthlyUsd: 90,
+  // Her güne ayrılan en az pay (USD): yoğun günler sonraki günlerin bu payını yiyemez, para ay bitmeden tükenip haber kesilmez (plan.mjs dayLimit)
+  dayFloorUsd: 2,
   // Yapay zekâ çağrı tavanı (Claude ya da Gemini; kullanıcı kuralı 2026-11-17: gereksiz çağrı yok, döngü yok)
   aiCallsPerRun: 25,
   // 120 -> 160 (2026-12-23): yazım artık tek pahalı çağrı yerine birkaç ucuz çağrıya bölünüyor (ön eleme, düzeltme); 10 postluk günde 120 yetmiyordu. Para tavanı dailyUsd'dir, değişmedi.

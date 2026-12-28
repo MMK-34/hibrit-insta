@@ -21,7 +21,7 @@ import { notify, push } from "../src/notify.mjs";
 import { IG_WATCH } from "../src/ig-watch.mjs";
 import { photoCredit, creditLine } from "../src/tags.mjs";
 import { designCheck } from "../src/design-check.mjs";
-import { claude, spend, monthUsd, readReelSpend, useGemini } from "../src/plan.mjs"; // Anthropic; kredi yoksa Gemini (ödeme yok)
+import { claude, spend, dayLimit, readReelSpend, useGemini } from "../src/plan.mjs"; // Anthropic; kredi yoksa Gemini (ödeme yok)
 import { TR_CAT_RE, NUM_WORD_RE, NUM_WORD2_RE, stripCta, athleteInTitle, screenText } from "../src/guard.mjs"; // ortak kategori/sayı/CTA kuralları (G18)
 import { brandInText } from "../src/brand.mjs"; // metinde marka tespiti (G18)
 
@@ -98,10 +98,10 @@ async function dropShort() {
 
 // ---------- 1) adaylar ----------
 const state = JSON.parse(fs.readFileSync("state/posted.json", "utf8"));
-// Aylık API tavanı (kullanıcı kararı 2026-12-06, 60 USD; bot ile ortak) + video başına en çok 1 USD.
+// 30 günlük API tavanı (POSTING.monthlyUsd; bot ile ortak) + video başına en çok 1 USD.
 // Harcama state/reel-spend.json'a yazılır; bot da aylık toplamda bunu sayar.
 {
-  const left = (POSTING.monthlyUsd ?? 60) - monthUsd(state.daily, today.slice(0, 7), { reelSpend: readReelSpend() });
+  const left = dayLimit(state.daily, today, readReelSpend()).left - (Number(state.daily[today]?.usd) || 0);
   spend.limit = Math.max(0, Math.min(1, left));
   if (spend.limit <= 0) { log("Aylık API tavanı doldu; metin ücretsiz Gemini ile yazılacak"); if (useGemini("aylık API tavanı doldu")) spend.limit = Infinity; }
 }

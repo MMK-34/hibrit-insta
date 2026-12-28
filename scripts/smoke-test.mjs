@@ -759,6 +759,29 @@ try {
     } finally { globalThis.fetch = f0; if (t0 === undefined) delete process.env.IG_ACCESS_TOKEN; else process.env.IG_ACCESS_TOKEN = t0; if (u0 === undefined) delete process.env.IG_USER_ID; else process.env.IG_USER_ID = u0; }
   });
 
+  // 24f) API bütçesi: Claude Max kredisi 100 USD (kullanıcı kararı 2026-12-28); en yoğun ayda bile aşılmaz, hiçbir gün habersiz kalmaz
+  await check("plan.mjs 30 günlük bütçe", async () => {
+    const { dayLimit } = mods.get("plan.mjs"), { POSTING } = await import("../src/config.mjs");
+    const gun = (i) => new Date(Date.UTC(2027, 0, 1) + i * 864e5).toISOString().slice(0, 10);
+    if (POSTING.monthlyUsd > 90) throw new Error(`tavan ${POSTING.monthlyUsd}`);
+    // Farklı geçmişler ve harcama biçimleri: hep sınıra kadar, dalgalı, önce sakin sonra yoğun
+    const bicim = { hep: () => 1, dalgali: (i) => (i % 3 ? 1 : 0.2), sonradan: (i) => (i < 40 ? 0.3 : 1) };
+    for (const bas of [0, 1.6, 2]) for (const [ad, oran] of Object.entries(bicim)) {
+      const h = {}, d = {}; let enAz = Infinity, enCok = 0;
+      for (let i = -40; i < 150; i++) {
+        const l = i < 0 ? bas : dayLimit(d, gun(i)).limit;
+        h[i] = i < 0 ? bas : l * oran(i); d[gun(i)] = { usd: h[i] };
+        if (i >= 0) { enAz = Math.min(enAz, l); let s = 0; for (let k = i - 29; k <= i; k++) s += h[k]; enCok = Math.max(enCok, s); }
+      }
+      if (enCok > 90.001 || enAz < 1.999) throw new Error(`geçmiş ${bas}, ${ad}: 30 günde en çok ${enCok.toFixed(1)}, günlük sınır en az ${enAz.toFixed(2)}`);
+      if (process.env.BUTCE_YAZ) console.log("bütçe: geçmiş", bas, ad, "30 günde en çok", enCok.toFixed(1), "günlük sınır en az", enAz.toFixed(2));
+    }
+    // Video harcaması sayılır; 30 günden eski ve bozuk kayıt sayılmaz; botun bugünkü harcaması left'ten düşülmez
+    const u = dayLimit({ "2027-01-31": { usd: 1 }, "2027-01-03": { usd: 2 }, "2027-01-02": { usd: 5 }, "2027-02-01": { usd: 9 }, "2027-01-20": {} }, "2027-02-01", [{ day: "2027-01-10", usd: 0.5 }, { day: "2027-02-01", usd: 0.25 }, null]);
+    if (u.left !== 86.25 || u.used !== 3.75 || u.limit !== POSTING.dailyUsd) throw new Error(`son 30 gün: ${JSON.stringify(u)}`);
+    if (dayLimit({ "2027-01-31": { usd: 95 } }, "2027-02-01").limit !== 0 || dayLimit(undefined, "2027-02-01", undefined).limit !== POSTING.dailyUsd) throw new Error("sınır uçları");
+  });
+
   // 25) Aynı haberin kopyaları: temel kaynağın işareti ve tam metni kalır (collect.mjs)
   await check("collect.mjs uniqueNews", async () => {
     const { uniqueNews } = mods.get("collect.mjs"), it = (id, x = {}) => ({ id, title: "2027 CrossFit Games dates", snippet: "", date: "2026-12-23", ...x });

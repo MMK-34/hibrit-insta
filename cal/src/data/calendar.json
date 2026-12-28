@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-28T10:42:35.183Z",
+  "updated": "2026-12-28T11:42:48.437Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 109,
-      "fetchedAt": "2026-12-28T10:41:00.215Z"
+      "count": 110,
+      "fetchedAt": "2026-12-28T11:41:08.695Z"
     },
     "hyrox": {
       "ok": true,
       "count": 123,
-      "fetchedAt": "2026-12-28T10:42:35.178Z"
+      "fetchedAt": "2026-12-28T11:42:48.425Z"
     }
   },
   "items": [
@@ -1589,6 +1589,26 @@
       "source": "manual",
       "sourceUrl": "https://www.passtiming.org/yarisma/hermos-canyon-run",
       "eventSlug": null
+    },
+    {
+      "id": "circle21-ecf3bf61-7ae0-4ab5-a7f0-0eca7c5943fc",
+      "name": "BLACK SEA CHALLENGE 2027",
+      "eventSlug": null,
+      "type": "crossfit",
+      "country": "Türkiye",
+      "startDate": "2027-02-01",
+      "endDate": "2027-02-07",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=ecf3bf61-7ae0-4ab5-a7f0-0eca7c5943fc",
+      "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/507941/conversions/Белый-логотип-BLACK-SEA-CHALLENGE-на-чёрном-l_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/507942/conversions/Логотип-Black-Sea-Challenge-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
+      "registration": {
+        "to": "2027-02-07",
+        "fee": "0.00 EUR"
+      },
+      "instagram": "https://www.instagram.com/black.sea.games/"
     },
     {
       "id": "circle21-9e3078b7-2d18-43b2-b075-dde55f84f683",

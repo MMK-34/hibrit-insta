@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-26T16:45:57.824Z",
-    "title": "WFP Adds Beetle Extravaganza to 2027 Season",
-    "url": "https://thebarbellspin.com/competition/wfp-adds-beetle-extravaganza-to-2027-season/",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "claude-haiku-5-5",
-        "item": "kategori",
-        "note": "Postta 'elit takım kategorisi' ifadesi geçmektedir, kural gereği kategori adı geçmemelidir."
-      }
-    ]
-  },
-  {
     "at": "2026-11-26T17:43:45.483Z",
     "title": "Doktorlar Kapadokya parkurlarındaki deneyimlerini anlattı",
     "url": "https://www.egealternatif.com/haber/doktorlar-kapadokya-parkurlarindaki-deneyimlerini-anlatti_103741/",
@@ -4251,6 +4238,19 @@
         "model": "claude-haiku-5-5",
         "item": "kaynak_satiri",
         "note": "Kaynak satırında yazan 'Black Instagram' ifadesi kaynak hesabıyla eşleşmiyor. Verilen kaynaklar @black.sea.games hesabı ve circle21 sayfası; doğru atıf 'Kaynak: @black.sea.games Instagram' ya da 'Kaynak: circle21 (Black Sea Games)' olmalı."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-28T18:44:42.598Z",
+    "title": "@fareastthrowdown Instagram paylaşımı: 2026 CHAMPION SIRIA MEHA IS CONFIRMED IN THE FAR EAST THROWDOWN ONLINE QUALIFIERS!",
+    "url": "https://www.instagram.com/p/Dhe5wsUTNmg/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "tekrar",
+        "note": "factsOk=false: zaten paylaşıldı"
       }
     ]
   }

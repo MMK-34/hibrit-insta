@@ -7,6 +7,7 @@ import crypto from "node:crypto";
 import sharp from "sharp";
 import { safeGet } from "./safe-net.mjs";
 import { download } from "./images.mjs";
+import { photoCredit, fileCredit, isStockFile } from "./tags.mjs";
 import { resolveNewsUrl } from "./collect.mjs";
 
 const UA = "Mozilla/5.0 (compatible; hibrit-portal-news/1.0)";
@@ -161,15 +162,19 @@ async function instagramMedia(username, eventName = "", ownAccount = "") {
       if (Date.parse(m.timestamp ?? 0) < cutoff) continue;
       if (multi && !matchEvent(eventName, m.caption ?? "")) continue;
       if (otherWodapalooza(u, eventName, m.caption ?? "")) continue;
-      if (m.media_type === "IMAGE" && m.media_url) urls.push(m.media_url);
-      for (const c of m.children?.data ?? []) if (c.media_type === "IMAGE" && c.media_url) urls.push(c.media_url);
+      const by = photoCredit(m.caption, u);
+      if (m.media_type === "IMAGE" && m.media_url) urls.push({ url: m.media_url, by });
+      for (const c of m.children?.data ?? []) if (c.media_type === "IMAGE" && c.media_url) urls.push({ url: c.media_url, by });
     }
     // Haberin kaynağı olan organizatör hesabı yalnızca bu etkinliğe aitse (hesap adı etkinliğin adını taşıyor: @athensthrowdown) kareleri etkinliğindir;
     // salon ya da çok etkinlikli hesapta görsel denetim yine "bu etkinliğe ait" demeli
     const own = !multi && !!ownAccount && u.toLowerCase() === String(ownAccount).replace(/^@/, "").toLowerCase() && matchEvent(eventName, u);
-    return urls.slice(0, 10).map((url) => ({ url, from: `@${u}`, own }));
+    return urls.slice(0, 10).map((x) => ({ ...x, from: `@${u}`, own }));
   } catch { return []; }
 }
+
+/** Fotoğrafı çeken: paylaşım metnindeki hesap, yoksa dosyanın içinde yazan ad */
+const photographers = (c, meta) => (c.by?.length ? c.by : [fileCredit(meta)].filter(Boolean));
 
 async function aHash(buf) {
   const px = await sharp(buf).rotate().resize(16, 16, { fit: "fill" }).grayscale().raw().toBuffer();
@@ -254,7 +259,7 @@ async function athleteInstagram(username, name) {
   const parts = trNorm(name).split(/[^a-z0-9]+/).filter((w) => w.length >= 3);
   if (!/^[\w.]{2,30}$/.test(u) || !t || !id || parts.length < 2) return [];
   const host = t.startsWith("IGAA") ? "graph.instagram.com" : "graph.facebook.com";
-  const f = `business_discovery.username(${u}){username,name,media.limit(25){media_url,media_type,timestamp,children{media_url,media_type}}}`;
+  const f = `business_discovery.username(${u}){username,name,media.limit(25){media_url,media_type,timestamp,caption,children{media_url,media_type}}}`;
   try {
     const j = await fetch(`https://${host}/v23.0/${id}?fields=${encodeURIComponent(f)}&access_token=${t}`, { signal: AbortSignal.timeout(15000) }).then((r) => r.json());
     const b = j?.business_discovery;
@@ -265,10 +270,11 @@ async function athleteInstagram(username, name) {
     const urls = [];
     for (const m of b.media?.data ?? []) {
       if (Date.parse(m.timestamp ?? 0) < cutoff) continue;
-      if (m.media_type === "IMAGE" && m.media_url) urls.push(m.media_url);
-      for (const c of m.children?.data ?? []) if (c.media_type === "IMAGE" && c.media_url) urls.push(c.media_url);
+      const by = photoCredit(m.caption, b.username);
+      if (m.media_type === "IMAGE" && m.media_url) urls.push({ url: m.media_url, by });
+      for (const c of m.children?.data ?? []) if (c.media_type === "IMAGE" && c.media_url) urls.push({ url: c.media_url, by });
     }
-    return urls.slice(0, 10).map((url) => ({ url, from: `@${b.username}` }));
+    return urls.slice(0, 10).map((x) => ({ ...x, from: `@${b.username}` }));
   } catch { return []; }
 }
 
@@ -313,14 +319,14 @@ export async function personPhotos({ name = "", instagram = "", pages = [], topi
     const buf = await download(c.url);
     if (!buf) continue;
     const m = await sharp(buf).metadata().catch(() => ({}));
-    if ((m.width ?? 0) < 600 || (m.height ?? 0) < 450 || (m.width ?? 1) / (m.height ?? 1) > 2.2) continue;
+    if ((m.width ?? 0) < 600 || (m.height ?? 0) < 450 || (m.width ?? 1) / (m.height ?? 1) > 2.2 || isStockFile(m)) continue;
     const hash = crypto.createHash("sha1").update(buf).digest("hex").slice(0, 16);
     if (seenHash.has(hash) || usedIds.has(`event:${hash}`)) continue;
     seenHash.add(hash);
     const ah = await aHash(buf);
     if (seenA.some((x) => ham(x, ah) <= 8)) continue;
     seenA.push(ah);
-    got.push({ id: `event:${hash}`, buf, alt: "", source: c.from, license: `Sporcu görseli (${c.from})`, credit: `Görsel: ${c.from}` });
+    got.push({ id: `event:${hash}`, buf, alt: "", source: c.from, license: `Sporcu görseli (${c.from})`, credit: `Görsel: ${c.from}`, by: photographers(c, m) });
   }
   if (!got.length) return [];
   const ok = await screenPhotos(got, topic, "person");
@@ -360,7 +366,7 @@ export async function eventPhotos({ pages = [], instagram = "", topic = "", n = 
     if (!/^https:\/\//.test(url ?? "")) continue;
     const from = (typeof item === "object" && item?.from ? String(item.from).trim() : "")
       || (/circle21/i.test(url) ? "circle21 resmi kayıt" : (() => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return ""; } })());
-    cands.push({ url, from, own: typeof item === "object" && item?.own === true });
+    cands.push({ url, from, own: typeof item === "object" && item?.own === true, by: item?.by });
   }
   // Organizatörün kendi hesabındaki kareler haber sayfalarından önce gelir (sayfalar 8 adaylık yeri doldurunca hiç denenmiyordu);
   // hesap afişlerle doluysa sayfalara da yer kalsın diye önce en çok 4'ü
@@ -396,16 +402,16 @@ export async function eventPhotos({ pages = [], instagram = "", topic = "", n = 
     if (!buf) continue;
     const m = await sharp(buf).metadata().catch(() => ({}));
     // Çok küçük ya da aşırı yatay (şerit/banner) görsel kırpılınca bozulur
-    if ((m.width ?? 0) < 700 || (m.height ?? 0) < 450 || (m.width ?? 1) / (m.height ?? 1) > 2.2) continue;
+    if ((m.width ?? 0) < 700 || (m.height ?? 0) < 450 || (m.width ?? 1) / (m.height ?? 1) > 2.2 || isStockFile(m)) continue;
     const hash = crypto.createHash("sha1").update(buf).digest("hex").slice(0, 16);
     if (usedIds.has(`event:${hash}`)) continue;
     // Aynı fotoğrafın farklı sitelerdeki kopyaları (farklı boyut/sıkıştırma) bir kez kullanılır; kopya organizatörün kendi paylaşımındaysa kare onundur
     const ah = await aHash(buf);
     const same = seenHash.has(hash) ? got.find((x) => x.id === `event:${hash}`) : got[seenA.findIndex((x) => ham(x, ah) <= 8)];
-    if (same) { if (c.own) same.own = true; continue; }
+    if (same) { if (c.own) same.own = true; if (!same.by.length) same.by = photographers(c, m); continue; }
     seenHash.add(hash);
     seenA.push(ah);
-    got.push({ id: `event:${hash}`, buf, alt: "", source: c.from, license: `Etkinlik görseli (${c.from})`, credit: `Görsel: ${c.from}`, own: !!c.own });
+    got.push({ id: `event:${hash}`, buf, alt: "", source: c.from, license: `Etkinlik görseli (${c.from})`, credit: `Görsel: ${c.from}`, own: !!c.own, by: photographers(c, m) });
   }
   if (!got.length) return [];
   // own: haberin kendisi olan paylaşımın görseli. Görsel denetim yine "uygun fotoğraf" demeli; "bu etkinliğe ait" işareti ayrıca aranmaz

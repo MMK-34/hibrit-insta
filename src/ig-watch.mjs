@@ -1,4 +1,6 @@
 import { isForeignAthx } from "./guard.mjs";
+import { eventAccounts } from "./event-photos.mjs";
+import { safeGet } from "./safe-net.mjs";
 // Organizatör Instagram hesaplarını izleme: yalnızca Instagram'da duyurulan yarışları (ör. @wonderwomanscup) kaçırmamak için.
 // Instagram Graph API "Business Discovery" ile herkese açık işletme/içerik üreticisi hesaplarının son paylaşımları okunur.
 // Gereken izin: Instagram hesabının bağlı olduğu bir Facebook sayfası + token'da pages_show_list / pages_read_engagement.
@@ -122,9 +124,10 @@ const GENERIC = new Set(["2025", "2026", "2027", "the", "and", "official", "cros
  * Açıklamaya eklenecek etkinlik hesabı (@etiket) için doğrulama. Hesap gerçekten var olmalı (Business Discovery okuyabilmeli) ve
  * ya izlenen listede (IG_WATCH / IG_WATCH ortam değişkeni) olmalı ya da KULLANICI ADI etkinlik adının ayırt edici bir kelimesini
  * (en az 5 harf) içermeli ve hesap en az 1000 takipçili olmalı. Biyografi/ad eşleşmesine güvenilmez (taklit hesap riski).
+ * trusted: hesap yarışın resmî kaydından ya da kendi sitesinden alındı; yalnızca gerçekten var olduğu denetlenir.
  * Döner: doğrulanmış kullanıcı adı ya da "".
  */
-export async function verifiedEventHandle(handle, eventName = "") {
+export async function verifiedEventHandle(handle, eventName = "", { trusted = false } = {}) {
   const h = String(handle ?? "").replace(/^@/, "").replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/\/.*$/, "").trim();
   if (!HANDLE.test(h)) return "";
   const t = process.env.IG_DISCOVERY_TOKEN, id = process.env.IG_USER_ID;
@@ -134,6 +137,7 @@ export async function verifiedEventHandle(handle, eventName = "") {
     const j = await fetch(`https://graph.facebook.com/v23.0/${id}?fields=${encodeURIComponent(f)}&access_token=${t}`, { signal: AbortSignal.timeout(15000) }).then((r) => r.json());
     const b = j?.business_discovery;
     if (!b?.username) return "";
+    if (trusted) return b.username;
     // igWatchCandidates ile aynı ayrıştırma: boşluk/virgül, @ temizliği, geçerli kullanıcı adı denetimi
     const curated = [...IG_WATCH, ...String(process.env.IG_WATCH ?? "").split(/[\s,]+/)]
       .map((x) => String(x).replace(/^@/, "").trim()).filter((x) => HANDLE.test(x)).map((x) => x.toLowerCase());
@@ -142,4 +146,27 @@ export async function verifiedEventHandle(handle, eventName = "") {
     const words = norm(eventName).split(/[^a-z0-9]+/).filter((w) => w.length >= 5 && !GENERIC.has(w));
     return (b.followers_count ?? 0) >= 1000 && words.some((w) => user.includes(w)) ? b.username : "";
   } catch { return ""; }
+}
+
+/** Yazar hesabı bilmediğinde yarışın hesabı: önce izlenen organizatör listesi, yoksa serinin resmî hesabı. Doğrulama çağıranda. */
+export function eventHandleGuess(eventName, country = "") {
+  const own = eventAccounts(eventName ?? "", IG_WATCH)[0];
+  if (own) return own;
+  const n = String(eventName ?? "");
+  return /(?<!\p{L})hyrox(?!\p{L})/iu.test(n) ? (/^(?:t[üu]rkiye|turkey)$/.test(String(country).trim().toLocaleLowerCase("tr")) ? "hyroxturk" : "hyroxworld")
+    : /(?<!\p{L})athx(?!\p{L})/iu.test(n) ? "athx_games"
+    : /crossfit (?:games|open|quarterfinals?|semifinals?)/i.test(n) ? "crossfitgames"
+    : /world fitness project|(?<!\p{L})wfp(?!\p{L})/iu.test(n) ? "worldfitnessproject" : "";
+}
+/** Sayfada bağlantısı olan ve adı yarışın adını taşıyan tek Instagram hesabı (site altındaki ajans ya da sponsor hesabı alınmaz) */
+export function linkedHandle(html, eventName = "") {
+  const all = [...new Set([...String(html ?? "").matchAll(/instagram\.com\/([A-Za-z0-9_.]{2,30})(?=["'/?\\<\s])/gi)].map((m) => m[1].toLowerCase()))].filter((h) => !/^(?:p|reel|reels|explore|stories|tv|accounts|share|sharer|direct|about|legal|developer|embed\.js)$/.test(h));
+  const own = eventAccounts(eventName, all);
+  return own.length === 1 ? own[0] : "";
+}
+/** Yarışın resmî sitesindeki Instagram bağlantısı. Adresin yarışa ait olduğunu çağıran denetler. */
+export async function siteHandle(url, eventName = "") {
+  if (!/^https:\/\//.test(url ?? "")) return "";
+  const r = await safeGet(url, { timeout: 12000, maxBytes: 3e6, headers: { "user-agent": "Mozilla/5.0 (compatible; hibrit-portal-news/1.0)", accept: "text/html" }, allowHttp: false }).catch(() => null);
+  return r?.ok ? linkedHandle(r.buf.toString("utf8"), eventName) : "";
 }

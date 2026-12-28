@@ -693,6 +693,52 @@ try {
     if (guardPost(post("Yarış Antalya'da.", "Kayıt bilgisi açıklanmadı"), { sourceName: "xchallenge.tr", now }).ok) throw new Error("başlıktaki iddia geçti");
   });
 
+  // 24c) Fotoğrafçı ve yarış hesabı etiketleri (kullanıcı isteği 2026-12-28)
+  await check("tags.mjs fotoğrafçı ve yarış etiketi", async () => {
+    const t = mods.get("tags.mjs"), ig = mods.get("ig-watch.mjs"), eq = (ad, a, b) => { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(`${ad}: ${JSON.stringify(a)} (beklenen ${JSON.stringify(b)})`); };
+    for (const [c, want] of [["Finaller başlıyor 📸 @celik.sinan", ["@celik.sinan"]], ["📷: @a_b & @c.d harika", ["@a_b", "@c.d"]], ["Photo by @John.Doe.", ["@john.doe"]], ["Fotoğraf: @ali_k, @veli", ["@ali_k", "@veli"]], ["📸 1-3 @ab", ["@ab"]], ["Photo credit to @ef", ["@ef"]], ["📸 @xchallenge.tr", []],
+      ["Photo of @sporcu", []], ["Photo with @dost", []], ["see more photos on @sayfa", []], ["Thanks to @sponsor for the photos", []], ["Fotoğraf @sayfa'da", []], ["", []],
+      ["📸 @foto1\n@sporcu @sponsor", ["@foto1"]], ["📸 @foto1 @sporcu", ["@foto1"]], ["Send your photos to @hesap", []], ["Harika fotoğraf @sporcu", []], ["Güzel fotoğraf. @sporcu parkurda", []], ["Great shot - @sporcu", []], ["Program credit: @antrenor", []], ["Yarış bitti\nCredit: @foto2", ["@foto2"]], ["Fotoğraf - @foto3", ["@foto3"]], ["Foto: bilgi@ajans.com", []], ["Shot by @foto4 and @foto5", ["@foto4", "@foto5"]], ["ph: @foto6", ["@foto6"]]]) eq(c, t.photoCredit(c, "xchallenge.tr"), want);
+    const iptc = (no, v) => Buffer.concat([Buffer.from([0x1c, 2, no, 0, Buffer.byteLength(v)]), Buffer.from(v)]);
+    for (const [no, v, ad, stok] of [[116, "© 2026 flsportsguy photography", "flsportsguy photography", false], [80, "Ayşe Yılmaz", "Ayşe Yılmaz", false], [110, "Getty Images", "", true], [116, "www.site.com", "", false], [80, "Adobe Photoshop", "", false]]) { eq(`dosya ${v}`, t.fileCredit({ iptc: iptc(no, v) }), ad); eq(`stok ${v}`, t.isStockFile({ iptc: iptc(no, v) }), stok); }
+    eq("boş dosya", [t.fileCredit({}), t.isStockFile({})], ["", false]);
+    const ph = [{ source: "@xchallenge.tr", by: ["@celik.sinan"] }, { source: "@xchallenge.tr", by: [] }, { source: "Milliyet", by: ["Milliyet"] }];
+    eq("satır", t.creditLine(ph), "@celik.sinan / @xchallenge.tr, Milliyet");
+    eq("slayt etiketi", t.slideTags(ph, 4, "xchallenge.tr"), [["xchallenge.tr", "celik.sinan"], ["xchallenge.tr"], [], []]);
+    eq("bugün etiketlenen", t.slideTags(ph, 2, "XChallenge.tr", ["xchallenge.tr"]), [["celik.sinan"], []]);
+    eq("çizim", t.slideTags([{ art: true, source: "@x_y" }], 1), [[]]);
+    eq("hazır post", t.captionTags("Metin @baska\n\nYarışın Instagram hesabı: @xchallenge.tr\n\nKaynak: A\nGörsel: @celik.sinan / X Challenge"), [["xchallenge.tr", "celik.sinan"]]);
+    eq("etiketsiz", t.captionTags("Kaynak: A"), []);
+    eq("hazır post, bugün etiketlenen", t.captionTags("Görsel: @celik.sinan, info@ajans.com", ["@Celik.sinan"]), []);
+    for (const [ad, ulke, want] of [["HYROX Helsinki", "Finlandiya", "hyroxworld"], ["HYROX İstanbul", "Türkiye", "hyroxturk"], ["HYROX İzmir", "TÜRKİYE", "hyroxturk"], ["X Challenge", "Türkiye", "xchallenge.tr"], ["CrossFit Semifinals 2027", "", "crossfitgames"], ["Gazi Yarı Maratonu", "Türkiye", ""], ["", "", ""]]) eq(`hesap ${ad}`, ig.eventHandleGuess(ad, ulke), want);
+    eq("site hesabı", ig.linkedHandle('<a href="https://www.instagram.com/konyayarimaratonu/">x</a><a href="https://instagram.com/p/AbC/">y</a>', "Konya Yarı Maratonu"), "konyayarimaratonu");
+    eq("ajans hesabı", ig.linkedHandle('<a href="https://instagram.com/ajans_a">x</a>', "Konya Yarı Maratonu"), "");
+    eq("tek site hesabı", ig.linkedHandle('<a href="https://instagram.com/xchallenge.tr">x</a>', "X Challenge"), "xchallenge.tr");
+    eq("belirsiz site", ig.linkedHandle('<a href="https://instagram.com/ajans_a">x</a><a href="https://instagram.com/ajans_b">y</a>', "Konya Yarı Maratonu"), "");
+  });
+
+  // 24d) Etiket reddedilirse paylaşım durmaz (publish.mjs, ağsız)
+  await check("publish.mjs etiket reddi", async () => {
+    const pub = mods.get("publish.mjs"), f0 = globalThis.fetch, env = [process.env.IG_USER_ID, process.env.IG_ACCESS_TOKEN], w0 = console.warn, posts = [];
+    process.env.IG_USER_ID = "1"; process.env.IG_ACCESS_TOKEN = "EAAtest"; console.warn = () => {};
+    globalThis.fetch = async (url, o = {}) => {
+      const q = o.body ? Object.fromEntries(new URLSearchParams(String(o.body))) : {}, r = (status, j) => ({ ok: status < 400, status, json: async () => j });
+      if (o.method !== "POST") return r(200, { status_code: "FINISHED", permalink: "https://ornek" });
+      if (/media_publish/.test(url)) return r(200, { id: "yayin" });
+      posts.push(q);
+      return /kapali/.test(q.user_tags ?? "") ? r(400, { error: { code: 110, message: "Invalid user" } }) : r(200, { id: String(posts.length) });
+    };
+    try {
+      const res = await pub.publish(["https://a/1.jpg", "https://a/2.jpg"], "metin", { tags: [["yaris", "kapali"], ["fotografci"]] });
+      const kabul = posts.filter((p) => !/kapali/.test(p.user_tags ?? "")).map((p) => (p.user_tags ? JSON.parse(p.user_tags).map((x) => x.username).join() : "-"));
+      if (res.id !== "yayin" || kabul.join("|") !== "yaris|fotografci|-") throw new Error(`${res.id} ${kabul.join("|")}`);
+      posts.length = 0;
+      if ((await pub.publish(["https://a/1.jpg"], "metin", { tags: [["kapali"]] })).id !== "yayin" || posts.at(-1).user_tags) throw new Error("tek görselde etiketsiz deneme yok");
+      posts.length = 0; await pub.publishStory("https://a/s.jpg", ["yaris"]);
+      if (!/"username":"yaris"/.test(posts[0].user_tags) || posts[0].media_type !== "STORIES") throw new Error("hikaye etiketi");
+    } finally { globalThis.fetch = f0; console.warn = w0; for (const [i, k] of ["IG_USER_ID", "IG_ACCESS_TOKEN"].entries()) if (env[i] === undefined) delete process.env[k]; else process.env[k] = env[i]; }
+  });
+
   // 25) Aynı haberin kopyaları: temel kaynağın işareti ve tam metni kalır (collect.mjs)
   await check("collect.mjs uniqueNews", async () => {
     const { uniqueNews } = mods.get("collect.mjs"), it = (id, x = {}) => ({ id, title: "2027 CrossFit Games dates", snippet: "", date: "2026-12-23", ...x });

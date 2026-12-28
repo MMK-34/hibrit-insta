@@ -1,4 +1,6 @@
 // Instagram Content Publishing API: container -> (carousel) -> publish.
+import { userTags } from "./tags.mjs";
+
 // Gerekli env: IG_USER_ID, IG_ACCESS_TOKEN
 // Token EAA... (Unified login / system-user, süresiz) -> graph.facebook.com; IGAA... -> graph.instagram.com
 const GRAPH = () => `https://${process.env.IG_ACCESS_TOKEN?.startsWith("IGAA") ? "graph.instagram.com" : "graph.facebook.com"}/v23.0`;
@@ -71,31 +73,45 @@ export async function findRecentDuplicate(me, caption, windowMin = 15) {
   return (j.data ?? []).find((m) => capKey(m.caption) === key && Date.now() - igTime(m.timestamp) < windowMin * 60e3) ?? null;
 }
 
-/** imageUrls: 1 => tekli, 2-10 => karosel. Yayınlanan medya id ve permalink döner. */
-export async function publish(imageUrls, caption, { collaborators = [] } = {}) {
+/**
+ * Görsele hesap etiketi (fotoğrafçı, yarış). Etiket kabul edilmezse (kapalı, silinmiş ya da etiketlemeye izin vermeyen hesap)
+ * önce yalnızca ilk hesapla, sonra etiketsiz denenir: etiket yüzünden paylaşım durmaz.
+ */
+async function withTags(label, path, params, list = []) {
+  const tries = [list, list.length > 1 ? list.slice(0, 1) : null, []].filter((x, i) => x && (i === 2 || x.length));
+  for (const [i, t] of tries.entries()) {
+    try { return await retry(label, () => call("POST", path, t.length ? { ...params, user_tags: userTags(t) } : params), t.length ? 1 : 3); } catch (e) {
+      if (i === tries.length - 1) throw e;
+      console.warn(`Etiket kabul edilmedi (${t.join(", ")}): ${String(e?.message ?? e).slice(0, 160)}`);
+    }
+  }
+}
+
+/** imageUrls: 1 => tekli, 2-10 => karosel. tags: slayt sırasıyla etiketlenecek hesaplar. Yayınlanan medya id ve permalink döner. */
+export async function publish(imageUrls, caption, { collaborators = [], tags = [] } = {}) {
   const me = userId();
   // Ortak gönderi (Collab) daveti: organizatör kabul ederse post onun profilinde ve takipçilerinde de görünür.
   // Davet desteklenmezse (hesap türü, sınır) container davetsiz yeniden oluşturulur; paylaşım durmaz.
   const collab = collaborators.length ? { collaborators: JSON.stringify(collaborators.slice(0, 3)) } : {};
-  const withCollab = async (label, params) => {
-    try { return await retry(label, () => call("POST", `${me}/media`, { ...params, ...collab })); } catch (e) {
-      if (!collaborators.length) throw e;
+  const withCollab = async (label, params, list = []) => {
+    if (!collaborators.length) return withTags(label, `${me}/media`, params, list);
+    try { return await withTags(label, `${me}/media`, { ...params, ...collab }, list); } catch (e) {
       console.warn(`Collab daveti kabul edilmedi (${String(e?.message ?? e).slice(0, 120)}); davetsiz paylaşılıyor.`);
-      return retry(label, () => call("POST", `${me}/media`, params));
+      return withTags(label, `${me}/media`, params, list);
     }
   };
   let creationId;
   if (imageUrls.length === 1) {
-    const c = await withCollab("IG container", { image_url: imageUrls[0], caption });
+    const c = await withCollab("IG container", { image_url: imageUrls[0], caption }, tags[0]);
     await waitReady(c.id);
     creationId = c.id;
   } else {
     const children = [];
-    for (const url of imageUrls.slice(0, 10)) {
+    for (const [i, url] of imageUrls.slice(0, 10).entries()) {
       // Karoselde video öğesi (.mp4): Instagram işlemesi birkaç dakika sürebilir
       const video = /\.mp4($|\?)/i.test(url);
       const params = video ? { media_type: "VIDEO", video_url: url, is_carousel_item: "true" } : { image_url: url, is_carousel_item: "true" };
-      const c = await retry("IG karosel öğesi", () => call("POST", `${me}/media`, params));
+      const c = await withTags("IG karosel öğesi", `${me}/media`, params, video ? [] : tags[i]);
       children.push({ id: c.id, video });
     }
     for (const ch of children) await waitReady(ch.id, ch.video ? 90 : 30);
@@ -123,9 +139,9 @@ export async function publish(imageUrls, caption, { collaborators = [] } = {}) {
  * Hikâye (Story) paylaşımı: 1080x1920 JPEG URL'si. Business hesaplarda media_type=STORIES desteklenir.
  * Hata fırlatır; çağıran taraf hikâyeyi isteğe bağlı sayıp yutar (ana post yayında kalır).
  */
-export async function publishStory(imageUrl) {
+export async function publishStory(imageUrl, tags = []) { // tags: hikayede anılan hesaplar (yarış kendi hikayesinde tek dokunuşla paylaşabilir)
   const me = userId();
-  const c = await retry("IG hikâye container", () => call("POST", `${me}/media`, { image_url: imageUrl, media_type: "STORIES" }));
+  const c = await withTags("IG hikaye container", `${me}/media`, { image_url: imageUrl, media_type: "STORIES" }, tags);
   await waitReady(c.id);
   const pub = await call("POST", `${me}/media_publish`, { creation_id: c.id }); // yeniden deneme yok: yanıt kaybolursa çift hikâye riski
   return { id: pub.id };

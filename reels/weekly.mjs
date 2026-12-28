@@ -19,6 +19,7 @@ import { POSTING } from "../src/config.mjs";
 import { uploadFiles } from "../src/upload-github.mjs";
 import { notify, push } from "../src/notify.mjs";
 import { IG_WATCH } from "../src/ig-watch.mjs";
+import { photoCredit, creditLine } from "../src/tags.mjs";
 import { designCheck } from "../src/design-check.mjs";
 import { claude, spend, monthUsd, readReelSpend, useGemini } from "../src/plan.mjs"; // Anthropic; kredi yoksa Gemini (ödeme yok)
 import { TR_CAT_RE, NUM_WORD_RE, NUM_WORD2_RE, stripCta, athleteInTitle, screenText } from "../src/guard.mjs"; // ortak kategori/sayı/CTA kuralları (G18)
@@ -321,7 +322,7 @@ async function getMedia(it, k, skip = new Set()) {
     // @wodapalooza birkaç şehirde yarış düzenler: haberde şehir yazıyorsa videonun açıklaması da o şehri anmalı
     const own = !SERIES_ACCOUNTS.has(String(h).toLowerCase()) && !/^hyrox/i.test(h) && (h === p.ig || h === p.athleteIg || watched.includes(h)) && !(/^wodapalooza$/i.test(h) && eventTokens(p.eventName).length);
     // Sahne süresi tek videodan dolmazsa aynı hesabın başka videolarından (geçmiş edisyonlar dahil) farklı parçalar eklenir; döngü yok
-    const segs = []; let total = 0, vi = 0, off = false;
+    const segs = [], by = new Set(); let total = 0, vi = 0, off = false; // by: görüntüyü çeken (paylaşımın metninde yazıyorsa)
     for (const m of (await igVideos(h, p.eventName, own)).slice(0, SHORT ? 8 : 4)) {
       if (total >= need) break;
       const raw = path.join(W, `ig${k}-${vi}.mp4`), seg = path.join(W, `seg${k}-${vi}.mp4`);
@@ -329,9 +330,9 @@ async function getMedia(it, k, skip = new Set()) {
       fs.writeFileSync(raw, Buffer.from(await (await fetch(m.media_url, { signal: AbortSignal.timeout(120000) })).arrayBuffer()));
       // kalan süre 3 sn'den azsa da en az 3 sn'lik parça istenir (videoClip 3 sn altını reddeder; Antigravity ikinci bakış)
       const len = await videoClip(raw, strict, Math.max(3, need - total), seg);
-      if (len) { segs.push(seg); total += len; off ||= h === p.athleteIg && !matchEvent(p.eventName, m.caption); }
+      if (len) { segs.push(seg); total += len; for (const b of photoCredit(m.caption, h)) by.add(b); off ||= h === p.athleteIg && !matchEvent(p.eventName, m.caption); }
     }
-    if (total >= need) { joinSegs(segs, vid); got = "video"; credit = `@${h}`; other = off; }
+    if (total >= need) { joinSegs(segs, vid); got = "video"; credit = creditLine([{ source: `@${h}`, by: [...by] }]); other = off; }
     else if (segs.length) log(`yeterli farklı görüntü yok (@${h}: ${total.toFixed(1)}/${need} sn), video kullanılmadı:`, it.headline);
   }
   // Kısa haber videosu (kullanıcı kuralı 2026-11-22): YALNIZCA ilgili yarışın kendi videosu; fotoğraf ya da stok videoya düşülmez
@@ -339,12 +340,12 @@ async function getMedia(it, k, skip = new Set()) {
   // b) sporcu haberi: sporcunun kendi fotoğrafı (sporcu haberinde başka bir kişinin stok görüntüsü KULLANILMAZ)
   if (!got && !skip.has("photo") && p.athlete) {
     const ph = await personPhotos({ name: p.athlete, instagram: p.athleteIg, topic, n: 1 }).catch(() => []);
-    if (ph[0]) { await toImg(ph[0].buf, img); got = "photo"; credit = ph[0].source; }
+    if (ph[0]) { await toImg(ph[0].buf, img); got = "photo"; credit = creditLine([ph[0]]); }
   }
   // b2) etkinliğin KENDİ fotoğrafı (yarışın sitesi, haberleri): stok videodan önce
   if (!got && !skip.has("photo") && p.eventName) {
     const ph = (await eventPhotos({ eventName: p.eventName, topic: strict, n: 2 }).catch(() => [])).filter((x) => x.specific);
-    if (ph[0]) { await toImg(ph[0].buf, img); got = "photo"; credit = ph[0].source; }
+    if (ph[0]) { await toImg(ph[0].buf, img); got = "photo"; credit = creditLine([ph[0]]); }
   }
   // c) Stok video KAPALI (kullanıcı kuralı 2026-11-22, kesin): anlatılan olayın kendi görüntüsü yoksa haber çıkarılır.
   // Eski stok yolu yalnızca STOCK_OK=1 ile (elle deneme) açılır.

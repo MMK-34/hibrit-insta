@@ -17,7 +17,8 @@ import { findImages } from "./images.mjs";
 import { eventPhotos, screenPhotos, personPhotos } from "./event-photos.mjs";
 import { pageWatchCandidates } from "./page-watch.mjs";
 import { circle21Candidates, circle21Reference, circle21Events, circle21ById, c21Handle, c21Text, c21Facts } from "./circle21.mjs";
-import { igWatchCandidates, verifiedEventHandle, IG_WATCH_TR } from "./ig-watch.mjs";
+import { igWatchCandidates, verifiedEventHandle, eventHandleGuess, siteHandle, IG_WATCH_TR } from "./ig-watch.mjs";
+import { photoCredit, creditLine, slideTags, captionTags } from "./tags.mjs";
 import { selectNews, precheckPost, writePost, reviewPost, creditProbe, isCreditError, spend, useGemini, calls, callsLeft, BudgetError, isAiOutage, usingGemini, monthUsd, readReelSpend, pubDay, pageDay, dayText } from "./plan.mjs";
 import { renderPost, renderStory, renderCountdown, renderSpecial } from "./render.mjs";
 import { upcomingSpecial, specialContent } from "./special-days.mjs";
@@ -270,12 +271,13 @@ async function publishManualQueue(quiet = false) {
   }
   // Karoselde video varsa ve yayın hata verirse post kaybolmasın: video çıkarılıp yalnızca görsellerle bir kez daha denenir
   const imgs = item.urls.filter((u) => !/\.mp4($|\?)/i.test(u));
+  const tags = captionTags(item.caption, taggedToday());
   let res;
   try {
-    res = await publish(item.urls, item.caption).catch(async (e) => {
+    res = await publish(item.urls, item.caption, { tags }).catch(async (e) => {
       if (imgs.length === item.urls.length || !imgs.length) throw e;
       log("Karosel videosu yayınlanamadı, video olmadan deneniyor:", String(e?.message ?? e).slice(0, 160));
-      return publish(imgs, item.caption);
+      return publish(imgs, item.caption, { tags });
     });
   } catch (e) {
     // Post kaybolmasın (2026-11-14: istek sınırı hatasında Lykos postu sıradan düştü): sıranın başına geri konur,
@@ -288,12 +290,17 @@ async function publishManualQueue(quiet = false) {
   }
   todayCount++;
   if (["bilgi", "arastirma"].includes(item.kind)) infoToday++;
-  state.posts.push({ day: today, ids: [`manual:${item.id}`], kind: item.kind ?? "haber", athlete: item.athlete || undefined, photos: Array.isArray(item.photos) ? item.photos.map(String).slice(0, 10) : [], media: res.id, permalink: res.permalink, cover: item.urls[0], title: item.title, headline: item.title, eventName: quiet ? undefined : item.eventName, text: postText(item), at: new Date().toISOString(), manual: true });
+  state.posts.push({ day: today, ids: [`manual:${item.id}`], kind: item.kind ?? "haber", tagged: tags[0], athlete: item.athlete || undefined, photos: Array.isArray(item.photos) ? item.photos.map(String).slice(0, 10) : [], media: res.id, permalink: res.permalink, cover: item.urls[0], title: item.title, headline: item.title, eventName: quiet ? undefined : item.eventName, text: postText(item), at: new Date().toISOString(), manual: true });
   saveState();
   log("Hazır post yayında:", res.permalink);
-  if (POSTING.stories && item.story && item.storyOk && storySlotLeft()) await publishStory(item.story).then((st) => { const rec = state.posts.find((p) => p.media === res.id); if (rec) rec.story = st.id; saveState(); }).catch((e) => log("Hikâye paylaşılamadı:", String(e.message).slice(0, 120)));
+  if (POSTING.stories && item.story && item.storyOk && storySlotLeft()) await publishStory(item.story, tags[0]).then((st) => { const rec = state.posts.find((p) => p.media === res.id); if (rec) rec.story = st.id; saveState(); }).catch((e) => log("Hikâye paylaşılamadı:", String(e.message).slice(0, 120)));
   await push(`Hazır post paylaşıldı: ${String(item.title ?? "").slice(0, 100)}`, { title: "Paylaşıldı", level: "ok", click: res.permalink ?? "" });
   return true;
+}
+
+// Son 24 saatte fotoğrafa etiketlenen hesaplar: aynı hesap günde bir kez etiketlenir (Meta "aşırı otomasyon" uyarısı, 2026-11-10)
+function taggedToday() {
+  return state.posts.filter((p) => Date.now() - Date.parse(p.at ?? 0) < 864e5).flatMap((p) => p.tagged ?? []);
 }
 
 // Anma günü sabah engeli: özel post paylaşılana kadar öğlene dek başka post/hazır post atılmaz (G18)
@@ -880,6 +887,7 @@ async function prepareVerified(pick, srcItems, sourceName, { cacheSystem = false
       if (!g.post.officialInstagram && igSrc?.curated && igSrc.handle) g.post.officialInstagram = igSrc.handle;
       // Organizatör hesabı yalnızca kaydın yapılandırılmış instagram alanından (doğrulanmış kullanıcı adı)
       if (!g.post.officialInstagram && ownC21?.handle) g.post.officialInstagram = ownC21.handle;
+      g.post.recordInstagram = ownC21?.handle ?? "";
       // Doğrudan gelen görsellerde kaynak etiketi taşınır: IG gönderisine @handle, yalnızca circle21 kaydına "circle21 resmi kayıt" (G18)
       const directImages = srcItems.filter((s) => usable(s, g.post.eventName)).flatMap((s) => {
         const from = /^(ig|dm-ig):/.test(s.id ?? "") && s.handle ? `@${String(s.handle).replace(/^@/, "")}`
@@ -888,7 +896,9 @@ async function prepareVerified(pick, srcItems, sourceName, { cacheSystem = false
         // Hesap sahibinin DM'den ilettiği gönderinin görseli etkinliğin kendi fotoğrafı sayılır (kullanıcı kararı 2026-12-21). İzlenen organizatörün
         // haberin kendisi olan paylaşımı da aynıdır. İkisi de görsel denetimden geçmek zorunda (afiş/yazı yığını kullanılmaz).
         const own = /^dm-ig:/.test(s.id ?? "") || (/^ig:/.test(s.id ?? "") && !!s.curated);
-        return (s.images ?? []).map((img) => (typeof img === "string" ? { url: img, from, own } : { url: img?.url, from: img?.from ?? from, own }));
+        // Paylaşımın metninde fotoğrafçı yazıyorsa ("📸 @ad") adı görselle birlikte taşınır
+        const by = /^(ig|dm-ig):/.test(s.id ?? "") ? photoCredit(s.text, s.handle) : [];
+        return (s.images ?? []).map((img) => (typeof img === "string" ? { url: img, from, own, by } : { url: img?.url, from: img?.from ?? from, own, by }));
       });
       const ownAccount = igSrc?.curated ? igSrc.handle : "";
       let photos = await pickPhotos({ post: g.post, pages: [g.post.officialSite, ...srcItems.map((x) => x.url), ...(draft.evidence ?? []).map((x) => x.url)], topic, want: Math.min(g.post.slides.length, 7), category: pick.category, kind: pick.publishKind ?? pick.kind, images: directImages, ownAccount });
@@ -1136,14 +1146,25 @@ async function renderAndPublish({ post, photos }, { category, sourceName, ids, k
   // Kredi: şapkasız ve alan adı olmadan (denetim 2026-11-22: "circle21 resmî kayıt", "gaziantep.bel.tr" caption'a girdi); bilinen yayınlar kendi adıyla ("The Barbell Spin")
   const credit = (x) => prettySource(String(x ?? "").replace(/[\u00e2\u00c2îÎûÛ]/g, (c) => ({ "\u00e2": "a", "\u00c2": "A", "î": "i", "Î": "İ", "û": "u", "Û": "U" })[c])
     .replace(/^(?:https?:\/\/)?(?:www\.)?([\p{L}\p{N}-]+)(?:\.[\p{L}\p{N}-]+)+\S*$/u, (_, h) => h.charAt(0).toUpperCase() + h.slice(1)).trim());
-  const evSrc = [...new Set(photos.filter((p) => String(p.id).startsWith("event:")).map((p) => credit(p.source)).filter(Boolean))];
-  let caption = evSrc.length && /Kaynak:[^\n]*/.test(post.caption) ? post.caption.replace(/(Kaynak:[^\n]*)/, `$1\nGörsel: ${evSrc.join(", ")}`) : post.caption;
+  // Fotoğrafı çeken biliniyorsa adı kaynaktan önce yazılır: "Görsel: @fotografci / @yaris" (kullanıcı isteği 2026-12-28)
+  const evSrc = creditLine(photos.filter((p) => String(p.id).startsWith("event:")), credit);
+  let caption = evSrc && /Kaynak:[^\n]*/.test(post.caption) ? post.caption.replace(/(Kaynak:[^\n]*)/, (m) => `${m}\nGörsel: ${evSrc}`) : post.caption;
   // Kullanıcı kuralı (2026-11-10): görselde ticari marka belirgin görünüyorsa açıklamaya "Reklam / Tanıtım" yazılır
   // Ürün/marka haberi ve Görsel: kredi satırı da marka taramasına girer (G18: Görsel: Redbull)
   if (brandInText({ ...post, caption })) brandSeen = true;
   if (brandSeen && !/Reklam \/ Tanıtım/.test(caption)) caption = /\nKaynak:/.test(caption) ? caption.replace(/\nKaynak:/, "\nReklam / Tanıtım\n\nKaynak:") : `${caption}\n\nReklam / Tanıtım`;
   // Etkinliğin Instagram hesabı tıklanabilir @etiket olarak (yalnızca doğrulanmış hesap): okur yarışın sayfasına girebilsin
-  const evHandle = post.officialInstagram ? await verifiedEventHandle(post.officialInstagram, post.eventName).catch(() => "") : "";
+  // Yazarın verdiği hesap doğrulanamazsa sırayla: izlenen organizatör ya da seri hesabı, resmî kayıttaki hesap, yarışın kendi sitesindeki bağlantı
+  let evHandle = post.officialInstagram ? await verifiedEventHandle(post.officialInstagram, post.eventName).catch(() => "") : "";
+  if (!evHandle && post.eventName) {
+    const host = (() => { try { return new URL(post.officialSite).hostname; } catch { return ""; } })();
+    for (const find of [() => eventHandleGuess(post.eventName, post.country), () => post.recordInstagram, () => (logoSourceMatches(post.eventName, host) ? siteHandle(post.officialSite, post.eventName) : "")]) {
+      const h = await find();
+      if (h) evHandle = await verifiedEventHandle(h, post.eventName, { trusted: true }).catch(() => "");
+      if (evHandle) break;
+    }
+    if (evHandle) log("Yarış hesabı bulundu:", `@${evHandle}`);
+  }
   if (evHandle && !caption.includes(`@${evHandle}`) && /\nKaynak:/.test(caption)) caption = caption.replace(/\nKaynak:/, `\nYarışın Instagram hesabı: @${evHandle}\n\nKaynak:`);
   fs.writeFileSync(path.join(outDir, "caption.txt"), `${caption}\n\n---\n${srcUrls.join("\n")}\n`);
   log(`Üretildi: ${outDir} (${files.length} slayt)`);
@@ -1159,12 +1180,14 @@ async function renderAndPublish({ post, photos }, { category, sourceName, ids, k
   const collaborators = COLLAB_ON && evHandle && IG_WATCH_TR.includes(evHandle) && Date.now() - lastInvite > 30 * 864e5 ? [evHandle] : [];
   // Uzun süren yazım/doğrulama sonrası yayın penceresi kapandıysa 22:30 TR dışında paylaşma (G18)
   if (!FORCE && !inPublishWindow()) { lastBlock = "geçici"; log("Yayın penceresi kapandı (07:00-22:30 TR), post yayınlanmadı."); return null; }
-  const res = await publish(urls, caption, { collaborators });
+  // Fotoğraf etiketi: çeken, paylaşan ve kapakta yarışın hesabı. Açıklamadaki @ad her postta kalır
+  const tags = slideTags(photos, urls.length, evHandle, taggedToday());
+  const res = await publish(urls, caption, { collaborators, tags });
   if (collaborators.length) { state.collabInvites[evHandle] = new Date().toISOString(); log("Collab daveti gönderildi:", `@${evHandle}`); }
   todayCount++; // günlük sınır aynı çalışmadaki yayınları da saysın (denetim G1: DM/seri/ana döngü birlikte 10u aşabiliyordu)
   state.posts.push({ day: today, ids, kind, photos: photos.map((p) => p.id), media: res.id, permalink: res.permalink, cover: urls[0], title, headline: post.slides[0]?.title, eventName: post.eventName || undefined, at: new Date().toISOString(),
     // Haftalık bülten Reels'i video ararken kullanır: yarışın doğrulanmış hesabı, haberin sporcusu
-    ig: evHandle || undefined, athlete: post.athleteName || undefined, athleteIg: post.athleteInstagram || undefined,
+    ig: evHandle || undefined, tagged: tags.flat().length ? [...new Set(tags.flat())] : undefined, athlete: post.athleteName || undefined, athleteIg: post.athleteInstagram || undefined,
     // Yayın sonrası denetim için (denetimden sonra silinir)
     audit: { slides: post.slides, caption, srcUrls, eventName: post.eventName || "", country: post.country || "", place: post.place || "" } });
   for (const id of ids ?? []) postedIds.add(id);
@@ -1207,7 +1230,7 @@ async function renderAndPublish({ post, photos }, { category, sourceName, ids, k
     try {
       const sf = await renderStory(files[0], path.join(outDir, "story.jpg"));
       const [su] = await uploadFiles([sf], `${slug}/story`);
-      const st = await publishStory(su);
+      const st = await publishStory(su, (tags[0] ?? []).filter((h) => h === evHandle.toLowerCase())); // hikayede yalnızca bu postta etiketlenen yarış hesabı
       const rec = state.posts.find((p) => p.media === res.id);
       if (rec) rec.story = st.id;
       saveState();

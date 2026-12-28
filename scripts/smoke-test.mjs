@@ -286,6 +286,11 @@ try {
       { id: "c21-alsancak", name: "ALSANCAK TEAM SERIES 2026", slug: "alsancak-team-series-2026", country: "TR", date_from: startIso, date_to: endIso, competition_address: "35220 Konak/İzmir", onsite: true },
       { id: "c21-open", name: "Open Cup", slug: "open-cup", country: "TR", date_from: startIso, date_to: endIso, competition_address: "06510 Çankaya/Ankara", onsite: true },
       { id: "c21-kartal", name: "Kartal SİMÜLASYON", slug: "kartal-simulasyon", country: "TR", date_from: startIso, date_to: endIso, competition_address: "34710 Kadıköy/İstanbul", onsite: true },
+      // 28 Aralık 2026: ayırt edici kelimesi olmayan ad, yarışa 95 gün var, kayıt açık
+      { id: "c21-xch", name: `X CHALLENGE ${gece(95).slice(0, 4)}`, slug: "x-challenge", country: "TR", instagram: "https://www.instagram.com/xchallenge.tr/", date_from: gece(95), date_to: gece(97), registration_from: gece(-28), registration_to: gece(69), competition_address: "Manavgat/Antalya", onsite: true },
+      { id: "c21-cz", name: `CZECHIA THROWDOWN ${gece(120).slice(0, 4)} - ONLINE QUALIFIERS`, slug: "czechia-q", country: "CZ", instagram: "https://instagram.com/czechiathrowdown", date_from: gece(88), date_to: gece(137), registration_from: gece(35), registration_to: gece(137), onsite: false },
+      { id: "c21-izmir", name: "Izmir CrossFit Challenge", slug: "izmir-cc", country: "TR", date_from: gece(110), date_to: "", registration_from: gece(-3), onsite: true },
+      { id: "c21-show", name: "The Showdown", slug: "the-showdown", country: "US", date_from: gece(40), date_to: gece(41), onsite: true },
     ];
     const c21Payload = Buffer.from(JSON.stringify({ data: fakeEvents }), "utf8");
     mockAgent
@@ -309,6 +314,16 @@ try {
 
     const r4 = await c21Mod.circle21Reference("Kartal CrossFit yarışı");
     if (r4 !== null) throw new Error(`Kartal SİMÜLASYON referans olmamalıydı, gelen: ${r4?.event?.name}`);
+
+    // Tam ad ya da organizatör hesabı: tarih uzak olsa da resmî kayıt bulunur, kayıt durumu açıkça yazılır
+    for (const [t, handles, want] of [["@xchallenge.tr Instagram paylaşımı: Yarış için Antalya'da görüşürüz", ["xchallenge.tr"], "c21-xch"], ["Yeni sezon antrenman kampımız başlıyor", ["xchallenge.tr"], undefined], ["X CHALLENGE KAYITLARI 2019 CrossFit", ["xchallenge.tr"], "c21-xch"], [`${c21Mod.c21Days({ start: gece(95), end: gece(97) }).start.split("-").map(Number).reverse()[0]} ${["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"][Number(c21Mod.c21Days({ start: gece(95), end: gece(97) }).start.slice(5, 7)) - 1]}'da buradayız`, ["xchallenge.tr"], "c21-xch"], ["İzmir CrossFit Challenge açıklandı", [], "c21-izmir"], ["X Challenge'ın CrossFit yarışı Antalya'da", [], "c21-xch"], ["Czechia Throwdown finali Prag'da", ["czechiathrowdown"], "c21-cz"],
+      ["HYROX Challenger 15 takvimi", [], undefined], ["The Showdown CrossFit haberi", [], undefined], ["X Challenge 2019 CrossFit sonuçları, rekor kayıtla", ["xchallenge.tr"], undefined], ["Kapadokya'da yeni bir koşu", ["baskahesap"], undefined]]) {
+      const r = await c21Mod.circle21Reference(t, { handles });
+      if (r?.event?.id !== want) throw new Error(`tam ad/hesap: "${t}" -> ${r?.event?.name ?? "null"} (beklenen ${want})`);
+      if (want === "c21-xch" && !/Kayıt durumu \(bugün\): açık, son gün/.test(r.text)) throw new Error("kayıt açık yazılmadı");
+      if (want === "c21-cz" && !(/henüz açılmadı/.test(r.text) && /ön elemesinindir/.test(r.text))) throw new Error("eleme kaydının durumu yazılmadı");
+    }
+    if (!/^kapandı/.test(c21Mod.c21RegState({ regFrom: "2026-01-01T00:00:00Z", regTo: "2026-02-01T00:00:00Z" })) || c21Mod.c21RegState({}) || c21Mod.c21RegState({ regFrom: "2026-01-01T00:00:00Z" }) !== "açık") throw new Error("kayıt durumu");
   });
 
   // 9) brand.mjs: brandInText marka tespiti (G15 senaryoları)
@@ -659,6 +674,23 @@ try {
     if (!ara.ok) throw new Error(`aralığın içindeki gün geçmiş sayıldı: ${ara.reason}`);
     const bos = guardPost({ slides: [{ type: "cover", title: "HYROX İzmir kayıtları" }, { type: "text", title: "Kayıt adresi", body: "hyrox.com" }, { type: "text", title: "Tarih", body: "Yarış 5 Eylül 2027'de." }], caption: "HYROX İzmir 2027 kayıtları açıldı.", hashtags: [] }, { sourceName: "HYROX", now });
     if (!bos.ok || bos.post.slides.length !== 2) throw new Error(`adresi silinince boşalan slayt: ${bos.reason ?? bos.post.slides.length}`);
+  });
+
+  // 24b) "Kayıt bilgisi henüz paylaşılmadı" (X Challenge, 28 Aralık 2026): kaynağın susması haber değildir
+  await check("text-fix.mjs bilgi yok iddiası", async () => {
+    const { dropUnknowns, unknownClaim } = await import("../src/text-fix.mjs");
+    for (const [a, want] of [["Kayıt bilgisi henüz paylaşılmadı", ""], ["Yarış Antalya'da. Kayıt açılış tarihi, format ve katılım koşulları paylaşımda yer almıyor.", "Yarış Antalya'da."], ["Kayıt, eleme süreci ve workout'larla ilgili bilgiler henüz açıklanmadı. Yarış Prag'da.", "Yarış Prag'da."], ["Yarış 8 Mayıs'ta.\n\nProgram ayrıntıları kaynakta bulunmuyor.\n\nHangi mesafe?", "Yarış 8 Mayıs'ta.\n\nHangi mesafe?"]]) {
+      const r = dropUnknowns(a);
+      if (r.text !== want || r.left) throw new Error(`silinmedi: ${a} -> ${JSON.stringify(r)}`);
+    }
+    for (const a of ["Bu yıl programda maraton yer almıyor.", "Kayıtlar açık, son gün 7 Mart.", "Sonuçlar henüz açıklanmadı.", "Yarış programında mola verilmedi.", "Kayıtlı sporcular açıklandı."]) if (unknownClaim(a) || dropUnknowns(a).text !== a) throw new Error(`gerçek bilgi silindi: ${a}`);
+    if (dropUnknowns("Kayıt bilgisi bulunmuyor.").text) throw new Error("çekimli bilgi sözcüğü kaçtı");
+    if (["Kayıtlar 5 Ocak'ta açılacak, bilet bilgisi açıklanmadı.", "Yarış İstanbul'da yapılacak ve kayıt bilgisi henüz paylaşılmadı."].some((a) => !dropUnknowns(a).left)) throw new Error("bilgi taşıyan cümle düzeltmeye gitmedi");
+    const { guardPost } = mods.get("guard.mjs"), now = new Date(2026, 11, 28);
+    const post = (body, title = "Kayıt") => ({ slides: [{ type: "cover", title: "X Challenge 2027 Antalya'da" }, { type: "text", title: "Tarih", body: "Yarış 2-4 Nisan 2027'de." }, { type: "text", title, body }], caption: "X Challenge 2027 CrossFit yarışı Antalya'da.\n\nKayıt bilgisi henüz paylaşılmadı.", hashtags: [] });
+    const g = guardPost(post("Kayıt bilgisi henüz paylaşılmadı."), { sourceName: "xchallenge.tr", now });
+    if (!g.ok || g.post.slides.length !== 2 || /paylaşılmadı/.test(JSON.stringify(g.post))) throw new Error(`postta kaldı: ${g.reason ?? JSON.stringify(g.post.slides)}`);
+    if (guardPost(post("Yarış Antalya'da.", "Kayıt bilgisi açıklanmadı"), { sourceName: "xchallenge.tr", now }).ok) throw new Error("başlıktaki iddia geçti");
   });
 
   // 25) Aynı haberin kopyaları: temel kaynağın işareti ve tam metni kalır (collect.mjs)

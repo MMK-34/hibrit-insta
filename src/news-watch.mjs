@@ -104,14 +104,16 @@ export function coveredBy(item, posts, { ev = null, sim }, now = Date.now()) {
 }
 
 /**
- * Son 14 günde aynı etkinliği ya da benzer başlığı anlatan gönderilerimiz (en benzeri önce, en çok 2). Ön eleme ve yazar adayı bunlarla açıkça karşılaştırır:
+ * Son 60 günde aynı etkinliği, son 14 günde benzer başlığı anlatan gönderilerimiz (en benzeri önce, en çok 2).
+ * 60 gün: X Challenge kaydının açıldığını 1 Aralık'ta yazmıştık; 14 günlük bakış bunu görmedi, 28 Aralık'ta "kayıt bilgisi yok" diyen ikinci post çıktı. Ön eleme ve yazar adayı bunlarla açıkça karşılaştırır:
  * ikinci bir siteden gelen aynı haber yeniden yazılmaz, gerçekten yeni gelişme (WFP takvimine eklenen yarış; başlık benzerliği 0,67) kaybolmaz.
  */
 export function nearPosts(items, posts, { sim, same = () => false }, now = Date.now(), max = 2) {
   // Son kayıt alarmı bir hatırlatmadır, yeni bilgi taşımaz: eski gönderi yüzünden "zaten paylaşıldı" diye elenmesin, yalnızca son 4 güne bakılır
-  const days = items.every((i) => String(i.id ?? "").startsWith("c21son:")) ? 4 : 14;
-  return posts.filter((p) => p.media && now - Date.parse(p.at ?? 0) < days * 864e5)
-    .map((p) => ({ p, s: Math.max(...items.map((i) => Math.max(sim(i.title, p.title), sim(i.title, p.headline), same(p, i) ? 0.6 : 0))) }))
+  const alarm = items.every((i) => String(i.id ?? "").startsWith("c21son:")), days = alarm ? 4 : 14, sameDays = alarm ? 4 : 60;
+  const age = (p) => (now - Date.parse(p.at ?? 0)) / 864e5;
+  return posts.filter((p) => p.media && age(p) < sameDays)
+    .map((p) => ({ p, s: Math.max(...items.map((i) => Math.max(age(p) < days ? sim(i.title, p.title) : 0, age(p) < days ? sim(i.title, p.headline) : 0, same(p, i) ? 0.6 : 0))) }))
     .filter((x) => x.s >= 0.5).sort((a, b) => b.s - a.s || Date.parse(b.p.at) - Date.parse(a.p.at)).slice(0, max).map((x) => x.p);
 }
 

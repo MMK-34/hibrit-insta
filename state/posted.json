@@ -9833,6 +9833,42 @@
         "ig:18035020415863276"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-28",
+      "ids": [
+        "cal:crossfit-open-2027-01"
+      ],
+      "kind": "duyuru",
+      "photos": [
+        "cizim:halter"
+      ],
+      "media": "17895246750689216",
+      "permalink": "https://www.instagram.com/p/DherGpvDSzi/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-12-28/my6sm4gb/01.jpg",
+      "title": "Yaklaşan yarış: CrossFit Open 2027 — kayıt açılışı (Online, Dünya) 2027-01-07",
+      "headline": "CrossFit Open 2027 kayıtları 7 Ocak'ta açılacak",
+      "eventName": "CrossFit Open",
+      "at": "2026-12-28T04:44:46.563Z",
+      "ig": "crossfitgames",
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "CROSSFIT OPEN 2027",
+            "title": "CrossFit Open 2027 kayıtları 7 Ocak'ta açılacak",
+            "subtitle": "Open çevrim içi yapılacak. Kayıtlar CrossFit Games sitesinden yapılacak.",
+            "hl": "7 Ocak"
+          }
+        ],
+        "caption": "CrossFit Open 2027 kayıtları 7 Ocak 2027'de açılacak\nCrossFit Games sezonu, dünya genelinde çevrim içi yapılan Open ile başlayacak.\n\nOpen 2027'ye salonunuzla mı katılacaksınız, evden mi?\n\nYarışın Instagram hesabı: @crossfitgames\n\nKaynak: CrossFit Open resmi sitesi\n\n#crossfitopen #crossfit #fonksiyonelantrenman #crossfitgames #hibritportal",
+        "srcUrls": [
+          "https://games.crossfit.com/open/overview"
+        ],
+        "eventName": "CrossFit Open",
+        "country": "",
+        "place": ""
+      }
     }
   ],
   "daily": {
@@ -10206,9 +10242,12 @@
       "summarySent": true
     },
     "2026-12-28": {
-      "drafts": 0,
-      "approved": 0,
-      "rejected": 0
+      "drafts": 1,
+      "approved": 1,
+      "rejected": 0,
+      "aiCalls": 7,
+      "usd": 0.252,
+      "rejStreak": 0
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -10240,7 +10279,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-27T18:47:29.632Z",
+  "lastRunAt": "2026-12-28T04:42:36.959Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

@@ -10289,8 +10289,8 @@
       "drafts": 3,
       "approved": 2,
       "rejected": 1,
-      "aiCalls": 20,
-      "usd": 0.938,
+      "aiCalls": 21,
+      "usd": 0.943,
       "rejStreak": 0
     }
   },
@@ -10323,7 +10323,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-28T07:42:49.127Z",
+  "lastRunAt": "2026-12-28T08:42:35.563Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

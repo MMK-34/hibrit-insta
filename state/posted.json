@@ -9975,6 +9975,27 @@
         "country": "Bulgaristan",
         "place": "Sofya"
       }
+    },
+    {
+      "day": "2026-12-28",
+      "ids": [
+        "manual:x-challenge-2027-kayit-acik"
+      ],
+      "kind": "duyuru",
+      "photos": [
+        "event:x-challenge-2026-c21-246",
+        "event:x-challenge-2026-c21-114",
+        "event:x-challenge-2026-c21-310"
+      ],
+      "media": "18222097996318209",
+      "permalink": "https://www.instagram.com/p/DhfUGq-FtYF/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/x-challenge-2027-kayit-acik/01.jpg",
+      "title": "X Challenge 2027 kayıtları açık, son gün 7 Mart",
+      "headline": "X Challenge 2027 kayıtları açık, son gün 7 Mart",
+      "eventName": "X Challenge 2027",
+      "text": "X Challenge 2027 kayıtları açık, son gün 7 Mart\n\nYarış 2-4 Nisan 2027'de Lykia World Antalya'da yapılacak. Kayıtlar 1 Aralık'tan bu yana Circle21 üzerinden alınıyor.\n\nErken kayıt dönemi: 1 Şubat 2027'ye kadar\nKayıtların son günü: 7 Mart 2027, saat 23.59\nİptalde ücret iadesi: 2 Mart 2027'ye kadar yazılı başvuruyla\n\nBireysel ya da takım olarak yarışılabiliyor. Kayda 2 gece konaklama dahil.\n\nX Challenge nedir? Antalya'da deniz kıyısında yapılan fonksiyonel fitness yarışı. 2027'de 3. sezonu düzenlenecek.\n\nAntalya'ya tek başınıza mı, takım arkadaşınızla mı geliyorsunuz?\n\nYarışın Instagram hesabı: @xchallenge.tr\n\nReklam / Tanıtım\n\nKaynak: Circle21, X Challenge resmi kayıt sayfası\nGörsel: @celik.sinan / X Challenge\n\n#xchallenge #fonksiyonelfitness #crossfit #antalya #hibritportal",
+      "at": "2026-12-28T10:42:59.167Z",
+      "manual": true
     }
   ],
   "daily": {
@@ -10351,8 +10372,8 @@
       "drafts": 4,
       "approved": 3,
       "rejected": 1,
-      "aiCalls": 27,
-      "usd": 1.084,
+      "aiCalls": 28,
+      "usd": 1.089,
       "rejStreak": 0
     }
   },
@@ -10385,7 +10406,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-28T09:42:34.622Z",
+  "lastRunAt": "2026-12-28T10:42:59.246Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

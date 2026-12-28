@@ -293,7 +293,7 @@ async function publishManualQueue(quiet = false) {
   state.posts.push({ day: today, ids: [`manual:${item.id}`], kind: item.kind ?? "haber", tagged: tags[0], athlete: item.athlete || undefined, photos: Array.isArray(item.photos) ? item.photos.map(String).slice(0, 10) : [], media: res.id, permalink: res.permalink, cover: item.urls[0], title: item.title, headline: item.title, eventName: quiet ? undefined : item.eventName, text: postText(item), at: new Date().toISOString(), manual: true });
   saveState();
   log("Hazır post yayında:", res.permalink);
-  if (POSTING.stories && item.story && item.storyOk && storySlotLeft()) await publishStory(item.story, tags[0]).then((st) => { const rec = state.posts.find((p) => p.media === res.id); if (rec) rec.story = st.id; saveState(); }).catch((e) => log("Hikâye paylaşılamadı:", String(e.message).slice(0, 120)));
+  if (POSTING.stories && item.story && item.storyOk && storySlotLeft()) await publishStory(item.story, tags[0]).then((st) => { const rec = state.posts.find((p) => p.media === res.id); if (rec) rec.story = st.id; saveState(); }).catch((e) => log("Hikaye paylaşılamadı:", String(e.message).slice(0, 120)));
   await push(`Hazır post paylaşıldı: ${String(item.title ?? "").slice(0, 100)}`, { title: "Paylaşıldı", level: "ok", click: res.permalink ?? "" });
   return true;
 }

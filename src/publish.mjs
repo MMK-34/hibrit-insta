@@ -139,9 +139,9 @@ export async function publish(imageUrls, caption, { collaborators = [], tags = [
  * Hikâye (Story) paylaşımı: 1080x1920 JPEG URL'si. Business hesaplarda media_type=STORIES desteklenir.
  * Hata fırlatır; çağıran taraf hikâyeyi isteğe bağlı sayıp yutar (ana post yayında kalır).
  */
-export async function publishStory(imageUrl, tags = []) { // tags: hikâyede anılan hesaplar (yarış kendi hikâyesinde tek dokunuşla paylaşabilir)
+export async function publishStory(imageUrl, tags = []) { // tags: hikayede anılan hesaplar (yarış kendi hikayesinde tek dokunuşla paylaşabilir)
   const me = userId();
-  const c = await withTags("IG hikâye container", `${me}/media`, { image_url: imageUrl, media_type: "STORIES" }, tags);
+  const c = await withTags("IG hikaye container", `${me}/media`, { image_url: imageUrl, media_type: "STORIES" }, tags);
   await waitReady(c.id);
   const pub = await call("POST", `${me}/media_publish`, { creation_id: c.id }); // yeniden deneme yok: yanıt kaybolursa çift hikâye riski
   return { id: pub.id };

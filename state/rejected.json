@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-26T13:44:09.305Z",
-    "title": "Scientists Propose Kombucha Protocol to Test Endurance Recovery in Ironman Triathletes",
-    "url": "https://bioengineer.org/scientists-propose-kombucha-protocol-to-test-endurance-recovery-in-ironman-triathletes/",
-    "kind": "arastirma",
-    "fails": [
-      {
-        "model": "kaynak",
-        "item": "kaynak",
-        "note": "bilgi/araştırma postu resmî ya da bilimsel kaynağa dayanmıyor"
-      }
-    ]
-  },
-  {
     "at": "2026-11-26T14:35:07.486Z",
     "title": "Ulubey Kanyonu'nda 2027 Yarışı İçin Kayıtlar Sürüyor! Yeni Parkur da Eklendi",
     "url": "https://724ege.com/ulubey-kanyonu-nda-2027-yarisi-icin-kayitlar-suruyor-yeni-parkur-da-eklendi-bf3bacc/",
@@ -4251,6 +4238,19 @@
         "model": "claude-haiku-5-5",
         "item": "resmi_ad",
         "note": "Organizatörün resmi sayfasında etkinlik adı \"AIA HYROX Hong Kong\" (sponsor adıyla). Post \"HYROX Hong Kong 2027\" ve \"HYROX Hong Kong\" yazıyor, AIA eksik. Hyresult kaydı \"HYROX Hong Kong 2027\" diyor, ancak iki kaynak birbiriyle tutarsız. Resmi ad \"AIA HYROX Hong Kong\" olarak düzeltilmeli."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-28T12:47:04.650Z",
+    "title": "Yeni yarış duyurusu (resmî kayıt platformu): BLACK SEA CHALLENGE 2027, 1 Şubat 2027",
+    "url": "https://circle21.app/black-sea-challenge-2027",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "foto",
+        "item": "gorsel",
+        "note": "metin doğrulandı ama habere ait uygun fotoğraf bulunamadı"
       }
     ]
   }

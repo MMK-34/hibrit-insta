@@ -9784,40 +9784,12 @@
       "headline": "Konya Yarı Maratonu kayıt süreci başladı: 2 Mayıs 2027",
       "eventName": "Uluslararası Konya Yarı Maratonu",
       "at": "2026-12-27T14:45:28.133Z",
-      "audit": {
-        "slides": [
-          {
-            "type": "cover",
-            "kicker": "KONYA YARI MARATONU",
-            "title": "Konya Yarı Maratonu kayıt süreci başladı: 2 Mayıs 2027",
-            "subtitle": "6. Uluslararası Konya Yarı Maratonu 21 km, 10 km ve 5 km mesafelerinde koşulacak.",
-            "hl": "2 Mayıs 2027"
-          },
-          {
-            "type": "text",
-            "title": "Yarışın ayrıntıları",
-            "bullets": [
-              "Tarih: 2 Mayıs 2027",
-              "Şehir: Konya",
-              "Mesafeler: 21 km, 10 km ve 5 km",
-              "Her yaştan ve her seviyeden koşucuya açık"
-            ]
-          },
-          {
-            "type": "end",
-            "title": "Konya'da 21 km mi, 10 km mi, 5 km mi koşacaksınız?"
-          }
-        ],
-        "caption": "Konya Yarı Maratonu kayıt süreci başladı, yarış 2 Mayıs 2027'de\n6. Uluslararası Konya Yarı Maratonu'nu Konya Büyükşehir Belediyesi düzenliyor.\n21 km, 10 km ve 5 km mesafeleri var; yarış her yaştan ve her seviyeden koşucuya açık.\nKayıt 3 dönem halinde yapılıyor; birinci dönem 1 Şubat 2027'de başlıyor, son kayıt tarihi 30 Nisan 2027. Kayıt gelirleri SOBE Vakfı, DOSD Meram ve Karatay Alzheimer Gündüz Yaşam Merkezi'ne aktarılacak.\nKonya'da hangi mesafede koşacaksınız?\n\nKaynak: Haber 7\nGörsel: Konyayarimaraton\n\n#konyayarımaratonu #koşu #yarımaraton #running #runningturkey #konya #hibritportal",
-        "srcUrls": [
-          "https://spor.haber7.com/diger-branslar/haber/3688388-uluslararasi-konya-yari-maratonunun-kayitlari-basladi",
-          "https://haberdairesi.com/konya/konya-yari-maratonu-2027-icin-kayitlar-acildi-3-farkli-parkurda-kosulacak-200307h",
-          "https://www.vietnam.vn/tr/dong-thap-soi-noi-giai-chay-bo-sa-dec-flower-half-marathon-lan-thu-i"
-        ],
-        "eventName": "Uluslararası Konya Yarı Maratonu",
-        "country": "Türkiye",
-        "place": "Konya"
-      }
+      "auditNote": [
+        "Kayıt 3 dönem halinde yapılıyor; birinci dönem 1 Şubat 2027'de başlıyor: Kayıt açılış tarihi yanlış verilmiş. Her iki kaynak da kayıtların 27 Aralık 2026'da açıldığını yazıyor. Kaynaklardaki takvim şöyle: birinci dönem 1 Şubat 2027, ikinci dönem 2 Şubat – 1 Nisan, üçüncü dönem 2 Nisan – 30 Ni",
+        "KAYNAK URL'LERİ arasında vietnam.vn bağlantısı: Bu bağlantı Vietnam'daki Sa Dec yarı maratonuyla ilgili; Konya Yarı Maratonu'yla bağı yok. Kaynak listesine yanlışlıkla eklenmiş, ancak post metnini etkilemiyor."
+      ],
+      "audited": "supheli",
+      "text": "Konya Yarı Maratonu kayıt süreci başladı, yarış 2 Mayıs 2027'de\n6. Uluslararası Konya Yarı Maratonu'nu Konya Büyükşehir Belediyesi düzenliyor.\n21 km, 10 km ve 5 km mesafeleri var; yarış her yaştan ve her seviyeden koşucuya açık.\nKayıt 3 dönem halinde yapılıyor; birinci dönem 1 Şubat 2027'de başlıyor, son kayıt tarihi 30 Nisan 2027. Kayıt gelirleri SOBE Vakfı, DOSD Meram ve Karatay Alzheimer Gündüz Yaşam Merkezi'ne aktarılacak.\nKonya'da hangi mesafede koşacaksınız?\n\nKaynak: Haber 7\nGörsel: Konyayarimaraton\n\n#konyayarımaratonu #koşu #yarımaraton #running #runningturkey #konya #hibritportal"
     },
     {
       "day": "2026-12-27",
@@ -9851,24 +9823,8 @@
       "eventName": "CrossFit Open",
       "at": "2026-12-28T04:44:46.563Z",
       "ig": "crossfitgames",
-      "audit": {
-        "slides": [
-          {
-            "type": "cover",
-            "kicker": "CROSSFIT OPEN 2027",
-            "title": "CrossFit Open 2027 kayıtları 7 Ocak'ta açılacak",
-            "subtitle": "Open çevrim içi yapılacak. Kayıtlar CrossFit Games sitesinden yapılacak.",
-            "hl": "7 Ocak"
-          }
-        ],
-        "caption": "CrossFit Open 2027 kayıtları 7 Ocak 2027'de açılacak\nCrossFit Games sezonu, dünya genelinde çevrim içi yapılan Open ile başlayacak.\n\nOpen 2027'ye salonunuzla mı katılacaksınız, evden mi?\n\nYarışın Instagram hesabı: @crossfitgames\n\nKaynak: CrossFit Open resmi sitesi\n\n#crossfitopen #crossfit #fonksiyonelantrenman #crossfitgames #hibritportal",
-        "srcUrls": [
-          "https://games.crossfit.com/open/overview"
-        ],
-        "eventName": "CrossFit Open",
-        "country": "",
-        "place": ""
-      }
+      "audited": "dogru",
+      "text": "CrossFit Open 2027 kayıtları 7 Ocak 2027'de açılacak\nCrossFit Games sezonu, dünya genelinde çevrim içi yapılan Open ile başlayacak.\n\nOpen 2027'ye salonunuzla mı katılacaksınız, evden mi?\n\nYarışın Instagram hesabı: @crossfitgames\n\nKaynak: CrossFit Open resmi sitesi\n\n#crossfitopen #crossfit #fonksiyonelantrenman #crossfitgames #hibritportal"
     },
     {
       "day": "2026-12-28",
@@ -9939,6 +9895,53 @@
       "text": "X Challenge 2027 kayıtları açık, son gün 7 Mart\n\nYarış 2-4 Nisan 2027'de Lykia World Antalya'da yapılacak. Kayıtlar 1 Aralık'tan bu yana Circle21 üzerinden alınıyor.\n\nErken kayıt dönemi: 1 Şubat 2027'ye kadar\nKayıtların son günü: 7 Mart 2027, saat 23.59\nİptalde ücret iadesi: 2 Mart 2027'ye kadar yazılı başvuruyla\n\nBireysel ya da takım olarak yarışılabiliyor. Kayda 2 gece konaklama dahil.\n\nX Challenge nedir? Antalya'da deniz kıyısında yapılan fonksiyonel fitness yarışı. 2027'de 3. sezonu düzenlenecek.\n\nAntalya'ya tek başınıza mı, takım arkadaşınızla mı geliyorsunuz?\n\nYarışın Instagram hesabı: @xchallenge.tr\n\nReklam / Tanıtım\n\nKaynak: Circle21, X Challenge resmi kayıt sayfası\nGörsel: @celik.sinan / X Challenge\n\n#xchallenge #fonksiyonelfitness #crossfit #antalya #hibritportal",
       "at": "2026-12-28T10:42:59.167Z",
       "manual": true
+    },
+    {
+      "day": "2026-12-28",
+      "ids": [
+        "c21:ecf3bf61-7ae0-4ab5-a7f0-0eca7c5943fc"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-28",
+      "ids": [
+        "ig:18026128454730887",
+        "ig:18399233275239538"
+      ],
+      "kind": "duyuru",
+      "photos": [
+        "event:d2d67d5de2a227f1"
+      ],
+      "media": "17985141425914858",
+      "permalink": "https://www.instagram.com/p/Dhfid5_jNRD/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-12-28/my79w78e/01.jpg",
+      "title": "@italianshowdown Instagram paylaşımı: ISCRIVITI ORA!",
+      "headline": "Italian Showdown 2027 kayıtları açıldı",
+      "eventName": "Italian Showdown 2027",
+      "at": "2026-12-28T12:48:29.080Z",
+      "ig": "italianshowdown",
+      "tagged": [
+        "italianshowdown"
+      ],
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "ITALIAN SHOWDOWN",
+            "title": "Italian Showdown 2027 kayıtları açıldı",
+            "hl": "açıldı"
+          }
+        ],
+        "caption": "Italian Showdown 2027 kayıtları 28 Aralık 2026'da açıldı\nCrossFit lisanslı yarış, 28-30 Mayıs 2027'de Rimini'de RiminiWellness fuarı kapsamında yapılacak.\n\nOrganizatör, Italian Showdown'ı İtalya'daki ilk akredite CrossFit etkinliği olarak tanımlıyor. Yarışta çevrim içi ön eleme yok, kontenjan kısa sürede tükeniyor.\n\nHer seviye ve yaştan sporcu bireysel ya da çift olarak yarışabiliyor. Kayıt, yarışın resmi sitesi üzerinden yapılıyor.\n\nKayıtlı sporcular RiminiWellness'tan ücretsiz giriş bileti daveti alacak. Refakatçilerin bileti fuarın sitesinden alması gerekiyor.\n\nRimini'de bireysel mi, çift mi yarışmayı düşünüyorsunuz?\n\nYarışın Instagram hesabı: @italianshowdown\n\nKaynak: italianshowdown Instagram\nGörsel: Italianshowdown\n\n#italianshowdown #crossfit #fonksiyonelantrenman #crossfitgames #rimini #hibritportal",
+        "srcUrls": [
+          "https://www.instagram.com/reel/DhfQyh8RUJk/",
+          "https://www.instagram.com/p/DhccsfViZ4o/"
+        ],
+        "eventName": "Italian Showdown 2027",
+        "country": "İtalya",
+        "place": "Rimini"
+      }
     }
   ],
   "daily": {
@@ -10312,11 +10315,11 @@
       "summarySent": true
     },
     "2026-12-28": {
-      "drafts": 4,
-      "approved": 3,
-      "rejected": 1,
-      "aiCalls": 30,
-      "usd": 1.399,
+      "drafts": 6,
+      "approved": 4,
+      "rejected": 2,
+      "aiCalls": 44,
+      "usd": 2.121,
       "rejStreak": 0
     }
   },
@@ -10349,7 +10352,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-28T11:42:48.908Z",
+  "lastRunAt": "2026-12-28T12:42:42.923Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -10678,19 +10681,19 @@
       "t": "@fareastthrowdown Instagram paylaşımı: ELISA FULIANO IS CONFIRMED IN THE FAR EAST THROWDOWN ONLINE QUALIFIERS!",
       "u": "https://www.instagram.com/p/Dhe2GJjz9UQ/",
       "first": "2026-12-28T06:44:35.969Z",
-      "n": 1,
+      "n": 2,
       "st": "",
       "why": "",
-      "last": "2026-12-28T06:44:35.969Z"
+      "last": "2026-12-28T12:45:11.073Z"
     },
     "ig:18225604693359187": {
       "t": "@trabzonyarimaratonu Instagram paylaşımı: Takvimine şimdiden not al: 21 Mart 2027 Pazar sabahı Trabzon’da koşuyoruz 🗓️🏃‍♀️",
       "u": "https://www.instagram.com/p/DhfEf8gOVWl/",
       "first": "2026-12-28T09:43:36.797Z",
-      "n": 1,
+      "n": 2,
       "st": "",
       "why": "",
-      "last": "2026-12-28T09:43:36.797Z"
+      "last": "2026-12-28T12:45:11.073Z"
     },
     "ig:17877547497646407": {
       "t": "@bulgariathrowdown Instagram paylaşımı: Now boarding: BOX ✈️ SOF",
@@ -10701,6 +10704,25 @@
       "why": "",
       "last": "2026-12-28T09:43:36.797Z",
       "at": "2026-12-28T09:45:01.792Z"
+    },
+    "ig:18026128454730887": {
+      "t": "@italianshowdown Instagram paylaşımı: ISCRIVITI ORA!",
+      "u": "https://www.instagram.com/reel/DhfQyh8RUJk/",
+      "first": "2026-12-28T12:45:11.073Z",
+      "n": 1,
+      "st": "yayında",
+      "why": "",
+      "last": "2026-12-28T12:45:11.073Z",
+      "at": "2026-12-28T12:48:29.274Z"
+    },
+    "ig:18121967081113636": {
+      "t": "@fareastthrowdown Instagram paylaşımı: 2026 CHAMPION SIRIA MEHA IS CONFIRMED IN THE FAR EAST THROWDOWN ONLINE QUALIFIERS!",
+      "u": "https://www.instagram.com/p/Dhe5wsUTNmg/",
+      "first": "2026-12-28T12:45:11.073Z",
+      "n": 1,
+      "st": "",
+      "why": "",
+      "last": "2026-12-28T12:45:11.073Z"
     }
   },
   "retries": {

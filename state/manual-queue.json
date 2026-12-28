@@ -18,26 +18,5 @@
     "category": "crossfit",
     "eventName": "CrossFit Open 2027",
     "storyOk": false
-  },
-  {
-    "id": "circle21-yeni-site",
-    "publishAt": "2026-12-28T18:00",
-    "urls": [
-      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/circle21-yeni-site/01.jpg",
-      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/circle21-yeni-site/02.jpg",
-      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/circle21-yeni-site/03.jpg"
-    ],
-    "story": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/circle21-yeni-site-story/story.jpg",
-    "caption": "Yarışlara kayıt olunan Circle21'in sitesi yenilendi\n\nSite Türkçe kullanılabiliyor. Eski adres yeni siteye yönleniyor.\n\nTürkiye'deki yarışlar tek listede görünüyor. Her yarışın yanında kaydın açık, kapalı ya da yakında açılacak olduğu yazıyor. Yarışlar ülke, ay ve formata göre süzülebiliyor.\n\nCircle21 nedir? CrossFit ve fonksiyonel fitness yarışlarının kayıtlarının alındığı platform. X Challenge 2027 kayıtları da burada açık.\n\nBir sonraki yarışınızı seçtiniz mi?\n\nSitenin Instagram hesabı: @circle21.app\n\nReklam / Tanıtım\n\nKaynak: Circle21\n\n#circle21 #crossfit #fonksiyonelfitness #hibritportal",
-    "photos": [
-      "cizim:circle21-yeni-site"
-    ],
-    "title": "Yarışlara kayıt olunan Circle21'in sitesi yenilendi",
-    "kind": "haber",
-    "category": "crossfit",
-    "eventName": "",
-    "srcUrl": "https://circle21.app/tr",
-    "storyOk": true,
-    "allowRepeat": true
   }
 ]

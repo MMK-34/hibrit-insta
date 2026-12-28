@@ -1,31 +1,5 @@
 [
   {
-    "at": "2026-11-26T14:35:07.486Z",
-    "title": "Ulubey Kanyonu'nda 2027 Yarışı İçin Kayıtlar Sürüyor! Yeni Parkur da Eklendi",
-    "url": "https://724ege.com/ulubey-kanyonu-nda-2027-yarisi-icin-kayitlar-suruyor-yeni-parkur-da-eklendi-bf3bacc/",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "tekrar",
-        "item": "tekrar",
-        "note": "aynı etkinlik: Uluslararası Kanyon Ulubey Ultra Trail"
-      }
-    ]
-  },
-  {
-    "at": "2026-11-26T16:45:33.970Z",
-    "title": "‘Faecal’: HYROX nightmare as substance seen",
-    "url": "https://www.news.com.au/sport/sports-life/faecal-matter-hyrox-nightmare-as-substance-spotted-on-competition-circuit/news-story/28a175bde33f3ccfb7e776b06e44120c",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "tekrar",
-        "item": "tekrar",
-        "note": "aynı etkinlik: HYROX Dallas"
-      }
-    ]
-  },
-  {
     "at": "2026-11-26T16:45:57.824Z",
     "title": "WFP Adds Beetle Extravaganza to 2027 Season",
     "url": "https://thebarbellspin.com/competition/wfp-adds-beetle-extravaganza-to-2027-season/",
@@ -4251,6 +4225,32 @@
         "model": "foto",
         "item": "gorsel",
         "note": "metin doğrulandı ama habere ait uygun fotoğraf bulunamadı"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-28T15:44:15.626Z",
+    "title": "@trabzonyarimaratonu Instagram paylaşımı: Takvimine şimdiden not al: 21 Mart 2027 Pazar sabahı Trabzon’da koşuyoruz 🗓️🏃‍♀️",
+    "url": "https://www.instagram.com/p/DhfEf8gOVWl/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "tekrar",
+        "item": "tekrar",
+        "note": "aynı etkinlik: Uluslararası Trabzon Yarı Maratonu"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-28T15:44:56.349Z",
+    "title": "@black.sea.games Instagram paylaşımı: 🇹🇷",
+    "url": "https://www.instagram.com/p/DhdXTi8OkVS/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "claude-haiku-5-5",
+        "item": "kaynak_satiri",
+        "note": "Kaynak satırında yazan 'Black Instagram' ifadesi kaynak hesabıyla eşleşmiyor. Verilen kaynaklar @black.sea.games hesabı ve circle21 sayfası; doğru atıf 'Kaynak: @black.sea.games Instagram' ya da 'Kaynak: circle21 (Black Sea Games)' olmalı."
       }
     ]
   }

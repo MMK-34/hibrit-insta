@@ -739,6 +739,26 @@ try {
     } finally { globalThis.fetch = f0; console.warn = w0; for (const [i, k] of ["IG_USER_ID", "IG_ACCESS_TOKEN"].entries()) if (env[i] === undefined) delete process.env[k]; else process.env[k] = env[i]; }
   });
 
+  // 24e) Yayın sonrası kontrol (kullanıcı isteği 2026-12-28)
+  await check("audit.mjs yayın sonrası kontrol", async () => {
+    const a = mods.get("audit.mjs"), pub = mods.get("publish.mjs"), { POSTING } = await import("../src/config.mjs");
+    const now = Date.parse("2026-12-28T12:00:00Z"), at = (dk) => new Date(now - dk * 6e4).toISOString(), P = (id, dk, x = {}) => ({ id, media: "1", audit: {}, at: at(dk), ...x });
+    const due = a.auditDue([P("eski", 49 * 60), P("ilk", 300), P("yeni", 10), P("bitti", 60, { audited: "dogru" }), P("silinen", 60, { deleted: at(5) }), P("metinsiz", 60, { audit: undefined }), P("son", 40), P("orta", 90)], now).map((p) => p.id).join();
+    if (due !== "son,orta") throw new Error(`sıra: ${due}`);
+    if (POSTING.postAudit !== true || POSTING.auditDelete !== false) throw new Error("kontrol açık, kendiliğinden silme kapalı olmalı");
+    const m = a.auditPrompt({ slides: [], caption: "Kayıt <b>bilgisi</b> yok", srcUrls: ["https://ornek.com/a", "javascript:1"], eventName: "X Challenge", at: at(60) }, "Kayıt durumu (bugün): AÇIK", now);
+    for (const s of ["28 Aralık 2026 14:00", "28 Aralık 2026 15:00", "AÇIK", "https://ornek.com/a"]) if (!m.includes(s)) throw new Error(`metinde yok: ${s}\n${m.slice(0, 300)}`);
+    if (/<b>|javascript:/.test(m)) throw new Error("güvensiz metin temizlenmedi");
+    if (!/iki kontrol de/.test(a.auditAlert({ title: "T" }, [{ what: "x", why: "y" }], true)) || !/olabilir/.test(a.auditAlert({ title: "T" }, [], false))) throw new Error("bildirim metni");
+    const f0 = globalThis.fetch, t0 = process.env.IG_ACCESS_TOKEN, u0 = process.env.IG_USER_ID; process.env.IG_ACCESS_TOKEN = "EAAtest"; process.env.IG_USER_ID = "1";
+    try {
+      const yok = { error: { code: 100, error_subcode: 33, message: "Object does not exist" } };
+      const say = async (status, j, liste = ["777"]) => { globalThis.fetch = async (u) => (/\/1\/media/.test(u) ? { ok: Boolean(liste), status: liste ? 200 : 400, json: async () => (liste ? { data: liste.map((id) => ({ id })) } : yok) } : { ok: status < 400, status, json: async () => j }); return pub.mediaGone("123456"); };
+      const r = [await say(200, { id: "123456" }), await say(400, yok), await say(500, { error: { code: 1 } }), await say(400, { error: { code: 190, message: "token" } }), await say(400, yok, null), await say(400, yok, ["123456"]), await say(400, yok, [])];
+      if (r.join() !== "false,true,false,false,false,false,false") throw new Error(`silinmiş gönderi: ${r}`);
+    } finally { globalThis.fetch = f0; if (t0 === undefined) delete process.env.IG_ACCESS_TOKEN; else process.env.IG_ACCESS_TOKEN = t0; if (u0 === undefined) delete process.env.IG_USER_ID; else process.env.IG_USER_ID = u0; }
+  });
+
   // 25) Aynı haberin kopyaları: temel kaynağın işareti ve tam metni kalır (collect.mjs)
   await check("collect.mjs uniqueNews", async () => {
     const { uniqueNews } = mods.get("collect.mjs"), it = (id, x = {}) => ({ id, title: "2027 CrossFit Games dates", snippet: "", date: "2026-12-23", ...x });

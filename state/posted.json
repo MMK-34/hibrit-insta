@@ -9054,7 +9054,7 @@
         "place": ""
       },
       "ins": {
-        "at": "2026-12-28T18:42:40.205Z",
+        "at": "2026-12-29T18:42:50.441Z",
         "likes": 7,
         "comments": 0,
         "basic": true,
@@ -9114,7 +9114,7 @@
         "place": "Gent"
       },
       "ins": {
-        "at": "2026-12-28T18:42:41.014Z",
+        "at": "2026-12-29T18:42:51.132Z",
         "likes": 1,
         "comments": 0,
         "basic": true,
@@ -9208,7 +9208,7 @@
         "place": "Osmaniye"
       },
       "ins": {
-        "at": "2026-12-28T18:42:41.869Z",
+        "at": "2026-12-29T18:42:51.808Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -9267,7 +9267,7 @@
         "place": "Helsinki"
       },
       "ins": {
-        "at": "2026-12-28T18:42:43.156Z",
+        "at": "2026-12-29T18:42:52.470Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -9346,7 +9346,7 @@
         "place": "Vancouver"
       },
       "ins": {
-        "at": "2026-12-28T18:42:43.598Z",
+        "at": "2026-12-29T18:42:53.042Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -9427,7 +9427,7 @@
         "place": "Miami Beach"
       },
       "ins": {
-        "at": "2026-12-28T18:42:44.582Z",
+        "at": "2026-12-29T18:42:53.605Z",
         "likes": 2,
         "comments": 0,
         "basic": true,
@@ -9543,7 +9543,7 @@
       "approved": "r189190e7",
       "at": "2026-12-25T07:44:02.228Z",
       "ins": {
-        "at": "2026-12-28T18:42:45.212Z",
+        "at": "2026-12-29T18:42:54.332Z",
         "likes": 1,
         "comments": 0,
         "basic": true,
@@ -9602,7 +9602,7 @@
         "place": ""
       },
       "ins": {
-        "at": "2026-12-28T18:42:45.983Z",
+        "at": "2026-12-29T18:42:54.896Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -9672,7 +9672,7 @@
         "place": "Prag"
       },
       "ins": {
-        "at": "2026-12-28T18:42:46.694Z",
+        "at": "2026-12-29T18:42:55.638Z",
         "likes": 1,
         "comments": 0,
         "basic": true,
@@ -9721,7 +9721,7 @@
       "at": "2026-12-26T17:43:48.416Z",
       "manual": true,
       "ins": {
-        "at": "2026-12-28T18:42:47.400Z",
+        "at": "2026-12-29T18:42:56.395Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -9791,7 +9791,7 @@
       "audited": "supheli",
       "text": "Konya Yarı Maratonu kayıt süreci başladı, yarış 2 Mayıs 2027'de\n6. Uluslararası Konya Yarı Maratonu'nu Konya Büyükşehir Belediyesi düzenliyor.\n21 km, 10 km ve 5 km mesafeleri var; yarış her yaştan ve her seviyeden koşucuya açık.\nKayıt 3 dönem halinde yapılıyor; birinci dönem 1 Şubat 2027'de başlıyor, son kayıt tarihi 30 Nisan 2027. Kayıt gelirleri SOBE Vakfı, DOSD Meram ve Karatay Alzheimer Gündüz Yaşam Merkezi'ne aktarılacak.\nKonya'da hangi mesafede koşacaksınız?\n\nKaynak: Haber 7\nGörsel: Konyayarimaraton\n\n#konyayarımaratonu #koşu #yarımaraton #running #runningturkey #konya #hibritportal",
       "ins": {
-        "at": "2026-12-28T18:42:36.787Z",
+        "at": "2026-12-29T18:42:57.221Z",
         "likes": 0,
         "comments": 0,
         "basic": true,
@@ -9831,7 +9831,14 @@
       "at": "2026-12-28T04:44:46.563Z",
       "ig": "crossfitgames",
       "audited": "dogru",
-      "text": "CrossFit Open 2027 kayıtları 7 Ocak 2027'de açılacak\nCrossFit Games sezonu, dünya genelinde çevrim içi yapılan Open ile başlayacak.\n\nOpen 2027'ye salonunuzla mı katılacaksınız, evden mi?\n\nYarışın Instagram hesabı: @crossfitgames\n\nKaynak: CrossFit Open resmi sitesi\n\n#crossfitopen #crossfit #fonksiyonelantrenman #crossfitgames #hibritportal"
+      "text": "CrossFit Open 2027 kayıtları 7 Ocak 2027'de açılacak\nCrossFit Games sezonu, dünya genelinde çevrim içi yapılan Open ile başlayacak.\n\nOpen 2027'ye salonunuzla mı katılacaksınız, evden mi?\n\nYarışın Instagram hesabı: @crossfitgames\n\nKaynak: CrossFit Open resmi sitesi\n\n#crossfitopen #crossfit #fonksiyonelantrenman #crossfitgames #hibritportal",
+      "ins": {
+        "at": "2026-12-29T18:42:45.374Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 17895246750689216/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
+      }
     },
     {
       "day": "2026-12-28",
@@ -9859,7 +9866,8 @@
       "ig": "xchallenge.tr",
       "story": "18139587247749938",
       "audited": "silinmis",
-      "text": "X Challenge 2027, 2-4 Nisan'da Lykia World Antalya'da\n\nOrganizatör, 27 Aralık 2026'da paylaştığı yıl sonu mesajında bir sonraki etkinliğin tarihini ve yerini açıkladı.\n\nTarih: 2-4 Nisan 2027\nYer: Lykia World, Antalya\n\nKayıt açılış tarihi, format ve katılım koşulları paylaşımda yer almıyor. Ayrıntılar için organizatörün resmi Instagram hesabını takip edebilirsiniz.\n\nNisan'da Antalya'da yarışmayı planlıyor musunuz?\n\nYarışın Instagram hesabı: @xchallenge.tr\n\nKaynak: Xchallenge Instagram\n\n#xchallenge #fonksiyonelantrenman #crossfit #amatörspor #antalya #hibritportal"
+      "text": "X Challenge 2027, 2-4 Nisan'da Lykia World Antalya'da\n\nOrganizatör, 27 Aralık 2026'da paylaştığı yıl sonu mesajında bir sonraki etkinliğin tarihini ve yerini açıkladı.\n\nTarih: 2-4 Nisan 2027\nYer: Lykia World, Antalya\n\nKayıt açılış tarihi, format ve katılım koşulları paylaşımda yer almıyor. Ayrıntılar için organizatörün resmi Instagram hesabını takip edebilirsiniz.\n\nNisan'da Antalya'da yarışmayı planlıyor musunuz?\n\nYarışın Instagram hesabı: @xchallenge.tr\n\nKaynak: Xchallenge Instagram\n\n#xchallenge #fonksiyonelantrenman #crossfit #amatörspor #antalya #hibritportal",
+      "insMissing": "2026-12-29T18:42:47.793Z"
     },
     {
       "day": "2026-12-28",
@@ -9880,7 +9888,14 @@
       "at": "2026-12-28T09:45:01.681Z",
       "ig": "bulgariathrowdown",
       "audited": "dogru",
-      "text": "Bulgaria Throwdown 2027 finalistleri için son onay 31 Aralık\nSofya'da yapılacak finalde yer almak için finalistlerin davetlerini yıl sonuna kadar kabul etmesi gerekiyor.\n\nOrganizatör, final davetlerini finalistlerin e-posta adreslerine gönderdi. Yerini almak isteyen sporcu daveti açıp kabul etmeli ve ödemeyi tamamlamalı. E-postayı bulamayanlar spam klasörüne bakabilir ya da organizatöre mesaj gönderebilir.\n\nSon tarih 31 Aralık 2026, 23.59 (Sofya saati). Bu, Türkiye saatiyle 1 Ocak 2027, 00.59'a denk geliyor.\n\nFinal 2-4 Nisan 2027'de Sofya'daki ASICS Arena'da yapılacak.\n\nBulgaria Throwdown 2027 finalinde Sofya'da yarışacak mısınız?\n\nReklam / Tanıtım\n\nYarışın Instagram hesabı: @bulgariathrowdown\n\nKaynak: bulgariathrowdown Instagram\n\n#bulgariathrowdown #btd2027 #crossfit #fonksiyonelantrenman #sofya #hibritportal"
+      "text": "Bulgaria Throwdown 2027 finalistleri için son onay 31 Aralık\nSofya'da yapılacak finalde yer almak için finalistlerin davetlerini yıl sonuna kadar kabul etmesi gerekiyor.\n\nOrganizatör, final davetlerini finalistlerin e-posta adreslerine gönderdi. Yerini almak isteyen sporcu daveti açıp kabul etmeli ve ödemeyi tamamlamalı. E-postayı bulamayanlar spam klasörüne bakabilir ya da organizatöre mesaj gönderebilir.\n\nSon tarih 31 Aralık 2026, 23.59 (Sofya saati). Bu, Türkiye saatiyle 1 Ocak 2027, 00.59'a denk geliyor.\n\nFinal 2-4 Nisan 2027'de Sofya'daki ASICS Arena'da yapılacak.\n\nBulgaria Throwdown 2027 finalinde Sofya'da yarışacak mısınız?\n\nReklam / Tanıtım\n\nYarışın Instagram hesabı: @bulgariathrowdown\n\nKaynak: bulgariathrowdown Instagram\n\n#bulgariathrowdown #btd2027 #crossfit #fonksiyonelantrenman #sofya #hibritportal",
+      "ins": {
+        "at": "2026-12-29T18:42:47.793Z",
+        "likes": 1,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18478170562188318/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
+      }
     },
     {
       "day": "2026-12-28",
@@ -9901,7 +9916,14 @@
       "eventName": "X Challenge 2027",
       "text": "X Challenge 2027 kayıtları açık, son gün 7 Mart\n\nYarış 2-4 Nisan 2027'de Lykia World Antalya'da yapılacak. Kayıtlar 1 Aralık'tan bu yana Circle21 üzerinden alınıyor.\n\nErken kayıt dönemi: 1 Şubat 2027'ye kadar\nKayıtların son günü: 7 Mart 2027, saat 23.59\nİptalde ücret iadesi: 2 Mart 2027'ye kadar yazılı başvuruyla\n\nBireysel ya da takım olarak yarışılabiliyor. Kayda 2 gece konaklama dahil.\n\nX Challenge nedir? Antalya'da deniz kıyısında yapılan fonksiyonel fitness yarışı. 2027'de 3. sezonu düzenlenecek.\n\nAntalya'ya tek başınıza mı, takım arkadaşınızla mı geliyorsunuz?\n\nYarışın Instagram hesabı: @xchallenge.tr\n\nReklam / Tanıtım\n\nKaynak: Circle21, X Challenge resmi kayıt sayfası\nGörsel: @celik.sinan / X Challenge\n\n#xchallenge #fonksiyonelfitness #crossfit #antalya #hibritportal",
       "at": "2026-12-28T10:42:59.167Z",
-      "manual": true
+      "manual": true,
+      "ins": {
+        "at": "2026-12-29T18:42:48.533Z",
+        "likes": 1,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18222097996318209/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
+      }
     },
     {
       "day": "2026-12-28",
@@ -9932,7 +9954,14 @@
         "italianshowdown"
       ],
       "audited": "dogru",
-      "text": "Italian Showdown 2027 kayıtları 28 Aralık 2026'da açıldı\nCrossFit lisanslı yarış, 28-30 Mayıs 2027'de Rimini'de RiminiWellness fuarı kapsamında yapılacak.\n\nOrganizatör, Italian Showdown'ı İtalya'daki ilk akredite CrossFit etkinliği olarak tanımlıyor. Yarışta çevrim içi ön eleme yok, kontenjan kısa sürede tükeniyor.\n\nHer seviye ve yaştan sporcu bireysel ya da çift olarak yarışabiliyor. Kayıt, yarışın resmi sitesi üzerinden yapılıyor.\n\nKayıtlı sporcular RiminiWellness'tan ücretsiz giriş bileti daveti alacak. Refakatçilerin bileti fuarın sitesinden alması gerekiyor.\n\nRimini'de bireysel mi, çift mi yarışmayı düşünüyorsunuz?\n\nYarışın Instagram hesabı: @italianshowdown\n\nKaynak: italianshowdown Instagram\nGörsel: Italianshowdown\n\n#italianshowdown #crossfit #fonksiyonelantrenman #crossfitgames #rimini #hibritportal"
+      "text": "Italian Showdown 2027 kayıtları 28 Aralık 2026'da açıldı\nCrossFit lisanslı yarış, 28-30 Mayıs 2027'de Rimini'de RiminiWellness fuarı kapsamında yapılacak.\n\nOrganizatör, Italian Showdown'ı İtalya'daki ilk akredite CrossFit etkinliği olarak tanımlıyor. Yarışta çevrim içi ön eleme yok, kontenjan kısa sürede tükeniyor.\n\nHer seviye ve yaştan sporcu bireysel ya da çift olarak yarışabiliyor. Kayıt, yarışın resmi sitesi üzerinden yapılıyor.\n\nKayıtlı sporcular RiminiWellness'tan ücretsiz giriş bileti daveti alacak. Refakatçilerin bileti fuarın sitesinden alması gerekiyor.\n\nRimini'de bireysel mi, çift mi yarışmayı düşünüyorsunuz?\n\nYarışın Instagram hesabı: @italianshowdown\n\nKaynak: italianshowdown Instagram\nGörsel: Italianshowdown\n\n#italianshowdown #crossfit #fonksiyonelantrenman #crossfitgames #rimini #hibritportal",
+      "ins": {
+        "at": "2026-12-29T18:42:49.150Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 17985141425914858/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
+      }
     },
     {
       "day": "2026-12-28",
@@ -9958,7 +9987,14 @@
       "auditNote": [
         "Eski adres yeni siteye yönleniyor.: Kaynak sayfada (circle21.app/tr) eski bir adresin yeni siteye yönlendirildiğine dair bir bilgi bulamadım. Sitenin yenilendiği de sayfada açıkça yazmıyor. Sitenin Türkçe kullanılabildiği, etkinlik sayfasında Ülkeler, Ayla"
       ],
-      "audited": "kucuk_sorun"
+      "audited": "kucuk_sorun",
+      "ins": {
+        "at": "2026-12-29T18:42:49.779Z",
+        "likes": 0,
+        "comments": 0,
+        "basic": true,
+        "why": "IG 18186623770474243/insights: HTTP 400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":1"
+      }
     },
     {
       "day": "2026-12-28",
@@ -10134,6 +10170,52 @@
         "https://thebarbellspin.com/competition/2027-rogue-invitational-headed-to-denver-colorado/"
       ],
       "skipped": "tasarım"
+    },
+    {
+      "day": "2026-12-29",
+      "ids": [
+        "ig:17919428157473988"
+      ],
+      "skipped": "aynı etkinlik yakın zamanda paylaşıldı: Black Sea Challenge 2027"
+    },
+    {
+      "day": "2026-12-29",
+      "ids": [
+        "ig:18133265338667844"
+      ],
+      "kind": "duyuru",
+      "photos": [
+        "event:5a9da8f5b81f9af5"
+      ],
+      "media": "17953181433072327",
+      "permalink": "https://www.instagram.com/p/DhiwavWmFp6/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-12-29/my926fva/01.jpg",
+      "title": "@rogueinvitational Instagram paylaşımı: Next stop: the Mile High City. 🏔️",
+      "headline": "Rogue Invitational 2027, 22-24 Ekim'de Denver'da yapılacak",
+      "eventName": "Rogue Invitational",
+      "at": "2026-12-29T18:48:14.705Z",
+      "ig": "rogueinvitational",
+      "tagged": [
+        "rogueinvitational"
+      ],
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "ROGUE INVITATIONAL",
+            "title": "Rogue Invitational 2027, 22-24 Ekim'de Denver'da yapılacak",
+            "subtitle": "Yarışma, Colorado'daki National Western Center içindeki CoBank Arena'da 3 gün sürecek.",
+            "hl": "22-24 Ekim"
+          }
+        ],
+        "caption": "Rogue Invitational 2027, 22-24 Ekim'de Denver'da yapılacak\nOrganizatör, 29 Aralık 2026'da yarışmanın yeni adresini açıkladı.\n\nRogue Invitational, dünyanın önde gelen CrossFit, Strongman ve Strongwoman sporcularını aynı sahnede buluşturan bir yarışma. 2027 edisyonu 3 gün sürecek.\n\nTarih: 22-24 Ekim 2027\nYer: CoBank Arena, National Western Center, Denver (Colorado, ABD)\n\nDenver, deniz seviyesinden 1 mil (yaklaşık 1,6 km) yükseklikte bulunuyor. Yarışmayla ilgili e-posta bildirimlerine organizatörün resmi Instagram hesabındaki bağlantıdan kaydolunabiliyor.\n\nRogue Invitational'ı Denver'da izlemeyi düşünür müsünüz?\n\nReklam / Tanıtım\n\nKaynak: rogueinvitational Instagram\nGörsel: @rogueinvitational\n\n#rogueinvitational #crossfit #fonksiyonelantrenman #strongman #denver #hibritportal",
+        "srcUrls": [
+          "https://www.instagram.com/reel/DhijJEktriF/"
+        ],
+        "eventName": "Rogue Invitational",
+        "country": "ABD",
+        "place": "Denver"
+      }
     }
   ],
   "daily": {
@@ -10516,14 +10598,15 @@
       "summarySent": true
     },
     "2026-12-29": {
-      "drafts": 8,
-      "approved": 4,
-      "rejected": 4,
-      "aiCalls": 56,
-      "usd": 2.257,
-      "free": 1,
+      "drafts": 10,
+      "approved": 5,
+      "rejected": 5,
+      "aiCalls": 73,
+      "usd": 2.676,
+      "free": 2,
       "rejStreak": 0,
-      "prechecked": 1
+      "prechecked": 1,
+      "summarySent": true
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -10555,7 +10638,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-29T17:42:42.879Z",
+  "lastRunAt": "2026-12-29T18:42:45.369Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -10614,7 +10697,9 @@
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE3MDk1NTUzOTAzNzg5MjY1Mzc4MTc1ODQyMzA3Mjc2OAZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE3MDk1NTU0OTA5MjgyNTQ2NjczNTI4NzEwODM3MDQzMgZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE3NTg3NDU4NDYxNDA4MjI3NzUzOTE5NDY4MTE2Mzc3NgZDZD",
-    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE3NTg3NDU5NDY2NDYyNDc2NTQwMzE4MDQ5MzE3NjgzMgZDZD"
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE3NTg3NDU5NDY2NDYyNDc2NTQwMzE4MDQ5MzE3NjgzMgZDZD",
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE3NzcwNzE4MDI3NDM1OTQzMzU2MTMzOTgwNjYxMzUwNAZDZD",
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE3NzcwNzE5MDEyNTEyMzY4MzEwNzA1MTE3NDYyNTI4MAZDZD"
   ],
   "dmPins": {
     "1mehmetkuyucu": "1647030993575389"
@@ -10635,7 +10720,7 @@
     "r189190e7",
     "r0903fdaf"
   ],
-  "insDay": "2026-12-28",
+  "insDay": "2026-12-29",
   "shortReels": [
     {
       "ev": "wolfhaven2event",

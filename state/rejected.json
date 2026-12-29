@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-27T04:43:44.701Z",
-    "title": "Greve bağlı aksama: Paris, Londra ve Brüksel seferlerinde iptaller",
-    "url": "https://www.aksiyon.com.tr/greve-bagli-aksama-paris-londra-ve-bruksel-seferlerinde-iptaller-402499/amp",
-    "kind": "hikaye",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-27T04:43:49.342Z",
     "title": "The biggest HYROX training mistake? You might be going too hard",
     "url": "https://www.redbull.com/sg-en/hyrox-training-too-much-intensity",
@@ -4251,6 +4238,19 @@
         "model": "tekrar",
         "item": "tekrar",
         "note": "aynı etkinlik: Runtalya 2027"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-29T18:45:00.154Z",
+    "title": "https://www.instagram.com/p/Dhh0tpYKRZr/?bqrl=eDAyZ3NkN28yZzJ0",
+    "url": "",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "foto",
+        "item": "gorsel",
+        "note": "metin doğrulandı ama habere ait uygun fotoğraf bulunamadı"
       }
     ]
   }

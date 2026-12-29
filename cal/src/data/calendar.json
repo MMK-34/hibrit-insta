@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-29T13:42:38.964Z",
+  "updated": "2026-12-29T14:42:48.814Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 111,
-      "fetchedAt": "2026-12-29T13:41:01.628Z"
+      "count": 113,
+      "fetchedAt": "2026-12-29T14:41:13.195Z"
     },
     "hyrox": {
       "ok": true,
       "count": 123,
-      "fetchedAt": "2026-12-29T13:42:38.959Z"
+      "fetchedAt": "2026-12-29T14:42:48.802Z"
     }
   },
   "items": [
@@ -3910,6 +3910,27 @@
       "website": "www.crossfit-reden.de"
     },
     {
+      "id": "circle21-c5cc3722-246d-4c8f-9026-11744b521858",
+      "name": "Hybrid CLASSIC 2027",
+      "eventSlug": null,
+      "type": "crossfit",
+      "city": "Barcelona",
+      "country": "İspanya",
+      "startDate": "2027-05-29",
+      "endDate": "2027-05-29",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=c5cc3722-246d-4c8f-9026-11744b521858",
+      "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/508390/conversions/BANNER-CIRCLE-21-(6)-l_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/508389/conversions/PARTNER-CLASSIC-4_5-(11)-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
+      "registration": {
+        "to": "2027-05-24",
+        "fee": "60.00 EUR"
+      },
+      "instagram": "https://instagram.com/clsc.comp"
+    },
+    {
       "id": "circle21-5400f56e-e8aa-471c-90d1-e2c44407939b",
       "name": "Lion Throwdown",
       "eventSlug": null,
@@ -4622,6 +4643,26 @@
       },
       "instagram": "https://www.instagram.com/slamthatbar",
       "website": "www.fitfest.nl"
+    },
+    {
+      "id": "circle21-784330d9-e840-4a9b-99c7-332f84cbdae0",
+      "name": "SOLO CLASSIC 2027",
+      "eventSlug": null,
+      "type": "crossfit",
+      "country": "İspanya",
+      "startDate": "2027-11-13",
+      "endDate": "2027-11-13",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=784330d9-e840-4a9b-99c7-332f84cbdae0",
+      "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/508393/conversions/PARTNER-CLASSIC-4_5-(11)-s_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/508393/conversions/PARTNER-CLASSIC-4_5-(11)-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
+      "registration": {
+        "to": "2027-11-08",
+        "fee": "0.00 EUR"
+      },
+      "instagram": "https://instagram.com/clsc.comp"
     },
     {
       "id": "circle21-d697ce66-711f-4e4f-a546-3ced8c14470c",

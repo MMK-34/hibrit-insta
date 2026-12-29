@@ -10113,6 +10113,13 @@
         "ig:18092261276318309"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-29",
+      "ids": [
+        "ig:17960402496039307"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -10495,11 +10502,11 @@
       "summarySent": true
     },
     "2026-12-29": {
-      "drafts": 5,
+      "drafts": 6,
       "approved": 2,
-      "rejected": 3,
-      "aiCalls": 38,
-      "usd": 1.902,
+      "rejected": 4,
+      "aiCalls": 41,
+      "usd": 2.006,
       "free": 1,
       "rejStreak": 2,
       "prechecked": 1
@@ -10534,7 +10541,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-29T14:42:49.336Z",
+  "lastRunAt": "2026-12-29T15:42:42.134Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -10934,6 +10941,10 @@
     "metin:https://news.google.com/rss/articles/CBMijAFBVV95cUxPRW9hWHdRalFZU19QQzduM1FMaXgwOFZTdzdTamllVmFfczdYU0xlZXBUYWpjeExjUjdQVUIwVkE4NkdINnVPTHJnUGR6SnI1QS1OZlJXejZWWm1pWThEVG4wUDdZcURMcS1wbmlXdzhzN0o2MXppd1RCTWw2XzVzM2VBRk1DY21lRXR5WA": {
       "n": 2,
       "day": "2026-12-27"
+    },
+    "metin:https://news.google.com/rss/articles/CBMif0FVX3lxTE1ZLW5KdUJCUkJLNEUwcmRGaFVKNVBTeGJ2bFRRY2RKcWdVaFczMTZlWmc1eko2UXdReVBiSy1tMlVWSTJpMnE1VFBRc21CY3pIcjNkZVJSbXhpbW8xZG1YdHN0Y2VhemU0ODh3RERpRUduUXVKdFhLdTgyOFg0Q2s": {
+      "n": 1,
+      "day": "2026-12-29"
     }
   }
 }

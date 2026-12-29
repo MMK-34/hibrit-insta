@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-27T04:43:42.095Z",
-    "title": "Il più grande Campionato Mondiale di Canotaggio Indoor di sempre si terrà a Birmingham, dal 4 al 6 dicembre",
-    "url": "https://www.puglialive.net/il-piu-grande-campionato-mondiale-di-canotaggio-indoor-di-sempre-si-terra-a-birmingham-dal-4-al-6-dicembre/",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "kitle",
-        "item": "kitle",
-        "note": "yurt dışı koşu/dayanıklılık haberi, Türk sporcu yok"
-      }
-    ]
-  },
-  {
     "at": "2026-11-27T04:43:44.701Z",
     "title": "Greve bağlı aksama: Paris, Londra ve Brüksel seferlerinde iptaller",
     "url": "https://www.aksiyon.com.tr/greve-bagli-aksama-paris-londra-ve-bruksel-seferlerinde-iptaller-402499/amp",
@@ -4251,6 +4238,19 @@
         "model": "yazar",
         "item": "tekrar",
         "note": "factsOk=false: zaten paylaşıldı"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-29T15:44:02.359Z",
+    "title": "@runtalyamarathon Instagram paylaşımı: We ran 2026 together 💙",
+    "url": "https://www.instagram.com/reel/Dhh8a_iKRLJ/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "tekrar",
+        "item": "tekrar",
+        "note": "aynı etkinlik: Runtalya 2027"
       }
     ]
   }

@@ -18,5 +18,48 @@
     "category": "crossfit",
     "eventName": "CrossFit Open 2027",
     "storyOk": false
+  },
+  {
+    "id": "gothenburg-throwdown-2027",
+    "publishAt": "2026-12-30T09:00",
+    "urls": [
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/gothenburg-throwdown-2027/01.jpg",
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/gothenburg-throwdown-2027/02.jpg",
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/gothenburg-throwdown-2027/03.jpg"
+    ],
+    "story": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/gothenburg-throwdown-2027-story/story.jpg",
+    "caption": "Gothenburg Throwdown 12-13 Haziran 2027'de yapılacak\n\nİsveç'teki fonksiyonel fitness yarışı, Göteborg yakınındaki Åby Isstadion'da 2 gün sürecek. Hem bireysel hem takım yarışı var.\n\nResmi kayıt sayfasına göre kayıtlar 15 Ocak'ta açılacak ve 4 Haziran'da kapanacak. Organizatör öteki ayrıntıları yakında paylaşacak.\n\nGothenburg Throwdown nedir? Wodla'nın İsveç'te düzenlediği fonksiyonel fitness yarışması. Son yarış Ağustos 2026'da yapılmıştı.\n\nYazın İsveç'te yarışmayı düşünen var mı?\n\nYarışın Instagram hesabı: @wodla.sweden\n\nReklam / Tanıtım\n\nKaynak: Wodla Sweden, Competition Corner resmi kayıt sayfası\nGörsel: @oscartobiasson\n\n#gothenburgthrowdown #fonksiyonelfitness #crossfit #isvec #hibritportal",
+    "photos": [
+      "ig:wodla.sweden:Db0mOrNqZkU",
+      "ig:wodla.sweden:Db0miJdqgfw"
+    ],
+    "title": "Gothenburg Throwdown 12-13 Haziran 2027'de yapılacak",
+    "kind": "duyuru",
+    "category": "fonksiyonel",
+    "eventName": "Gothenburg Throwdown 2027",
+    "srcUrl": "https://competitioncorner.net/events/23304/details",
+    "storyOk": false
+  },
+  {
+    "id": "athens-throwdown-2027-son-kayit",
+    "publishAt": "2026-12-30T12:00",
+    "urls": [
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/athens-throwdown-2027-son-kayit/01.jpg",
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/athens-throwdown-2027-son-kayit/02.jpg",
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/athens-throwdown-2027-son-kayit/03.jpg",
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/athens-throwdown-2027-son-kayit/04.jpg"
+    ],
+    "story": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/athens-throwdown-2027-son-kayit-story/story.jpg",
+    "caption": "Athens Throwdown online eleme kayıtları 10 Ocak'ta kapanıyor\n\nAtina'daki yarışın bireysel elemesi için son kayıt günü 10 Ocak Pazar. Sporcular antrenmanları istedikleri yerde yaptığı için Türkiye'den de katılmak mümkün.\n\n2 eleme antrenmanı 11 Ocak'ta Türkiye saatiyle 10.00'da açıklanacak. Sonuçlar videoyla birlikte, 26 Ocak'ı 27 Ocak'a bağlayan gece Türkiye saatiyle 00.59'a kadar gönderilecek. En iyi 640 sporcu, 16-18 Nisan 2027'de Atina'daki finale davet edilecek.\n\nAthens Throwdown nedir? 2015'ten beri düzenlenen fonksiyonel fitness yarışması. 2027'de World Fitness Series'in parçası ve World Fitness Championship'e 10'dan fazla kontenjan veriyor.\n\n2027'de Atina'yı hedefleyen kimler var?\n\nReklam / Tanıtım\n\nKaynak: Athens Throwdown resmi sitesi ve Circle21 kayıt sayfası\nGörsel: @athensthrowdown, @christie.papadopoulou\n\n#athensthrowdown #crossfit #fonksiyonelfitness #atina #hibritportal",
+    "photos": [
+      "ig:athensthrowdown:DXj-_JiiEte-2",
+      "ig:athensthrowdown:DYUzPhNnHRb-2"
+    ],
+    "title": "Athens Throwdown online eleme kayıtları 10 Ocak'ta kapanıyor",
+    "kind": "duyuru",
+    "category": "crossfit",
+    "eventName": "Athens Throwdown 2027",
+    "srcUrl": "https://www.athensthrowdown.com/en/individuals/",
+    "storyOk": true
   }
 ]

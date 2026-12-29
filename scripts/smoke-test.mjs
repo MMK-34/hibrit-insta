@@ -782,6 +782,28 @@ try {
     if (dayLimit({ "2027-01-31": { usd: 95 } }, "2027-02-01").limit !== 0 || dayLimit(undefined, "2027-02-01", undefined).limit !== POSTING.dailyUsd) throw new Error("sınır uçları");
   });
 
+  // 24g) DM'den gelen Instagram bağlantısı: 28 Aralık'ta @black.sea.games profili okunamadı, kaynağı da "Black Instagram" yazıldığı için haber elendi
+  await check("ig-watch.mjs DM profil bağlantısı, noktalı kaynak adı", async () => {
+    const { igLink, profilePosts } = mods.get("ig-watch.mjs"), { guardPost } = mods.get("guard.mjs");
+    for (const [url, want] of [["https://www.instagram.com/black.sea.games?lqvp=YXZz", { handle: "black.sea.games" }], ["https://instagram.com/hyroxworld/", { handle: "hyroxworld" }], ["https://www.instagram.com/hyroxworld/reels/", { handle: "hyroxworld" }],
+      ["https://www.instagram.com/p/DhdXTi8OkVS/?igsh=1", { code: "DhdXTi8OkVS" }], ["https://www.instagram.com/black.sea.games/p/DhffnMRCJbs/", { code: "DhffnMRCJbs" }], ["https://www.instagram.com/reel/DhhkYcLyTz3/", { code: "DhhkYcLyTz3" }], ["https://www.instagram.com/reels/DhhkYcLyTz3/", { code: "DhhkYcLyTz3" }],
+      ["https://www.instagram.com/reels/audio/123456/", {}], ["https://www.instagram.com/explore/", {}], ["https://www.instagram.com/share/reel/BA12345678/", {}], ["https://www.instagram.com/hyroxworld/reels/audio/123456/", {}], ["https://www.instagram.com/stories/hyroxworld/123/", {}], ["https://www.instagram.com/", {}], ["https://instagram.com.kotu.site/hyroxworld", {}], ["http://instagram.com/hyroxworld", {}], ["bozuk", {}]])
+      if (JSON.stringify(igLink(url)) !== JSON.stringify(want)) throw new Error(`${url}: ${JSON.stringify(igLink(url))}`);
+    const now = Date.parse("2026-12-29T12:00:00Z"), g = (code, gun, caption, x = {}) => ({ id: code, permalink: `https://www.instagram.com/p/${code}/`, timestamp: new Date(now - gun * 864e5).toISOString(), caption, media_type: "IMAGE", media_url: `https://x.cdninstagram.com/${code}.jpg`, ...x });
+    const uzun = "Yeni sezon için hazırlıklarımız sürüyor, hepinizi aramızda görmek isteriz.", media = [g("AAAAA1", 1, uzun), g("AAAAA2", 2, "Daha sonra açıklanacak."), g("AAAAA3", 3, "Black Sea Challenge 1 Şubat 2027'de başlıyor, kayıtlar açıldı."), g("AAAAA4", 4, "Black Sea Challenge 1 Şubat 2027'de başlıyor, kayıtlar açıldı."), g("AAAAA5", 45, "Eski yarış 5 Kasım 2026'da yapıldı, sonuçlar açıklandı."), g("AAAAA6", 5, undefined)];
+    const f0 = globalThis.fetch, env = [process.env.IG_USER_ID, process.env.IG_DISCOVERY_TOKEN]; process.env.IG_USER_ID = "1"; process.env.IG_DISCOVERY_TOKEN = "EAAtest";
+    try {
+      let cevap = { business_discovery: { media: { data: media } } }, n = 0; globalThis.fetch = async () => { n++; return { ok: true, json: async () => cevap }; };
+      const p = await profilePosts("black.sea.games", now);
+      if (p.map((x) => x.code).join() !== "AAAAA3,AAAAA1" || p[0].images.length !== 1) throw new Error(`gönderiler: ${JSON.stringify(p)}`);
+      cevap = { error: { code: 110, message: "kişisel hesap" } }; if ((await profilePosts("kisisel", now)).length) throw new Error("okunamayan hesap");
+      n = 0; if ((await profilePosts("x){id}", now)).length || n) throw new Error("geçersiz ad sorguya gitti");
+    } finally { globalThis.fetch = f0; for (const [i, k] of ["IG_USER_ID", "IG_DISCOVERY_TOKEN"].entries()) if (env[i] === undefined) delete process.env[k]; else process.env[k] = env[i]; }
+    const kaynak = (sourceName) => { const r = guardPost({ slides: [{ type: "cover", title: "Yarış kayıtları açıldı" }, { type: "text", title: "Ne zaman?", body: "Yarış 5 Eylül 2027'de." }], caption: "Yarış kayıtları açıldı. Yarış 5 Eylül 2027'de.", hashtags: [] }, { sourceName, now: new Date(now) }); return r.ok ? r.post.caption.match(/Kaynak: ([^\n]*)/)?.[1] : r.reason; };
+    for (const [ad, want] of [["@black.sea.games Instagram", "Black Sea Games Instagram"], ["@xchallenge.tr Instagram", "Xchallenge Instagram"], ["@hyroxworld Instagram", "hyroxworld Instagram"], ["Vietnam.vn", "Vietnam"], ["@circle21.app", "Circle21"]])
+      if (kaynak(ad) !== want) throw new Error(`${ad}: ${kaynak(ad)}`);
+  });
+
   // 25) Aynı haberin kopyaları: temel kaynağın işareti ve tam metni kalır (collect.mjs)
   await check("collect.mjs uniqueNews", async () => {
     const { uniqueNews } = mods.get("collect.mjs"), it = (id, x = {}) => ({ id, title: "2027 CrossFit Games dates", snippet: "", date: "2026-12-23", ...x });

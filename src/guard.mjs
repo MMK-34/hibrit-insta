@@ -1,7 +1,7 @@
 // Yayın öncesi otomatik kontrol (insan onayı yerine). Tam otomatik modda modelin ürettiği metin
 // kaynaktaki olası talimat enjeksiyonuna karşı burada süzülür. Sorun varsa post paylaşılmaz.
 import { BRAND, POSTING } from "./config.mjs";
-import { brokenText, drawnFields, fixNumbers, elliIsName, neutralMentions, neutralUrls, prettySource, tenseIssue, futureDates, dropUnknowns, unknownClaim } from "./text-fix.mjs";
+import { brokenText, drawnFields, fixNumbers, elliIsName, neutralMentions, neutralUrls, handleName, prettySource, tenseIssue, futureDates, dropUnknowns, unknownClaim } from "./text-fix.mjs";
 
 // Yalnızca gerçek adresleri yakalar: http(s)://..., www.... ya da beyaz listedeki KÜÇÜK HARFLİ bir TLD ile biten alan adı
 // ("ad.com", "ad[.]com", "ad(.)com", "ad。com", "alt.ad.com.tr/yol"). "açıldı.Ücret", "St.Louis", "Aralık'ta.Kayıt" gibi
@@ -207,9 +207,10 @@ export function guardPost(post, { sourceName, now = trNow() }) {
   if (!tags.some((h) => h.toLowerCase() === "#hibritportal")) { if (tags.length >= MAX_TAGS) tags.pop(); tags.push("#hibritportal"); }
   // Kaynak her açıklamanın sonunda (kullanıcı kuralı)
   // Kaynak adı da süzülür: yalnızca harf, rakam, boşluk ve . ' & , - karakterleri; en fazla 80 karakter, kelime sınırında
-  // Alan adı/kullanıcı adı biçimindeki kaynak adı yayıncı adına çevrilir ("@olympos.games" → "Olympos", "Vietnam.vn" → "Vietnam", "BARBEND.COM" → "Barbend");
+  // Alan adı/kullanıcı adı biçimindeki kaynak adı yayıncı adına çevrilir ("@olympos.games" → "Olympos Games", "Vietnam.vn" → "Vietnam", "BARBEND.COM" → "Barbend");
   // yoksa link süzgecine takılıp eleniyor ya da ham alan adı (VIETNAM.VN, 365sport.vn) caption'a sızıyordu (BF1/G13)
-  const src = prettySource(String(sourceName ?? "").normalize("NFKC").replace(/[\u00e2\u00c2îÎûÛ]/g, (c) => HAT[c]).replace(/https?:\/\//gi, "").replace(/@/g, "")
+  const src = prettySource(String(sourceName ?? "").normalize("NFKC").replace(/[\u00e2\u00c2îÎûÛ]/g, (c) => HAT[c]).replace(/https?:\/\//gi, "")
+    .replace(/(?<![\p{L}\p{N}._-])@([A-Za-z0-9_.]*[A-Za-z0-9_])/gu, (_, h) => handleName(h)).replace(/@/g, "")
     .replace(/(?<![\p{L}\p{N}_.-])(?:(?:www|m)\.)?([\p{L}\p{N}][\p{L}\p{N}_-]*)(?:\.[\p{L}\p{N}_-]+)*\.(?:\p{L}{2,}|\d{4})(?:[/?#]\S*)?(?![\p{L}\p{N}])/giu, (m, a) => {
       if (/^\d+$/.test(a) && !/\p{L}/u.test(m)) return m; // saf tarih/sayı ("2026.11.24") bozulmaz
       const allCaps = a === a.toUpperCase() && /\p{Lu}/u.test(a) && a.length > 1;

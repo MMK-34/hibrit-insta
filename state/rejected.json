@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-26T17:43:45.483Z",
-    "title": "Doktorlar Kapadokya parkurlarındaki deneyimlerini anlattı",
-    "url": "https://www.egealternatif.com/haber/doktorlar-kapadokya-parkurlarindaki-deneyimlerini-anlatti_103741/",
-    "kind": "hikaye",
-    "fails": [
-      {
-        "model": "tekrar",
-        "item": "tekrar",
-        "note": "aynı etkinlik: Cappadocia Ultra-Trail"
-      }
-    ]
-  },
-  {
     "at": "2026-11-26T17:44:01.256Z",
     "title": "MAC ten yeni kulüp konsepti MACRaw",
     "url": "https://beinsports.com.tr/haber/macten-yeni-kulup-konsepti-macraw",
@@ -4251,6 +4238,19 @@
         "model": "yazar",
         "item": "tekrar",
         "note": "factsOk=false: zaten paylaşıldı"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-29T07:45:38.138Z",
+    "title": "Koşar adım LÖSEV takımı ile 17. Uluslararası Adana Kurtuluş Yarı Maratonu’nda iyiliğe koşun",
+    "url": "https://www.habereguven.com/kosar-adim-losev-takimi-ile-17-uluslararasi-adana-kurtulus-yari-maratonunda-iyilige-kosun",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false: Kaynak bir bağış kampanyası duyurusu; yarışın kayıt, mesafe ve parkur bilgisi yok ve yarış seçilecek büyük koşular listesinde değil."
       }
     ]
   }

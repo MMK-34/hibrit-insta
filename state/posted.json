@@ -10035,24 +10035,34 @@
       "tagged": [
         "wodapalooza"
       ],
-      "audit": {
-        "slides": [
-          {
-            "type": "cover",
-            "kicker": "WODAPALOOZA",
-            "title": "Wodapalooza Miami Beach 11-14 Mart 2027'de yapılacak",
-            "subtitle": "15. yılındaki yarışa son 2 yılın şampiyonu da katılımını doğruladı, biletler satışta.",
-            "hl": "11-14 Mart"
-          }
-        ],
-        "caption": "Wodapalooza Miami Beach 11-14 Mart 2027'de yapılacak\nOrganizatör, 15. yılına giren yarışın tarihini ve ilk katılımcı onayını paylaştı.\n\nYarış 11-14 Mart 2027'de Miami Beach'te yapılacak. Biletler Wodapalooza'nın resmi Instagram hesabındaki bağlantı üzerinden satışta.\n\nİlk onaylanan isim, yarışı son 2 yılda kazanan sporcu oldu. Wodapalooza'da gençlerde podyuma çıkan, ardından üst üste 2 şampiyonluk kazanan ve 2 CrossFit Games şampiyonluğu bulunan sporcu, Miami Beach'te 3. şampiyonluğu için yarışacak.\n\nWodapalooza Miami Beach'i 11-14 Mart'ta takip edecek misiniz?\n\nYarışın Instagram hesabı: @wodapalooza\n\nKaynak: wodapalooza Instagram\n\n#wodapalooza #crossfit #fonksiyonelantrenman #crossfitcompetition #miamibeach #hibritportal",
-        "srcUrls": [
-          "https://www.instagram.com/reel/DhgYJcUhHuN/"
-        ],
-        "eventName": "Wodapalooza Miami Beach",
-        "country": "ABD",
-        "place": "Miami Beach"
-      }
+      "auditNote": [
+        "İlk onaylanan isim, yarışı son 2 yılda kazanan sporcu oldu… 2 CrossFit Games şampiyonluğu bulunan sporcu: Sporcunun adı verilmemiş. Bu yüzden şampiyonluk, gençler podyumu ve CrossFit Games unvanları doğrulanamadı. Kaynak Instagram reel'i araç kısıtı nedeniyle açılamadı, çapraz arama da yapılamadı. Bu bilgilerin kaynakla çeli",
+        "Wodapalooza Miami Beach 11-14 Mart 2027'de yapılacak; 15. yılındaki yarış: Tarih, yer ve '15. yıl' ifadesi kaynak reel açılamadığı için doğrulanamadı. Resmi kayıtta eşleşen bir kayıt da yok. Çelişen bir kanıt bulunmadı."
+      ],
+      "audited": "kucuk_sorun",
+      "text": "Wodapalooza Miami Beach 11-14 Mart 2027'de yapılacak\nOrganizatör, 15. yılına giren yarışın tarihini ve ilk katılımcı onayını paylaştı.\n\nYarış 11-14 Mart 2027'de Miami Beach'te yapılacak. Biletler Wodapalooza'nın resmi Instagram hesabındaki bağlantı üzerinden satışta.\n\nİlk onaylanan isim, yarışı son 2 yılda kazanan sporcu oldu. Wodapalooza'da gençlerde podyuma çıkan, ardından üst üste 2 şampiyonluk kazanan ve 2 CrossFit Games şampiyonluğu bulunan sporcu, Miami Beach'te 3. şampiyonluğu için yarışacak.\n\nWodapalooza Miami Beach'i 11-14 Mart'ta takip edecek misiniz?\n\nYarışın Instagram hesabı: @wodapalooza\n\nKaynak: wodapalooza Instagram\n\n#wodapalooza #crossfit #fonksiyonelantrenman #crossfitcompetition #miamibeach #hibritportal"
+    },
+    {
+      "day": "2026-12-29",
+      "ids": [
+        "reel:r0903fdaf"
+      ],
+      "kind": "reel",
+      "photos": [],
+      "media": "18665550409013792",
+      "permalink": "https://www.instagram.com/reel/DhhkYcLyTz3/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/2026-12-24-tarih/r0903fdaf/hyrox3-kapak.jpg",
+      "title": "İlk HYROX'ta yaklaşık 650 kişi yarıştı",
+      "text": "İlk HYROX'ta yaklaşık 650 kişi yarıştı.\n\nYarış Kasım 2017'de Hamburg'da bir fuar salonunda yapıldı, adı da o gün Curox'tu. Format aynı kaldı: 8 kez 1 kilometre koşu, 8 ayrı istasyon.\n\n2025-26 sezonunda 95 şehirde katılım 1,5 milyonu aştı. Türkiye'de 2026'da 3 yarış yapıldı: şubatta ve ağustosta İstanbul, eylülde İzmir. Ağustostaki yarışa 5.209 sporcu katıldı.\n\nSiz hangisinde yarıştınız?\n\nKaynak: HYROX, Infront, beIN SPORTS\nFotoğraflar HYROX Hamburg 2024'ten: Gunnar Ries, CC BY-SA 2.0 (kırpıldı)\n\n#hyrox #hyroxturkiye #hibritportal",
+      "approved": "r0903fdaf",
+      "at": "2026-12-29T07:44:35.924Z"
+    },
+    {
+      "day": "2026-12-29",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNbndmSEs1dDFsZVVzS0NOXzh0VDZDTFBTVnUtei1lakROMU5mQy1vRENsTWhTNXAzR2dudVVOSm5fRWpyZ0g3YWJ3UWw1eE5GUW1HelNwRjFKRTB2VTFXR2ZUZXhkbko3aEpmdkowUHhsQUx5TTM1MHBFRTlKRjdyWFJSaFVubV8yZjhoakg0TkZHOXFyZ2VCOWV2ZUhOTUIxZTV1eW9lcVk2dnlUZ3dkQ29SNGl1WFZT"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -10435,13 +10445,13 @@
       "summarySent": true
     },
     "2026-12-29": {
-      "drafts": 2,
+      "drafts": 3,
       "approved": 2,
-      "rejected": 0,
-      "aiCalls": 14,
-      "usd": 0.415,
+      "rejected": 1,
+      "aiCalls": 18,
+      "usd": 0.685,
       "free": 1,
-      "rejStreak": 0
+      "rejStreak": 1
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -10473,7 +10483,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-29T06:42:41.247Z",
+  "lastRunAt": "2026-12-29T07:42:58.851Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -10487,27 +10497,7 @@
       "at": "2026-11-09T17:42:33.300Z"
     }
   },
-  "pendingApprovals": {
-    "r0903fdaf": {
-      "video": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/2026-12-24-tarih/r0903fdaf/hyrox-sesli.mp4",
-      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/2026-12-24-tarih/r0903fdaf/hyrox3-kapak.jpg",
-      "caption": "İlk HYROX'ta yaklaşık 650 kişi yarıştı.\n\nYarış Kasım 2017'de Hamburg'da bir fuar salonunda yapıldı, adı da o gün Curox'tu. Format aynı kaldı: 8 kez 1 kilometre koşu, 8 ayrı istasyon.\n\n2025-26 sezonunda 95 şehirde katılım 1,5 milyonu aştı. Türkiye'de 2026'da 3 yarış yapıldı: şubatta ve ağustosta İstanbul, eylülde İzmir. Ağustostaki yarışa 5.209 sporcu katıldı.\n\nSiz hangisinde yarıştınız?\n\nKaynak: HYROX, Infront, beIN SPORTS\nFotoğraflar HYROX Hamburg 2024'ten: Gunnar Ries, CC BY-SA 2.0 (kırpıldı)\n\n#hyrox #hyroxturkiye #hibritportal",
-      "kind": "reel",
-      "title": "İlk HYROX'ta yaklaşık 650 kişi yarıştı",
-      "ids": [
-        "reel:r0903fdaf"
-      ],
-      "photos": [],
-      "urls": [
-        "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/reels/2026-12-24-tarih/r0903fdaf/hyrox-sesli.mp4"
-      ],
-      "srcUrls": [],
-      "at": "2026-12-24T11:13:13.446Z",
-      "label": "REELS",
-      "publishAt": "2026-12-29T10:00",
-      "approved": "r0903fdaf"
-    }
-  },
+  "pendingApprovals": {},
   "dmSeen": [
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzA5NzI2NDYyODY3ODM3ODMyNDg2NzA4NjE3MzYwMTc5MgZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzA5ODE3MDc1NzY4OTY1NjU1NTY4MzI4NjQxMDU5MjI1NgZDZD",
@@ -10570,7 +10560,8 @@
     "rb4c0e99c",
     "rdd751651",
     "r3a58f097",
-    "r189190e7"
+    "r189190e7",
+    "r0903fdaf"
   ],
   "insDay": "2026-12-28",
   "shortReels": [
@@ -10679,7 +10670,9 @@
       "/tr/duyurular/detay/2027-yili-taslak-faaliyet-takvimi": 0,
       "/tr/duyurular/detay/marmaris-1-beach-sprint-milli-takim-hazirlik-kampi": 0,
       "/tr/duyurular/detay/2027-turkiye-salon-kurek-sampiyonasi-isinma-ergometreleri-hakkinda": 1797936174068,
-      "/tr/duyurular/detay/2027-hakem-vize-ve-gelisim-telafi-semineri": 1798105386103
+      "/tr/duyurular/detay/2027-hakem-vize-ve-gelisim-telafi-semineri": 1798105386103,
+      "/tr/duyurular/detay/2027-dunya-universiteler-kurek-sampiyonasi-secmesi": 1798530287642,
+      "/tr/duyurular/detay/2027-klasik-kurek-master-yarislarinin-tarihleri-belli-oldu": 1798530287642
     }
   },
   "watch": {

@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-26T17:44:01.256Z",
-    "title": "MAC ten yeni kulüp konsepti MACRaw",
-    "url": "https://beinsports.com.tr/haber/macten-yeni-kulup-konsepti-macraw",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-27T04:43:30.901Z",
     "title": "4..KADEME UYGULAMA EĞİTİMİ KURS SONUÇLARI AÇIKLANDI",
     "url": "https://taf.org.tr/4-kademe-uygulama-egitimi-kurs-sonuclari-aciklandi-2/",
@@ -4251,6 +4238,19 @@
         "model": "yazar",
         "item": "kaynak",
         "note": "factsOk=false: Kaynak bir bağış kampanyası duyurusu; yarışın kayıt, mesafe ve parkur bilgisi yok ve yarış seçilecek büyük koşular listesinde değil."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-29T08:43:58.217Z",
+    "title": "2027 klasik kurek master yarislarinin tarihleri belli oldu",
+    "url": "https://tkf.gov.tr/tr/duyurular/detay/2027-klasik-kurek-master-yarislarinin-tarihleri-belli-oldu",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "ön eleme",
+        "item": "ön eleme",
+        "note": "Konu kürek olup Hibrit Portal'ın kapsamındaki CrossFit, HYROX, ATHX, hibrit fitness, koşu ve dayanıklılık sporları dışında kalıyor."
       }
     ]
   }

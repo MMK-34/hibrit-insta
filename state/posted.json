@@ -10063,6 +10063,13 @@
         "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNbndmSEs1dDFsZVVzS0NOXzh0VDZDTFBTVnUtei1lakROMU5mQy1vRENsTWhTNXAzR2dudVVOSm5fRWpyZ0g3YWJ3UWw1eE5GUW1HelNwRjFKRTB2VTFXR2ZUZXhkbko3aEpmdkowUHhsQUx5TTM1MHBFRTlKRjdyWFJSaFVubV8yZjhoakg0TkZHOXFyZ2VCOWV2ZUhOTUIxZTV1eW9lcVk2dnlUZ3dkQ29SNGl1WFZT"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-29",
+      "ids": [
+        "page:https://tkf.gov.tr/tr/duyurular/detay/2027-klasik-kurek-master-yarislarinin-tarihleri-belli-oldu"
+      ],
+      "skipped": "ön eleme"
     }
   ],
   "daily": {
@@ -10448,10 +10455,11 @@
       "drafts": 3,
       "approved": 2,
       "rejected": 1,
-      "aiCalls": 18,
-      "usd": 0.685,
+      "aiCalls": 20,
+      "usd": 0.69,
       "free": 1,
-      "rejStreak": 1
+      "rejStreak": 1,
+      "prechecked": 1
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -10483,7 +10491,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-29T07:42:58.851Z",
+  "lastRunAt": "2026-12-29T08:43:03.561Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -10672,7 +10680,8 @@
       "/tr/duyurular/detay/2027-turkiye-salon-kurek-sampiyonasi-isinma-ergometreleri-hakkinda": 1797936174068,
       "/tr/duyurular/detay/2027-hakem-vize-ve-gelisim-telafi-semineri": 1798105386103,
       "/tr/duyurular/detay/2027-dunya-universiteler-kurek-sampiyonasi-secmesi": 1798530287642,
-      "/tr/duyurular/detay/2027-klasik-kurek-master-yarislarinin-tarihleri-belli-oldu": 1798530287642
+      "/tr/duyurular/detay/2027-klasik-kurek-master-yarislarinin-tarihleri-belli-oldu": 1798530287642,
+      "/tr/duyurular/detay/u17-kategorisi-milli-takim-secme-yarislari-ve-kamp-programi-hakkinda": 1798533806248
     }
   },
   "watch": {

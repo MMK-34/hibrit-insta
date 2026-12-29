@@ -303,6 +303,13 @@ const PUBLISHERS = {
   taf: "Türkiye Atletizm Federasyonu", haberturk: "Habertürk", hurriyet: "Hürriyet", ntv: "NTV", ntvspor: "NTV Spor", trthaber: "TRT Haber", trtspor: "TRT Spor", cnnturk: "CNN Türk", dha: "DHA", iha: "İHA", aa: "AA", sozcu: "Sözcü", milliyet: "Milliyet", cumhuriyet: "Cumhuriyet",
   yeniasir: "Yeni Asır", yenimesaj: "Yeni Mesaj", yenisafak: "Yeni Şafak", turkiyegazetesi: "Türkiye Gazetesi", fotomac: "Fotomaç", gazeteduvar: "Gazete Duvar",
 };
+/** Noktalı ya da alt çizgili kullanıcı adının okunur hali: "black.sea.games" -> "Black Sea Games", "xchallenge.tr" -> "Xchallenge". Diğerleri aynen döner. */
+export function handleName(handle) {
+  const h = String(handle ?? "").replace(/^@/, "");
+  if (!/[._]/.test(h)) return h;
+  const w = h.replace(/(?:\.(?:com|net|org|co|app|info|io|tr))+$/i, "").split(/[._]+/).filter(Boolean);
+  return w.length ? w.map((x) => x.charAt(0).toUpperCase() + x.slice(1)).join(" ") : h;
+}
 export function prettySource(name) {
   const n = String(name ?? "").trim();
   const key = n.toLowerCase().replace(/^(?:https?:\/\/)?(?:www\.)?/, "").replace(/\.(?:com|net|org|co|events|tv|news|info|me|io)(?:\.tr)?(?:\/.*)?$/, "").replace(/[^a-z0-9]/g, "");

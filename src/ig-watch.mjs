@@ -67,6 +67,30 @@ async function discover(handle, limit = 8) {
   } catch { return { ok: false, perm: false, media: [] }; }
 }
 
+const NOT_PROFILE = new Set(["p", "reel", "reels", "tv", "stories", "explore", "accounts", "direct", "share", "s", "about", "legal", "developer", "web", "api", "popular", "challenge"]);
+/** Instagram bağlantısı: { code } gönderi, { handle } profil, ikisi de değilse {}. */
+export function igLink(url) {
+  let u; try { u = new URL(url); } catch { return {}; }
+  if (u.protocol !== "https:" || !/^(?:www\.|m\.)?instagram\.com$/.test(u.hostname)) return {};
+  const s = u.pathname.split("/").filter(Boolean), own = HANDLE.test(s[0] ?? "") && !NOT_PROFILE.has(s[0].toLowerCase()); // own: adres hesap adıyla başlıyor
+  const [type, code] = own ? s.slice(1) : s;
+  if (/^(?:p|reels?|tv)$/.test(type ?? "") && /^[\w-]{5,20}$/.test(code ?? "") && code !== "audio") return { code };
+  return own && (s.length === 1 || (s.length === 2 && /^(?:reels|tagged)$/.test(type))) ? { handle: s[0] } : {};
+}
+const mediaImages = (m) => [m.media_type === "IMAGE" ? m.media_url : null, ...(m.children?.data ?? []).filter((c) => c.media_type === "IMAGE").map((c) => c.media_url)].filter(Boolean).slice(0, 6);
+/**
+ * Hesap sahibinin DM ile gönderdiği profilin son 30 gündeki gönderileri: önce somut gelişme taşıyanlar, sonra en yeniler, en çok 4.
+ * Aynı açıklamayla iki kez paylaşılan gönderi bir kez alınır. Kişisel hesap okunamaz: boş döner.
+ */
+export async function profilePosts(handle, now = Date.now()) {
+  if (!HANDLE.test(handle)) return [];
+  const seen = new Set();
+  return (await discover(handle, 12)).media
+    .map((m) => ({ code: igLink(m.permalink).code, at: Date.parse(m.timestamp ?? 0), text: String(m.caption ?? "").trim(), images: mediaImages(m) }))
+    .filter((p) => p.code && p.text.length >= 40 && p.at > now - 30 * 864e5 && !seen.has(p.text) && seen.add(p.text))
+    .sort((a, b) => igNewsSignal(b.text) - igNewsSignal(a.text) || b.at - a.at).slice(0, 4);
+}
+
 /** Son 3 günün paylaşımları haber adayı olur. extra: ek kullanıcı adları (ör. circle21 organizatörleri). */
 export async function igWatchCandidates(extra = []) {
   const env = String(process.env.IG_WATCH ?? "").split(/[\s,]+/);
@@ -104,7 +128,7 @@ export async function igWatchCandidates(extra = []) {
       if (!igNewsSignal(cap)) continue; // somut gelişme yok (motivasyon, hatıra, teaser): ücretsiz eleme
       if (isForeignAthx(cap)) continue; // kullanıcı kuralı: yurt dışı ATHX yarışları aday olmaz
       if (/flash sale|indirim|discount|\d+\s?% off|sponsorumuz|kampanya kodu|promo code|promosyon/i.test(cap)) continue; // reklam/indirim haber değil (G10)
-      const images = [m.media_type === "IMAGE" ? m.media_url : null, ...(m.children?.data ?? []).filter((c) => c.media_type === "IMAGE").map((c) => c.media_url)].filter(Boolean).slice(0, 6);
+      const images = mediaImages(m);
       out.push({
         id: `ig:${m.id}`, handle: h, curated, url: m.permalink, images,
         title: `@${h} Instagram paylaşımı: ${cap.split("\n")[0].slice(0, 140)}`,

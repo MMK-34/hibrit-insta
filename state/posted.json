@@ -10080,14 +10080,6 @@
       "tagged": [
         "black.sea.games"
       ],
-      "audit": {
-        "slides": [],
-        "caption": "Karadeniz'in yeni yarışma serisi online başlıyor\n\nSamsun merkezli Black Sea Games, 2027 sezonunu 1-7 Şubat'taki ücretsiz online yarışma Black Sea Challenge ile açıyor. Kayıtlar Circle21 üzerinden 7 Şubat'a kadar açık.\n\n3 antrenman 1, 3 ve 5 Şubat'ta açıklanacak. Sporcular antrenmanları istedikleri yerde yapıp sonuçlarını videoyla gönderecek. Genel klasman birincileri para ödülü ve Black Sea Games'e ücretsiz katılım hakkı kazanacak.\n\nBlack Sea Games nedir? Samsun merkezli yeni bir fonksiyonel fitness yarışma serisi. Organizatör ilkbaharda Samsun'da ilk bireysel yarışmayı, sonbaharda 2 günlük daha kapsamlı bir yarışmayı planlıyor.\n\nKaradeniz'den kimler katılıyor?\n\nYarışın Instagram hesabı: @black.sea.games\n\nReklam / Tanıtım\n\nKaynak: Circle21, Black Sea Challenge resmi kayıt sayfası\n\n#blackseagames #fonksiyonelfitness #crossfit #samsun #hibritportal",
-        "srcUrls": [
-          "https://circle21.app/tr/black-sea-challenge-2027"
-        ],
-        "eventName": "Black Sea Challenge 2027"
-      },
       "photos": [
         "cizim:black-sea-challenge-2027"
       ],
@@ -10100,7 +10092,13 @@
       "text": "Karadeniz'in yeni yarışma serisi online başlıyor\n\nSamsun merkezli Black Sea Games, 2027 sezonunu 1-7 Şubat'taki ücretsiz online yarışma Black Sea Challenge ile açıyor. Kayıtlar Circle21 üzerinden 7 Şubat'a kadar açık.\n\n3 antrenman 1, 3 ve 5 Şubat'ta açıklanacak. Sporcular antrenmanları istedikleri yerde yapıp sonuçlarını videoyla gönderecek. Genel klasman birincileri para ödülü ve Black Sea Games'e ücretsiz katılım hakkı kazanacak.\n\nBlack Sea Games nedir? Samsun merkezli yeni bir fonksiyonel fitness yarışma serisi. Organizatör ilkbaharda Samsun'da ilk bireysel yarışmayı, sonbaharda 2 günlük daha kapsamlı bir yarışmayı planlıyor.\n\nKaradeniz'den kimler katılıyor?\n\nYarışın Instagram hesabı: @black.sea.games\n\nReklam / Tanıtım\n\nKaynak: Circle21, Black Sea Challenge resmi kayıt sayfası\n\n#blackseagames #fonksiyonelfitness #crossfit #samsun #hibritportal",
       "at": "2026-12-29T12:43:44.899Z",
       "manual": true,
-      "story": "18102237146441365"
+      "story": "18102237146441365",
+      "auditNote": [
+        "Organizatör ilkbaharda Samsun'da ilk bireysel yarışmayı, sonbaharda 2 günlük daha kapsamlı bir yarışmayı planlıyor.: Bu plan Circle21 sayfasında ve kural kitabında geçmiyor; postta kaynak olarak yalnızca bunlar gösteriliyor. Bir GitHub kaydı bazı bilgilerin organizatörün Instagram hesabından (@black.sea.games) ve DM'sinden alındığını s",
+        "Karadeniz'den kimler katılıyor?: Başlık gibi duran bu soru cevapsız bırakılmış, altında hiçbir bilgi yok. Kayıt sayfasında yalnızca 5 kayıtlı sporcu görünüyor. Bu yanlış bilgi değil, üslup ve kurgu hatası; soru ya silinmeli ya da altına bilgi eklenmeli.",
+        "Kaynak: Circle21, Black Sea Challenge resmi kayıt sayfası: Postta kural kitabından ve organizatörün Instagram hesabından gelmiş olabilecek bilgiler var. Kaynak satırı bu kaynakları da göstermiyor, yani eksik."
+      ],
+      "audited": "kucuk_sorun"
     },
     {
       "day": "2026-12-29",
@@ -10500,8 +10498,8 @@
       "drafts": 5,
       "approved": 2,
       "rejected": 3,
-      "aiCalls": 35,
-      "usd": 1.168,
+      "aiCalls": 37,
+      "usd": 1.897,
       "free": 1,
       "rejStreak": 2,
       "prechecked": 1
@@ -10536,7 +10534,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-29T12:43:56.127Z",
+  "lastRunAt": "2026-12-29T13:42:39.385Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

@@ -10009,24 +10009,11 @@
       "tagged": [
         "hyroxworld"
       ],
-      "audit": {
-        "slides": [
-          {
-            "type": "cover",
-            "kicker": "HYROX",
-            "title": "HYROX, emekli futbolcuların gözdesi oldu",
-            "subtitle": "Thiago Alcantara ve David Silva da HYROX'ta yarıştı, Fransa'da birçok eski futbolcu parkura çıktı.",
-            "hl": "emekli futbolcuların"
-          }
-        ],
-        "caption": "Emekli futbolcular HYROX'ta yarışmaya başladı\nFransız Foot Mercato'nun haberine göre HYROX, kramponlarını asan futbolcuların rekabet için yöneldiği yarışlardan biri oldu.\n\nİspanyol yıldızlardan Thiago Alcantara Barcelona'daki, David Silva da Malaga'daki bir HYROX yarışında görüldü. Fransa'da da birçok eski futbolcu parkura çıktı. Lyon ve Nice'in eski kanat oyuncusu Anthony Mounier, Aralık 2026'da Paris'te eşiyle çift olarak 1:03:29'luk süreyle 3.269 çift arasında 126. sırayı aldı.\n\nHYROX, 8 km koşunun SkiErg, kürek, walking lunges, sled push, sled pull ve burpee broad jump gibi fonksiyonel istasyonlarla bölündüğü bir yarış. Almanya'da küçük salonlarda başladı, bugün yılda 100'den fazla etkinlikle dünyanın her yanında yapılıyor.\n\nFransa'daki büyüme de rakamlara yansıdı: Kasım 2023'teki ilk yarışta tek günde 3.500 katılımcı vardı, Aralık 2026'da Paris'te 9 günde 22.000'den fazla sporcu yarıştı.\n\nSizin HYROX'taki en iyi süreniz kaç?\n\nReklam / Tanıtım\n\nYarışın Instagram hesabı: @hyroxworld\n\nKaynak: Jadwallive\n\n#hyrox #hyroxparis #hyroxturkiye #fonksiyonelantrenman #hibritfitness #hibritportal",
-        "srcUrls": [
-          "https://jadwallive.com/en/news/22318"
-        ],
-        "eventName": "HYROX",
-        "country": "",
-        "place": ""
-      }
+      "auditNote": [
+        "Reklam / Tanıtım: Kaynak, Foot Mercato'ya dayanan bir haber. Postta sponsorlu içerik ya da reklam ilişkisine dair hiçbir işaret yok. Bu etiket okuru yanıltabilir, ancak olgusal bir hata değil. Postun tarih, isim, süre, sıralama ve katılım"
+      ],
+      "audited": "kucuk_sorun",
+      "text": "Emekli futbolcular HYROX'ta yarışmaya başladı\nFransız Foot Mercato'nun haberine göre HYROX, kramponlarını asan futbolcuların rekabet için yöneldiği yarışlardan biri oldu.\n\nİspanyol yıldızlardan Thiago Alcantara Barcelona'daki, David Silva da Malaga'daki bir HYROX yarışında görüldü. Fransa'da da birçok eski futbolcu parkura çıktı. Lyon ve Nice'in eski kanat oyuncusu Anthony Mounier, Aralık 2026'da Paris'te eşiyle çift olarak 1:03:29'luk süreyle 3.269 çift arasında 126. sırayı aldı.\n\nHYROX, 8 km koşunun SkiErg, kürek, walking lunges, sled push, sled pull ve burpee broad jump gibi fonksiyonel istasyonlarla bölündüğü bir yarış. Almanya'da küçük salonlarda başladı, bugün yılda 100'den fazla etkinlikle dünyanın her yanında yapılıyor.\n\nFransa'daki büyüme de rakamlara yansıdı: Kasım 2023'teki ilk yarışta tek günde 3.500 katılımcı vardı, Aralık 2026'da Paris'te 9 günde 22.000'den fazla sporcu yarıştı.\n\nSizin HYROX'taki en iyi süreniz kaç?\n\nReklam / Tanıtım\n\nYarışın Instagram hesabı: @hyroxworld\n\nKaynak: Jadwallive\n\n#hyrox #hyroxparis #hyroxturkiye #fonksiyonelantrenman #hibritfitness #hibritportal"
     }
   ],
   "daily": {
@@ -10412,8 +10399,8 @@
       "drafts": 1,
       "approved": 1,
       "rejected": 0,
-      "aiCalls": 6,
-      "usd": 0.133,
+      "aiCalls": 8,
+      "usd": 0.292,
       "free": 1,
       "rejStreak": 0
     }
@@ -10447,7 +10434,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-29T04:42:43.625Z",
+  "lastRunAt": "2026-12-29T05:42:33.775Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

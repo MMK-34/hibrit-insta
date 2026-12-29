@@ -9981,6 +9981,52 @@
         "ig:17899973949685127"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-29",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMijwFBVV95cUxPUlJhdE5sU2pLMXZhTlo2RVRfdDNZMXhNdWVQRHpOOEhiT0ZHVk1sNVNkZ3F0a28tZEctd1NXdWV3WFUyTTYxeE1BcmlkYnpKV21nMklwbXNVeWNQX1BhTFNVd3l3UFZTd0R3OGRtNmRFVVJZN3JxczFOQkhGRjBLbElCalNrdVdubEF2aFE4cw"
+      ],
+      "skipped": "eski haber (sayfanın yayın tarihi 2026-04-07)"
+    },
+    {
+      "day": "2026-12-29",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9KbGpHT2JtdkV2NHM3VkZ5bC1LSnpDMWdCb19ZeEs3ZXo0V1NfbVpWWUt1emZxYk1TUlRIVWJpTGpDaXB3Y1F0clQ3UHI"
+      ],
+      "kind": "haber",
+      "photos": [
+        "cizim:kizak"
+      ],
+      "media": "18101144846167696",
+      "permalink": "https://www.instagram.com/p/DhhP5OGl1gs/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2026-12-29/my881wzp/01.jpg",
+      "title": "Hyrox draws retired footballers, from Thiago to David Silva",
+      "headline": "HYROX, emekli futbolcuların gözdesi oldu",
+      "eventName": "HYROX",
+      "at": "2026-12-29T04:44:40.248Z",
+      "ig": "hyroxworld",
+      "tagged": [
+        "hyroxworld"
+      ],
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "HYROX",
+            "title": "HYROX, emekli futbolcuların gözdesi oldu",
+            "subtitle": "Thiago Alcantara ve David Silva da HYROX'ta yarıştı, Fransa'da birçok eski futbolcu parkura çıktı.",
+            "hl": "emekli futbolcuların"
+          }
+        ],
+        "caption": "Emekli futbolcular HYROX'ta yarışmaya başladı\nFransız Foot Mercato'nun haberine göre HYROX, kramponlarını asan futbolcuların rekabet için yöneldiği yarışlardan biri oldu.\n\nİspanyol yıldızlardan Thiago Alcantara Barcelona'daki, David Silva da Malaga'daki bir HYROX yarışında görüldü. Fransa'da da birçok eski futbolcu parkura çıktı. Lyon ve Nice'in eski kanat oyuncusu Anthony Mounier, Aralık 2026'da Paris'te eşiyle çift olarak 1:03:29'luk süreyle 3.269 çift arasında 126. sırayı aldı.\n\nHYROX, 8 km koşunun SkiErg, kürek, walking lunges, sled push, sled pull ve burpee broad jump gibi fonksiyonel istasyonlarla bölündüğü bir yarış. Almanya'da küçük salonlarda başladı, bugün yılda 100'den fazla etkinlikle dünyanın her yanında yapılıyor.\n\nFransa'daki büyüme de rakamlara yansıdı: Kasım 2023'teki ilk yarışta tek günde 3.500 katılımcı vardı, Aralık 2026'da Paris'te 9 günde 22.000'den fazla sporcu yarıştı.\n\nSizin HYROX'taki en iyi süreniz kaç?\n\nReklam / Tanıtım\n\nYarışın Instagram hesabı: @hyroxworld\n\nKaynak: Jadwallive\n\n#hyrox #hyroxparis #hyroxturkiye #fonksiyonelantrenman #hibritfitness #hibritportal",
+        "srcUrls": [
+          "https://jadwallive.com/en/news/22318"
+        ],
+        "eventName": "HYROX",
+        "country": "",
+        "place": ""
+      }
     }
   ],
   "daily": {
@@ -10363,9 +10409,13 @@
       "summarySent": true
     },
     "2026-12-29": {
-      "drafts": 0,
-      "approved": 0,
-      "rejected": 0
+      "drafts": 1,
+      "approved": 1,
+      "rejected": 0,
+      "aiCalls": 6,
+      "usd": 0.133,
+      "free": 1,
+      "rejStreak": 0
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -10397,7 +10447,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-28T18:42:36.782Z",
+  "lastRunAt": "2026-12-29T04:42:43.625Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

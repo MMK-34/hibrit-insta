@@ -10120,6 +10120,13 @@
         "ig:17960402496039307"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-29",
+      "ids": [
+        "https://thebarbellspin.com/crossfit-games/crossfit-mentality-to-host-27-2-live-announcement-of-the-2027-crossfit-open/"
+      ],
+      "skipped": "tasarım"
     }
   ],
   "daily": {
@@ -10502,13 +10509,13 @@
       "summarySent": true
     },
     "2026-12-29": {
-      "drafts": 6,
-      "approved": 2,
+      "drafts": 7,
+      "approved": 3,
       "rejected": 4,
-      "aiCalls": 41,
-      "usd": 2.006,
+      "aiCalls": 50,
+      "usd": 2.134,
       "free": 1,
-      "rejStreak": 2,
+      "rejStreak": 0,
       "prechecked": 1
     }
   },
@@ -10541,7 +10548,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-29T15:42:42.134Z",
+  "lastRunAt": "2026-12-29T16:42:37.767Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -10931,6 +10938,16 @@
       "why": "tekrar: factsOk=false: zaten paylaşıldı",
       "last": "2026-12-29T12:45:50.364Z",
       "at": "2026-12-29T12:48:13.877Z"
+    },
+    "https://thebarbellspin.com/crossfit-games/crossfit-mentality-to-host-27-2-live-announcement-of-the-2027-crossfit-open/": {
+      "t": "CrossFit Mentality to Host 27.2 Live Announcement of the 2027 CrossFit Open",
+      "u": "https://thebarbellspin.com/crossfit-games/crossfit-mentality-to-host-27-2-live-announcement-of-the-2027-crossfit-open/",
+      "first": "2026-12-29T16:43:16.494Z",
+      "n": 1,
+      "st": "elendi",
+      "why": "görsel tasarım denetiminden geçmedi",
+      "last": "2026-12-29T16:43:16.494Z",
+      "at": "2026-12-29T16:44:44.583Z"
     }
   },
   "retries": {

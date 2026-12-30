@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-30T11:42:36.071Z",
+  "updated": "2026-12-30T12:08:17.066Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 114,
-      "fetchedAt": "2026-12-30T11:41:00.576Z"
+      "count": 115,
+      "fetchedAt": "2026-12-30T12:06:42.394Z"
     },
     "hyrox": {
       "ok": true,
       "count": 123,
-      "fetchedAt": "2026-12-30T11:42:36.067Z"
+      "fetchedAt": "2026-12-30T12:08:17.061Z"
     }
   },
   "items": [
@@ -2391,6 +2391,27 @@
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
       "sourceUrl": "https://www.hyresult.com/event/s9-2027-las-vegas"
+    },
+    {
+      "id": "circle21-4d1c63f6-3d1e-48ab-aab5-1d0325f2c845",
+      "name": "HYROX Simulation #3",
+      "eventSlug": null,
+      "type": "hyrox",
+      "city": "Ostfildern-Ruit",
+      "country": "Almanya",
+      "startDate": "2027-03-13",
+      "endDate": "2027-03-13",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=4d1c63f6-3d1e-48ab-aab5-1d0325f2c845",
+      "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/508689/conversions/Gemini_Generated_Image_5dff7f2acfa262de-l_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/508687/conversions/Gemini_Generated_Image_07a063c29b3633e0-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
+      "registration": {
+        "to": "2027-03-12",
+        "fee": "40.00 EUR"
+      },
+      "website": "www.crossfit-ostfildern.de"
     },
     {
       "id": "circle21-9828be27-77e4-4df5-8649-1a8da58a9b63",

@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-27T05:44:49.466Z",
-    "title": "Hekimler Kapadokya’daki ultra trail deneyimini anlattı",
-    "url": "https://www.saraymedya.com/haber/hekimler-kapadokya-daki-ultra-trail-deneyimini-anlatti_328446/",
-    "kind": "hikaye",
-    "fails": [
-      {
-        "model": "tekrar",
-        "item": "tekrar",
-        "note": "aynı etkinlik: Cappadocia Ultra-Trail"
-      }
-    ]
-  },
-  {
     "at": "2026-11-27T05:48:11.452Z",
     "title": "Yaklaşan yarış: FBX FULL SEND 3 (Bolton, Birleşik Krallık) 2026-12-05",
     "url": "https://circle21.events/event?competitionId=371f8139-51e8-4b9d-a69a-f277e1d504f9",
@@ -4251,6 +4238,19 @@
         "model": "ön eleme",
         "item": "ön eleme",
         "note": "Kaynak Yomif Kejelcha'nın 1:57 maraton hedefi hakkında görüş ve röportaj yazısı; Türk sporcu ya da Türkiye bağı yok ve maraton major dışında kalan bir haber niteliğinde değil, yeni somut bir gelişme i"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-30T09:45:02.137Z",
+    "title": "İki teker bir yer: Konya bisiklette adını dünyaya yazdırdı",
+    "url": "https://bbnhaber.com.tr/yasam/iki-teker-bir-yer-konya-bisiklette-adini-dunyaya-yazdirdi/421607",
+    "kind": "hikaye",
+    "fails": [
+      {
+        "model": "ön eleme",
+        "item": "ön eleme",
+        "note": "Metin Türkiye Bisiklet Federasyonu'nun kurullar toplantısı ve 2026 değerlendirmesini anlatan kurum haberi; yeni bir yarış tarihi, kayıt ya da sonuç gelişmesi içermiyor ve kapsam dışı (bisiklet, tür hi"
       }
     ]
   }

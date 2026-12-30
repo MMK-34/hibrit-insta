@@ -10252,6 +10252,46 @@
         "https://news.google.com/rss/articles/CBMisAFBVV95cUxOcDlYRWRGUHlZcW1xWnpEMWpoWWllOThRUUczdVQ4RnU4Vno1akJLNmRqcGwtM0N6LU5MbkpjUm5Qc2tSQTlXRHZUYVgyTnRSdDF4Sk5LNml2QjVHckFCRVVDNlk3MnJPNFlSeEVib3owdlpSTVRhVFp4ZE4zekZhRHowQVBOOThhNW5lb3l4Z2x4c3VkX0dWTFRWdVNVUnVEQzJ4enhlY0s1QXlpNFp1bw"
       ],
       "skipped": "eski haber (sayfanın yayın tarihi 2026-12-13)"
+    },
+    {
+      "day": "2026-12-30",
+      "ids": [
+        "manual:athens-throwdown-2027-son-kayit"
+      ],
+      "kind": "duyuru",
+      "tagged": [
+        "athensthrowdown",
+        "christie.papadopoulou"
+      ],
+      "audit": {
+        "slides": [],
+        "caption": "Athens Throwdown online eleme kayıtları 10 Ocak'ta kapanıyor\n\nAtina'daki yarışın bireysel elemesi için son kayıt günü 10 Ocak Pazar. Sporcular antrenmanları istedikleri yerde yaptığı için Türkiye'den de katılmak mümkün.\n\n2 eleme antrenmanı 11 Ocak'ta Türkiye saatiyle 10.00'da açıklanacak. Sonuçlar videoyla birlikte, 26 Ocak'ı 27 Ocak'a bağlayan gece Türkiye saatiyle 00.59'a kadar gönderilecek. En iyi 640 sporcu, 16-18 Nisan 2027'de Atina'daki finale davet edilecek.\n\nAthens Throwdown nedir? 2015'ten beri düzenlenen fonksiyonel fitness yarışması. 2027'de World Fitness Series'in parçası ve World Fitness Championship'e 10'dan fazla kontenjan veriyor.\n\n2027'de Atina'yı hedefleyen kimler var?\n\nReklam / Tanıtım\n\nKaynak: Athens Throwdown resmi sitesi ve Circle21 kayıt sayfası\nGörsel: @athensthrowdown, @christie.papadopoulou\n\n#athensthrowdown #crossfit #fonksiyonelfitness #atina #hibritportal",
+        "srcUrls": [
+          "https://www.athensthrowdown.com/en/individuals/"
+        ],
+        "eventName": "Athens Throwdown 2027"
+      },
+      "photos": [
+        "ig:athensthrowdown:DXj-_JiiEte-2",
+        "ig:athensthrowdown:DYUzPhNnHRb-2"
+      ],
+      "media": "17924025777563462",
+      "permalink": "https://www.instagram.com/p/DhkW4h6j9-s/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/athens-throwdown-2027-son-kayit/01.jpg",
+      "title": "Athens Throwdown online eleme kayıtları 10 Ocak'ta kapanıyor",
+      "headline": "Athens Throwdown online eleme kayıtları 10 Ocak'ta kapanıyor",
+      "eventName": "Athens Throwdown 2027",
+      "text": "Athens Throwdown online eleme kayıtları 10 Ocak'ta kapanıyor\n\nAtina'daki yarışın bireysel elemesi için son kayıt günü 10 Ocak Pazar. Sporcular antrenmanları istedikleri yerde yaptığı için Türkiye'den de katılmak mümkün.\n\n2 eleme antrenmanı 11 Ocak'ta Türkiye saatiyle 10.00'da açıklanacak. Sonuçlar videoyla birlikte, 26 Ocak'ı 27 Ocak'a bağlayan gece Türkiye saatiyle 00.59'a kadar gönderilecek. En iyi 640 sporcu, 16-18 Nisan 2027'de Atina'daki finale davet edilecek.\n\nAthens Throwdown nedir? 2015'ten beri düzenlenen fonksiyonel fitness yarışması. 2027'de World Fitness Series'in parçası ve World Fitness Championship'e 10'dan fazla kontenjan veriyor.\n\n2027'de Atina'yı hedefleyen kimler var?\n\nReklam / Tanıtım\n\nKaynak: Athens Throwdown resmi sitesi ve Circle21 kayıt sayfası\nGörsel: @athensthrowdown, @christie.papadopoulou\n\n#athensthrowdown #crossfit #fonksiyonelfitness #atina #hibritportal",
+      "at": "2026-12-30T09:43:33.047Z",
+      "manual": true,
+      "story": "17888938791525388"
+    },
+    {
+      "day": "2026-12-30",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMimgFBVV95cUxPUk5seC05Q2lqNkxiNTdQbUVzN3JEdDM2VGlzcC04Z1UwbmczbVVUWm10N3dHMVkzUUZCbzBfM204MFpOM005NEpocHVjSjNKU2tNeUlva2hoS2hfR1BOWENNcW42OW1HQTc2LWhxNEVFa3JvM29INXFwb3MweVJEYjQ1WmdnYy00NEhOanhQMjllYXN5V0NDTWhB"
+      ],
+      "skipped": "ön eleme"
     }
   ],
   "daily": {
@@ -10648,10 +10688,10 @@
       "drafts": 0,
       "approved": 0,
       "rejected": 0,
-      "aiCalls": 9,
-      "usd": 0.363,
+      "aiCalls": 11,
+      "usd": 0.369,
       "free": 2,
-      "prechecked": 1
+      "prechecked": 2
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -10683,7 +10723,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-30T08:42:34.486Z",
+  "lastRunAt": "2026-12-30T09:43:43.185Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

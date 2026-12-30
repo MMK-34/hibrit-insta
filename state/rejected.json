@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-27T04:43:49.342Z",
-    "title": "The biggest HYROX training mistake? You might be going too hard",
-    "url": "https://www.redbull.com/sg-en/hyrox-training-too-much-intensity",
-    "kind": "bilgi",
-    "fails": [
-      {
-        "model": "kaynak",
-        "item": "kaynak",
-        "note": "bilgi/araştırma postu resmî ya da bilimsel kaynağa dayanmıyor"
-      }
-    ]
-  },
-  {
     "at": "2026-11-27T05:44:49.466Z",
     "title": "Hekimler Kapadokya’daki ultra trail deneyimini anlattı",
     "url": "https://www.saraymedya.com/haber/hekimler-kapadokya-daki-ultra-trail-deneyimini-anlatti_328446/",
@@ -4251,6 +4238,19 @@
         "model": "foto",
         "item": "gorsel",
         "note": "metin doğrulandı ama habere ait uygun fotoğraf bulunamadı"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-30T05:43:36.768Z",
+    "title": "Yomif Kejelcha Targets 1:57 Marathon: Why Sabastian Sawe’s World Record Is Already on Notice",
+    "url": "https://marathonjournal.com/yomif-kejelcha-targets-157-marathon-bbc-interview-sawe-world-record/",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "ön eleme",
+        "item": "ön eleme",
+        "note": "Kaynak Yomif Kejelcha'nın 1:57 maraton hedefi hakkında görüş ve röportaj yazısı; Türk sporcu ya da Türkiye bağı yok ve maraton major dışında kalan bir haber niteliğinde değil, yeni somut bir gelişme i"
       }
     ]
   }

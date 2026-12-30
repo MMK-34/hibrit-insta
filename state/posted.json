@@ -10208,6 +10208,13 @@
         "https://news.google.com/rss/articles/CBMipAFBVV95cUxOemg0M2E2aWRoRGJmOXBrbFhtU01jZWREbldRUnVJWEt6SmpEZVc3Ql85TDJrc0ZreXQzakN5YnJDcnlzYWl5ZWZqXzNGdjZwQWc4WEZ1SjJMUlFLOTFYNUpRZ1JpZjkwMFFFVjRuX0tZNWdBajBBbGJCdjJfcWk5dzZhWWpUdUxleFQ3eVQ1c0NFdDg0aklLb3Q4ejdzT3l5cENQWg"
       ],
       "skipped": "eski haber (sayfanın yayın tarihi 2026-12-13)"
+    },
+    {
+      "day": "2026-12-30",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMinAFBVV95cUxNX3UyZXZzdXlaWVZXZ3oxMF9pOXBjYUd1WmJUX2xfcHZVRW9GUXc4M1oweWFnTmlEODMxbjZ3WVA0cWhfbFJTYmFwbTVDbkE3VkQ3X1NreHAydDRNcE51LV9fekVwek1OaWJnZ202QXBmbkZ4aXhoejFqTXA3LXpjVUlrRVd5b1F5UllCYUVOM2RNNmVlQWZfTElZM0I"
+      ],
+      "skipped": "ön eleme"
     }
   ],
   "daily": {
@@ -10604,9 +10611,10 @@
       "drafts": 0,
       "approved": 0,
       "rejected": 0,
-      "aiCalls": 2,
-      "usd": 0.14,
-      "free": 1
+      "aiCalls": 4,
+      "usd": 0.147,
+      "free": 1,
+      "prechecked": 1
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -10638,7 +10646,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-30T04:42:43.679Z",
+  "lastRunAt": "2026-12-30T05:42:39.821Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

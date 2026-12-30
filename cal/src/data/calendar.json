@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-30T07:42:33.814Z",
+  "updated": "2026-12-30T08:42:34.009Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 114,
-      "fetchedAt": "2026-12-30T07:40:59.871Z"
+      "fetchedAt": "2026-12-30T08:41:01.689Z"
     },
     "hyrox": {
       "ok": true,
       "count": 123,
-      "fetchedAt": "2026-12-30T07:42:33.810Z"
+      "fetchedAt": "2026-12-30T08:42:34.004Z"
     }
   },
   "items": [

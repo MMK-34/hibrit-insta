@@ -10285,6 +10285,20 @@
         "https://news.google.com/rss/articles/CBMimgFBVV95cUxPUk5seC05Q2lqNkxiNTdQbUVzN3JEdDM2VGlzcC04Z1UwbmczbVVUWm10N3dHMVkzUUZCbzBfM204MFpOM005NEpocHVjSjNKU2tNeUlva2hoS2hfR1BOWENNcW42OW1HQTc2LWhxNEVFa3JvM29INXFwb3MweVJEYjQ1WmdnYy00NEhOanhQMjllYXN5V0NDTWhB"
       ],
       "skipped": "ön eleme"
+    },
+    {
+      "day": "2026-12-30",
+      "ids": [
+        "ig:17873753745694260"
+      ],
+      "skipped": "ön eleme"
+    },
+    {
+      "day": "2026-12-30",
+      "ids": [
+        "page:https://www.triatlon.org.tr/2027-faaliyet-takvimi-yayinlandi-1587.html"
+      ],
+      "skipped": "ön eleme"
     }
   ],
   "daily": {
@@ -10681,10 +10695,10 @@
       "drafts": 0,
       "approved": 0,
       "rejected": 0,
-      "aiCalls": 14,
-      "usd": 0.582,
+      "aiCalls": 17,
+      "usd": 0.588,
       "free": 2,
-      "prechecked": 2
+      "prechecked": 4
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -10716,7 +10730,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-30T11:42:36.468Z",
+  "lastRunAt": "2026-12-30T12:42:58.821Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -10872,7 +10886,8 @@
       "/2026-bolgesel-lig-finali-fotograf-arsivi-1576.html": 0,
       "/sporcu-egi-ti-m-merkezleri-ve-turki-ye-oli-mpi-k-hazirlik-merkezleri-sporcu-alimi-duyurusu-1575.html": 0,
       "/2027-yili-antrenor-ve-hakem-vize-seminerleri-otel-rezervasyon-duyurusu-1584.html": 1797875138575,
-      "/hakem-seminer-programi-aciklandi-1585.html": 1798443787056
+      "/hakem-seminer-programi-aciklandi-1585.html": 1798443787056,
+      "/2027-faaliyet-takvimi-yayinlandi-1587.html": 1798634593186
     },
     "https://tkf.gov.tr/tr/haberler": {
       "/tr/haberler/detay/sakarya-mollakoy-kurek-parkuru-icin-tarihi-adim-atildi": 0,
@@ -11128,6 +11143,16 @@
       "why": "görsel tasarım denetiminden geçmedi",
       "last": "2026-12-29T17:43:30.001Z",
       "at": "2026-12-29T17:44:15.300Z"
+    },
+    "ig:17873753745694260": {
+      "t": "@fareastthrowdown Instagram paylaşımı: FAR EAST THROWDOWN, your journey to the CrossFit Semifinals starts SOON.",
+      "u": "https://www.instagram.com/p/DhkFTezzkVI/",
+      "first": "2026-12-30T12:44:25.432Z",
+      "n": 1,
+      "st": "tekrar",
+      "why": "ön eleme: Önceki gönderide 21 Aralık'ta aynı yarışın eleme yapısı, tarihler ve Busan yarı finali zaten paylaşıldı; bu kaynak yalnızca tekrar ediyor ve yeni bir gelişme (kayıt açılışı, yeni tarih) ekle",
+      "last": "2026-12-30T12:44:25.432Z",
+      "at": "2026-12-30T12:44:28.345Z"
     }
   },
   "retries": {

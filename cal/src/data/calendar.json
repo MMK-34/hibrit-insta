@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-30T12:23:16.534Z",
+  "updated": "2026-12-30T12:42:58.482Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 115,
-      "fetchedAt": "2026-12-30T12:21:40.601Z"
+      "count": 114,
+      "fetchedAt": "2026-12-30T12:41:22.382Z"
     },
     "hyrox": {
       "ok": true,
       "count": 123,
-      "fetchedAt": "2026-12-30T12:23:16.531Z"
+      "fetchedAt": "2026-12-30T12:42:58.477Z"
     }
   },
   "items": [
@@ -3104,28 +3104,6 @@
       },
       "instagram": "https://instagram.com/crossfitbosham",
       "website": "www.crossfitbosham.co.uk"
-    },
-    {
-      "id": "circle21-a46ab569-9b09-4f08-a9f6-4288000f0fb4",
-      "name": "DISTRICT L - PURGE24",
-      "eventSlug": null,
-      "type": "crossfit",
-      "city": "Penrith CA11 0US",
-      "country": "Birleşik Krallık",
-      "startDate": "2027-04-17",
-      "endDate": "2027-04-18",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=a46ab569-9b09-4f08-a9f6-4288000f0fb4",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/485668/conversions/District-L-Transparent-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/485622/conversions/logoorangeDLnoLift-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2027-01-06",
-        "fee": "80.00 GBP"
-      },
-      "instagram": "https://instagram.com/districtl_",
-      "website": "https://www.instagram.com/districtl_/"
     },
     {
       "id": "circle21-527376e7-8d60-4477-be3e-e6dfd11cd095",

@@ -1,31 +1,5 @@
 [
   {
-    "at": "2026-11-27T05:48:11.452Z",
-    "title": "Yaklaşan yarış: FBX FULL SEND 3 (Bolton, Birleşik Krallık) 2026-12-05",
-    "url": "https://circle21.events/event?competitionId=371f8139-51e8-4b9d-a69a-f277e1d504f9",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "claude-haiku-5-5",
-        "item": "kaynak_satiri",
-        "note": "Kaynak satırında 'FBX FULL SEND 3 resmi sitesi' denmiş ancak verilen linkler Circle 21 platformuna aittir. Kaynak Circle 21 olarak belirtilmeliydi."
-      }
-    ]
-  },
-  {
-    "at": "2026-11-27T05:48:20.218Z",
-    "title": "Bağcılar’da iki kişinin hayatını kaybettiği feci kaza kamerada",
-    "url": "https://www.marmarisyenisayfa.com/haber/bagcilar-da-iki-kisinin-hayatini-kaybettigi-feci-kaza-kamerada-794662.html",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-27T10:44:42.349Z",
     "title": "KAZDAĞLARI’NDA ULTRA MARATON HEYECANI 10. YILINDA",
     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOekRvM05EM2xkZXg2Vm82aE00QUlxa2xVamxxWTZiTUlhWkMzekFfVFI2UFpYQTBXOTM5TjBfQU1WSlB6QTVoMHRKVVduRFF4WHB6Mi0xOXlPd05CNUlwOVhKTjFpZGdGYzhhSUExVmo4eW5NN1Fac29jZXMyLWJmT2o5QlBXbmdkdjA1V1pTdTl0cGZoVHdIV0d5UVQyTTh6clE?oc=5",
@@ -4251,6 +4225,32 @@
         "model": "ön eleme",
         "item": "ön eleme",
         "note": "Metin Türkiye Bisiklet Federasyonu'nun kurullar toplantısı ve 2026 değerlendirmesini anlatan kurum haberi; yeni bir yarış tarihi, kayıt ya da sonuç gelişmesi içermiyor ve kapsam dışı (bisiklet, tür hi"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-30T12:44:28.344Z",
+    "title": "@fareastthrowdown Instagram paylaşımı: FAR EAST THROWDOWN, your journey to the CrossFit Semifinals starts SOON.",
+    "url": "https://www.instagram.com/p/DhkFTezzkVI/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "ön eleme",
+        "item": "ön eleme",
+        "note": "Önceki gönderide 21 Aralık'ta aynı yarışın eleme yapısı, tarihler ve Busan yarı finali zaten paylaşıldı; bu kaynak yalnızca tekrar ediyor ve yeni bir gelişme (kayıt açılışı, yeni tarih) eklemiyor."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-30T12:44:30.621Z",
+    "title": "2027 faaliyet takvimi yayınlandı",
+    "url": "https://www.triatlon.org.tr/2027-faaliyet-takvimi-yayinlandi-1587.html",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "ön eleme",
+        "item": "ön eleme",
+        "note": "Federasyonun 2027 faaliyet takvimi kitapçığının yayımlandığı yalnızca kurumsal duyuru; tarih, yer, kayıt veya sonuç içeren somut bir yarış bilgisi vermiyor."
       }
     ]
   }

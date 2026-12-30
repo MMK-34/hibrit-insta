@@ -10215,6 +10215,38 @@
         "https://news.google.com/rss/articles/CBMinAFBVV95cUxNX3UyZXZzdXlaWVZXZ3oxMF9pOXBjYUd1WmJUX2xfcHZVRW9GUXc4M1oweWFnTmlEODMxbjZ3WVA0cWhfbFJTYmFwbTVDbkE3VkQ3X1NreHAydDRNcE51LV9fekVwek1OaWJnZ202QXBmbkZ4aXhoejFqTXA3LXpjVUlrRVd5b1F5UllCYUVOM2RNNmVlQWZfTElZM0I"
       ],
       "skipped": "ön eleme"
+    },
+    {
+      "day": "2026-12-30",
+      "ids": [
+        "manual:gothenburg-throwdown-2027"
+      ],
+      "kind": "duyuru",
+      "tagged": [
+        "wodla.sweden",
+        "oscartobiasson"
+      ],
+      "audit": {
+        "slides": [],
+        "caption": "Gothenburg Throwdown 12-13 Haziran 2027'de yapılacak\n\nİsveç'teki fonksiyonel fitness yarışı, Göteborg yakınındaki Åby Isstadion'da 2 gün sürecek. Hem bireysel hem takım yarışı var.\n\nResmi kayıt sayfasına göre kayıtlar 15 Ocak'ta açılacak ve 4 Haziran'da kapanacak. Organizatör öteki ayrıntıları yakında paylaşacak.\n\nGothenburg Throwdown nedir? Wodla'nın İsveç'te düzenlediği fonksiyonel fitness yarışması. Son yarış Ağustos 2026'da yapılmıştı.\n\nYazın İsveç'te yarışmayı düşünen var mı?\n\nYarışın Instagram hesabı: @wodla.sweden\n\nReklam / Tanıtım\n\nKaynak: Wodla Sweden, Competition Corner resmi kayıt sayfası\nGörsel: @oscartobiasson\n\n#gothenburgthrowdown #fonksiyonelfitness #crossfit #isvec #hibritportal",
+        "srcUrls": [
+          "https://competitioncorner.net/events/23304/details"
+        ],
+        "eventName": "Gothenburg Throwdown 2027"
+      },
+      "photos": [
+        "ig:wodla.sweden:Db0mOrNqZkU",
+        "ig:wodla.sweden:Db0miJdqgfw"
+      ],
+      "media": "17998228715934916",
+      "permalink": "https://www.instagram.com/p/DhkCOeUjUds/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/gothenburg-throwdown-2027/01.jpg",
+      "title": "Gothenburg Throwdown 12-13 Haziran 2027'de yapılacak",
+      "headline": "Gothenburg Throwdown 12-13 Haziran 2027'de yapılacak",
+      "eventName": "Gothenburg Throwdown 2027",
+      "text": "Gothenburg Throwdown 12-13 Haziran 2027'de yapılacak\n\nİsveç'teki fonksiyonel fitness yarışı, Göteborg yakınındaki Åby Isstadion'da 2 gün sürecek. Hem bireysel hem takım yarışı var.\n\nResmi kayıt sayfasına göre kayıtlar 15 Ocak'ta açılacak ve 4 Haziran'da kapanacak. Organizatör öteki ayrıntıları yakında paylaşacak.\n\nGothenburg Throwdown nedir? Wodla'nın İsveç'te düzenlediği fonksiyonel fitness yarışması. Son yarış Ağustos 2026'da yapılmıştı.\n\nYazın İsveç'te yarışmayı düşünen var mı?\n\nYarışın Instagram hesabı: @wodla.sweden\n\nReklam / Tanıtım\n\nKaynak: Wodla Sweden, Competition Corner resmi kayıt sayfası\nGörsel: @oscartobiasson\n\n#gothenburgthrowdown #fonksiyonelfitness #crossfit #isvec #hibritportal",
+      "at": "2026-12-30T06:42:57.239Z",
+      "manual": true
     }
   ],
   "daily": {
@@ -10611,8 +10643,8 @@
       "drafts": 0,
       "approved": 0,
       "rejected": 0,
-      "aiCalls": 4,
-      "usd": 0.147,
+      "aiCalls": 5,
+      "usd": 0.155,
       "free": 1,
       "prechecked": 1
     }
@@ -10646,7 +10678,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-30T05:42:39.821Z",
+  "lastRunAt": "2026-12-30T06:42:57.434Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

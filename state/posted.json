@@ -10226,14 +10226,6 @@
         "wodla.sweden",
         "oscartobiasson"
       ],
-      "audit": {
-        "slides": [],
-        "caption": "Gothenburg Throwdown 12-13 Haziran 2027'de yapılacak\n\nİsveç'teki fonksiyonel fitness yarışı, Göteborg yakınındaki Åby Isstadion'da 2 gün sürecek. Hem bireysel hem takım yarışı var.\n\nResmi kayıt sayfasına göre kayıtlar 15 Ocak'ta açılacak ve 4 Haziran'da kapanacak. Organizatör öteki ayrıntıları yakında paylaşacak.\n\nGothenburg Throwdown nedir? Wodla'nın İsveç'te düzenlediği fonksiyonel fitness yarışması. Son yarış Ağustos 2026'da yapılmıştı.\n\nYazın İsveç'te yarışmayı düşünen var mı?\n\nYarışın Instagram hesabı: @wodla.sweden\n\nReklam / Tanıtım\n\nKaynak: Wodla Sweden, Competition Corner resmi kayıt sayfası\nGörsel: @oscartobiasson\n\n#gothenburgthrowdown #fonksiyonelfitness #crossfit #isvec #hibritportal",
-        "srcUrls": [
-          "https://competitioncorner.net/events/23304/details"
-        ],
-        "eventName": "Gothenburg Throwdown 2027"
-      },
       "photos": [
         "ig:wodla.sweden:Db0mOrNqZkU",
         "ig:wodla.sweden:Db0miJdqgfw"
@@ -10246,7 +10238,20 @@
       "eventName": "Gothenburg Throwdown 2027",
       "text": "Gothenburg Throwdown 12-13 Haziran 2027'de yapılacak\n\nİsveç'teki fonksiyonel fitness yarışı, Göteborg yakınındaki Åby Isstadion'da 2 gün sürecek. Hem bireysel hem takım yarışı var.\n\nResmi kayıt sayfasına göre kayıtlar 15 Ocak'ta açılacak ve 4 Haziran'da kapanacak. Organizatör öteki ayrıntıları yakında paylaşacak.\n\nGothenburg Throwdown nedir? Wodla'nın İsveç'te düzenlediği fonksiyonel fitness yarışması. Son yarış Ağustos 2026'da yapılmıştı.\n\nYazın İsveç'te yarışmayı düşünen var mı?\n\nYarışın Instagram hesabı: @wodla.sweden\n\nReklam / Tanıtım\n\nKaynak: Wodla Sweden, Competition Corner resmi kayıt sayfası\nGörsel: @oscartobiasson\n\n#gothenburgthrowdown #fonksiyonelfitness #crossfit #isvec #hibritportal",
       "at": "2026-12-30T06:42:57.239Z",
-      "manual": true
+      "manual": true,
+      "auditNote": [
+        "Gothenburg Throwdown 12-13 Haziran 2027'de yapılacak: Competition Corner'daki resmi kayıt sayfasında tarih 11-13 Haziran 2027 olarak yazıyor. Postta yarışın ilk günü (11 Haziran) eksik.",
+        "Göteborg yakınındaki Åby Isstadion'da 2 gün sürecek.: Resmi sayfadaki 11-13 Haziran tarihine göre yarış 2 değil, 3 gün sürüyor.",
+        "Resmi kayıt sayfasına göre kayıtlar 15 Ocak'ta açılacak ve 4 Haziran'da kapanacak.: Kaynak sayfanın erişilebilen bölümünde kaydın açılış ve kapanış tarihleri görünmüyor, bu yüzden bu tarihler doğrulanamadı. Postun silinmesi için tek başına yeterli bir sebep değil."
+      ],
+      "audited": "yanlis"
+    },
+    {
+      "day": "2026-12-30",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMisAFBVV95cUxOcDlYRWRGUHlZcW1xWnpEMWpoWWllOThRUUczdVQ4RnU4Vno1akJLNmRqcGwtM0N6LU5MbkpjUm5Qc2tSQTlXRHZUYVgyTnRSdDF4Sk5LNml2QjVHckFCRVVDNlk3MnJPNFlSeEVib3owdlpSTVRhVFp4ZE4zekZhRHowQVBOOThhNW5lb3l4Z2x4c3VkX0dWTFRWdVNVUnVEQzJ4enhlY0s1QXlpNFp1bw"
+      ],
+      "skipped": "eski haber (sayfanın yayın tarihi 2026-12-13)"
     }
   ],
   "daily": {
@@ -10643,9 +10648,9 @@
       "drafts": 0,
       "approved": 0,
       "rejected": 0,
-      "aiCalls": 5,
-      "usd": 0.155,
-      "free": 1,
+      "aiCalls": 8,
+      "usd": 0.357,
+      "free": 2,
       "prechecked": 1
     }
   },
@@ -10678,7 +10683,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-30T06:42:57.434Z",
+  "lastRunAt": "2026-12-30T07:42:34.226Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

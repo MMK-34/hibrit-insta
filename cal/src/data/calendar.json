@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-30T06:42:34.261Z",
+  "updated": "2026-12-30T07:42:33.814Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 113,
-      "fetchedAt": "2026-12-30T06:40:57.690Z"
+      "count": 114,
+      "fetchedAt": "2026-12-30T07:40:59.871Z"
     },
     "hyrox": {
       "ok": true,
       "count": 123,
-      "fetchedAt": "2026-12-30T06:42:34.258Z"
+      "fetchedAt": "2026-12-30T07:42:33.810Z"
     }
   },
   "items": [
@@ -3105,6 +3105,28 @@
       },
       "instagram": "https://instagram.com/districtl_",
       "website": "https://www.instagram.com/districtl_/"
+    },
+    {
+      "id": "circle21-527376e7-8d60-4477-be3e-e6dfd11cd095",
+      "name": "Heroes Among Us - HAUs Games - H1'27",
+      "eventSlug": null,
+      "type": "crossfit",
+      "city": "Bubikon",
+      "country": "İsviçre",
+      "startDate": "2027-04-17",
+      "endDate": "2027-04-17",
+      "status": "confirmed",
+      "url": "https://circle21.events/event?competitionId=527376e7-8d60-4477-be3e-e6dfd11cd095",
+      "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/508619/conversions/HAUS-Logo-(400-x-400-px)-(1)-s_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/508619/conversions/HAUS-Logo-(400-x-400-px)-(1)-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
+      "registration": {
+        "to": "2027-04-15",
+        "fee": "175.00 CHF"
+      },
+      "instagram": "https://instagram.com/haus_games",
+      "website": "www.crossfit8608.com"
     },
     {
       "id": "circle21-e764b22d-adb7-4199-8036-fa07cd7dc228",

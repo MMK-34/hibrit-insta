@@ -10198,24 +10198,16 @@
       "tagged": [
         "rogueinvitational"
       ],
-      "audit": {
-        "slides": [
-          {
-            "type": "cover",
-            "kicker": "ROGUE INVITATIONAL",
-            "title": "Rogue Invitational 2027, 22-24 Ekim'de Denver'da yapılacak",
-            "subtitle": "Yarışma, Colorado'daki National Western Center içindeki CoBank Arena'da 3 gün sürecek.",
-            "hl": "22-24 Ekim"
-          }
-        ],
-        "caption": "Rogue Invitational 2027, 22-24 Ekim'de Denver'da yapılacak\nOrganizatör, 29 Aralık 2026'da yarışmanın yeni adresini açıkladı.\n\nRogue Invitational, dünyanın önde gelen CrossFit, Strongman ve Strongwoman sporcularını aynı sahnede buluşturan bir yarışma. 2027 edisyonu 3 gün sürecek.\n\nTarih: 22-24 Ekim 2027\nYer: CoBank Arena, National Western Center, Denver (Colorado, ABD)\n\nDenver, deniz seviyesinden 1 mil (yaklaşık 1,6 km) yükseklikte bulunuyor. Yarışmayla ilgili e-posta bildirimlerine organizatörün resmi Instagram hesabındaki bağlantıdan kaydolunabiliyor.\n\nRogue Invitational'ı Denver'da izlemeyi düşünür müsünüz?\n\nReklam / Tanıtım\n\nKaynak: rogueinvitational Instagram\nGörsel: @rogueinvitational\n\n#rogueinvitational #crossfit #fonksiyonelantrenman #strongman #denver #hibritportal",
-        "srcUrls": [
-          "https://www.instagram.com/reel/DhijJEktriF/"
-        ],
-        "eventName": "Rogue Invitational",
-        "country": "ABD",
-        "place": "Denver"
-      }
+      "audited": "dogru",
+      "text": "Rogue Invitational 2027, 22-24 Ekim'de Denver'da yapılacak\nOrganizatör, 29 Aralık 2026'da yarışmanın yeni adresini açıkladı.\n\nRogue Invitational, dünyanın önde gelen CrossFit, Strongman ve Strongwoman sporcularını aynı sahnede buluşturan bir yarışma. 2027 edisyonu 3 gün sürecek.\n\nTarih: 22-24 Ekim 2027\nYer: CoBank Arena, National Western Center, Denver (Colorado, ABD)\n\nDenver, deniz seviyesinden 1 mil (yaklaşık 1,6 km) yükseklikte bulunuyor. Yarışmayla ilgili e-posta bildirimlerine organizatörün resmi Instagram hesabındaki bağlantıdan kaydolunabiliyor.\n\nRogue Invitational'ı Denver'da izlemeyi düşünür müsünüz?\n\nReklam / Tanıtım\n\nKaynak: rogueinvitational Instagram\nGörsel: @rogueinvitational\n\n#rogueinvitational #crossfit #fonksiyonelantrenman #strongman #denver #hibritportal"
+    },
+    {
+      "day": "2026-12-30",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMilwFBVV95cUxOcDlYRWRGUHlZcW1xWnpEMWpoWWllOThRUUczdVQ4RnU4Vno1akJLNmRqcGwtM0N6LU5MbkpjUm5Qc2tSQTlXRHZUYVgyTnRSdDF4Sk5LNml2QjVHckFCRVVDNlk3MnJPNFlSeEVib3owdlpSTVRhVFp4ZE4zekZhRHowQVBOOThhNW5lb3l4Z2x4c3VkX0dWTFRWdVNVUnVEQzJ4enhlY0s1QXlpNFp1bw",
+        "https://news.google.com/rss/articles/CBMipAFBVV95cUxOemg0M2E2aWRoRGJmOXBrbFhtU01jZWREbldRUnVJWEt6SmpEZVc3Ql85TDJrc0ZreXQzakN5YnJDcnlzYWl5ZWZqXzNGdjZwQWc4WEZ1SjJMUlFLOTFYNUpRZ1JpZjkwMFFFVjRuX0tZNWdBajBBbGJCdjJfcWk5dzZhWWpUdUxleFQ3eVQ1c0NFdDg0aklLb3Q4ejdzT3l5cENQWg"
+      ],
+      "skipped": "eski haber (sayfanın yayın tarihi 2026-12-13)"
     }
   ],
   "daily": {
@@ -10611,7 +10603,10 @@
     "2026-12-30": {
       "drafts": 0,
       "approved": 0,
-      "rejected": 0
+      "rejected": 0,
+      "aiCalls": 2,
+      "usd": 0.14,
+      "free": 1
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -10643,7 +10638,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-29T18:42:45.369Z",
+  "lastRunAt": "2026-12-30T04:42:43.679Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-29T21:00:39.472Z",
+  "updated": "2026-12-30T04:42:43.208Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 113,
-      "fetchedAt": "2026-12-29T20:59:02.784Z"
+      "fetchedAt": "2026-12-30T04:41:05.074Z"
     },
     "hyrox": {
       "ok": true,
       "count": 123,
-      "fetchedAt": "2026-12-29T21:00:39.466Z"
+      "fetchedAt": "2026-12-30T04:42:43.201Z"
     }
   },
   "items": [
@@ -4043,10 +4043,14 @@
       "status": "confirmed",
       "url": "https://circle21.events/event?competitionId=f3757d84-fe48-477e-8788-6cb819000036",
       "source": "circle21",
+      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/508577/conversions/Day-2-542-l_thumb.jpg",
+      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/508576/conversions/Logo---Swiss-Functional-Fitness-s_thumb.jpg",
+      "imageCredit": "circle21 / organizatör",
       "registration": {
         "to": "2027-04-08",
         "fee": "0.00 CHF"
       },
+      "instagram": "https://instagram.com/swissfunctionalfitness",
       "website": "www.swissfunctionalfitness.ch"
     },
     {

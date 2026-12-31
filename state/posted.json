@@ -10415,24 +10415,8 @@
       "tagged": [
         "lowlandsthrowdown"
       ],
-      "audit": {
-        "slides": [
-          {
-            "type": "cover",
-            "kicker": "LOWLANDS THROWDOWN",
-            "title": "Lowlands Throwdown ön elemeleri 1 Mayıs'ta açılacak",
-            "subtitle": "Benelux sporcularını buluşturan CrossFit yarışması, FitFest 2027 kapsamında yeni adresi Den Bosch'ta yapılacak.",
-            "hl": "1 Mayıs"
-          }
-        ],
-        "caption": "Lowlands Throwdown ön elemeleri 1 Mayıs 2027'de açılacak\nOrganizatör, 30 Aralık 2026'daki paylaşımında ön elemelerin açılmasına 122 gün kaldığını duyurdu.\n\nLowlands Throwdown, Benelux ülkelerinin sporcularını buluşturan bir CrossFit yarışması. Organizasyonun yeni adresi Hollanda'daki Den Bosch.\n\nYarışma, birden çok fitness etkinliğini bir araya getiren FitFest 2027'nin parçası. Etkinliklerin tamamı FitFest'in resmi sitesinde, yarışmaya dair bilgiler organizatörün Instagram hesabında yer alıyor.\n\nLowlands Throwdown ön elemelerine katılmayı düşünüyor musunuz?\n\nYarışın Instagram hesabı: @lowlandsthrowdown\n\nKaynak: lowlandsthrowdown Instagram\n\n#lowlandsthrowdown #fitfest #crossfit #fonksiyonelantrenman #throwdown #denbosch #hibritportal",
-        "srcUrls": [
-          "https://www.instagram.com/reel/DhkWQciMgib/"
-        ],
-        "eventName": "Lowlands Throwdown",
-        "country": "Hollanda",
-        "place": "Den Bosch"
-      }
+      "audited": "dogru",
+      "text": "Lowlands Throwdown ön elemeleri 1 Mayıs 2027'de açılacak\nOrganizatör, 30 Aralık 2026'daki paylaşımında ön elemelerin açılmasına 122 gün kaldığını duyurdu.\n\nLowlands Throwdown, Benelux ülkelerinin sporcularını buluşturan bir CrossFit yarışması. Organizasyonun yeni adresi Hollanda'daki Den Bosch.\n\nYarışma, birden çok fitness etkinliğini bir araya getiren FitFest 2027'nin parçası. Etkinliklerin tamamı FitFest'in resmi sitesinde, yarışmaya dair bilgiler organizatörün Instagram hesabında yer alıyor.\n\nLowlands Throwdown ön elemelerine katılmayı düşünüyor musunuz?\n\nYarışın Instagram hesabı: @lowlandsthrowdown\n\nKaynak: lowlandsthrowdown Instagram\n\n#lowlandsthrowdown #fitfest #crossfit #fonksiyonelantrenman #throwdown #denbosch #hibritportal"
     }
   ],
   "daily": {
@@ -10840,8 +10824,8 @@
       "drafts": 3,
       "approved": 1,
       "rejected": 2,
-      "aiCalls": 15,
-      "usd": 0.574,
+      "aiCalls": 17,
+      "usd": 0.706,
       "rejStreak": 0,
       "prechecked": 2
     }
@@ -10875,7 +10859,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-31T06:42:44.893Z",
+  "lastRunAt": "2026-12-31T07:42:36.168Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

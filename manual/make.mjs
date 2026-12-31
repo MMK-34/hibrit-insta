@@ -19,6 +19,8 @@ for (const s of specs) {
   if (!/^\d{2}:\d{2}$/.test(hm) || hm < "07:00" || hm > "22:30") { console.log("SAAT:", s.id, `publishAt ${hm || "yok"}: 07:00-22:30 arasında olmalı (bot 07:40-22:40 TR çalışır)`); continue; }
   // Habersiz gün görseli sırada aylarca bekleyebilir: son paylaşım günü yazılmazsa tarihi geçmiş bilgi çıkar
   if (s.quiet === true && !(/^\d{4}-\d{2}-\d{2}$/.test(s.until ?? "") && s.until >= String(s.publishAt).slice(0, 10))) { console.log("SÜRE:", s.id, `until ${s.until ?? "yok"}: habersiz gün görselinde son paylaşım günü zorunlu (YYYY-AA-GG, publishAt'ten önce olamaz)`); continue; }
+  // replaces: yerine geçeceği (silinecek) eski gönderinin medya kimliği; yanlış yazılırsa iki kopya çıkardı
+  if (s.replaces !== undefined && !/^\d{5,30}$/.test(String(s.replaces))) { console.log("ESKİ GÖNDERİ:", s.id, "replaces yalnızca medya kimliği (rakam) olmalı"); continue; }
   const g = guardPost({ ...s.post, imageQueries: ["sport"] }, { sourceName: s.sourceName });
   if (!g.ok) { console.log("SÜZGEÇ:", s.id, g.reason); continue; }
   // Kullanıcı kuralı (2026-11-30, kesin): bilgi/stok postu yok, stok fotoğraf yok (Pixabay/Pexels/Openverse/yerel kütüphane)
@@ -58,7 +60,8 @@ for (const s of specs) {
   await renderStory(files[0], storyFile);
   let caption = !s.photos.some((p) => !p.art) ? post.caption : post.caption.replace(/(Kaynak:[^\n]*)/, `$1\nGörsel: ${[...new Set(s.photos.map((p) => String(p.credit ?? "").replace(/[âÂîÎûÛ]/g, (c) => ({ â: "a", Â: "A", î: "i", Î: "İ", û: "u", Û: "U" })[c])))].join(", ")}`);
   // Etkinliğin IG hesabı etiketlenir (botla aynı satır, run.mjs); kullanıcı adı guard'da doğrulanır
-  if (post.officialInstagram && !caption.includes(`@${post.officialInstagram}`)) caption = /\nKaynak:/.test(caption) ? caption.replace(/\nKaynak:/, `\nYarışın Instagram hesabı: @${post.officialInstagram}\n\nKaynak:`) : `${caption}\n\nYarışın Instagram hesabı: @${post.officialInstagram}`;
+  const ig = s.igLabel === "salon" ? "Salonun Instagram hesabı" : "Yarışın Instagram hesabı"; // kurs haberinde hesap yarışın değil, ev sahibi salonun
+  if (post.officialInstagram && !caption.includes(`@${post.officialInstagram}`)) caption = /\nKaynak:/.test(caption) ? caption.replace(/\nKaynak:/, `\n${ig}: @${post.officialInstagram}\n\nKaynak:`) : `${caption}\n\n${ig}: @${post.officialInstagram}`;
   // Metinde, slaytlarda veya görsel kredisinde ticari marka geçiyorsa Reklam / Tanıtım eklenir (G18)
   if ((s.brand === true || brandInText({ ...post, caption })) && !/Reklam \/ Tanıtım/.test(caption)) caption = /\nKaynak:/.test(caption) ? caption.replace(/\nKaynak:/, "\nReklam / Tanıtım\n\nKaynak:") : `${caption}\n\nReklam / Tanıtım`;
   fs.writeFileSync(path.join(outDir, "caption.txt"), caption);
@@ -67,7 +70,7 @@ for (const s of specs) {
   if (q.some((x) => x.id === s.id)) { console.log("zaten sırada:", s.id); continue; }
   const urls = await uploadFiles(files, `manual/${s.id}`);
   const [story] = await uploadFiles([storyFile], `manual/${s.id}-story`);
-  q.push({ id: s.id, publishAt: s.publishAt, urls, story, caption, photos: s.photos.map((p) => p.id ?? `event:${s.id}`), title: post.slides[0].title, kind: s.kind, category: s.category, eventName: post.eventName, athlete: post.athleteName || undefined, srcUrl: s.srcUrl, storyOk: s.story === true, allowRepeat: s.allowRepeat === true || undefined, quiet: s.quiet === true || undefined, until: s.until || undefined });
+  q.push({ id: s.id, publishAt: s.publishAt, urls, story, caption, photos: s.photos.map((p) => p.id ?? `event:${s.id}`), title: post.slides[0].title, kind: s.kind, category: s.category, eventName: post.eventName, athlete: post.athleteName || undefined, srcUrl: s.srcUrl, storyOk: s.story === true, allowRepeat: s.allowRepeat === true || undefined, replaces: s.replaces || undefined, quiet: s.quiet === true || undefined, until: s.until || undefined });
   console.log("sıraya alındı:", s.id, s.publishAt);
 }
 // Yazmadan hemen önce sıra yeniden okunur ve yalnızca bu çalışmada eklenenler eklenir: aynı anda çalışan başka bir

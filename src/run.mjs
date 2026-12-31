@@ -29,7 +29,7 @@ import { publish, preflight, publishStory, deleteMedia, mediaGone, publishReel }
 import { auditPublished, auditDue, auditAlert, MODEL as AUDIT_MODEL_2 } from "./audit.mjs";
 import { designCheck } from "./design-check.mjs";
 import { cizimGecmisi, cizimKurali, cizimOlur, haberCizimi } from "./cizim.mjs";
-import { readyDue, readyExpired } from "./ready-queue.mjs";
+import { readyDue, readyExpired, removeReplaced } from "./ready-queue.mjs";
 import { notify, push } from "./notify.mjs";
 import { collectInsights, weeklySummary } from "./insights.mjs";
 import { guardPost } from "./guard.mjs";
@@ -260,11 +260,27 @@ async function publishManualQueue(quiet = false) {
   if (state.posts.some((p) => (p.ids ?? []).includes(`manual:${item.id}`))) return true; // zaten yayında: sıradan düştü, sıradakine geç
   // Hazır post da tekrar kontrolünden geçer (2026-11-28: X Challenge önce DM'den botla, 2 saat sonra hazır sıradan ikinci kez çıktı)
   // allowRepeat: bilerek hazırlanan ikinci post (ör. aynı gün sonuç postu) posts.json'da işaretlenir (Antigravity incelemesi)
+  // Düzeltilmiş gönderide yerine geçeceği eski gönderi tekrar sayılmaz; başka bir tekrar varsa eskisi de silinmez
+  const oldPost = item.replaces ? state.posts.find((p) => String(p.media ?? "") === String(item.replaces)) : null, oldMedia = oldPost?.media;
+  if (oldPost) oldPost.media = null;
   const dupM = dupOf(item);
+  if (oldPost) oldPost.media = oldMedia;
   if (dupM) {
     log(`Hazır post atlandı, aynı haber/etkinlik yakın zamanda paylaşıldı (${dupM.headline ?? dupM.title}):`, item.id);
     await push(`Hazır post paylaşılmadı, aynı haber yakın zamanda çıktı: ${String(item.title ?? "").slice(0, 90)} (önceki: ${String(dupM.headline ?? dupM.title ?? "").slice(0, 70)})`, { title: "Tekrar önlendi", level: "warn", click: dupM.permalink ?? "" }).catch(() => {});
     return true;
+  }
+  // Düzeltilmiş gönderi: önce eskisi silinir; silinemezse yenisi sırada bekler (elle silinince sonraki çalışmada çıkar)
+  if (item.replaces) {
+    const r = await removeReplaced(state.posts, item.replaces, { gone: mediaGone, del: deleteMedia }).catch((e) => ({ state: "kaldi", error: String(e?.message ?? e).slice(0, 200) }));
+    if (r.state === "kaldi") {
+      const told = item.replaceTold; item.replaceTold = true;
+      writeJsonAtomic(qf, [...q.filter((x) => x !== item), item]);
+      log(`Düzeltilmiş gönderi beklemede, eskisi silinemedi (${item.id}):`, r.error);
+      if (!told) await push(`Eski gönderi silinemedi, düzeltilmişi bekliyor. Eskisini elle silersen yenisi kendiliğinden çıkar: ${String(item.title ?? "").slice(0, 90)}`, { title: "Silinemedi", level: "warn", click: r.old?.permalink ?? "" }).catch(() => {});
+      return false;
+    }
+    if (r.state === "silindi") { saveState(); log("Eski gönderi silindi, düzeltilmişi çıkıyor:", r.old.permalink); }
   }
   // Karoselde video varsa ve yayın hata verirse post kaybolmasın: video çıkarılıp yalnızca görsellerle bir kez daha denenir
   const imgs = item.urls.filter((u) => !/\.mp4($|\?)/i.test(u));

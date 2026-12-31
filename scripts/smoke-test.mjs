@@ -817,6 +817,17 @@ try {
     const now = "2027-01-05T20:40", a = { publishAt: "2027-01-05T10:00" }, q = { ...a, quiet: true, until: "2027-01-05" };
     if (!readyDue(a, now) || readyDue(a, now, true) || readyDue(q, now) || !readyDue(q, now, true) || readyDue({ ...q, publishAt: "2027-01-06T10:00" }, now, true) || readyDue({ quiet: true }, now, true)) throw new Error("readyDue");
     if (readyExpired(q, "2027-01-05") || !readyExpired(q, "2027-01-06") || readyExpired(a, "2030-01-01")) throw new Error("readyExpired");
+    // Düzeltilmiş gönderi: eskisi yalnızca kayıtlı ve yeni ise silinir, silinemezse yenisi bekler, ikinci denemede yeniden silinmez
+    {
+      const { removeReplaced } = mods.get("ready-queue.mjs"), t0 = Date.parse("2026-12-31T16:00:00Z");
+      const P = () => [{ media: "18093538436301613", at: "2026-12-31T14:44:38Z", audit: {}, tagged: ["crossfit34"] }, { media: "18000000000000001", at: "2026-12-01T10:00:00Z" }];
+      const run = async (posts, id, isGone, ok) => { let n = 0; const r = await removeReplaced(posts, id, { gone: async () => isGone, del: async () => (n++, ok ? { ok: true } : { ok: false, error: "izin yok" }), now: t0 }); return `${r.state}/${n}`; };
+      const p1 = P(), p2 = P();
+      const got = [await run(p1, "18093538436301613", false, true), await run(p1, "18093538436301613", false, true), await run(p2, "18093538436301613", false, false), await run(P(), "18093538436301613", true, false),
+        await run(P(), "18000000000000001", false, true), await run(P(), "18999999999999999", false, true), await run(P(), "abc", false, true), await run(P(), undefined, false, true)].join(" ");
+      if (got !== "silindi/1 yok/0 kaldi/1 silindi/0 kaldi/0 kaldi/0 kaldi/0 yok/0") throw new Error(`removeReplaced: ${got}`);
+      if (p1[0].media !== null || p1[0].tagged || !p1[0].deleted || p1[0].removed !== "18093538436301613" || p2[0].media === null || p2[0].deleted) throw new Error("removeReplaced kaydı");
+    }
     const { widths } = tableLayout({ title: "3 hafta, 3 antrenman", columns: ["Antrenman", "Açılış", "Kapanış"], rows: [["27.1", "17 Şubat Çarşamba 23.00", "23 Şubat Salı 04.00"], ["27.2", "24 Şubat Çarşamba 23.00", "2 Mart Salı 04.00"]] });
     if (widths[0] < 150) throw new Error(`"ANTRENMAN" başlığı ${widths[0]} piksele sığmaz`);
   });

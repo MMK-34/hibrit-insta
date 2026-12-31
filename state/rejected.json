@@ -1,31 +1,5 @@
 [
   {
-    "at": "2026-11-27T11:44:44.927Z",
-    "title": "A fat-burning molecule has an unexpected benefit for your muscles",
-    "url": "https://www.sciencedaily.com/releases/2026/11/261126063315.htm",
-    "kind": "arastirma",
-    "fails": [
-      {
-        "model": "kaynak",
-        "item": "kaynak",
-        "note": "bilgi/araştırma postu resmî ya da bilimsel kaynağa dayanmıyor"
-      }
-    ]
-  },
-  {
-    "at": "2026-11-27T16:44:42.989Z",
-    "title": "This runner has completed over 70 marathons. This year, she ran 7 of them while pregnant",
-    "url": "https://www.wcax.com/2026/11/26/this-runner-has-completed-over-70-marathons-this-year-she-ran-7-them-while-pregnant/",
-    "kind": "hikaye",
-    "fails": [
-      {
-        "model": "tekrar",
-        "item": "tekrar",
-        "note": "aynı haber: Deirdre Keane 7 Dünya Maraton Serisi'ni hamileyken tamamladı"
-      }
-    ]
-  },
-  {
     "at": "2026-11-27T16:44:51.561Z",
     "title": "Zone 2 Cardio vs HIIT: Which Improves Cardiovascular Fitness Faster?",
     "url": "https://www.boxrox.com/zone-2-cardio-vs-hiit-which-improves-cardiovascular-fitness-faster/",
@@ -4251,6 +4225,32 @@
         "model": "ön eleme",
         "item": "ön eleme",
         "note": "Türkiye dışında yapılan bir yarış; Türk sporcu ya da Türkiye bağı yok ve dünya maraton majorları arasında değil."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-31T18:44:31.240Z",
+    "title": "@fareastthrowdown Instagram paylaşımı: HAPPY NEW YEAR FOLKS! 💙❄️",
+    "url": "https://www.instagram.com/p/DhnZS8YT_k0/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "ön eleme",
+        "item": "ön eleme",
+        "note": "Paylaşım yeni yıl kutlaması ve motivasyon ağırlıklı; Far East Throwdown'un eleme tarihleri zaten 21 Aralık tarihli önceki gönderide paylaşılmış, yeni bir gelişme yok."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-31T18:44:32.271Z",
+    "title": "@runtalyamarathon Instagram paylaşımı: Happy New Year, runners! 🎉",
+    "url": "https://www.instagram.com/p/Dhnrr_Sq87f/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "ön eleme",
+        "item": "ön eleme",
+        "note": "Yalnızca yeni yıl kutlaması ve teşekkür içeriyor; 4 Nisan 2027 Antalya tarihi ise daha önce paylaşılan Runtalya 2027 duyurusunda zaten yer alıyor, yeni bir gelişme yok."
       }
     ]
   }

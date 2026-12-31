@@ -10464,6 +10464,23 @@
         "Resmi kurs listesine göre kontenjan 21 kişi, kurs dili İngilizce; yeni hibrit format, 14 Şubat'ta online değerlendirme: CrossFit'in resmî kurs listesi, kaynak Instagram postu ve resmî kayıt erişilemediği ya da eşleşmediği için kontenjan, dil ve hibrit format ayrıntıları doğrulanamadı. Bu kontrol yapılamadı ama bir hata da bulunmadı. 13 Şu"
       ],
       "audited": "kucuk_sorun"
+    },
+    {
+      "day": "2026-12-31",
+      "ids": [
+        "manual:yeni-yil-2027"
+      ],
+      "kind": "ozel",
+      "photos": [],
+      "media": "18141876229806140",
+      "permalink": "https://www.instagram.com/p/DhnyjNsmP8u/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/yeni-yil-2027/01.jpg",
+      "title": "Yeni yılınız kutlu olsun",
+      "headline": "Yeni yılınız kutlu olsun",
+      "eventName": "",
+      "text": "Yeni yılınız kutlu olsun!\n\nBu yıl bizi takip eden, yarışan ve antrenmanı bırakmayan herkese teşekkür ederiz. 2027'de de yarış tarihlerini, kayıtları ve sonuçları buradan paylaşmaya devam edeceğiz.\n\nSağlıklı, sakatlıksız ve bol rekorlu bir yıl dileriz.\n\n2027'deki ilk hedefiniz ne?\n\n#yeniyıl #2027 #fonksiyonelfitness #koşu #hibritportal",
+      "at": "2026-12-31T17:42:59.824Z",
+      "manual": true
     }
   ],
   "daily": {
@@ -10871,8 +10888,8 @@
       "drafts": 4,
       "approved": 2,
       "rejected": 2,
-      "aiCalls": 31,
-      "usd": 1.21,
+      "aiCalls": 32,
+      "usd": 1.217,
       "rejStreak": 0,
       "prechecked": 2
     }
@@ -10906,7 +10923,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-31T16:42:37.357Z",
+  "lastRunAt": "2026-12-31T17:43:00.045Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

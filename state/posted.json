@@ -10449,14 +10449,6 @@
       "tagged": [
         "crossfit34"
       ],
-      "audit": {
-        "slides": [],
-        "caption": "CrossFit Level 2 kursu 13 Şubat 2027'de İstanbul'da yapılacak\n\nCrossFit 34, antrenörlere yönelik Level 2 sertifika kursuna ev sahipliği yapıyor. Kurs yeni hibrit formatla düzenleniyor ve 3 aşamadan oluşuyor.\n\nTeorik eğitim online, herkes kendi hızında ilerliyor. Uygulamalı eğitim 13 Şubat Cumartesi günü salonda, değerlendirme ise 14 Şubat Pazar günü online yapılıyor.\n\nLevel 2 nedir? CrossFit'in Level 1'den sonraki antrenörlük kursu. Hareketi öğretme, hatayı görme ve düzeltme üzerine çalışılıyor. Sertifika 5 yıl geçerli.\n\nResmi kurs listesine göre kontenjan 21 kişi, kurs dili İngilizce. Kayıt CrossFit'in resmi sitesinden yapılıyor.\n\nLevel 2 kursuna hazırlanan antrenörler var mı?\n\nSalonun Instagram hesabı: @crossfit34\n\nKaynak: CrossFit 34 Instagram, CrossFit resmi sitesi\n\n#crossfitlevel2 #crossfit #crossfit34 #istanbul #hibritportal",
-        "srcUrls": [
-          "https://www.instagram.com/p/DhnXfa1tgBx/"
-        ],
-        "eventName": "CrossFit Hybrid Level 2 Certificate Course"
-      },
       "photos": [],
       "media": "17998461402064990",
       "permalink": "https://www.instagram.com/p/Dhnk0UslVPR/",
@@ -10466,7 +10458,12 @@
       "eventName": "CrossFit Hybrid Level 2 Certificate Course",
       "text": "CrossFit Level 2 kursu 13 Şubat 2027'de İstanbul'da yapılacak\n\nCrossFit 34, antrenörlere yönelik Level 2 sertifika kursuna ev sahipliği yapıyor. Kurs yeni hibrit formatla düzenleniyor ve 3 aşamadan oluşuyor.\n\nTeorik eğitim online, herkes kendi hızında ilerliyor. Uygulamalı eğitim 13 Şubat Cumartesi günü salonda, değerlendirme ise 14 Şubat Pazar günü online yapılıyor.\n\nLevel 2 nedir? CrossFit'in Level 1'den sonraki antrenörlük kursu. Hareketi öğretme, hatayı görme ve düzeltme üzerine çalışılıyor. Sertifika 5 yıl geçerli.\n\nResmi kurs listesine göre kontenjan 21 kişi, kurs dili İngilizce. Kayıt CrossFit'in resmi sitesinden yapılıyor.\n\nLevel 2 kursuna hazırlanan antrenörler var mı?\n\nSalonun Instagram hesabı: @crossfit34\n\nKaynak: CrossFit 34 Instagram, CrossFit resmi sitesi\n\n#crossfitlevel2 #crossfit #crossfit34 #istanbul #hibritportal",
       "at": "2026-12-31T15:42:57.477Z",
-      "manual": true
+      "manual": true,
+      "auditNote": [
+        "Sertifika 5 yıl geçerli.: Bu bilgiyi doğrulayamadım. Instagram kaynağı açılmadı (url_not_allowed), arama aracının kullanım sınırı da doldu. CrossFit'in Level 1 kurs sayfası, 15 Nisan 2022'den önce alınan CF-L2 belgelerini ayrı bir 'credential' gr",
+        "Resmi kurs listesine göre kontenjan 21 kişi, kurs dili İngilizce; yeni hibrit format, 14 Şubat'ta online değerlendirme: CrossFit'in resmî kurs listesi, kaynak Instagram postu ve resmî kayıt erişilemediği ya da eşleşmediği için kontenjan, dil ve hibrit format ayrıntıları doğrulanamadı. Bu kontrol yapılamadı ama bir hata da bulunmadı. 13 Şu"
+      ],
+      "audited": "kucuk_sorun"
     }
   ],
   "daily": {
@@ -10874,8 +10871,8 @@
       "drafts": 4,
       "approved": 2,
       "rejected": 2,
-      "aiCalls": 29,
-      "usd": 0.945,
+      "aiCalls": 31,
+      "usd": 1.21,
       "rejStreak": 0,
       "prechecked": 2
     }
@@ -10909,7 +10906,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-31T15:42:57.595Z",
+  "lastRunAt": "2026-12-31T16:42:37.357Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

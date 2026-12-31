@@ -804,6 +804,46 @@ try {
       if (kaynak(ad) !== want) throw new Error(`${ad}: ${kaynak(ad)}`);
   });
 
+  // 24h) DM'de 2 ayrı bağlantı 2 ayrı haberdir (31 Aralık: Oslo Throwdown, Level 2 gönderisinin içinde kayboldu)
+  await check("dm.mjs splitTips, dmTips, dmCategory", async () => {
+    const { splitTips, dmTips, dmCategory } = mods.get("dm.mjs"), A = "https://www.instagram.com/p/AAAAA1/?x=1", B = "https://www.instagram.com/p/BBBBB2/", H = "https://haber.example.com/yazi";
+    const bol = (...t) => splitTips(t.map((text, i) => ({ id: `m${i + 1}`, text }))).map((g) => `${g.ids.join("+")}:${g.parts.join(" ").replaceAll(A, "A").replaceAll(B, "B").replaceAll(H, "H").replace(/\s+/g, " ")}`).join(" | ");
+    for (const [t, want] of [[[A], "m1:A"], [[`${A}\n${B}`], "m1#1:A | m1#2:B"], [[A, B], "m1:A | m2:B"], [[A, "186 kg clean & jerk"], "m1+m2:A 186 kg clean & jerk"], [["şuna bak", A, B, "bunun tarihi önemli"], "m1+m2:şuna bak A | m3+m4:B bunun tarihi önemli"],
+      [[`Yeni rekor kırıldı, haberi de burada ${A} ${H}`], "m1:Yeni rekor kırıldı, haberi de burada A H"], [[`Bu ikisini de paylaşalım ${A} ${B}`], "m1#1:Bu ikisini de paylaşalım A | m1#2:Bu ikisini de paylaşalım B"], [[`${A} ${A}`], `m1:A A`], [["yalnızca yazı", "devamı"], "m1+m2:yalnızca yazı devamı"], [[], ""]])
+      if (bol(...t) !== want) throw new Error(`${JSON.stringify(t)} -> ${bol(...t)}`);
+    const f0 = globalThis.fetch, env = Object.fromEntries(["IG_DISCOVERY_TOKEN", "DM_TRUSTED_IDS"].map((k) => [k, process.env[k]])); process.env.IG_DISCOVERY_TOKEN = "EAAtest"; process.env.DM_TRUSTED_IDS = "123456";
+    try {
+      const at = new Date(Date.now() - 36e5).toISOString(); globalThis.fetch = async () => ({ ok: true, json: async () => ({ data: [{ messages: { data: [{ id: "x", message: `${A}\n${B}`, from: { id: "123456" }, created_time: at }] } }] }) });
+      const ids = async (...seen) => (await dmTips(new Set(seen))).tips.map((t) => `${t.ids.join("+")}=${t.links.length}`).join();
+      const got = [await ids(), await ids("x#1"), await ids("x#1", "x#2"), await ids("x")].join(" | "); if (got !== "x#1=1,x#2=1 | x#2=1 |  | ") throw new Error(got);
+      const sonra = splitTips([{ id: "x", text: `${A}\n${B}` }, { id: "y", text: "yeni ve ayrı bir haber" }], new Set(["x#1", "x#2"])); if (sonra.length !== 1 || sonra[0].ids.join() !== "y") throw new Error(JSON.stringify(sonra));
+    } finally { globalThis.fetch = f0; for (const [k, v] of Object.entries(env)) if (v === undefined) delete process.env[k]; else process.env[k] = v; }
+    for (const [own, post, want] of [[A, "CrossFit Level 2 Certificate Course, kayıtlar açıldı", "crossfit"], [A, "Berlin Marathon registration is open", "kosu"], ["HYROX Ankara tarihleri", "CrossFit", "hyrox"], [`Gloria Ironman kayıtları açıldı ${A}`, "10k run", "yaris"], ["https://www.instagram.com/p/5K-abcd1/", "CrossFit", "crossfit"], [A, "Rowing regatta", "yaris"], [A, "", "yaris"]])
+      if (dmCategory(own, post) !== want) throw new Error(`${post}: ${dmCategory(own, post)}`);
+  });
+
+  // 24i) Fotoğraf yalnızca etkinliğin kendisinden: salonun başka paylaşımı elenir, yarışın kendi hesabında eski gönderilere de bakılır (31 Aralık)
+  await check("event-photos.mjs igPhotoCands, captionFits, eski gönderiler", async () => {
+    const { igPhotoCands, captionFits, eventPhotos } = mods.get("event-photos.mjs"), now = Date.now();
+    const L2 = "CrossFit Hybrid Level 2 Certificate Course";
+    for (const [ev, metin, want] of [[L2, "Better #stronger Together… Bizimle olduğunuz için teşekkür ederiz", false], [L2, "Take it to the next level with our coaches", false], [L2, "hybrid training günü", false], [L2, "CrossFit Level 1 kursu bu hafta sonu", false], [L2, "CrossFit Level 2 sertifika kursu, 13 Şubat", true], [L2, "L2 course weekend", true], [L2, "Level 1 ve Level 2 kursları", true],
+      ["CrossFit Level 2 İstanbul", "İstanbul'da yılbaşı antrenmanı", false], ["CrossFit Level 2 İstanbul", "Level 2 kursu İstanbul", true], ["Gothenburg Throwdown 2027", "Thank you Gothenburg Throwdown!", true], ["Gothenburg Throwdown 2027", "Oslo weekend", false]])
+      if (captionFits(ev, metin) !== want) throw new Error(`${ev} ~ ${metin}`);
+    const g = (gun, caption, n = 1) => ({ timestamp: new Date(now - gun * 864e5).toISOString(), caption, ...(n === 1 ? { media_type: "IMAGE", media_url: `https://x.cdninstagram.com/${gun}.jpg` } : { media_type: "CAROUSEL_ALBUM", children: { data: Array.from({ length: n }, (_, i) => ({ media_type: "IMAGE", media_url: `https://x.cdninstagram.com/${gun}-${i}.jpg` })) } }) });
+    const al = (m, o) => igPhotoCands(m, { now, ...o }).map((c) => `${c.url.match(/([\d-]+)\.jpg/)[1]}${c.own ? "*" : ""}${c.by.join("")}`).join();
+    const salon = al([g(3, "Christmas Challenge, teşekkürler", 2), g(1, "Level 2 kursu 13 Şubat'ta")], { username: "crossfit34", eventName: L2, ownAccount: "crossfit34" }); if (salon !== "1") throw new Error(`salon: ${salon}`);
+    const sehir = al([g(3, "Christmas Challenge", 2)], { username: "crossfitistanbul", eventName: "CrossFit Level 2 Kursu İstanbul", ownAccount: "crossfitistanbul" }); if (sehir) throw new Error(`şehir adlı salon: ${sehir}`);
+    const oslo = [g(1, "Registration opens January 15th"), g(80, "Day 2", 4), g(82, "Day 1 📸 @krohnmedia"), g(420, "2025", 3)], o = { username: "oslo.throwdown", eventName: "Oslo Throwdown 2027" };
+    const yeni = al(oslo, o), eski = al(oslo, { ...o, days: 400, deep: true }); if (yeni !== "1,80-0,80-1,80-2,80-3,82@krohnmedia" || eski !== "82@krohnmedia,80-0,80-1,1") throw new Error(`oslo: ${yeni} / ${eski}`);
+    // Uçtan uca: yeni gönderiler afiş, temiz kare 2. sayfada
+    const f0 = globalThis.fetch, env = Object.fromEntries(["IG_USER_ID", "IG_DISCOVERY_TOKEN"].map((k) => [k, process.env[k]])), sorgu = []; process.env.IG_USER_ID = "1"; process.env.IG_DISCOVERY_TOKEN = "EAAtest";
+    try {
+      globalThis.fetch = async (u) => { const q = decodeURIComponent(String(u)); sorgu.push(q.match(/media\.limit\(\d+\)(?:\.after\(\w+\))?/)?.[0]); return { ok: true, json: async () => ({ business_discovery: { media: { data: /after/.test(q) ? [g(500, "eski")] : [g(130, "afiş")], paging: { cursors: { after: "ABCD" } } } } }) }; };
+      const r = await eventPhotos({ pages: [], instagram: "oslo.throwdown", topic: "Oslo", n: 3, eventName: "Oslo Throwdown 2027" });
+      if (r.length || sorgu.filter(Boolean).join() !== "media.limit(15),media.limit(50).after(ABCD)") throw new Error(`sorgular: ${sorgu.join()} / ${r.length}`);
+    } finally { globalThis.fetch = f0; for (const [k, v] of Object.entries(env)) if (v === undefined) delete process.env[k]; else process.env[k] = v; }
+  });
+
   // 25) Aynı haberin kopyaları: temel kaynağın işareti ve tam metni kalır (collect.mjs)
   await check("collect.mjs uniqueNews", async () => {
     const { uniqueNews } = mods.get("collect.mjs"), it = (id, x = {}) => ({ id, title: "2027 CrossFit Games dates", snippet: "", date: "2026-12-23", ...x });

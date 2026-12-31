@@ -1510,7 +1510,7 @@ async function publishDmTip() {
   const tip = tips.find((t) => !t.unsupported);
   if (!tip) return false;
   const kindOf = (t) => /yarış|yaris|kayıt|kayit|throwdown|maraton|marathon|hyrox|series|games|koşu|kosu|trail|ultra|turnuva|şampiyona/i.test(t) && !/birinci|kazandı|rekor|sonuç|derece|araştırma|çalışma/i.test(t) ? "duyuru" : "haber";
-  const category = dmCategory(tip.text), kind = kindOf(tip.text);
+  const kind = kindOf(tip.text);
   // Bilgi/araştırma türündeyse günlük bilgi postu kotası doluyken DM'yi tüketmeden beklet (G18)
   if (["bilgi", "arastirma"].includes(kind) && infoToday >= (POSTING.maxInfoPerDay ?? 1)) { log(`DM ihbarı: bugünkü bilgi postu kotası dolu (${infoToday}), beklemede.`); return false; }
   state.dmSeen = [...state.dmSeen, ...(tip.ids ?? [tip.id])].slice(-300);
@@ -1565,6 +1565,8 @@ async function publishDmTip() {
     await push(closed ? `@${closed} hesabının gönderileri okunamadı (kişisel hesap ya da son 30 günde yazılı gönderi yok). Haberin olduğu gönderide ⋯ > Bağlantıyı kopyala deyip bağlantıyı DM'ye yapıştır.` : `DM'deki bağlantının içeriği okunamadı (Instagram reel'lerini dışarıya göstermiyor). Aynı mesaja konuyu da yaz, örneğin: "Sporcu adı, 186 kg clean & jerk yaptı" + bağlantı.`, { title: "DM ihbarı", level: "warn" });
     return false;
   }
+  // Yalnızca bağlantı atıldıysa kategori gönderinin metninden (31 Aralık: kurs haberine "YARIŞ TAKVİMİ" etiketi basıldı)
+  const category = dmCategory(tip.text, items.slice(1).map((i) => i.text).join("\n"));
   const pick = { ids: items.map((i) => i.id), score: 10, category, kind, format: "carousel", why: "DM konu önerisi" };
   lastDup = null;
   let ready;

@@ -10372,6 +10372,28 @@
         "https://news.google.com/rss/articles/CBMisgFBVV95cUxNZzJtLV9mUXVCY20tdl9DTy1hd0g2TFFXLVhkOUdwTmJtVGZESWktOWtvdjRFVk9IbzFTRXdySzdoei1NN25iTFNiWFhTaWZkZXRTb0YtelU5aTgzX1dyV2RnX1Q1czAtMzRpOVpIeXdKbU5iUkxrb3F1Qy1zbEY3eXdIeU9kOFBMYTdheVNyZl9rNmo5N3NGVzE2Sk55aU5senhMYnRzY1UxbTIyckVnbHhB"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-31",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMisgFBVV95cUxNZzJtLV9mUXVCY21fdl9DTy1hd0g2TFFXLVhkOUdwTmJtVGZESWktOWtvdjRFVk9IbzFTRXdySzdoei1NN25iTFNiWFhTaWZkZXRTb0YtelU5aTgzX1dyV2RnX1Q1czAtMzRpOVpIeXdKbU5iUkxrb3F1Qy1zbEY3eXdIeU9kOFBMYTdheVNyZl9rNmo5N3NGVzE2Sk55aU5senhMYnRzY1UxbTIyckVnbHhB",
+        "https://news.google.com/rss/articles/CBMif0FVX3lxTE9fRGxoUGwtMUd3N2pJaTZXTGNlVFNvMFpEcXh2aDQ3YUNsWTNLVWQxNlR4UjlfcEQzOFF2MzIxeGtIdlI1R0prb2w4aTNSZi1PeGdPOVlzWkZWVklhby1CeG1CZ3RLY0QxQU5KZHBZYm9uc0thVXF5S0laWGNLNFE"
+      ],
+      "skipped": "doğrulama"
+    },
+    {
+      "day": "2026-12-31",
+      "ids": [
+        "https://www.boxrox.com/mat-fraser-mount-rushmore-of-fitness/"
+      ],
+      "skipped": "ön eleme"
+    },
+    {
+      "day": "2026-12-31",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMisgFBVV95cUxOQUJXdUNHZEk2bVlGamZoN2FTUU1MR0xYRlFOWmVEazJ4TUlGaDRCLTBkWUNZRjN5SmE3dElRcHN1VUdESWY5WklmY01qcThnVmI2dHJHQkFTSnpKSkQ5RE5KWEdsVGVLZ29xamI0SGVkb0JJeVVIYkNtSnZBUmFuYUdSRXJsM0FCWDJMWU5yN1JSbkN0dzN0Vmx0M3RmNkpNWjY3LXFsZ2dhZ1hST3RFUjhB"
+      ],
+      "skipped": "ön eleme"
     }
   ],
   "daily": {
@@ -10776,12 +10798,13 @@
       "summarySent": true
     },
     "2026-12-31": {
-      "drafts": 1,
+      "drafts": 2,
       "approved": 0,
-      "rejected": 1,
-      "aiCalls": 4,
-      "usd": 0.318,
-      "rejStreak": 1
+      "rejected": 2,
+      "aiCalls": 9,
+      "usd": 0.441,
+      "rejStreak": 2,
+      "prechecked": 2
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -10813,7 +10836,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-31T04:42:43.395Z",
+  "lastRunAt": "2026-12-31T05:42:59.912Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -11274,6 +11297,10 @@
     "metin:https://news.google.com/rss/articles/CBMif0FVX3lxTE1ZLW5KdUJCUkJLNEUwcmRGaFVKNVBTeGJ2bFRRY2RKcWdVaFczMTZlWmc1eko2UXdReVBiSy1tMlVWSTJpMnE1VFBRc21CY3pIcjNkZVJSbXhpbW8xZG1YdHN0Y2VhemU0ODh3RERpRUduUXVKdFhLdTgyOFg0Q2s": {
       "n": 1,
       "day": "2026-12-29"
+    },
+    "metin:https://news.google.com/rss/articles/CBMirAFBVV95cUxNNGNQMnk1NXhfTmxVdTRkc3lia2xabjhJSUstZFgxTEtnTWVscjJNSVVWdnZkV2lDcjkyTFhlNEFDVG9jZFc2NGYySVdycG9qdjBVZHNIT1NteEVHU1NOTExpOXZvUnl2TFhIWWhrYWZ0cThncW03czIwdU11V0kxcVBwQ0ZOQ0xhRU9mcjduWmdxeFNYVm5DWThKckZ3aEY0VFFmUnRKdFNYUEhG": {
+      "n": 1,
+      "day": "2026-12-31"
     }
   }
 }

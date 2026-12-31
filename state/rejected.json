@@ -1,44 +1,5 @@
 [
   {
-    "at": "2026-11-27T10:46:43.729Z",
-    "title": "Ultramarathon Success Demands Physiological Durability Rather Than Peak Aerobic Capacity",
-    "url": "https://bioengineer.org/ultramarathon-success-demands-physiological-durability-rather-than-peak-aerobic-capacity/",
-    "kind": "arastirma",
-    "fails": [
-      {
-        "model": "kaynak",
-        "item": "kaynak",
-        "note": "bilgi/araştırma postu resmî ya da bilimsel kaynağa dayanmıyor"
-      }
-    ]
-  },
-  {
-    "at": "2026-11-27T10:48:27.210Z",
-    "title": "Lab Heart Tissues Reveal Marathon Pacing Causes Reversible Cardiac Injury",
-    "url": "https://bioengineer.org/lab-heart-tissues-reveal-marathon-pacing-causes-reversible-cardiac-injury/",
-    "kind": "arastirma",
-    "fails": [
-      {
-        "model": "kaynak",
-        "item": "kaynak",
-        "note": "bilgi/araştırma postu resmî ya da bilimsel kaynağa dayanmıyor"
-      }
-    ]
-  },
-  {
-    "at": "2026-11-27T11:44:40.869Z",
-    "title": "This Is the Minimum Amount of Strength You Need in the Offseason to Get Ready for Your Next Training Block",
-    "url": "https://www.runnersworld.com/training/a74465765/offseason-minimum-strength-training/",
-    "kind": "bilgi",
-    "fails": [
-      {
-        "model": "kaynak",
-        "item": "kaynak",
-        "note": "bilgi/araştırma postu resmî ya da bilimsel kaynağa dayanmıyor"
-      }
-    ]
-  },
-  {
     "at": "2026-11-27T11:44:44.927Z",
     "title": "A fat-burning molecule has an unexpected benefit for your muscles",
     "url": "https://www.sciencedaily.com/releases/2026/11/261126063315.htm",
@@ -4251,6 +4212,45 @@
         "model": "yazar",
         "item": "kaynak",
         "note": "factsOk=false: Kaynak bir bağış kampanyası bülteni; yarışın kayıt durumu, parkur ve mesafe bilgisi yok, haber değeri zayıf."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-31T05:44:15.412Z",
+    "title": "Adana Kurtuluş Yarı Maratonu’nda İyiliğe Koşulacak: Koşar Adım LÖSEV Takımı Başlıyor",
+    "url": "https://www.5ocakgazetesi.com/adana-kurtulus-yari-maratonunda-iyilige-kosulacak-kosar-adim-losev-takimi-basliyor",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false: Haber yarışın kendisini değil bir bağış kampanyasını anlatıyor, kayıt ve mesafe bilgisi yok ve Adana Kurtuluş Yarı Maratonu kapsamdaki büyük koşular listesinde değil."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-31T05:44:17.156Z",
+    "title": "Mat Fraser Picks His Mount Rushmore of Fitness",
+    "url": "https://www.boxrox.com/mat-fraser-mount-rushmore-of-fitness/",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "ön eleme",
+        "item": "ön eleme",
+        "note": "Kişisel röportaj ve görüş yazısı niteliğinde; yeni somut bir haber bilgisi (tarih, yer, kayıt, sonuç) içermiyor."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-31T05:44:24.670Z",
+    "title": "Brigid Kosgei, Alphonce Simbu lead star-studded Dubai Half Marathon field",
+    "url": "https://citizen.digital/article/brigid-kosgei-alphonce-simbu-lead-star-studded-dubai-half-marathon-field-n396328",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "ön eleme",
+        "item": "ön eleme",
+        "note": "Türkiye dışında yapılan bir yarış; Türk sporcu ya da Türkiye bağı yok ve dünya maraton majorları arasında değil."
       }
     ]
   }

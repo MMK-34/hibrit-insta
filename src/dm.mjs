@@ -45,15 +45,16 @@ export async function dmTips(seen = new Set(), pins = {}) {
     const groups = [];
     for (const m of texts) {
       const g = groups.findLast((x) => x.from === m.from);
-      if (g && Date.parse(m.at) - Date.parse(g.at) <= 10 * 6e4) { g.ids.push(m.id); g.parts.push(m.text); g.at = m.at; }
-      else groups.push({ id: m.id, from: m.from, ids: [m.id], parts: [m.text], at: m.at });
+      if (g && Date.parse(m.at) - Date.parse(g.at) <= 10 * 6e4) { g.msgs.push(m); g.at = m.at; }
+      else groups.push({ from: m.from, msgs: [m], at: m.at });
     }
     for (const g of groups) {
       if (Date.now() - Date.parse(g.at) < 3 * 6e4) continue;
-      const text = g.parts.join("\n").trim();
-      if (text.length < 15) continue; // "tamam", "teşekkürler" gibi kısa mesajlar ihbar değil
-      const links = [...text.matchAll(/https:\/\/[^\s<>"']+/g)].map((x) => x[0]).slice(0, 3);
-      tips.push({ id: g.id, ids: g.ids, text: text.slice(0, 2000), links, at: g.at });
+      for (const t of splitTips(g.msgs, seen)) {
+        const text = t.parts.join("\n").trim();
+        if (text.length < 15) continue; // "tamam", "teşekkürler" gibi kısa mesajlar ihbar değil
+        tips.push({ id: t.ids[0], ids: t.ids, text: text.slice(0, 2000), links: (text.match(LINK_RE) ?? []).slice(0, 3), at: g.at });
+      }
     }
     return { tips: tips.sort((a, b) => Date.parse(a.at) - Date.parse(b.at)), error: "" };
   } catch (e) {
@@ -61,8 +62,34 @@ export async function dmTips(seen = new Set(), pins = {}) {
   }
 }
 
-/** Mesaj metninden kaba kategori. */
-export function dmCategory(text) {
+const LINK_RE = /https:\/\/[^\s<>"']+/g;
+/**
+ * Art arda gelen mesajları konulara böler: her bağlantı ayrı haberdir (31 Aralık: Level 2 kursu ile Oslo Throwdown bağlantısı tek gönderiye karıştı, Oslo kayboldu).
+ * Notu yazılmış ve içinde en çok bir Instagram bağlantısı olan mesaj bölünmez (gönderi + haber sitesi aynı konudur). Yalnızca yazıdan oluşan mesaj
+ * önceki bağlantının notudur, ondan önce geldiyse sonrakinin. Bölünen mesajın parçaları "kimlik#1", "kimlik#2" diye izlenir.
+ */
+export function splitTips(msgs, seen = new Set()) {
+  const out = []; let lead = { ids: [], parts: [] };
+  for (const m of msgs) {
+    const links = [...new Set(m.text.match(LINK_RE) ?? [])], own = m.text.replace(LINK_RE, " ").replace(/\s+/g, " ").trim();
+    if (!links.length) { const g = out.at(-1) ?? lead; g.ids.push(m.id); g.parts.push(m.text); continue; }
+    const ig = links.filter((x) => /^https:\/\/(?:www\.|m\.)?instagram\.com\//i.test(x)).length;
+    const whole = links.length === 1 || (own.length >= 15 && ig <= 1);
+    for (const [k, u] of (whole ? [m.text] : links).entries()) {
+      if (!whole && seen.has(`${m.id}#${k + 1}`)) continue; // önceki çalışmada yapılmış parça
+      out.push({ ids: [...lead.ids, whole ? m.id : `${m.id}#${k + 1}`], parts: [...lead.parts, whole ? u : [own, u].filter(Boolean).join("\n")] });
+      lead = { ids: [], parts: [] };
+    }
+  }
+  return out.length ? out : lead.ids.length ? [lead] : [];
+}
+
+/** Mesaj metninden kaba kategori; mesajda yalnızca bağlantı varsa bağlantıdaki gönderinin metnine bakılır ("registration is open" CrossFit Open değildir). */
+export function dmCategory(text, linked = "") {
+  const own = String(text).replace(LINK_RE, " ").replace(/\s+/g, " ").trim(), cat = categoryOf(own);
+  return cat === "yaris" && own.length < 15 && linked ? categoryOf(String(linked).replace(/\bopen\b/gi, " ")) : cat;
+}
+function categoryOf(text) {
   const s = String(text).toLowerCase();
   if (/hyrox/.test(s)) return "hyrox";
   if (/crossfit|throwdown|wod|team series|games|open/.test(s)) return "crossfit";

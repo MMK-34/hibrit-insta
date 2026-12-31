@@ -10362,24 +10362,16 @@
       "tagged": [
         "frenchthrowdown"
       ],
-      "audit": {
-        "slides": [
-          {
-            "type": "cover",
-            "kicker": "FRENCH THROWDOWN",
-            "title": "French Throwdown ön elemelerinin ilk WOD'u 21 Ocak'ta açıklanacak",
-            "subtitle": "FTD27 çevrim içi ön elemelerinin WOD 1'i, Bordeaux'daki CrossFit Louvre 2'de Türkiye saatiyle 22.00'de canlı açıklanacak.",
-            "hl": "21 Ocak"
-          }
-        ],
-        "caption": "French Throwdown ön elemelerinin ilk WOD'u 21 Ocak'ta açıklanacak\nFTD27 sezonunun çevrim içi ön elemeleri, Bordeaux'da yapılacak canlı bir açıklamayla başlıyor.\n\nOrganizatörün duyurusuna göre 21 Ocak 2027'de CrossFit Louvre 2, Bordeaux'da önce bir community workout yapılacak, ardından FTD27 Online Qualifiers WOD 1 canlı olarak açıklanacak. Açıklama saati 20.00 CET, yani Türkiye saatiyle 22.00.\n\nÖn elemeler Mayhem International iş birliğiyle düzenleniyor. Bordeaux'daki etkinliğe kayıt, French Throwdown'un Instagram profilindeki bağlantıdan yapılıyor.\n\nFTD27 çevrim içi ön elemelerinde WOD 1'i yapacak mısınız?\n\nYarışın Instagram hesabı: @frenchthrowdown\n\nKaynak: frenchthrowdown Instagram\n\n#frenchthrowdown #ftd27 #crossfit #fonksiyonelantrenman #bordeaux #hibritportal",
-        "srcUrls": [
-          "https://www.instagram.com/reel/DhlLKDFguPa/"
-        ],
-        "eventName": "French Throwdown",
-        "country": "Fransa",
-        "place": "Bordeaux"
-      }
+      "audited": "dogru",
+      "text": "French Throwdown ön elemelerinin ilk WOD'u 21 Ocak'ta açıklanacak\nFTD27 sezonunun çevrim içi ön elemeleri, Bordeaux'da yapılacak canlı bir açıklamayla başlıyor.\n\nOrganizatörün duyurusuna göre 21 Ocak 2027'de CrossFit Louvre 2, Bordeaux'da önce bir community workout yapılacak, ardından FTD27 Online Qualifiers WOD 1 canlı olarak açıklanacak. Açıklama saati 20.00 CET, yani Türkiye saatiyle 22.00.\n\nÖn elemeler Mayhem International iş birliğiyle düzenleniyor. Bordeaux'daki etkinliğe kayıt, French Throwdown'un Instagram profilindeki bağlantıdan yapılıyor.\n\nFTD27 çevrim içi ön elemelerinde WOD 1'i yapacak mısınız?\n\nYarışın Instagram hesabı: @frenchthrowdown\n\nKaynak: frenchthrowdown Instagram\n\n#frenchthrowdown #ftd27 #crossfit #fonksiyonelantrenman #bordeaux #hibritportal"
+    },
+    {
+      "day": "2026-12-31",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNSmVSck95NFBQWW81ajFZaUdNaFBZQjVybGtrSEJEVzhyOUFxblFwN2czcG1mbTA5YUpCY1o3dlVwMUNsblRGb3F6RmU0dzJLek1wZXJHQ2VfbzUyTEh4bHlXd0xQRGwyRnlMeEVxcVplNDZwWW4wbUN6QktNV3VvSVZSa0t0OFBoSGRnRW92eDZlLVlQdmRaandRTHJyUElIZmZteUpSNkJSX3VJSkMwc2h0azFJRndJRnF0RTVtclY0QTY0a2duY9IBzgFBVV95cUxPMmM3OThqUkVJT3MwOENybkxXQzMzYUMxZ1NrTGZ5UTNUN0hFeG0tYmY1ZEpuX1p3X0ROLUZuc1pmZlBRU0dqRjVNc3FVdXhKUXExdXhNVzduMUVCUEVMV3BsXzlVaVRRbXBnRlFWWVkzNnkxY1pQQS1EUnYxb3hjVzhfUGJPM2x3RFEzS3lWcW1idUo5MUJ5Zm11OTRURVNyb0xNVXFabU5BRGJOUUZuWEU1WkVnOTlrMkJ2cmJoMHZwZlp5c05SNkZqMURZdw",
+        "https://news.google.com/rss/articles/CBMisgFBVV95cUxNZzJtLV9mUXVCY20tdl9DTy1hd0g2TFFXLVhkOUdwTmJtVGZESWktOWtvdjRFVk9IbzFTRXdySzdoei1NN25iTFNiWFhTaWZkZXRTb0YtelU5aTgzX1dyV2RnX1Q1czAtMzRpOVpIeXdKbU5iUkxrb3F1Qy1zbEY3eXdIeU9kOFBMYTdheVNyZl9rNmo5N3NGVzE2Sk55aU5senhMYnRzY1UxbTIyckVnbHhB"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -10782,6 +10774,14 @@
       "prechecked": 5,
       "rejStreak": 0,
       "summarySent": true
+    },
+    "2026-12-31": {
+      "drafts": 1,
+      "approved": 0,
+      "rejected": 1,
+      "aiCalls": 4,
+      "usd": 0.318,
+      "rejStreak": 1
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -10813,7 +10813,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2026-12-30T18:42:41.627Z",
+  "lastRunAt": "2026-12-31T04:42:43.395Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

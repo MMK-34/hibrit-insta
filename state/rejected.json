@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-27T10:46:19.988Z",
-    "title": "The biggest HYROX training mistake? You might be going too hard",
-    "url": "https://www.redbull.com/int-en/hyrox-training-too-much-intensity",
-    "kind": "bilgi",
-    "fails": [
-      {
-        "model": "kaynak",
-        "item": "kaynak",
-        "note": "bilgi/araştırma postu resmî ya da bilimsel kaynağa dayanmıyor"
-      }
-    ]
-  },
-  {
     "at": "2026-11-27T10:46:43.729Z",
     "title": "Ultramarathon Success Demands Physiological Durability Rather Than Peak Aerobic Capacity",
     "url": "https://bioengineer.org/ultramarathon-success-demands-physiological-durability-rather-than-peak-aerobic-capacity/",
@@ -4251,6 +4238,19 @@
         "model": "ön eleme",
         "item": "ön eleme",
         "note": "Yarış tarihi, yeri ve kayıt ücreti Wodapalooza Miami Beach ile ilgili, ancak aynı etkinlik 26 Kasım ve 29 Aralık'ta zaten paylaşıldı; bu gönderi yalnızca ürün/kayıt çağrısı niteliğinde yeni bir yarış "
+      }
+    ]
+  },
+  {
+    "at": "2026-12-31T04:44:04.154Z",
+    "title": "Adana Kurtuluş Yarı Maratonu’nda her adım lösemili çocukların eğitimi için atılacak",
+    "url": "https://www.ilkhaber-gazetesi.com/spor/adana-kurtulus-yari-maratonu-nda-her-adim-losemili-cocuklarin-egitimi-icin-atilacak-477224",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false: Kaynak bir bağış kampanyası bülteni; yarışın kayıt durumu, parkur ve mesafe bilgisi yok, haber değeri zayıf."
       }
     ]
   }

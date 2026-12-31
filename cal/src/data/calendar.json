@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-30T19:58:31.764Z",
+  "updated": "2026-12-31T04:42:42.884Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 114,
-      "fetchedAt": "2026-12-30T19:56:54.288Z"
+      "count": 112,
+      "fetchedAt": "2026-12-31T04:41:08.055Z"
     },
     "hyrox": {
       "ok": true,
       "count": 123,
-      "fetchedAt": "2026-12-30T19:58:31.760Z"
+      "fetchedAt": "2026-12-31T04:42:42.879Z"
     }
   },
   "items": [
@@ -1235,7 +1235,7 @@
       "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/465460/conversions/SOLO-CLASSIC-4_5-(4)-s_thumb.jpg",
       "imageCredit": "circle21 / organizatör",
       "registration": {
-        "to": "2027-01-03",
+        "to": "2027-01-04",
         "fee": "70.00 EUR"
       },
       "instagram": "https://instagram.com/clsc.comp"
@@ -1260,27 +1260,6 @@
         "fee": "0.00 CHF"
       },
       "instagram": "https://instagram.com/crossfitzug"
-    },
-    {
-      "id": "circle21-f0667a15-153e-4003-9cde-91485e05451c",
-      "name": "THE CLASH 2027",
-      "eventSlug": null,
-      "type": "crossfit",
-      "city": "-226 Lousada",
-      "country": "Portekiz",
-      "startDate": "2027-01-09",
-      "endDate": "2027-01-09",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=f0667a15-153e-4003-9cde-91485e05451c",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/448461/conversions/TheClashCoverCircle21-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/446823/conversions/TheClashLogoCircle21-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2026-12-31",
-        "fee": "100.00 EUR"
-      },
-      "instagram": "https://www.instagram.com/theclash16.9/"
     },
     {
       "id": "circle21-323b17c7-1639-41cf-9e09-347afb2970e3",
@@ -2078,26 +2057,6 @@
       },
       "instagram": "https://www.instagram.com/arenagamesofficial/",
       "website": "https://www.thearenagames.co.uk/"
-    },
-    {
-      "id": "circle21-874988e1-4e2c-42af-8449-f274d49e3bed",
-      "name": "ROMA FSR SHOWDOWN 2027 - FINAL EVENT",
-      "eventSlug": null,
-      "type": "crossfit",
-      "city": "Guidonia Montecelio",
-      "country": "İtalya",
-      "startDate": "2027-02-20",
-      "endDate": "2027-02-21",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=874988e1-4e2c-42af-8449-f274d49e3bed",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/490646/conversions/Bazaart_DEB8C924-405B-48D9-9AB0-2E161AF8790C-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/490659/conversions/Bazaart_04114A98-A491-4F14-AB94-BC337D3F1454-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2026-12-31",
-        "fee": "135.00 EUR"
-      }
     },
     {
       "id": "circle21-90540f89-78a5-4e9b-ae9e-fc1af89d08b5",

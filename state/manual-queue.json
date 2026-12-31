@@ -42,5 +42,21 @@
     "eventName": "Oslo Throwdown 2027",
     "srcUrl": "https://competitioncorner.net/events/22744",
     "storyOk": false
+  },
+  {
+    "id": "yeni-yil-2027",
+    "publishAt": "2026-12-31T20:30",
+    "urls": [
+      "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/manual/yeni-yil-2027/01.jpg"
+    ],
+    "caption": "Yeni yılınız kutlu olsun!\n\nBu yıl bizi takip eden, yarışan ve antrenmanı bırakmayan herkese teşekkür ederiz. 2027'de de yarış tarihlerini, kayıtları ve sonuçları buradan paylaşmaya devam edeceğiz.\n\nSağlıklı, sakatlıksız ve bol rekorlu bir yıl dileriz.\n\n2027'deki ilk hedefiniz ne?\n\n#yeniyıl #2027 #fonksiyonelfitness #koşu #hibritportal",
+    "photos": [],
+    "title": "Yeni yılınız kutlu olsun",
+    "kind": "ozel",
+    "category": "genel",
+    "eventName": "",
+    "storyOk": false,
+    "allowRepeat": true,
+    "until": "2027-01-01"
   }
 ]

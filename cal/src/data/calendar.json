@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-31T20:39:52.987Z",
+  "updated": "2027-01-01T04:42:35.849Z",
   "sources": {
     "circle21": {
       "ok": true,
-      "count": 112,
-      "fetchedAt": "2026-12-31T20:38:19.348Z"
+      "count": 111,
+      "fetchedAt": "2027-01-01T04:40:59.688Z"
     },
     "hyrox": {
       "ok": true,
       "count": 123,
-      "fetchedAt": "2026-12-31T20:39:52.983Z"
+      "fetchedAt": "2027-01-01T04:42:35.838Z"
     }
   },
   "items": [
@@ -2108,28 +2108,6 @@
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
       "sourceUrl": "https://www.hyresult.com/event/s9-2027-shanghai"
-    },
-    {
-      "id": "circle21-31452821-e792-433d-86c1-32d753392aa3",
-      "name": "UBL | The Italian Championship - Live Turin 2027",
-      "eventSlug": null,
-      "type": "crossfit",
-      "city": "Italy",
-      "country": "İtalya",
-      "startDate": "2027-02-27",
-      "endDate": "2027-02-28",
-      "status": "confirmed",
-      "url": "https://circle21.events/event?competitionId=31452821-e792-433d-86c1-32d753392aa3",
-      "source": "circle21",
-      "image": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/502724/conversions/Immagine-Torino-partner-timer-l_thumb.jpg",
-      "logo": "https://production-storage-circle21.s3.eu-central-1.amazonaws.com/504152/conversions/logo_squared_UBLITC2025_DARK_BACKGROUND-2---Copia-s_thumb.jpg",
-      "imageCredit": "circle21 / organizatör",
-      "registration": {
-        "to": "2027-01-01",
-        "fee": "169.00 EUR"
-      },
-      "instagram": "https://www.instagram.com/ubl_italianchampionship/",
-      "website": "www.italianchampionship.it"
     },
     {
       "id": "circle21-2324f922-b19b-4497-8113-4d82d16756d4",

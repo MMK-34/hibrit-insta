@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-27T16:44:51.561Z",
-    "title": "Zone 2 Cardio vs HIIT: Which Improves Cardiovascular Fitness Faster?",
-    "url": "https://www.boxrox.com/zone-2-cardio-vs-hiit-which-improves-cardiovascular-fitness-faster/",
-    "kind": "arastirma",
-    "fails": [
-      {
-        "model": "süzgeç",
-        "item": "süzgeç",
-        "note": "sayı yazıyla yazılmış (\"iki\"): tüm sayıları rakamla yaz (2, 3, 10)"
-      }
-    ]
-  },
-  {
     "at": "2026-11-27T16:45:08.074Z",
     "title": "From Hyrox to 100 jumps a day: These are the fitness trends runners should watch in 2027",
     "url": "https://runningmagazine.ca/the-scene/from-hyrox-to-100-jumps-a-day-these-are-the-fitness-trends-runners-should-watch-in-2027/",
@@ -4251,6 +4238,19 @@
         "model": "ön eleme",
         "item": "ön eleme",
         "note": "Yalnızca yeni yıl kutlaması ve teşekkür içeriyor; 4 Nisan 2027 Antalya tarihi ise daha önce paylaşılan Runtalya 2027 duyurusunda zaten yer alıyor, yeni bir gelişme yok."
+      }
+    ]
+  },
+  {
+    "at": "2027-01-01T11:43:53.122Z",
+    "title": "SAWE BREAKS 2-HOUR MARATHON BARRIER | Hindustan Times Lucknow - newspaper",
+    "url": "https://www.magzter.com/stories/newspaper/Hindustan-Times-Lucknow/SAWE-BREAKS-2HOUR-MARATHON-BARRIER",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false: Kaynak, Nisan 2026'daki Londra Maratonu'nu anlatan kısa bir yıl sonu özeti; derece ve tarih yok, haber de güncel değil."
       }
     ]
   }

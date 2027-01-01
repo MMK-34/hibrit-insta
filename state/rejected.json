@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-27T16:45:08.074Z",
-    "title": "From Hyrox to 100 jumps a day: These are the fitness trends runners should watch in 2027",
-    "url": "https://runningmagazine.ca/the-scene/from-hyrox-to-100-jumps-a-day-these-are-the-fitness-trends-runners-should-watch-in-2027/",
-    "kind": "bilgi",
-    "fails": [
-      {
-        "model": "kaynak",
-        "item": "kaynak",
-        "note": "bilgi/araştırma postu resmî ya da bilimsel kaynağa dayanmıyor"
-      }
-    ]
-  },
-  {
     "at": "2026-11-27T17:45:02.547Z",
     "title": "Puma builds a wider platform for its new Hyrox shoe",
     "url": "https://www.sgieurope.com/product/puma-builds-a-wider-platform-for-its-new-hyrox-shoe/124450.article",
@@ -4251,6 +4238,19 @@
         "model": "yazar",
         "item": "kaynak",
         "note": "factsOk=false: Kaynak, Nisan 2026'daki Londra Maratonu'nu anlatan kısa bir yıl sonu özeti; derece ve tarih yok, haber de güncel değil."
+      }
+    ]
+  },
+  {
+    "at": "2027-01-01T15:42:55.067Z",
+    "title": "https://www.instagram.com/p/Dhp5Qx6xS33/?cnvx=MTJoZHE1YnZyZG1zNQ==",
+    "url": "",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false: Gönderi yalnızca TCB 4 ALL 2027 kaydının açıldığını söylüyor. Yarış tarihi, yeri ve resmi adın açılımı doğrulanamadı ve Brezilya'daki bu yerel yarışın Türk okurla bağı zayıf."
       }
     ]
   }

@@ -11031,6 +11031,11 @@
       "free": 1,
       "rejStreak": 2,
       "summarySent": true
+    },
+    "2027-01-02": {
+      "drafts": 0,
+      "approved": 0,
+      "rejected": 0
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",

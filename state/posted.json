@@ -10516,6 +10516,52 @@
         "ig:17974759980206274"
       ],
       "skipped": "ön eleme"
+    },
+    {
+      "day": "2027-01-01",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMisAFBVV95cUxQNkQ2SVJhS3dlM01vSGxOMC1YakJTc0hZQjNvQUtISVRBVkh4YWtXalQ3WXZDRFNCQkNxYXdZQnlTeEIxZ2FzNTVXVXNRWlYxOWRHRjQ0UzZCUFREMjdpZjZ0QUppcXByMXRmWHhEdWpSNVJUaFFOYjVLdGE2Rm1GXzJ5ektOQ1VSamRadzBEMjFFNXFHSTF4TnNGS1ptLUl3a09FcTY0aVdPbldMYlBVY9IBtgFBVV95cUxPbHZRcUdlaXM0Y0MyX1dTS3BOMmgwRHBjXzFPRHJJRnZ2S1lMcVJ2el85azc4ZEVBMzVaOUw0NG9YQjFTcEVoVFhqcGRXM3IzZk93SlljU2RtbzM4bkRLaTNQMnllOUp0cC1FSTJXMG4tQlBQVnNSeXI0VjE2eWJUbWh0STZ4ODhNTC01UjQ2cURfLXdlY1UxVUl1c05FenZGUHVZQkxVT3FjV2VlSERjRjJJV0tQQQ"
+      ],
+      "skipped": "kaynak metni okunamadı"
+    },
+    {
+      "day": "2027-01-01",
+      "ids": [
+        "ig:17999381088051930"
+      ],
+      "kind": "duyuru",
+      "photos": [
+        "event:fc233945ac038ebb"
+      ],
+      "media": "18364947373267250",
+      "permalink": "https://www.instagram.com/p/DhpMHwDGZ-r/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2027-01-01/mycmoxzy/01.jpg",
+      "title": "@hyroxuk Instagram paylaşımı: NEW YEAR. NEW GOALS. NEW CHALLENGE.⚡️",
+      "headline": "HYROX Glasgow 10-14 Mart 2027'de yapılacak",
+      "eventName": "HYROX Glasgow",
+      "at": "2027-01-01T06:45:39.954Z",
+      "ig": "hyroxuk",
+      "tagged": [
+        "hyroxuk"
+      ],
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "HYROX GLASGOW",
+            "title": "HYROX Glasgow 10-14 Mart 2027'de yapılacak",
+            "subtitle": "HYROX UK, yeni yıl paylaşımında Glasgow yarışının tarihlerini duyurdu.",
+            "hl": "10-14 Mart"
+          }
+        ],
+        "caption": "HYROX Glasgow 10-14 Mart 2027'de yapılacak\nHYROX UK, 1 Ocak 2027'de paylaştığı yeni yıl mesajında Glasgow yarışının tarihlerini duyurdu.\n\nOrganizatör paylaşımında hem ilk kez HYROX parkuruna çıkacak sporculara hem de kişisel rekorunu geliştirmek isteyenlere seslendi.\n\nYarış 10-14 Mart 2027 tarihlerinde Glasgow'da yapılacak.\n\nMart ayında Glasgow'da HYROX parkuruna çıkmayı düşünüyor musunuz?\n\nKaynak: hyroxuk Instagram\nGörsel: @hyroxuk\n\n#hyroxglasgow #hyrox #hyroxturkiye #fonksiyonelantrenman #crossfit #glasgow #hibritportal",
+        "srcUrls": [
+          "https://www.instagram.com/reel/DhpKalXscHH/"
+        ],
+        "eventName": "HYROX Glasgow",
+        "country": "Birleşik Krallık",
+        "place": "Glasgow"
+      }
     }
   ],
   "daily": {
@@ -10930,11 +10976,13 @@
       "summarySent": true
     },
     "2027-01-01": {
-      "drafts": 0,
-      "approved": 0,
+      "drafts": 1,
+      "approved": 1,
       "rejected": 0,
-      "aiCalls": 2,
-      "usd": 0.01
+      "aiCalls": 10,
+      "usd": 0.141,
+      "free": 1,
+      "rejStreak": 0
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -10966,7 +11014,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2027-01-01T05:42:55.674Z",
+  "lastRunAt": "2027-01-01T06:42:36.574Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -11114,6 +11162,10 @@
     {
       "ev": "frenchthrowdown",
       "at": "2026-12-30T18:45:18.630Z"
+    },
+    {
+      "ev": "hyroxglasgow",
+      "at": "2027-01-01T06:45:39.955Z"
     }
   ],
   "pageSeen": {
@@ -11424,19 +11476,19 @@
       "t": "@frenchthrowdown Instagram paylaşımı: Thank you to all our affiliates for being part of our journey in 2026! ❤️",
       "u": "https://www.instagram.com/reel/DhnEcZQA_OI/",
       "first": "2026-12-31T12:40:07.080Z",
-      "n": 2,
+      "n": 3,
       "st": "",
       "why": "",
-      "last": "2026-12-31T18:44:30.137Z"
+      "last": "2027-01-01T06:44:18.899Z"
     },
     "ig:18127098980594467": {
       "t": "@crossfit Instagram paylaşımı: One week until it all begins.",
       "u": "https://www.instagram.com/p/DhnwfNJT5RZ/",
       "first": "2026-12-31T18:44:30.137Z",
-      "n": 1,
+      "n": 2,
       "st": "",
       "why": "",
-      "last": "2026-12-31T18:44:30.137Z"
+      "last": "2027-01-01T06:44:18.899Z"
     },
     "ig:18099542867181527": {
       "t": "@fareastthrowdown Instagram paylaşımı: HAPPY NEW YEAR FOLKS! 💙❄️",
@@ -11471,7 +11523,7 @@
       "day": "2026-12-31"
     },
     "metin:https://news.google.com/rss/articles/CBMisAFBVV95cUxQNkQ2SVJhS3dlM01vSGxOMC1YakJTc0hZQjNvQUtISVRBVkh4YWtXalQ3WXZDRFNCQkNxYXdZQnlTeEIxZ2FzNTVXVXNRWlYxOWRHRjQ0UzZCUFREMjdpZjZ0QUppcXByMXRmWHhEdWpSNVJUaFFOYjVLdGE2Rm1GXzJ5ektOQ1VSamRadzBEMjFFNXFHSTF4TnNGS1ptLUl3a09FcTY0aVdPbldMYlBVY9IBtgFBVV95cUxPbHZRcUdlaXM0Y0MyX1dTS3BOMmgwRHBjXzFPRHJJRnZ2S1lMcVJ2el85azc4ZEVBMzVaOUw0NG9YQjFTcEVoVFhqcGRXM3IzZk93SlljU2RtbzM4bkRLaTNQMnllOUp0cC1FSTJXMG4tQlBQVnNSeXI0VjE2eWJUbWh0STZ4ODhNTC01UjQ2cURfLXdlY1UxVUl1c05FenZGUHVZQkxVT3FjV2VlSERjRjJJV0tQQQ": {
-      "n": 1,
+      "n": 2,
       "day": "2027-01-01"
     },
     "metin:https://news.google.com/rss/articles/CBMiZEFVX3lxTFBKb2ZFbjBUWm1CdS1VcFNmcjhIRUx2VlJJTlZna0NDWmowVnJ4MnNiTWxEdko3X21HYmJlbXdoWGpaNmdxNVRDTkc2dlhvU0RJd3p0Mkd0ZnY5b3ZBMlFUQlEybFY": {

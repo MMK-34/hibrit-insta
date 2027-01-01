@@ -10544,24 +10544,11 @@
       "tagged": [
         "hyroxuk"
       ],
-      "audit": {
-        "slides": [
-          {
-            "type": "cover",
-            "kicker": "HYROX GLASGOW",
-            "title": "HYROX Glasgow 10-14 Mart 2027'de yapılacak",
-            "subtitle": "HYROX UK, yeni yıl paylaşımında Glasgow yarışının tarihlerini duyurdu.",
-            "hl": "10-14 Mart"
-          }
-        ],
-        "caption": "HYROX Glasgow 10-14 Mart 2027'de yapılacak\nHYROX UK, 1 Ocak 2027'de paylaştığı yeni yıl mesajında Glasgow yarışının tarihlerini duyurdu.\n\nOrganizatör paylaşımında hem ilk kez HYROX parkuruna çıkacak sporculara hem de kişisel rekorunu geliştirmek isteyenlere seslendi.\n\nYarış 10-14 Mart 2027 tarihlerinde Glasgow'da yapılacak.\n\nMart ayında Glasgow'da HYROX parkuruna çıkmayı düşünüyor musunuz?\n\nKaynak: hyroxuk Instagram\nGörsel: @hyroxuk\n\n#hyroxglasgow #hyrox #hyroxturkiye #fonksiyonelantrenman #crossfit #glasgow #hibritportal",
-        "srcUrls": [
-          "https://www.instagram.com/reel/DhpKalXscHH/"
-        ],
-        "eventName": "HYROX Glasgow",
-        "country": "Birleşik Krallık",
-        "place": "Glasgow"
-      }
+      "auditNote": [
+        "HYROX UK, yeni yıl paylaşımında Glasgow yarışının tarihlerini duyurdu.: 10-14 Mart 2027 tarihi ve SEC mekânı doğru; organizatörün sitesi ve SEC sayfası bu bilgiyi doğruluyor. Ancak tarihler 1 Ocak paylaşımından önce zaten yayımlanmıştı (SEC sayfası yaklaşık 69 gün önce yayımlanmıştı ve bilet"
+      ],
+      "audited": "kucuk_sorun",
+      "text": "HYROX Glasgow 10-14 Mart 2027'de yapılacak\nHYROX UK, 1 Ocak 2027'de paylaştığı yeni yıl mesajında Glasgow yarışının tarihlerini duyurdu.\n\nOrganizatör paylaşımında hem ilk kez HYROX parkuruna çıkacak sporculara hem de kişisel rekorunu geliştirmek isteyenlere seslendi.\n\nYarış 10-14 Mart 2027 tarihlerinde Glasgow'da yapılacak.\n\nMart ayında Glasgow'da HYROX parkuruna çıkmayı düşünüyor musunuz?\n\nKaynak: hyroxuk Instagram\nGörsel: @hyroxuk\n\n#hyroxglasgow #hyrox #hyroxturkiye #fonksiyonelantrenman #crossfit #glasgow #hibritportal"
     }
   ],
   "daily": {
@@ -10979,8 +10966,8 @@
       "drafts": 1,
       "approved": 1,
       "rejected": 0,
-      "aiCalls": 10,
-      "usd": 0.141,
+      "aiCalls": 12,
+      "usd": 0.291,
       "free": 1,
       "rejStreak": 0
     }
@@ -11014,7 +11001,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2027-01-01T06:42:36.574Z",
+  "lastRunAt": "2027-01-01T07:42:29.071Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

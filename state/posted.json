@@ -10648,25 +10648,20 @@
         "hyroxworld"
       ],
       "athlete": "Annie Reid",
-      "audit": {
-        "slides": [
-          {
-            "type": "cover",
-            "kicker": "HYROX DÜNYA ŞAMPİYONASI",
-            "title": "75 yaşında yeniden HYROX Dünya Şampiyonası'na gidiyor",
-            "hl": "75 yaşında"
-          }
-        ],
-        "caption": "75 yaşındaki sporcu yeniden HYROX Dünya Şampiyonası'nda yarışacak\nİngiltere'den Annie Reid, Haziran 2027'de Hong Kong'da yapılacak şampiyonaya ikinci kez katılma hakkı kazandı.\n\nReid, 2026 şampiyonasında Stockholm'de 12. sırada yer aldı. Antrenmanlarını sürdürdü, aralık başında Londra'daki bir HYROX yarışına katıldı. Aralıkta 2027 için hak kazandığını öğrendi; günler sonra ise yarışıp yarışmayacağı soruldu.\n\nSuffolk'un Lavenham kasabasında çalışan Reid, HYROX'a birkaç yıl önce başladı. Ocak ayında Manchester'da yarışarak dünya şampiyonasında da yer almayı deneyecek.\n\nHYROX, koşu bölümleriyle egzersiz istasyonlarını birleştiren bir fitness yarışı.\n\nSiz HYROX'a hangi yaşta başladınız?\n\nYarışın Instagram hesabı: @hyroxworld\n\nKaynak: 懂球帝\nGörsel: Sports\n\n#hyroxworldchampionships #hyrox #hyroxturkiye #fonksiyonelantrenman #crossfit #hongkong #hibritportal",
-        "srcUrls": [
-          "https://m.dongqiudi.com/tr/news/575711",
-          "https://sports.yahoo.com/general/articles/woman-75-gets-second-world-064858916.html",
-          "https://www.bbc.com/news/articles/c862pyyy23e0o"
-        ],
-        "eventName": "HYROX World Championships",
-        "country": "Hong Kong",
-        "place": "Hong Kong"
-      }
+      "auditNote": [
+        "Reid, 2026 şampiyonasında Stockholm'de 12. sırada yer aldı. ... aralık başında Londra'daki bir HYROX yarışına katıldı. ... Suffolk'un Lavenham kasabasında çalış: Araç sınırı yüzünden yalnızca kaynakların başlangıç kısmını okuyabildim. Dongqiudi'nin özeti postun ana iddiasını doğruluyor: 75 yaşındaki Annie Reid Haziran 2027'de Hong Kong'da düzenlenecek şampiyonaya gidiyor. Yahoo h",
+        "Aralıkta 2027 için hak kazandığını öğrendi; günler sonra ise yarışıp yarışmayacağı soruldu. ... Ocak ayında Manchester'da yarışarak dünya şampiyonasında da yer : Bu cümleler belirsiz ve kendi içinde tutarsız görünüyor. Reid'in zaten hak kazandığı söyleniyor, ardından Manchester'da yarışarak şampiyonaya girmeyi 'deneyeceği' yazılıyor. Yarışıp yarışmayacağını kimin sorduğu da belli"
+      ],
+      "audited": "kucuk_sorun",
+      "text": "75 yaşındaki sporcu yeniden HYROX Dünya Şampiyonası'nda yarışacak\nİngiltere'den Annie Reid, Haziran 2027'de Hong Kong'da yapılacak şampiyonaya ikinci kez katılma hakkı kazandı.\n\nReid, 2026 şampiyonasında Stockholm'de 12. sırada yer aldı. Antrenmanlarını sürdürdü, aralık başında Londra'daki bir HYROX yarışına katıldı. Aralıkta 2027 için hak kazandığını öğrendi; günler sonra ise yarışıp yarışmayacağı soruldu.\n\nSuffolk'un Lavenham kasabasında çalışan Reid, HYROX'a birkaç yıl önce başladı. Ocak ayında Manchester'da yarışarak dünya şampiyonasında da yer almayı deneyecek.\n\nHYROX, koşu bölümleriyle egzersiz istasyonlarını birleştiren bir fitness yarışı.\n\nSiz HYROX'a hangi yaşta başladınız?\n\nYarışın Instagram hesabı: @hyroxworld\n\nKaynak: 懂球帝\nGörsel: Sports\n\n#hyroxworldchampionships #hyrox #hyroxturkiye #fonksiyonelantrenman #crossfit #hongkong #hibritportal"
+    },
+    {
+      "day": "2027-01-02",
+      "ids": [
+        "ig:18427832620087707",
+        "ig:18435690874153516"
+      ],
+      "skipped": "doğrulama"
     }
   ],
   "daily": {
@@ -11091,11 +11086,11 @@
       "summarySent": true
     },
     "2027-01-02": {
-      "drafts": 2,
+      "drafts": 3,
       "approved": 1,
-      "rejected": 1,
-      "aiCalls": 22,
-      "usd": 0.263,
+      "rejected": 2,
+      "aiCalls": 26,
+      "usd": 0.575,
       "rejStreak": 0,
       "prechecked": 2
     }
@@ -11129,7 +11124,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2027-01-02T11:42:16.874Z",
+  "lastRunAt": "2027-01-02T12:42:36.518Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -11622,37 +11617,57 @@
       "t": "@frenchthrowdown Instagram paylaşımı: NEW YEAR, NEW GOAL 🔥",
       "u": "https://www.instagram.com/reel/DhpvW0Cg-jC/",
       "first": "2027-01-01T12:44:11.900Z",
-      "n": 3,
+      "n": 4,
       "st": "",
       "why": "",
-      "last": "2027-01-02T06:44:33.795Z"
+      "last": "2027-01-02T12:44:25.206Z"
     },
     "ig:18360741586267540": {
       "t": "@lowlandsthrowdown Instagram paylaşımı: 2027. MAKE IT YOUR YEAR. 🔥",
       "u": "https://www.instagram.com/reel/DhpyPA4t0rq/",
       "first": "2027-01-01T12:44:11.900Z",
-      "n": 3,
+      "n": 4,
       "st": "",
       "why": "",
-      "last": "2027-01-02T06:44:33.795Z"
+      "last": "2027-01-02T12:44:25.206Z"
     },
     "ig:17973156351228436": {
       "t": "@crossfit Instagram paylaşımı: Time to start recruiting your friends. 👀",
       "u": "https://www.instagram.com/p/DhqcupLz54S/",
       "first": "2027-01-01T18:44:35.798Z",
-      "n": 2,
+      "n": 3,
       "st": "",
       "why": "",
-      "last": "2027-01-02T06:44:33.795Z"
+      "last": "2027-01-02T12:44:25.206Z"
     },
     "ig:18130611827473730": {
       "t": "@crossfit Instagram paylaşımı: Can you hear the Open? ⁣",
       "u": "https://www.instagram.com/reel/Dhq8f-FBt27/",
       "first": "2027-01-02T06:44:33.795Z",
-      "n": 1,
+      "n": 2,
       "st": "",
       "why": "",
-      "last": "2027-01-02T06:44:33.795Z"
+      "last": "2027-01-02T12:44:25.206Z"
+    },
+    "ig:18427832620087707": {
+      "t": "@fareastthrowdown Instagram paylaşımı: You read that right, this year, Far East Throwdown will be qualifying THREE Men, THREE Women, and ONE Team to the CrossFi",
+      "u": "https://www.instagram.com/reel/DhsHAWCT1XD/",
+      "first": "2027-01-02T12:44:25.206Z",
+      "n": 1,
+      "st": "tekrar",
+      "why": "tekrar: factsOk=false: zaten paylaşıldı",
+      "last": "2027-01-02T12:44:25.206Z",
+      "at": "2027-01-02T12:44:32.637Z"
+    },
+    "ig:18435690874153516": {
+      "t": "@fareastthrowdown Instagram paylaşımı: You read that right, this year, Far East Throwdown will be qualifying THREE Men, THREE Women, and ONE Team to the CrossFi",
+      "u": "https://www.instagram.com/reel/DhsGl0TzVl7/",
+      "first": "2027-01-02T12:44:25.206Z",
+      "n": 1,
+      "st": "tekrar",
+      "why": "tekrar: factsOk=false: zaten paylaşıldı",
+      "last": "2027-01-02T12:44:25.206Z",
+      "at": "2027-01-02T12:44:32.637Z"
     }
   },
   "retries": {

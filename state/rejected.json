@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-28T05:45:11.059Z",
-    "title": "HYROX Challenger 15: Everything you need to know about the new format",
-    "url": "https://www.redbull.com/nz-en/hyrox-challenger-15-format-explained",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "süzgeç",
-        "item": "süzgeç",
-        "note": "yarış kategorisi adları yazılmış (Beginner, Scaled, Advanced vb.): kategori adlarını tamamen çıkar"
-      }
-    ]
-  },
-  {
     "at": "2026-11-28T05:45:16.007Z",
     "title": "This Is The Strength Training Sweet Spot For Longevity, From A 30-Year Harvard Study",
     "url": "https://health.yahoo.com/wellness/fitness/exercise/articles/strength-training-sweet-spot-longevity-113800532.html",
@@ -4251,6 +4238,19 @@
         "model": "ön eleme",
         "item": "ön eleme",
         "note": "Haber finansal hedef ve büyüme istatistiği içeriyor ancak sporcuya yönelik somut yarış tarihi, yer, kayıt, sonuç veya kural bilgisi sunmuyor; kurumsal/ekonomik haber niteliğinde ve kaynak ikinci el bi"
+      }
+    ]
+  },
+  {
+    "at": "2027-01-02T12:44:32.461Z",
+    "title": "@fareastthrowdown Instagram paylaşımı: You read that right, this year, Far East Throwdown will be qualifying THREE Men, THREE Women, and ONE Team to the CrossFit Games.",
+    "url": "https://www.instagram.com/reel/DhsHAWCT1XD/",
+    "kind": "duyuru",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "tekrar",
+        "note": "factsOk=false: zaten paylaşıldı"
       }
     ]
   }

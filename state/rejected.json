@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-27T17:45:06.182Z",
-    "title": "» İstanbul bir kez daha olimpiyata talip",
-    "url": "https://10haber.net/spor/istanbul-bir-kez-daha-olipiyata-talip-758609/",
-    "kind": "duyuru",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-28T05:45:03.250Z",
     "title": "Spartan Race returns to Newberry",
     "url": "https://www.newberryobserver.com/news/81978/spartan-race-returns-to-newberry-3/amp",
@@ -4251,6 +4238,19 @@
         "model": "yazar",
         "item": "kaynak",
         "note": "factsOk=false: Tek dayanak 2018 tarihli bir rekoru aktaran doğrulanmamış bir Instagram paylaşımı; güncel haber değeri yok ve rekorun hala geçerli olduğu resmi Guinness kaynağından doğrulanamadı."
+      }
+    ]
+  },
+  {
+    "at": "2027-01-02T07:43:04.078Z",
+    "title": "Türkiye triatlonda olimpiyat madalyasına odaklandı",
+    "url": "https://www.triatlon.org.tr/turkiye-triatlonda-olimpiyat-madalyasina-odaklandi-1588.html",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "ön eleme",
+        "item": "ön eleme",
+        "note": "Triatlon federasyonunun hedef ve planlarını anlatan basın toplantısı haberi; kapsam dışı (triatlon federasyonu hedefleri, somut yarış tarihi/sonucu yok) ve kurum haberi niteliğinde."
       }
     ]
   }

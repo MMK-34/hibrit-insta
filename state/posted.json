@@ -10662,6 +10662,45 @@
         "ig:18435690874153516"
       ],
       "skipped": "doğrulama"
+    },
+    {
+      "day": "2027-01-02",
+      "ids": [
+        "ig:18360758521265010"
+      ],
+      "kind": "duyuru",
+      "photos": [
+        "cizim:halka"
+      ],
+      "media": "17963598402322789",
+      "permalink": "https://www.instagram.com/p/DhsusGToI7S/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2027-01-02/myelf022/01.jpg",
+      "title": "@bulgariathrowdown Instagram paylaşımı: Invited in December?",
+      "headline": "Bulgaria Throwdown'da aralık davetlilerinin kayıt süresi 6 Ocak'a uzatıldı",
+      "eventName": "Bulgaria Throwdown",
+      "at": "2027-01-02T15:45:28.355Z",
+      "ig": "bulgariathrowdown",
+      "tagged": [
+        "bulgariathrowdown"
+      ],
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "BULGARIA THROWDOWN",
+            "title": "Bulgaria Throwdown'da aralık davetlilerinin kayıt süresi 6 Ocak'a uzatıldı",
+            "subtitle": "İlk turda seçilmeyen sporculara 2. tur davetleri gönderiliyor, bu turda son kayıt 10 Ocak. Etkinlik 2-4 Nisan 2027'de Sofya'da.",
+            "hl": "6 Ocak"
+          }
+        ],
+        "caption": "Bulgaria Throwdown'da aralık davetlileri için kayıt 6 Ocak'a uzatıldı\nOrganizatör, tatil dönemini gerekçe göstererek aralıkta davet alan sporculara ek süre tanıdı ve 2. tur davetlerini göndermeye başladı.\n\nAralıkta davet alanlar için son kayıt tarihi 6 Ocak 2027. Ocakta davet alanlar ise 2. tur sporcularıdır: bu davetler ilk turda seçilmeyen sporculara gidiyor ve son kayıt tarihi 10 Ocak 2027.\n\nHer 2 son tarih de Sofya saatiyle 23.59'da sona eriyor. Bu, Türkiye saatiyle 7 Ocak ve 11 Ocak 00.59'a denk geliyor. Kaydını tamamlamış sporcuların yapması gereken bir şey yok; hangi son tarihin kendisine ait olduğundan emin olmayanlar organizatöre mesaj gönderebilir.\n\nBulgaria Throwdown 2027, 2-4 Nisan 2027'de Sofya'daki ASICS Arena'da yapılacak.\n\nBulgaria Throwdown için davetiniz aralıkta mı, ocakta mı geldi?\n\nReklam / Tanıtım\n\nYarışın Instagram hesabı: @bulgariathrowdown\n\nKaynak: bulgariathrowdown Instagram\n\n#bulgariathrowdown #btd2027 #crossfit #fonksiyonelantrenman #sofya #hibritportal",
+        "srcUrls": [
+          "https://www.instagram.com/p/Dhsfw63q3mT/"
+        ],
+        "eventName": "Bulgaria Throwdown",
+        "country": "Bulgaristan",
+        "place": "Sofya"
+      }
     }
   ],
   "daily": {
@@ -11086,11 +11125,11 @@
       "summarySent": true
     },
     "2027-01-02": {
-      "drafts": 3,
-      "approved": 1,
+      "drafts": 4,
+      "approved": 2,
       "rejected": 2,
-      "aiCalls": 28,
-      "usd": 0.581,
+      "aiCalls": 37,
+      "usd": 0.724,
       "rejStreak": 0,
       "prechecked": 2
     }
@@ -11124,7 +11163,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2027-01-02T14:42:32.988Z",
+  "lastRunAt": "2027-01-02T15:42:33.507Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -11668,6 +11707,25 @@
       "why": "tekrar: factsOk=false: zaten paylaşıldı",
       "last": "2027-01-02T12:44:25.206Z",
       "at": "2027-01-02T12:44:32.637Z"
+    },
+    "ig:18061654433662441": {
+      "t": "@athensthrowdown Instagram paylaşımı: Here is everything you need to know for the Individual Online Qualifiers:",
+      "u": "https://www.instagram.com/p/DhspkxJiXGw/",
+      "first": "2027-01-02T15:43:43.169Z",
+      "n": 1,
+      "st": "",
+      "why": "",
+      "last": "2027-01-02T15:43:43.169Z"
+    },
+    "ig:18360758521265010": {
+      "t": "@bulgariathrowdown Instagram paylaşımı: Invited in December?",
+      "u": "https://www.instagram.com/p/Dhsfw63q3mT/",
+      "first": "2027-01-02T15:43:43.169Z",
+      "n": 1,
+      "st": "yayında",
+      "why": "",
+      "last": "2027-01-02T15:43:43.169Z",
+      "at": "2027-01-02T15:45:28.490Z"
     }
   },
   "retries": {

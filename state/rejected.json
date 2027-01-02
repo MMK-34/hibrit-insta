@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-28T05:45:03.250Z",
-    "title": "Spartan Race returns to Newberry",
-    "url": "https://www.newberryobserver.com/news/81978/spartan-race-returns-to-newberry-3/amp",
-    "kind": "hikaye",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-28T05:45:11.059Z",
     "title": "HYROX Challenger 15: Everything you need to know about the new format",
     "url": "https://www.redbull.com/nz-en/hyrox-challenger-15-format-explained",
@@ -4251,6 +4238,19 @@
         "model": "ön eleme",
         "item": "ön eleme",
         "note": "Triatlon federasyonunun hedef ve planlarını anlatan basın toplantısı haberi; kapsam dışı (triatlon federasyonu hedefleri, somut yarış tarihi/sonucu yok) ve kurum haberi niteliğinde."
+      }
+    ]
+  },
+  {
+    "at": "2027-01-02T10:43:15.658Z",
+    "title": "HYROX 2025-2026 sezonunu 2,2 milyon katılımcıyla kapatmayı, 2027'de 2,5 milyona ulaşmayı hedefliyor",
+    "url": "https://m.dongqiudi.com/tr/news/574787",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "ön eleme",
+        "item": "ön eleme",
+        "note": "Haber finansal hedef ve büyüme istatistiği içeriyor ancak sporcuya yönelik somut yarış tarihi, yer, kayıt, sonuç veya kural bilgisi sunmuyor; kurumsal/ekonomik haber niteliğinde ve kaynak ikinci el bi"
       }
     ]
   }

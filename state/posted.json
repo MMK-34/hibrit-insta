@@ -10616,6 +10616,14 @@
         "page:https://www.triatlon.org.tr/turkiye-triatlonda-olimpiyat-madalyasina-odaklandi-1588.html"
       ],
       "skipped": "ön eleme"
+    },
+    {
+      "day": "2027-01-02",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMiT0FVX3lxTE12dmo4WHZrMnprRGlHNVE4dnJKOFZVaGpuNVgybkdta3hvcEtmUENZN2Mta0I3RmgzT2dLUlJTSTZTanVlRGtzQ2RDbGg0eVE",
+        "CBMiT0FVX3lxTE12dmo4WHZrMnprRGlHNVE4dnJKOFZVaGpuNVgybkdta3hvcEtmUENZN2Mta0I3RmgzT2dLUlJTSTZTanVlRGtzQ2RDbGg0eVE"
+      ],
+      "skipped": "ön eleme"
     }
   ],
   "daily": {
@@ -11043,10 +11051,10 @@
       "drafts": 1,
       "approved": 0,
       "rejected": 1,
-      "aiCalls": 8,
-      "usd": 0.1,
+      "aiCalls": 10,
+      "usd": 0.105,
       "rejStreak": 1,
-      "prechecked": 1
+      "prechecked": 2
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -11078,7 +11086,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2027-01-02T09:41:18.704Z",
+  "lastRunAt": "2027-01-02T10:42:38.389Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

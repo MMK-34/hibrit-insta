@@ -1,15 +1,15 @@
 {
-  "updated": "2027-01-02T09:41:18.375Z",
+  "updated": "2027-01-02T10:42:37.870Z",
   "sources": {
     "circle21": {
       "ok": true,
       "count": 112,
-      "fetchedAt": "2027-01-02T09:41:13.755Z"
+      "fetchedAt": "2027-01-02T10:41:00.981Z"
     },
     "hyrox": {
-      "ok": false,
-      "error": "hyrox takvimi: hiçbir kaynaktan veri yok",
-      "fetchedAt": "2027-01-02T09:41:18.371Z"
+      "ok": true,
+      "count": 123,
+      "fetchedAt": "2027-01-02T10:42:37.864Z"
     }
   },
   "items": [
@@ -26,8 +26,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-washington-d-c",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-washington-d-c"
     },
     {
       "id": "hyrox-2026-acapulco",
@@ -42,8 +41,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-acapulco",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-acapulco"
     },
     {
       "id": "hyrox-2026-santa-cruz-de-tenerife",
@@ -58,8 +56,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-santa-cruz-de-tenerife",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-santa-cruz-de-tenerife"
     },
     {
       "id": "hyrox-2026-athens",
@@ -74,8 +71,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-athens",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-athens"
     },
     {
       "id": "hyrox-2026-beijing",
@@ -90,8 +86,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-beijing",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-beijing"
     },
     {
       "id": "hyrox-2026-maastricht",
@@ -106,8 +101,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-maastricht",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-maastricht"
     },
     {
       "id": "hyrox-2026-mumbai",
@@ -122,8 +116,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-mumbai",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-mumbai"
     },
     {
       "id": "hyrox-2026-salt-lake-city",
@@ -138,8 +131,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-salt-lake-city",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-salt-lake-city"
     },
     {
       "id": "hyrox-2026-izmir",
@@ -154,8 +146,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-izmir",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-izmir"
     },
     {
       "id": "hyrox-2026-rome",
@@ -170,8 +161,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-rome",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-rome"
     },
     {
       "id": "hyrox-2026-oslo",
@@ -186,8 +176,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-oslo",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-oslo"
     },
     {
       "id": "hyrox-2026-bordeaux",
@@ -202,8 +191,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-bordeaux",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-bordeaux"
     },
     {
       "id": "hyrox-2026-toronto",
@@ -218,8 +206,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-toronto",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-toronto"
     },
     {
       "id": "hyrox-2026-karlsruhe",
@@ -234,8 +221,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-karlsruhe",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-karlsruhe"
     },
     {
       "id": "hyrox-2026-boston",
@@ -250,8 +236,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-boston",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-boston"
     },
     {
       "id": "hyrox-2026-geneva",
@@ -266,8 +251,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-geneva",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-geneva"
     },
     {
       "id": "hyrox-2026-gdansk",
@@ -282,8 +266,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-gdansk",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-gdansk"
     },
     {
       "id": "hyrox-2026-valencia",
@@ -298,8 +281,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-valencia",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-valencia"
     },
     {
       "id": "hyrox-2026-sao-paulo",
@@ -314,8 +296,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-sao-paulo",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-sao-paulo"
     },
     {
       "id": "hyrox-2026-budapest",
@@ -330,8 +311,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-budapest",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-budapest"
     },
     {
       "id": "hyrox-2026-tampa",
@@ -346,8 +326,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-tampa",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-tampa"
     },
     {
       "id": "hyrox-2026-abu-dhabi",
@@ -362,8 +341,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-abu-dhabi",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-abu-dhabi"
     },
     {
       "id": "hyrox-2026-birmingham",
@@ -378,8 +356,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-birmingham",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-birmingham"
     },
     {
       "id": "hyrox-2026-hamburg",
@@ -394,8 +371,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-hamburg",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-hamburg"
     },
     {
       "id": "hyrox-2026-mexico-city",
@@ -410,8 +386,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-mexico-city",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-mexico-city"
     },
     {
       "id": "hyrox-2026-nice",
@@ -426,8 +401,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-nice",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-nice"
     },
     {
       "id": "battle-of-anatolia-2026-11",
@@ -483,8 +457,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-dublin",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-dublin"
     },
     {
       "id": "hyrox-2026-barcelona",
@@ -499,8 +472,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-barcelona",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-barcelona"
     },
     {
       "id": "hyrox-2026-duesseldorf",
@@ -515,8 +487,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-duesseldorf",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-duesseldorf"
     },
     {
       "id": "hyrox-2026-denver",
@@ -531,8 +502,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-denver",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-denver"
     },
     {
       "id": "hyrox-2026-seoul",
@@ -547,8 +517,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-seoul",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-seoul"
     },
     {
       "id": "hyrox-2026-cairo",
@@ -563,8 +532,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-cairo",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-cairo"
     },
     {
       "id": "athens-throwdown-2026-11",
@@ -593,8 +561,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-dallas",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-dallas"
     },
     {
       "id": "hyrox-2026-poznan",
@@ -609,8 +576,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-poznan",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-poznan"
     },
     {
       "id": "hyrox-2026-guangzhou",
@@ -625,8 +591,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-guangzhou",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-guangzhou"
     },
     {
       "id": "hyrox-2026-rio-de-janeiro",
@@ -641,8 +606,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-rio-de-janeiro",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-rio-de-janeiro"
     },
     {
       "id": "hyrox-2026-utrecht",
@@ -657,8 +621,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-utrecht",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-utrecht"
     },
     {
       "id": "hyrox-2026-johannesburg",
@@ -673,8 +636,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-johannesburg",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-johannesburg"
     },
     {
       "id": "hyrox-2026-singapore",
@@ -689,8 +651,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-singapore",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-singapore"
     },
     {
       "id": "hyrox-2026-gujarat",
@@ -705,22 +666,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-gujarat",
-      "stale": true
-    },
-    {
-      "id": "ida-ultra-maratonu-2026-11",
-      "name": "10. Kar Spor İda Ultra Maratonu",
-      "type": "trail",
-      "city": "Edremit, Balıkesir",
-      "country": "Türkiye",
-      "startDate": "2026-11-27",
-      "endDate": "2026-11-29",
-      "status": "confirmed",
-      "url": "https://idaultra.com/",
-      "source": "manual",
-      "sourceUrl": "https://www.passtiming.org/etkinlikler",
-      "eventSlug": null
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-gujarat"
     },
     {
       "id": "hyrox-2026-dubai",
@@ -735,8 +681,21 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-dubai",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-dubai"
+    },
+    {
+      "id": "ida-ultra-maratonu-2026-11",
+      "name": "10. Kar Spor İda Ultra Maratonu",
+      "type": "trail",
+      "city": "Edremit, Balıkesir",
+      "country": "Türkiye",
+      "startDate": "2026-11-27",
+      "endDate": "2026-11-29",
+      "status": "confirmed",
+      "url": "https://idaultra.com/",
+      "source": "manual",
+      "sourceUrl": "https://www.passtiming.org/etkinlikler",
+      "eventSlug": null
     },
     {
       "id": "hyrox-youngstars-utrecht-2026-11",
@@ -806,8 +765,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-london",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-london"
     },
     {
       "id": "hyrox-london-excel-2026-12",
@@ -836,8 +794,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-anaheim",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-anaheim"
     },
     {
       "id": "hyrox-2026-milan",
@@ -852,8 +809,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-milan",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-milan"
     },
     {
       "id": "wodapalooza-mexico-2026-12",
@@ -867,6 +823,21 @@
       "status": "confirmed",
       "url": "https://socal.wodapalooza.com/",
       "source": "https://socal.wodapalooza.com/"
+    },
+    {
+      "id": "hyrox-2026-sanya",
+      "name": "HYROX Sanya 2026",
+      "eventSlug": null,
+      "type": "hyrox",
+      "city": "Sanya",
+      "country": "China",
+      "startDate": "2026-12-05",
+      "endDate": "2026-12-06",
+      "localDate": true,
+      "status": "confirmed",
+      "url": "https://hyrox.com/find-my-race/",
+      "source": "hyrox",
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-sanya"
     },
     {
       "id": "st-nicholas-yari-maratonu-2026-12",
@@ -883,22 +854,6 @@
       "eventSlug": null
     },
     {
-      "id": "hyrox-2026-sanya",
-      "name": "HYROX Sanya 2026",
-      "eventSlug": null,
-      "type": "hyrox",
-      "city": "Sanya",
-      "country": "China",
-      "startDate": "2026-12-05",
-      "endDate": "2026-12-06",
-      "localDate": true,
-      "status": "confirmed",
-      "url": "https://hyrox.com/find-my-race/",
-      "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-sanya",
-      "stale": true
-    },
-    {
       "id": "hyrox-2026-nashville",
       "name": "HYROX Nashville 2026",
       "eventSlug": null,
@@ -911,8 +866,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-nashville",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-nashville"
     },
     {
       "id": "hyrox-2026-melbourne",
@@ -927,8 +881,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-melbourne",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-melbourne"
     },
     {
       "id": "hyrox-2026-frankfurt",
@@ -943,8 +896,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-frankfurt",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-frankfurt"
     },
     {
       "id": "hyrox-2026-stockholm",
@@ -959,8 +911,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-stockholm",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-stockholm"
     },
     {
       "id": "hyrox-2026-kuala-lumpur",
@@ -975,8 +926,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-kuala-lumpur",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-kuala-lumpur"
     },
     {
       "id": "hyrox-2026-paris",
@@ -991,8 +941,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-paris",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-paris"
     },
     {
       "id": "mersin-maratonu-2026-12",
@@ -1021,8 +970,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-vancouver",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-vancouver"
     },
     {
       "id": "hyrox-2026-ghent",
@@ -1037,8 +985,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-ghent",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-ghent"
     },
     {
       "id": "hyrox-2026-helsinki",
@@ -1053,8 +1000,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2026-helsinki",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2026-helsinki"
     },
     {
       "id": "runnight-aydos-2026-12",
@@ -1168,8 +1114,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-hong-kong",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-hong-kong"
     },
     {
       "id": "crossfit-open-2027-01",
@@ -1430,6 +1375,21 @@
       "website": "shapesmiths.com"
     },
     {
+      "id": "hyrox-2027-greater-noida",
+      "name": "HYROX Greater Noida 2027",
+      "eventSlug": null,
+      "type": "hyrox",
+      "city": "Greater Noida",
+      "country": "India",
+      "startDate": "2027-01-16",
+      "endDate": "2027-01-17",
+      "localDate": true,
+      "status": "confirmed",
+      "url": "https://hyrox.com/find-my-race/",
+      "source": "hyrox",
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-greater-noida"
+    },
+    {
       "id": "runtostars-winter-2027-01",
       "name": "RunToStars Winter",
       "type": "trail",
@@ -1444,22 +1404,6 @@
       "eventSlug": null
     },
     {
-      "id": "hyrox-2027-greater-noida",
-      "name": "HYROX Greater Noida 2027",
-      "eventSlug": null,
-      "type": "hyrox",
-      "city": "Greater Noida",
-      "country": "India",
-      "startDate": "2027-01-16",
-      "endDate": "2027-01-17",
-      "localDate": true,
-      "status": "confirmed",
-      "url": "https://hyrox.com/find-my-race/",
-      "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-greater-noida",
-      "stale": true
-    },
-    {
       "id": "hyrox-2027-manchester",
       "name": "HYROX Manchester 2027",
       "eventSlug": null,
@@ -1472,8 +1416,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-manchester",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-manchester"
     },
     {
       "id": "hyrox-2027-osaka",
@@ -1488,8 +1431,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-osaka",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-osaka"
     },
     {
       "id": "hyrox-auckland-2027-01",
@@ -1517,8 +1459,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-amsterdam",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-amsterdam"
     },
     {
       "id": "hyrox-beijing-2027-01",
@@ -1581,8 +1522,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-verona",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-verona"
     },
     {
       "id": "circle21-4bb103de-a98e-4a25-a7ca-2029abd65017",
@@ -1703,8 +1643,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-toulouse",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-toulouse"
     },
     {
       "id": "hyrox-2027-auckland",
@@ -1719,8 +1658,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-auckland",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-auckland"
     },
     {
       "id": "circle21-9c53d12f-af2f-46a6-83dd-3afaf9cdc7c0",
@@ -1755,8 +1693,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-bilbao",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-bilbao"
     },
     {
       "id": "circle21-693578ce-5a5a-43de-9235-57ea09468ee7",
@@ -1965,8 +1902,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-bangkok",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-bangkok"
     },
     {
       "id": "hyrox-2027-chicago",
@@ -1981,8 +1917,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-chicago",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-chicago"
     },
     {
       "id": "circle21-cfe7cd92-5930-4d8c-9274-2ce5292f3b33",
@@ -2019,8 +1954,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-basel",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-basel"
     },
     {
       "id": "hyrox-2027-cancun",
@@ -2035,8 +1969,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-cancun",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-cancun"
     },
     {
       "id": "crossfit-open-2027-02",
@@ -2065,8 +1998,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-katowice",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-katowice"
     },
     {
       "id": "hyrox-2027-vienna",
@@ -2081,8 +2013,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-vienna",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-vienna"
     },
     {
       "id": "circle21-82a812ee-f713-4dcf-96f5-592fa08cc700",
@@ -2161,8 +2092,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-phoenix",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-phoenix"
     },
     {
       "id": "hyrox-2027-shanghai",
@@ -2177,8 +2107,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-shanghai",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-shanghai"
     },
     {
       "id": "circle21-2324f922-b19b-4497-8113-4d82d16756d4",
@@ -2242,8 +2171,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-mechelen",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-mechelen"
     },
     {
       "id": "circle21-00c74433-558d-45b6-8159-11aebf62510a",
@@ -2325,8 +2253,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-hanoi",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-hanoi"
     },
     {
       "id": "hyrox-2027-santiago",
@@ -2341,8 +2268,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-santiago",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-santiago"
     },
     {
       "id": "hyrox-2027-glasgow",
@@ -2357,8 +2283,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-glasgow",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-glasgow"
     },
     {
       "id": "wodapalooza-2027-03",
@@ -2387,8 +2312,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-taipei",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-taipei"
     },
     {
       "id": "hyrox-2027-las-vegas",
@@ -2403,8 +2327,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-las-vegas",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-las-vegas"
     },
     {
       "id": "circle21-4d1c63f6-3d1e-48ab-aab5-1d0325f2c845",
@@ -2546,8 +2469,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-madrid",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-madrid"
     },
     {
       "id": "hyrox-2027-buenos-aires",
@@ -2562,8 +2484,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-buenos-aires",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-buenos-aires"
     },
     {
       "id": "hyrox-2027-guadalajara",
@@ -2578,8 +2499,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-guadalajara",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-guadalajara"
     },
     {
       "id": "circle21-10f7e594-b962-41fa-b41b-780097f69ca3",
@@ -2676,8 +2596,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-cape-town",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-cape-town"
     },
     {
       "id": "hyrox-2027-copenhagen",
@@ -2692,8 +2611,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-copenhagen",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-copenhagen"
     },
     {
       "id": "hyrox-2027-miami",
@@ -2708,8 +2626,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-miami",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-miami"
     },
     {
       "id": "hyrox-miami-beach-2027-03",
@@ -2737,8 +2654,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-brisbane",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-brisbane"
     },
     {
       "id": "hyrox-2027-rotterdam",
@@ -2753,8 +2669,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-rotterdam",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-rotterdam"
     },
     {
       "id": "hyrox-2027-houston",
@@ -2769,8 +2684,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-houston",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-houston"
     },
     {
       "id": "crossfit-semifinals-2027-04",
@@ -2821,8 +2735,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-bari",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-bari"
     },
     {
       "id": "circle21-60b0942a-2abb-475c-bd21-7d043e1885f6",
@@ -2880,8 +2793,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-warsaw",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-warsaw"
     },
     {
       "id": "hyrox-2027-cologne",
@@ -2896,8 +2808,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-cologne",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-cologne"
     },
     {
       "id": "hyrox-2027-paris",
@@ -2912,8 +2823,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-paris",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-paris"
     },
     {
       "id": "hyrox-paris-grand-palais-2027-04",
@@ -2962,8 +2872,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-malaga",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-malaga"
     },
     {
       "id": "circle21-dbcb3178-6c1f-4750-aaf1-a9cb849080cf",
@@ -3044,8 +2953,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-nagoya",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-nagoya"
     },
     {
       "id": "hyrox-2027-helsinki",
@@ -3060,8 +2968,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-helsinki",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-helsinki"
     },
     {
       "id": "hyrox-2027-monterrey",
@@ -3076,8 +2983,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-monterrey",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-monterrey"
     },
     {
       "id": "athens-throwdown-2027-04",
@@ -3235,8 +3141,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-ottawa",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-ottawa"
     },
     {
       "id": "hyrox-2027-atlanta",
@@ -3251,8 +3156,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-atlanta",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-atlanta"
     },
     {
       "id": "circle21-e1d270b1-cb01-4f38-a51b-49379634edb2",
@@ -3374,8 +3278,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-london",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-london"
     },
     {
       "id": "circle21-53e02c30-e9dc-4aa1-8367-d074ef549d93",
@@ -3461,8 +3364,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-krakow",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-krakow"
     },
     {
       "id": "hyrox-2027-minneapolis",
@@ -3477,8 +3379,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-minneapolis",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-minneapolis"
     },
     {
       "id": "circle21-84c7aa7a-3a14-4b00-b6cc-05a7e3137a39",
@@ -3536,8 +3437,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-sao-paulo",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-sao-paulo"
     },
     {
       "id": "hyrox-sao-paulo-ii-2027-05",
@@ -3565,8 +3465,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-lyon",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-lyon"
     },
     {
       "id": "circle21-6edcdf3f-e25d-473a-9e83-b070cb50e2b6",
@@ -3603,8 +3502,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-incheon",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-incheon"
     },
     {
       "id": "hyrox-2027-san-diego",
@@ -3619,8 +3517,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-san-diego",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-san-diego"
     },
     {
       "id": "circle21-264da0f4-4f81-471e-a3d1-5ebfe8820e49",
@@ -3657,8 +3554,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-singapore",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-singapore"
     },
     {
       "id": "hyrox-shanghai-2027-05",
@@ -3770,8 +3666,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-bengaluru",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-bengaluru"
     },
     {
       "id": "hyrox-2027-cardiff",
@@ -3786,8 +3681,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-cardiff",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-cardiff"
     },
     {
       "id": "hyrox-2027-berlin",
@@ -3802,8 +3696,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-berlin",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-berlin"
     },
     {
       "id": "hyrox-2027-portland",
@@ -3818,8 +3711,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-portland",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-portland"
     },
     {
       "id": "circle21-390a5f99-cb44-4e72-a806-f56cf06654f0",
@@ -3922,8 +3814,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-leon",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-leon"
     },
     {
       "id": "hyrox-2027-rimini",
@@ -3938,8 +3829,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-rimini",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-rimini"
     },
     {
       "id": "hyrox-2027-riga",
@@ -3954,8 +3844,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-riga",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-riga"
     },
     {
       "id": "circle21-5eddfc5a-2dad-4387-a746-23bb967941ea",
@@ -4151,8 +4040,7 @@
       "status": "confirmed",
       "url": "https://hyrox.com/find-my-race/",
       "source": "hyrox",
-      "sourceUrl": "https://www.hyresult.com/event/s9-2027-hong-kong-world-championships",
-      "stale": true
+      "sourceUrl": "https://www.hyresult.com/event/s9-2027-hong-kong-world-championships"
     },
     {
       "id": "circle21-217fee13-e832-4f2f-a1c2-31e499fe8d61",

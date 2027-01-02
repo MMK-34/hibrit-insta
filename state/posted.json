@@ -11036,8 +11036,8 @@
       "drafts": 1,
       "approved": 0,
       "rejected": 1,
-      "aiCalls": 3,
-      "usd": 0.086,
+      "aiCalls": 4,
+      "usd": 0.091,
       "rejStreak": 1
     }
   },
@@ -11070,7 +11070,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2027-01-02T05:42:34.113Z",
+  "lastRunAt": "2027-01-02T06:42:36.038Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -11535,10 +11535,10 @@
       "t": "@frenchthrowdown Instagram paylaşımı: Thank you to all our affiliates for being part of our journey in 2026! ❤️",
       "u": "https://www.instagram.com/reel/DhnEcZQA_OI/",
       "first": "2026-12-31T12:40:07.080Z",
-      "n": 5,
+      "n": 6,
       "st": "",
       "why": "",
-      "last": "2027-01-01T18:44:35.798Z"
+      "last": "2027-01-02T06:44:33.795Z"
     },
     "ig:18127098980594467": {
       "t": "@crossfit Instagram paylaşımı: One week until it all begins.",
@@ -11563,28 +11563,37 @@
       "t": "@frenchthrowdown Instagram paylaşımı: NEW YEAR, NEW GOAL 🔥",
       "u": "https://www.instagram.com/reel/DhpvW0Cg-jC/",
       "first": "2027-01-01T12:44:11.900Z",
-      "n": 2,
+      "n": 3,
       "st": "",
       "why": "",
-      "last": "2027-01-01T18:44:35.798Z"
+      "last": "2027-01-02T06:44:33.795Z"
     },
     "ig:18360741586267540": {
       "t": "@lowlandsthrowdown Instagram paylaşımı: 2027. MAKE IT YOUR YEAR. 🔥",
       "u": "https://www.instagram.com/reel/DhpyPA4t0rq/",
       "first": "2027-01-01T12:44:11.900Z",
-      "n": 2,
+      "n": 3,
       "st": "",
       "why": "",
-      "last": "2027-01-01T18:44:35.798Z"
+      "last": "2027-01-02T06:44:33.795Z"
     },
     "ig:17973156351228436": {
       "t": "@crossfit Instagram paylaşımı: Time to start recruiting your friends. 👀",
       "u": "https://www.instagram.com/p/DhqcupLz54S/",
       "first": "2027-01-01T18:44:35.798Z",
+      "n": 2,
+      "st": "",
+      "why": "",
+      "last": "2027-01-02T06:44:33.795Z"
+    },
+    "ig:18130611827473730": {
+      "t": "@crossfit Instagram paylaşımı: Can you hear the Open? ⁣",
+      "u": "https://www.instagram.com/reel/Dhq8f-FBt27/",
+      "first": "2027-01-02T06:44:33.795Z",
       "n": 1,
       "st": "",
       "why": "",
-      "last": "2027-01-01T18:44:35.798Z"
+      "last": "2027-01-02T06:44:33.795Z"
     }
   },
   "retries": {

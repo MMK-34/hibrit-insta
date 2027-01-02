@@ -10624,6 +10624,49 @@
         "CBMiT0FVX3lxTE12dmo4WHZrMnprRGlHNVE4dnJKOFZVaGpuNVgybkdta3hvcEtmUENZN2Mta0I3RmgzT2dLUlJTSTZTanVlRGtzQ2RDbGg0eVE"
       ],
       "skipped": "ön eleme"
+    },
+    {
+      "day": "2027-01-02",
+      "ids": [
+        "https://news.google.com/rss/articles/CBMiT0FVX3lxTFA2UGw4aThaWnpzeXNseFljY0dYQzE4ZnJNYWdSRnhpZ0ZQYktuWDFUaG8tRG1RbTlYaExGbWhjOVMxcFZrVU5weTd4ZVI4QW8",
+        "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQVEFsZGVoS24yMkR2LVB5dlFFcUUtc1lSWDFMbDI2cUM5eDlYUFpZdnRFczI5NEVGQjMyOXdpbTRUYWNkRHc5RVBmbXV6NHJaV1FJNjRXQlllelM5eTh3ZkRERy0waHgwSGVhdGpMZlhmTHEwZmNqRzRxaFJUalJFMWNBbmdSeHFrRElj",
+        "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1sWkhmQnJZUV8wY09TczJ6dHNGQW9vOEZtekw0bEJYd0c5RTdBdHJUQU9MbE03cHp0Q2s3ckNyUWtnd0JlVmh4SVE0eG5DZXJSRlZvYnFIbnY5ejQ"
+      ],
+      "kind": "haber",
+      "photos": [
+        "event:a5158969b88f29c7"
+      ],
+      "media": "18127542839065927",
+      "permalink": "https://www.instagram.com/p/DhsTMy5l4c9/",
+      "cover": "https://raw.githubusercontent.com/MMK-34/hibrit-insta/media/2027-01-02/myecu2zb/01.jpg",
+      "title": "Annie Reid, 75, ikinci kez Hyrox Dünya Şampiyonası'na katılmaya hak kazandı",
+      "headline": "75 yaşında yeniden HYROX Dünya Şampiyonası'na gidiyor",
+      "eventName": "HYROX World Championships",
+      "at": "2027-01-02T11:45:20.148Z",
+      "ig": "hyroxworld",
+      "tagged": [
+        "hyroxworld"
+      ],
+      "athlete": "Annie Reid",
+      "audit": {
+        "slides": [
+          {
+            "type": "cover",
+            "kicker": "HYROX DÜNYA ŞAMPİYONASI",
+            "title": "75 yaşında yeniden HYROX Dünya Şampiyonası'na gidiyor",
+            "hl": "75 yaşında"
+          }
+        ],
+        "caption": "75 yaşındaki sporcu yeniden HYROX Dünya Şampiyonası'nda yarışacak\nİngiltere'den Annie Reid, Haziran 2027'de Hong Kong'da yapılacak şampiyonaya ikinci kez katılma hakkı kazandı.\n\nReid, 2026 şampiyonasında Stockholm'de 12. sırada yer aldı. Antrenmanlarını sürdürdü, aralık başında Londra'daki bir HYROX yarışına katıldı. Aralıkta 2027 için hak kazandığını öğrendi; günler sonra ise yarışıp yarışmayacağı soruldu.\n\nSuffolk'un Lavenham kasabasında çalışan Reid, HYROX'a birkaç yıl önce başladı. Ocak ayında Manchester'da yarışarak dünya şampiyonasında da yer almayı deneyecek.\n\nHYROX, koşu bölümleriyle egzersiz istasyonlarını birleştiren bir fitness yarışı.\n\nSiz HYROX'a hangi yaşta başladınız?\n\nYarışın Instagram hesabı: @hyroxworld\n\nKaynak: 懂球帝\nGörsel: Sports\n\n#hyroxworldchampionships #hyrox #hyroxturkiye #fonksiyonelantrenman #crossfit #hongkong #hibritportal",
+        "srcUrls": [
+          "https://m.dongqiudi.com/tr/news/575711",
+          "https://sports.yahoo.com/general/articles/woman-75-gets-second-world-064858916.html",
+          "https://www.bbc.com/news/articles/c862pyyy23e0o"
+        ],
+        "eventName": "HYROX World Championships",
+        "country": "Hong Kong",
+        "place": "Hong Kong"
+      }
     }
   ],
   "daily": {
@@ -11048,12 +11091,12 @@
       "summarySent": true
     },
     "2027-01-02": {
-      "drafts": 1,
-      "approved": 0,
+      "drafts": 2,
+      "approved": 1,
       "rejected": 1,
-      "aiCalls": 10,
-      "usd": 0.105,
-      "rejStreak": 1,
+      "aiCalls": 22,
+      "usd": 0.263,
+      "rejStreak": 0,
       "prechecked": 2
     }
   },
@@ -11086,7 +11129,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2027-01-02T10:42:38.389Z",
+  "lastRunAt": "2027-01-02T11:42:16.874Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",

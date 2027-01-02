@@ -11033,11 +11033,12 @@
       "summarySent": true
     },
     "2027-01-02": {
-      "drafts": 0,
+      "drafts": 1,
       "approved": 0,
-      "rejected": 0,
-      "aiCalls": 1,
-      "usd": 0.002
+      "rejected": 1,
+      "aiCalls": 3,
+      "usd": 0.086,
+      "rejStreak": 1
     }
   },
   "deployedAt": "2026-11-08T07:37:57.121Z",
@@ -11069,7 +11070,7 @@
       "media": "18058419152589976"
     }
   },
-  "lastRunAt": "2027-01-02T04:42:56.166Z",
+  "lastRunAt": "2027-01-02T05:42:34.113Z",
   "collabInvites": {},
   "countdowns": {
     "cd:crossfit open kayit acilisi|2027-01-07:start:30": "2026-12-08T06:42:54.476Z",
@@ -11137,7 +11138,8 @@
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE4MDY0NDMxNzE4NTc3MTE5ODM4MzIwNzk0OTAwODg5NgZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE4MDY0NDc4MDQ5Mzk1NTU0NTk5OTM0ODExMjI5Mzg4OAZDZD",
     "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE4MjI5NTY2NjAyMTA0OTM2OTAxMDU3NjMzMzczMzg4OAZDZD",
-    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE4MjI5NTY3NzIyMDMwNzUwMzgzMjYwMzM0Mzk3ODQ5NgZDZD"
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE4MjI5NTY3NzIyMDMwNzUwMzgzMjYwMzM0Mzk3ODQ5NgZDZD",
+    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDU0MDk0NTMwNDIxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMzMTc5NTg3NzcyNjc4NjozMzE4MzI2MTIyMjk5NTE1MTQ0NDMyNzAxMTUyNjM3NzQ3MgZDZD"
   ],
   "dmPins": {
     "1mehmetkuyucu": "1647030993575389"

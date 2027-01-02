@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-27T17:45:02.547Z",
-    "title": "Puma builds a wider platform for its new Hyrox shoe",
-    "url": "https://www.sgieurope.com/product/puma-builds-a-wider-platform-for-its-new-hyrox-shoe/124450.article",
-    "kind": "haber",
-    "fails": [
-      {
-        "model": "yazar",
-        "item": "kaynak",
-        "note": "factsOk=false"
-      }
-    ]
-  },
-  {
     "at": "2026-11-27T17:45:06.182Z",
     "title": "» İstanbul bir kez daha olimpiyata talip",
     "url": "https://10haber.net/spor/istanbul-bir-kez-daha-olipiyata-talip-758609/",
@@ -4251,6 +4238,19 @@
         "model": "yazar",
         "item": "kaynak",
         "note": "factsOk=false: Gönderi yalnızca TCB 4 ALL 2027 kaydının açıldığını söylüyor. Yarış tarihi, yeri ve resmi adın açılımı doğrulanamadı ve Brezilya'daki bu yerel yarışın Türk okurla bağı zayıf."
+      }
+    ]
+  },
+  {
+    "at": "2027-01-02T05:42:49.525Z",
+    "title": "https://www.instagram.com/reel/DhqxDiIB81A/?fqnt=cDY0aGV3MjZmMGJj",
+    "url": "",
+    "kind": "haber",
+    "fails": [
+      {
+        "model": "yazar",
+        "item": "kaynak",
+        "note": "factsOk=false: Tek dayanak 2018 tarihli bir rekoru aktaran doğrulanmamış bir Instagram paylaşımı; güncel haber değeri yok ve rekorun hala geçerli olduğu resmi Guinness kaynağından doğrulanamadı."
       }
     ]
   }
